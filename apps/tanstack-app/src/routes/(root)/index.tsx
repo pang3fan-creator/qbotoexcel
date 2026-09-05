@@ -25,12 +25,12 @@ function HomePage() {
     <div className="flex min-h-screen flex-col bg-background">
       <section className="border-b border-border">
         <div className="container px-4 py-10 md:px-6 md:py-14">
-          <motion.div className="mx-auto max-w-3xl" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+          <motion.div className="mx-auto max-w-5xl" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <div className="text-center">
-              <h1 className="mx-auto w-fit text-3xl font-bold leading-[1.15] tracking-tight text-foreground md:text-4xl lg:text-5xl xl:whitespace-nowrap">{t.home.hero.titlePrefix}<span className="text-chart-1">{t.home.hero.titleHighlight}</span>{t.home.hero.titleSuffix}</h1>
+              <h1 className="text-center text-3xl font-bold leading-[1.15] tracking-tight text-foreground md:text-4xl lg:text-5xl">{t.home.hero.titlePrefix}<span className="text-chart-1">{t.home.hero.titleHighlight}</span>{t.home.hero.titleSuffix}</h1>
               <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">{t.home.hero.subtitle}</p>
             </div>
-            <div className="mt-8"><QboConverter /></div>
+            <div className="mx-auto mt-8 max-w-3xl"><QboConverter /></div>
             <p className="mt-4 flex items-center justify-center gap-2 text-sm text-muted-foreground"><Check className="size-4 text-chart-1" /><span>{t.home.hero.features.lifetime}</span></p>
           </motion.div>
         </div>
