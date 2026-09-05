@@ -2,7 +2,7 @@
 
 ## Overview
 
-TinyShip UI Library - A pure CSS design system built on shadcn/ui standards with multi-theme support and zero dependencies. Provides CSS variables, chart colors, gradients, and 5 color schemes for modern web applications.
+TinyShip UI Library - A pure CSS design system built on shadcn/ui standards. Provides CSS variables, chart colors, and gradients on a single **Claude** color theme with toggleable light/dark modes. Zero dependencies.
 
 ## Setup Commands
 
@@ -18,7 +18,7 @@ TinyShip UI Library - A pure CSS design system built on shadcn/ui standards with
 
 - Pure CSS with CSS variables following shadcn/ui conventions
 - TypeScript utilities for theme management in `themes.ts`
-- CSS class-based theme switching
+- Claude theme variables hosted in `:root` (light) and `.dark` (dark mode)
 - OKLCH color space for better color consistency
 - Tailwind CSS utility integration
 
@@ -27,11 +27,9 @@ TinyShip UI Library - A pure CSS design system built on shadcn/ui standards with
 ### Basic Theme Setup
 
 ```javascript
-// Theme switching (framework agnostic)
+// Toggle dark mode (adds/removes 'dark' class on document root)
 document.documentElement.classList.add('dark')
-document.documentElement.classList.add('theme-claude')
-
-// Available themes: theme-claude, theme-cosmic-night, theme-modern-minimal, theme-ocean-breeze
+// The Claude color theme is always applied via :root / .dark variables
 ```
 
 ### Next.js Integration
@@ -63,13 +61,6 @@ document.documentElement.classList.add('theme-claude')
 
 ## Common Tasks
 
-### Add New Theme
-1. Use [tweakcn.com theme generator](https://tweakcn.com/editor/theme) 
-2. Export CSS variables
-3. Create `libs/ui/styles/themes/mytheme.css` with `.theme-mytheme` class
-4. Add gradients and transparency variants
-5. Update `libs/ui/themes.ts` configuration
-
 ### Use Chart Colors
 ```css
 /* 5 chart colors with transparency variants */
@@ -87,11 +78,10 @@ document.documentElement.classList.add('theme-claude')
 ## Testing Instructions
 
 ```bash
-# Test theme switching
+# Test theme
 # 1. Load application
 # 2. Toggle between light/dark modes
-# 3. Switch color schemes
-# 4. Verify CSS variables are applied correctly
+# 3. Verify CSS variables are applied correctly
 
 # Visual verification
 # Check gradient backgrounds render properly
@@ -103,8 +93,8 @@ document.documentElement.classList.add('theme-claude')
 
 ### Theme Not Applied
 - Ensure CSS import path is correct: `@import "../../../libs/ui/styles/index.css"`
-- Check theme class is added to document root: `document.documentElement.classList`
 - Verify theme file exists in `libs/ui/styles/themes/`
+- Confirm the `dark` class is toggled on document root for dark mode
 
 ### Missing Chart Colors
 - Use predefined chart color classes: `.bg-chart-1` through `.bg-chart-5`
@@ -119,7 +109,7 @@ document.documentElement.classList.add('theme-claude')
 
 - **Pure CSS**: No JavaScript runtime, just CSS variables and classes
 - **shadcn/ui Compatible**: Uses standard CSS variable naming conventions
-- **Theme System**: CSS class-based switching with localStorage persistence
+- **Single Theme**: Claude color scheme is the default, applied via `:root` / `.dark`
+- **Light/Dark Modes**: Toggleable via the `dark` class
 - **Color Science**: OKLCH color space for perceptual uniformity
 - **Monorepo Ready**: Designed for shared usage across TanStack Start apps
-- **Extensible**: Easy theme creation via tweakcn.com or manual CSS variables

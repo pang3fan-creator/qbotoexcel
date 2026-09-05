@@ -27,7 +27,7 @@ import { Check, Globe, ChevronDown, Bot, Crown, Upload, ImageIcon, VideoIcon } f
 import { Avatar, AvatarFallback, AvatarImage } from "@libs/react-shared/ui/avatar";
 import { type SupportedLocale, locales } from "@libs/i18n";
 import { useTranslation } from "@/hooks/use-translation";
-import { ThemeToggle, ColorSchemeToggle } from "@/components/theme-toggle";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 interface HeaderProps {
   className?: string;
@@ -167,9 +167,6 @@ export default function Header({ className }: HeaderProps) {
           <div className="hidden md:flex items-center space-x-4">
             {/* Dark Mode Toggle */}
             <ThemeToggle />
-            
-            {/* Color Scheme Selector */}
-            <ColorSchemeToggle />
 
             {/* Language Selector */}
             <DropdownMenu>
@@ -351,7 +348,6 @@ export default function Header({ className }: HeaderProps) {
                 <span className="text-sm font-medium text-foreground">{t.header.mobile.themeSettings}</span>
                 <div className="flex items-center space-x-2">
                   <ThemeToggle />
-                  <ColorSchemeToggle />
                 </div>
               </div>
               <div className="px-3 py-2">

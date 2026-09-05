@@ -1,5 +1,5 @@
 /* Claude Theme - CSS Variables */
-.theme-claude {
+:root {
   --background: oklch(0.9818 0.0054 95.0986);
   --foreground: oklch(0.3438 0.0269 95.7226);
   --card: oklch(0.9818 0.0054 95.0986);
@@ -49,7 +49,7 @@
   --gradient-chart-cool: linear-gradient(to right, oklch(0.6898 0.1581 290.4107), oklch(0.5583 0.1276 42.9956));
 }
 
-.theme-claude.dark {
+.dark {
   --background: oklch(0.2679 0.0036 106.6427);
   --foreground: oklch(0.8074 0.0142 93.0137);
   --card: oklch(0.2679 0.0036 106.6427);

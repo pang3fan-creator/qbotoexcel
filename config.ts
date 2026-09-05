@@ -85,12 +85,6 @@ export const config = {
       defaultTheme: 'light' as const,
 
       /**
-       * Default color scheme
-       * @type {'default' | 'claude' | 'cosmic-night' | 'modern-minimal' | 'ocean-breeze'}
-       */
-      defaultColorScheme: 'claude' as const,
-
-      /**
        * Storage key for theme persistence
        */
       storageKey: 'tinyship-ui-theme'

@@ -74,4 +74,4 @@ Feature-delivery checklist for this Cloudflare Workers-only project.
 | Permissions | `libs/permissions/AGENTS.md` |
 | Database | `libs/database/AGENTS.md` |
 | E2E tests | `tests/e2e/AGENTS.md` |
-| Deployment | `docs/user-guide/deployment/cloudflare-workers.md` |
+| CF build/deploy pitfalls | `apps/tanstack-app/CF-NOTES.md` |
