@@ -79,7 +79,7 @@ function AdminPricingPage() {
   const subscriptionPlans = plans.filter(p => p.durationType !== 'credits')
   const creditPlans = plans.filter(p => p.durationType === 'credits')
 
-  const supportedLocales = ['en', 'zh-CN']
+  const supportedLocales = ['en']
   const coveredLocales = new Set<string>()
   plans.filter(p => p.isActive).forEach(p => {
     if (!p.locales) supportedLocales.forEach(l => coveredLocales.add(l))

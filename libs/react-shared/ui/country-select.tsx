@@ -30,7 +30,7 @@ export function CountrySelect({
   const { locale } = useSharedApp()
   
   // Get countries with localized names
-  const countriesWithNames = getCountriesWithNames(locale as 'en' | 'zh-CN')
+  const countriesWithNames = getCountriesWithNames(locale as 'en')
   
   // Find selected country
   const selectedCountry = countriesWithNames.find((country) => country.code === value)

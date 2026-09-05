@@ -343,7 +343,6 @@ async function seedDatabase() {
             stripePriceId: "price_1RL2GgDjHLfDWeHDBHjoZaap",
             i18n: {
               en: { name: "Stripe Monthly Plan", description: "Monthly recurring subscription via Stripe", duration: "month", features: ["All premium features", "Priority support"] },
-              "zh-CN": { name: "Stripe 月度订阅", description: "通过 Stripe 的月度循环订阅", duration: "月", features: ["所有高级功能", "优先支持"] },
             },
             createdAt: now,
             updatedAt: now,
@@ -364,7 +363,6 @@ async function seedDatabase() {
             stripePriceId: "price_1RL2IcDjHLfDWeHDMCmobkzb",
             i18n: {
               en: { name: "Stripe Lifetime", description: "One-time payment for permanent access", duration: "lifetime", features: ["All premium features", "Priority support", "Free lifetime updates"] },
-              "zh-CN": { name: "Stripe 终身会员", description: "一次性付费永久访问", duration: "终身", features: ["所有高级功能", "优先支持", "终身免费更新"] },
             },
             createdAt: now,
             updatedAt: now,
@@ -385,7 +383,6 @@ async function seedDatabase() {
             stripePriceId: "price_1SiVbxDjHLfDWeHDQ4BNtUNT",
             i18n: {
               en: { name: "100 Credits Stripe", description: "Purchase 100 AI credits for on-demand usage", duration: "one-time", features: ["100 AI conversations", "Credits never expire", "Pay as you go"] },
-              "zh-CN": { name: "100 积分包 Stripe", description: "通过 Stripe 购买的 100 个 AI 积分", duration: "一次性", features: ["100 次 AI 对话", "积分永不过期", "按需付费"] },
             },
             createdAt: now,
             updatedAt: now,
@@ -406,7 +403,6 @@ async function seedDatabase() {
             dodoProductId: "pdt_0Nfs0wseuWrL3JU1oDb7q",
             i18n: {
               en: { name: "Dodo Monthly Plan", description: "Monthly recurring subscription via Dodo Payments", duration: "month", features: ["All premium features", "Priority support"] },
-              "zh-CN": { name: "Dodo 月度订阅", description: "通过 Dodo Payments 的月度循环订阅", duration: "月", features: ["所有高级功能", "优先支持"] },
             },
             createdAt: now,
             updatedAt: now,
@@ -427,7 +423,6 @@ async function seedDatabase() {
             dodoProductId: "pdt_0Nfs1N0wskciXrN3Oo82c",
             i18n: {
               en: { name: "Dodo Monthly Plan (One Time)", description: "One-time payment for monthly access via Dodo Payments", duration: "month", features: ["All premium features", "Priority support"] },
-              "zh-CN": { name: "Dodo 月度 (一次性)", description: "通过 Dodo Payments 的一次性月度付费", duration: "月", features: ["所有高级功能", "优先支持"] },
             },
             createdAt: now,
             updatedAt: now,
@@ -448,7 +443,6 @@ async function seedDatabase() {
             dodoProductId: "pdt_0Nfs1WwY1J0Vz4KYZNlEi",
             i18n: {
               en: { name: "100 Credits Dodo", description: "Purchase 100 AI credits via Dodo Payments", duration: "one-time", features: ["100 AI conversations", "Credits never expire", "Pay as you go"] },
-              "zh-CN": { name: "100 积分包 Dodo", description: "通过 Dodo Payments 购买的 100 个 AI 积分", duration: "一次性", features: ["100 次 AI 对话", "积分永不过期", "按需付费"] },
             },
             createdAt: now,
             updatedAt: now,
@@ -469,7 +463,6 @@ async function seedDatabase() {
             waffoProductId: "PROD_0gCrGMn6dFKBXED3PNglAK",
             i18n: {
               en: { name: "Waffo Monthly Plan", description: "Monthly recurring subscription via Waffo", duration: "month", features: ["All premium features", "Priority support"] },
-              "zh-CN": { name: "Waffo 月度订阅", description: "通过 Waffo 的月度循环订阅", duration: "月", features: ["所有高级功能", "优先支持"] },
             },
             createdAt: now,
             updatedAt: now,
@@ -490,7 +483,6 @@ async function seedDatabase() {
             waffoProductId: "PROD_5DtU8jiYnnRf2fZaD4L0jM",
             i18n: {
               en: { name: "Waffo Monthly Plan (One Time)", description: "One-time payment for monthly access via Waffo", duration: "month", features: ["All premium features", "Priority support"] },
-              "zh-CN": { name: "Waffo 月度 (一次性)", description: "通过 Waffo 的一次性月度付费", duration: "月", features: ["所有高级功能", "优先支持"] },
             },
             createdAt: now,
             updatedAt: now,
@@ -511,7 +503,6 @@ async function seedDatabase() {
             waffoProductId: "PROD_4DwXajBlMikUtA7CkCVfUj",
             i18n: {
               en: { name: "100 Credits Waffo", description: "Purchase 100 AI credits via Waffo", duration: "one-time", features: ["100 AI conversations", "Credits never expire", "Pay as you go"] },
-              "zh-CN": { name: "100 积分包 Waffo", description: "通过 Waffo 购买的 100 个 AI 积分", duration: "一次性", features: ["100 次 AI 对话", "积分永不过期", "按需付费"] },
             },
             createdAt: now,
             updatedAt: now,
@@ -532,7 +523,6 @@ async function seedDatabase() {
             paypalPlanId: "P-5BS42806151539909NF3VZMQ",
             i18n: {
               en: { name: "PayPal Monthly Plan", description: "Monthly recurring subscription via PayPal", duration: "month", features: ["All premium features", "Priority support"] },
-              "zh-CN": { name: "PayPal 月度订阅", description: "通过 PayPal 的月度循环订阅", duration: "月", features: ["所有高级功能", "优先支持"] },
             },
             createdAt: now,
             updatedAt: now,
@@ -552,7 +542,6 @@ async function seedDatabase() {
             locales: null,
             i18n: {
               en: { name: "PayPal Monthly (One Time)", description: "One-time payment for monthly access via PayPal", duration: "month", features: ["All premium features", "Priority support"] },
-              "zh-CN": { name: "PayPal 月度 (一次性)", description: "通过 PayPal 的一次性月度付费", duration: "月", features: ["所有高级功能", "优先支持"] },
             },
             createdAt: now,
             updatedAt: now,
@@ -572,7 +561,6 @@ async function seedDatabase() {
             locales: null,
             i18n: {
               en: { name: "100 Credits PayPal", description: "Purchase 100 AI credits via PayPal", duration: "one-time", features: ["100 AI conversations", "Credits never expire", "Pay as you go"] },
-              "zh-CN": { name: "100 积分包 PayPal", description: "通过 PayPal 购买的 100 个 AI 积分", duration: "一次性", features: ["100 次 AI 对话", "积分永不过期", "按需付费"] },
             },
             createdAt: now,
             updatedAt: now,
@@ -593,7 +581,6 @@ async function seedDatabase() {
             creemProductId: "prod_1M1c4ktVmvLgrNtpVB9oQf",
             i18n: {
               en: { name: "Creem Monthly Plan", description: "Monthly recurring subscription via Creem", duration: "month", features: ["All premium features", "Priority support"] },
-              "zh-CN": { name: "Creem 月度订阅", description: "通过 Creem 的月度循环订阅", duration: "月", features: ["所有高级功能", "优先支持"] },
             },
             createdAt: now,
             updatedAt: now,
@@ -614,7 +601,6 @@ async function seedDatabase() {
             creemProductId: "prod_5BeCtf2LS6KcOvtLuPIpHz",
             i18n: {
               en: { name: "Creem Monthly Plan (One Time)", description: "One-time payment for monthly access via Creem", duration: "month", features: ["All premium features", "Priority support"] },
-              "zh-CN": { name: "Creem 月度订阅 (一次性)", description: "通过 Creem 的一次性月度付费", duration: "月", features: ["所有高级功能", "优先支持"] },
             },
             createdAt: now,
             updatedAt: now,

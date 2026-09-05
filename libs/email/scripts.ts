@@ -66,7 +66,7 @@ Common flags:
   --to             Recipient email (required)
   --provider       resend | cloudflare
   --from           Override sender email
-  --locale         en | zh-CN (template commands only, default: en)
+  --locale         en (template commands only, default: en)
 
 Basic email flags:
   --subject        Email subject
@@ -86,7 +86,7 @@ Reset email flags:
 Examples:
   pnpm email:test -- basic --to you@example.com --provider cloudflare --subject "Smoke Test"
   pnpm email:test -- verification --to you@example.com --provider resend --name Viking
-  pnpm email:test -- reset --to you@example.com --provider cloudflare --locale zh-CN
+  pnpm email:test -- reset --to you@example.com --provider cloudflare --locale en
 `);
 }
 
@@ -127,7 +127,7 @@ async function run(): Promise<void> {
       name: flags.name || 'TinyShip User',
       verification_url: flags.url || 'https://example.com/verify?token=email-smoke-test',
       expiry_hours: Number(flags['expiry-hours'] || '1'),
-      locale: (flags.locale as 'en' | 'zh-CN') || 'en',
+      locale: (flags.locale as 'en') || 'en',
     }, {
       from,
       provider,
@@ -137,7 +137,7 @@ async function run(): Promise<void> {
       name: flags.name || 'TinyShip User',
       reset_url: flags.url || 'https://example.com/reset?token=email-smoke-test',
       expiry_hours: Number(flags['expiry-hours'] || '1'),
-      locale: (flags.locale as 'en' | 'zh-CN') || 'en',
+      locale: (flags.locale as 'en') || 'en',
     }, {
       from,
       provider,

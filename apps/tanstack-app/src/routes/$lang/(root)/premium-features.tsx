@@ -53,7 +53,7 @@ function PremiumFeaturesPage() {
   ]
 
   const formatDate = (dateString: string) => {
-    const localeCode = locale === 'zh-CN' ? 'zh-CN' : 'en-US'
+    const localeCode = 'en-US'
     return new Date(dateString).toLocaleDateString(localeCode)
   }
 

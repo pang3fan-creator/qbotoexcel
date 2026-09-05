@@ -174,7 +174,7 @@ export default function Header({ className }: HeaderProps) {
                 <Button variant="ghost" size="sm" className="h-9 px-3">
                   <Globe className="mr-2 h-4 w-4" />
                   <span className="hidden sm:inline">
-                    {currentLocale === 'en' ? t.header.language.english : t.header.language.chinese}
+                    {t.header.language.english}
                   </span>
                 </Button>
               </DropdownMenuTrigger>
@@ -184,7 +184,7 @@ export default function Header({ className }: HeaderProps) {
                     key={locale}
                     onClick={() => handleLanguageChange(locale)}
                   >
-                    <span>{locale === 'en' ? t.header.language.english : t.header.language.chinese}</span>
+                    <span>{t.header.language.english}</span>
                     {currentLocale === locale && <Check className="ml-auto h-4 w-4" />}
                   </DropdownMenuItem>
                 ))}
@@ -357,7 +357,7 @@ export default function Header({ className }: HeaderProps) {
                     <DropdownMenuTrigger asChild>
                       <Button variant="ghost" size="sm">
                         <Globe className="mr-2 h-4 w-4" />
-                        {currentLocale === 'en' ? t.header.language.english : t.header.language.chinese}
+                        {t.header.language.english}
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
@@ -366,7 +366,7 @@ export default function Header({ className }: HeaderProps) {
                           key={locale}
                           onClick={() => handleLanguageChange(locale)}
                         >
-                          <span>{locale === 'en' ? t.header.language.english : t.header.language.chinese}</span>
+                          <span>{t.header.language.english}</span>
                           {currentLocale === locale && <Check className="ml-auto h-4 w-4" />}
                         </DropdownMenuItem>
                       ))}

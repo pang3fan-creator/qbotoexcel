@@ -97,13 +97,13 @@ export const config = {
     i18n: {
       /**
        * Default locale
-       * @type {'en' | 'zh-CN'}
+       * @type {'en'}
        */
-      defaultLocale: 'zh-CN' as const,
+      defaultLocale: 'en' as const,
       /**
        * Available locales
        */
-      locales: ['en', 'zh-CN'] as const,
+      locales: ['en'] as const,
       /**
        * Cookie key for locale persistence
        * Used by both Next.js middleware and Nuxt.js i18n module

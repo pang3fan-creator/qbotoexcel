@@ -153,15 +153,6 @@ export const paymentConfig = {
             'Priority support'
           ]
         },
-        'zh-CN': {
-          name: 'Stripe 月度订阅',
-          description: '通过 Stripe 的月度循环订阅',
-          duration: '月',
-          features: [
-            '所有高级功能',
-            '优先支持'
-          ]
-        }
       }
     },
     lifetime: {
@@ -186,16 +177,6 @@ export const paymentConfig = {
             'Free lifetime updates'
           ]
         },
-        'zh-CN': {
-          name: 'Stripe 终身会员',
-          description: '一次性付费永久访问',
-          duration: '终身',
-          features: [
-            '所有高级功能',
-            '优先支持',
-            '终身免费更新'
-          ]
-        }
       }
     },
     // PayPal plans - Global market, supports USD
@@ -223,16 +204,6 @@ export const paymentConfig = {
             'Cancel anytime'
           ]
         },
-        'zh-CN': {
-          name: 'PayPal 月度订阅',
-          description: '通过 PayPal 的月度循环订阅',
-          duration: '月',
-          features: [
-            '所有高级功能',
-            '优先支持',
-            '随时取消'
-          ]
-        }
       }
     },
     monthlyPaypalOneTime: {
@@ -254,15 +225,6 @@ export const paymentConfig = {
             'Priority support'
           ]
         },
-        'zh-CN': {
-          name: 'PayPal 月度 (一次性)',
-          description: '通过 PayPal 的一次性月度付费',
-          duration: '月',
-          features: [
-            '所有高级功能',
-            '优先支持'
-          ]
-        }
       }
     },
     monthlyCreem: {
@@ -285,15 +247,6 @@ export const paymentConfig = {
             'Priority support'
           ]
         },
-        'zh-CN': {
-          name: 'Creem 月度订阅',
-          description: '通过Creem的月度循环订阅',
-          duration: '月',
-          features: [
-            '所有高级功能',
-            '优先支持'
-          ]
-        }
       }
     },
     monthlyCreemOneTime: {
@@ -316,15 +269,6 @@ export const paymentConfig = {
             'Priority support'
           ]
         },
-        'zh-CN': {
-          name: 'Creem 月度订阅 (一次性)',
-          description: '通过Creem的一次性月度付费',
-          duration: '月',
-          features: [
-            '所有高级功能',
-            '优先支持'
-          ]
-        }
       }
     },
 
@@ -348,16 +292,6 @@ export const paymentConfig = {
             'Pay as you go'
           ]
         },
-        'zh-CN': {
-          name: '100 积分包 Stripe',
-          description: '通过 Stripe 购买的 100 个 AI 积分，按需使用',
-          duration: '一次性',
-          features: [
-            '100 次 AI 对话',
-            '积分永不过期',
-            '按需付费'
-          ]
-        }
       }
     },
     creditsPaypal: {
@@ -378,16 +312,6 @@ export const paymentConfig = {
             'Pay as you go'
           ]
         },
-        'zh-CN': {
-          name: '100 积分包 PayPal',
-          description: '通过 PayPal 购买的 100 个 AI 积分',
-          duration: '一次性',
-          features: [
-            '100 次 AI 对话',
-            '积分永不过期',
-            '按需付费'
-          ]
-        }
       }
     },
 
@@ -412,15 +336,6 @@ export const paymentConfig = {
             'Priority support'
           ]
         },
-        'zh-CN': {
-          name: 'Dodo 月度订阅',
-          description: '通过 Dodo Payments 的月度循环订阅',
-          duration: '月',
-          features: [
-            '所有高级功能',
-            '优先支持'
-          ]
-        }
       }
     },
     monthlyDodoOneTime: {
@@ -443,15 +358,6 @@ export const paymentConfig = {
             'Priority support'
           ]
         },
-        'zh-CN': {
-          name: 'Dodo 月度 (一次性)',
-          description: '通过 Dodo Payments 的一次性月度付费',
-          duration: '月',
-          features: [
-            '所有高级功能',
-            '优先支持'
-          ]
-        }
       }
     },
     creditsDodo: {
@@ -473,16 +379,6 @@ export const paymentConfig = {
             'Pay as you go'
           ]
         },
-        'zh-CN': {
-          name: '100 积分包 Dodo',
-          description: '通过 Dodo Payments 购买的 100 个 AI 积分',
-          duration: '一次性',
-          features: [
-            '100 次 AI 对话',
-            '积分永不过期',
-            '按需付费'
-          ]
-        }
       }
     },
 
@@ -507,15 +403,6 @@ export const paymentConfig = {
             'Priority support'
           ]
         },
-        'zh-CN': {
-          name: 'Waffo 月度订阅',
-          description: '通过 Waffo 的月度循环订阅',
-          duration: '月',
-          features: [
-            '所有高级功能',
-            '优先支持'
-          ]
-        }
       }
     },
     monthlyWaffoOneTime: {
@@ -538,15 +425,6 @@ export const paymentConfig = {
             'Priority support'
           ]
         },
-        'zh-CN': {
-          name: 'Waffo 月度 (一次性)',
-          description: '通过 Waffo 的一次性月度付费',
-          duration: '月',
-          features: [
-            '所有高级功能',
-            '优先支持'
-          ]
-        }
       }
     },
     creditsWaffo: {
@@ -568,16 +446,6 @@ export const paymentConfig = {
             'Pay as you go'
           ]
         },
-        'zh-CN': {
-          name: '100 积分包 Waffo',
-          description: '通过 Waffo 购买的 100 个 AI 积分',
-          duration: '一次性',
-          features: [
-            '100 次 AI 对话',
-            '积分永不过期',
-            '按需付费'
-          ]
-        }
       }
     },
   } as const,

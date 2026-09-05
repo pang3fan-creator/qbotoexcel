@@ -829,7 +829,6 @@ export const en: Locale = {
       form: {
         providerIds: "Provider IDs",
         english: "English",
-        chinese: "中文",
         name: "Plan Name",
         description: "Description",
         durationLabel: "Duration Label",
@@ -837,8 +836,7 @@ export const en: Locale = {
         localesHint: "Comma-separated locale codes. Leave empty to show to all users.",
         originalPricePlaceholder: "Strikethrough price (optional)",
         durationEnPlaceholder: "month / lifetime / one-time",
-        durationZhPlaceholder: "月 / 终身 / 一次性",
-        localesPlaceholder: "e.g. en, zh-CN (empty = all)",
+        localesPlaceholder: "e.g. en (empty = all)",
       },
       mode: {
         static: "Static",
@@ -959,7 +957,6 @@ export const en: Locale = {
     cta: "Get started",
     allProviders: "All",
     noPlans: "No plans of this type for the selected provider.",
-    docsLink: "Read the payment docs",
     providers: {
       stripe: "Stripe",
       paypal: "PayPal",
@@ -2045,9 +2042,7 @@ export const en: Locale = {
       adminPanel: "Admin Panel"
     },
     language: {
-      switchLanguage: "Switch Language",
-      english: "English",
-      chinese: "中文"
+      english: "English"
     },
     mobile: {
       themeSettings: "Theme Settings",

@@ -194,7 +194,7 @@ function AdminDashboard() {
         <div className="flex items-center justify-between mb-8">
           <h1 className="text-3xl font-bold text-foreground">{t.admin.dashboard.title}</h1>
           <div className="text-sm text-muted-foreground">
-            {t.admin.dashboard.lastUpdated}: {new Date().toLocaleString(locale === 'zh-CN' ? 'zh-CN' : 'en-US')}
+            {t.admin.dashboard.lastUpdated}: {new Date().toLocaleString('en-US')}
           </div>
         </div>
 

@@ -69,7 +69,7 @@ function useHtmlLang(): string {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const segment = pathname.split('/')[1] ?? ''
   if ((locales as readonly string[]).includes(segment)) {
-    return segment === 'zh-CN' ? 'zh-CN' : segment
+    return segment
   }
   return 'en'
 }

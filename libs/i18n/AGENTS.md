@@ -2,18 +2,18 @@
 
 ## Overview
 
-Centralized internationalization for the TanStack Start application. Provides type-safe translations for English and Chinese with React hooks.
+Centralized internationalization for the TanStack Start application. Provides type-safe translations with React hooks. Currently ships **English `en`** as the single source of truth; the framework is ready to add more locales (e.g. Spanish, French).
 
 ## Supported Locales
 
-- `en` — English (source of truth)
-- `zh-CN` — Simplified Chinese
+- `en` — English (source of truth, default)
 
 ## Adding Translations
 
 1. Add keys to `locales/en.ts` first
-2. Mirror the same structure in `locales/zh-CN.ts`
-3. Keys are type-checked — missing translations cause TypeScript errors
+2. Register the new locale in `libs/i18n/index.ts` (`locales` array, `localeLabels`, `translations`)
+3. Add a `locales/<code>.ts` file mirroring `en.ts`
+4. Keys are type-checked — missing translations cause TypeScript errors
 
 ## Usage in Components
 
@@ -32,8 +32,8 @@ function MyComponent() {
 libs/i18n/
 ├── locales/
 │   ├── en.ts          # English translations (source of truth)
-│   └── zh-CN.ts       # Chinese translations
-├── index.ts           # Core i18n utilities
+│   └── index.ts       # Locale barrel export
+├── index.ts           # Core i18n utilities (locales, getTranslation)
 └── types.ts           # Type definitions
 ```
 
@@ -44,21 +44,15 @@ libs/i18n/
 - **No hardcoded strings** in components — always use translation keys
 - **English key names**: use English for the key path regardless of target language
 
-## Adding a New Feature's Translations
+## Adding a New Locale
 
 ```typescript
-// locales/en.ts
-export default {
-  // ... existing
-  myFeature: {
-    title: 'My Feature',
-    description: 'A description of my feature',
-    actions: {
-      save: 'Save',
-      cancel: 'Cancel',
-    },
-  },
-} as const;
-```
+// locales/index.ts
+export * from './en'
+export * from './es' // add line for a new locale
 
-Then add the same keys in `zh-CN.ts` with Chinese values.
+// libs/i18n/index.ts
+export const locales = ['en', 'es'] as const
+export const localeLabels = { en: 'English', es: 'Español' }
+export const translations = { en, es }
+```

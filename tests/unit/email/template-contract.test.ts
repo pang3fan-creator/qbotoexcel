@@ -27,7 +27,7 @@ describe('compiled email template contract', () => {
       name: 'Test User',
       reset_url: 'https://app.example.com/reset?token=abc',
       expiry_hours: 1,
-      locale: 'zh-CN',
+      locale: 'en',
     });
 
     expect(subject.length).toBeGreaterThan(0);

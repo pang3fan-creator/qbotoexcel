@@ -122,7 +122,7 @@ export const auth = betterAuth({
         name: user.name || user.email.split('@')[0], // 如果没有名字，使用邮箱前缀
         reset_url: url,
         expiry_hours: 1,
-        locale: locale as 'en' | 'zh-CN' // 类型转换
+        locale: locale as 'en' // 类型转换
       });
       
       if (emailResult.success) {
@@ -169,7 +169,7 @@ export const auth = betterAuth({
         name: user.name || user.email.split('@')[0], // 如果没有名字，使用邮箱前缀
         verification_url: url,
         expiry_hours: 1,
-        locale: locale as 'en' | 'zh-CN' // 类型转换
+        locale: locale as 'en' // 类型转换
       });
       
       if (emailResult.success) {

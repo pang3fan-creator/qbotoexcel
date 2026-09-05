@@ -1,10 +1,10 @@
-import { en, zhCN } from './locales'
+import { en } from './locales'
 
 // Re-export from config for consistency
 export { config } from '@config'
 
 export const defaultLocale = 'en'
-export const locales = ['en', 'zh-CN'] as const
+export const locales = ['en'] as const
 
 export type SupportedLocale = typeof locales[number]
 
@@ -14,7 +14,6 @@ export type SupportedLocale = typeof locales[number]
  */
 export const localeLabels: Record<string, string> = {
   'en': 'English',
-  'zh-CN': '中文',
 }
 
 export function getLocaleLabel(locale: string): string {
@@ -26,7 +25,6 @@ export type Translations = typeof en
 
 export const translations = {
   en,
-  'zh-CN': zhCN
 } as const
 
 export function isValidLocale(locale: string): locale is SupportedLocale {
@@ -38,4 +36,4 @@ export function getTranslation(locale: SupportedLocale): Translations {
   return translations[locale] as Translations
 }
 
-export * from './locales' 
+export * from './locales'

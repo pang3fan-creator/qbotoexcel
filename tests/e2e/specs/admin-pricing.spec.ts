@@ -147,14 +147,6 @@ test.describe('Admin Pricing Management', () => {
     await page.locator('textarea').first().fill('- Feature A\n- Feature B\n- Feature C');
 
     const planInfoCard = firstCard(page);
-    const zhTab = planInfoCard.locator('button').filter({ hasText: '中文' });
-    await zhTab.click();
-    await page.waitForTimeout(500);
-
-    await page.getByPlaceholder('中文 name').fill(`${createdPlanName} 中文`);
-    await page.getByPlaceholder('中文 description').fill('E2E 测试订阅方案');
-    await page.getByPlaceholder('中文 duration label').fill('月');
-    await planInfoCard.locator('textarea').fill('- 功能 A\n- 功能 B');
 
     const amountInput = page.locator('input[type="number"]').first();
     await amountInput.scrollIntoViewIfNeeded();
@@ -386,7 +378,7 @@ test.describe('Admin Pricing Management', () => {
     await page.close();
   });
 
-  test('i18n tabs switch between languages', async () => {
+  test('plan form default locale is English and editable', async () => {
     const page = await adminPage();
     await page.goto(PAGES.adminPricingNew, { timeout: TIMEOUTS.navigation });
     await page.waitForLoadState('networkidle');
@@ -399,23 +391,8 @@ test.describe('Admin Pricing Management', () => {
       page.locator('button').filter({ hasText: /English/ })
     ).toBeVisible();
 
-    const zhTab = page.locator('button').filter({ hasText: '中文' });
-    await expect(zhTab).toBeVisible();
-
     const planInfoCard = firstCard(page);
     await fillInput(planInfoCard.locator('input').nth(0), 'English Name');
-
-    await zhTab.click();
-    await page.waitForTimeout(500);
-
-    await expect(planInfoCard.locator('input').nth(0)).toHaveValue('');
-
-    await fillInput(planInfoCard.locator('input').nth(0), '中文名称');
-
-    const enTab = page.locator('button').filter({ hasText: /English/ });
-    await enTab.click();
-    await page.waitForTimeout(500);
-
     await expect(planInfoCard.locator('input').nth(0)).toHaveValue('English Name');
 
     await page.close();

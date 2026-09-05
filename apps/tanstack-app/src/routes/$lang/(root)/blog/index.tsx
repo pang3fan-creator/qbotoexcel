@@ -133,7 +133,7 @@ function BlogListPage() {
                           <span>
                             {t.blog.publishedOn}{' '}
                             {new Date(post.publishedAt).toLocaleDateString(
-                              lang === 'zh-CN' ? 'zh-CN' : 'en-US'
+                              'en-US'
                             )}
                           </span>
                         )}

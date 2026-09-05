@@ -183,7 +183,7 @@ type SignupFormData = z.infer<typeof signupFormSchema>
 ## Troubleshooting
 
 ### Missing Translation Keys
-- Ensure translation keys exist in both `en.ts` and `zh-CN.ts`
+- Ensure translation keys exist in `en.ts`
 - Follow pattern: `validators.user.{field}.{errorType}`
 - Check parameter interpolation syntax: `{min}`, `{max}`, etc.
 

@@ -75,7 +75,7 @@ await sendVerificationEmail('user@example.com', {
   name: 'vikingmute',
   verification_url: 'https://example.com/verify?token=123',
   expiry_hours: 1,
-  locale: 'zh-CN' // 'en' | 'zh-CN'
+  locale: 'en' // 'en'
 });
 
 // Password reset email
@@ -83,7 +83,7 @@ await sendResetPasswordEmail('user@example.com', {
   name: 'vikingmute',
   reset_url: 'https://example.com/reset?token=456',
   expiry_hours: 1,
-  locale: 'zh-CN'
+  locale: 'en'
 });
 ```
 
@@ -131,7 +131,7 @@ if (!result.success) {
 
 - **Verification Email**: User registration email verification
 - **Password Reset Email**: Forgot password reset links
-- **Supported Languages**: Chinese (`zh-CN`) and English (`en`)
+- **Supported Languages**: English (`en`)
 - **Responsive Design**: MJML-based responsive email layouts
 
 ### Provider Configuration
@@ -202,7 +202,7 @@ email: {
 # 2. Run `pnpm email:compile` and ensure `compiled.ts` is updated
 # 3. Test variable placeholder replacement
 # 4. Verify responsive design on different devices
-# 5. Test both languages (en/zh-CN)
+# 5. Test the language (en)
 ```
 
 ## Troubleshooting

@@ -29,7 +29,7 @@ export const countryCodes: CountryCode[] = [
 ];
 
 // 简单的辅助函数：获取带翻译的国家列表
-export function getCountriesWithNames(locale: 'en' | 'zh-CN') {
+export function getCountriesWithNames(locale: 'en') {
   const t = getTranslation(locale);
   
   return countryCodes.map(country => ({

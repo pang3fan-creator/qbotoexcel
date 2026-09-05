@@ -164,15 +164,6 @@ function PricingPage() {
                 .map((provider) => providerLabel(provider, providerLabels))
                 .join(' · ')}
             </p>
-            <a
-              href="https://docs.tinyship.cn/zh-CN/user-guide/payment"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-chart-1 hover:underline underline-offset-4"
-            >
-              {t.pricing.docsLink}
-              <ArrowRight className="h-3.5 w-3.5" />
-            </a>
           </motion.div>
         </div>
       </section>
@@ -200,8 +191,7 @@ function PricingPage() {
                   )}
                 >
                   <CreditCard className="h-4 w-4" />
-                  {t.pricing.tabs?.subscription ||
-                    (currentLocale === 'zh-CN' ? '订阅套餐' : 'Subscription')}
+                  {t.pricing.tabs?.subscription || 'Subscription'}
                 </button>
                 <button
                   data-pricing-tab="credits"
@@ -214,8 +204,7 @@ function PricingPage() {
                   )}
                 >
                   <Coins className="h-4 w-4" />
-                  {t.pricing.tabs?.credits ||
-                    (currentLocale === 'zh-CN' ? '积分充值' : 'Credits')}
+                  {t.pricing.tabs?.credits || 'Credits'}
                 </button>
               </div>
             </motion.div>

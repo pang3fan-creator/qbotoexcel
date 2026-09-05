@@ -19,7 +19,6 @@ export function Turnstile({
   className 
 }: TurnstileProps) {
   const { theme } = useTheme();
-  const { locale } = useSharedApp();
 
   if (!config.captcha.enabled) {
     return null;
@@ -38,7 +37,7 @@ export function Turnstile({
         }}
         options={{
           theme: theme === 'dark' ? 'dark' : 'light',
-          language: locale === 'zh-CN' ? 'zh-cn' : 'en',
+          language: 'en',
           size: 'flexible'
         }}
       />
