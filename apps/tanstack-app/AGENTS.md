@@ -30,7 +30,7 @@ pnpm typecheck
 
 - TypeScript strict mode, React 19 JSX
 - File-system routing via TanStack Router (`src/routes/`)
-- `$lang` route param for i18n (e.g., `/$lang/dashboard`)
+- i18n remains enabled, while current English canonical URLs omit the locale prefix
 - Route groups: `(auth)` for auth pages, `(root)` for main pages, `admin` for admin
 - Server API routes in `src/routes/api/` using `createAPIFileRoute`
 - Server functions via `createServerFn` for type-safe RPC
@@ -45,11 +45,10 @@ apps/tanstack-app/
 ├── src/
 │   ├── routes/                    # TanStack Router file-system routes
 │   │   ├── __root.tsx             # Root layout (providers, global header, toaster)
-│   │   ├── index.tsx              # / redirect to /$lang
-│   │   ├── $lang/
-│   │   │   ├── (auth)/            # Auth pages (signin, signup, forgot-password, etc.)
-│   │   │   ├── (root)/            # Main pages (home, dashboard, pricing, AI, upload, etc.)
-│   │   │   └── admin.tsx          # Admin layout + admin sub-pages
+│   │   ├── (root)/                # Main pages with canonical URLs without locale prefix
+│   │   ├── (auth)/                # Auth pages with canonical URLs without locale prefix
+│   │   ├── admin/                  # Admin pages with canonical URLs without locale prefix
+│   │   └── $lang/                  # Legacy locale-prefixed redirects (e.g. /en -> /)
 │   │   └── api/                   # Server API routes
 │   │       ├── auth/$.ts          # Better Auth catch-all
 │   │       ├── chat.ts            # AI chat streaming
@@ -75,11 +74,11 @@ apps/tanstack-app/
 ### New Page
 
 ```tsx
-// src/routes/$lang/(root)/my-page.tsx
+// src/routes/(root)/my-page.tsx
 import { createFileRoute } from '@tanstack/react-router'
 import { useTranslation } from '@/hooks/use-translation'
 
-export const Route = createFileRoute('/$lang/(root)/my-page')({
+export const Route = createFileRoute('/(root)/my-page')({
   component: MyPage,
 })
 
@@ -123,6 +122,4 @@ pnpm build
 # Local Workers preview
 pnpm preview:cf
 
-# E2E (start app first, then from repo root)
-pnpm test:e2e
 ```

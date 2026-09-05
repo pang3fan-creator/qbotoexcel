@@ -64,16 +64,11 @@ const getSubscriptionAccess = createServerFn({ method: 'GET' }).handler(async ()
  * Redirect authenticated users away from auth pages (signin, signup, etc.)
  * to the dashboard. Use in `beforeLoad` of auth routes.
  */
-export async function redirectIfAuthenticated({
-  params,
-}: {
-  params: { lang: string }
-}) {
+export async function redirectIfAuthenticated() {
   const result = await getAuthSession()
   if (result?.user) {
     throw redirect({
-      to: '/$lang/dashboard',
-      params: { lang: params.lang },
+      to: '/dashboard',
     })
   }
 }
@@ -82,17 +77,12 @@ export async function redirectIfAuthenticated({
  * Require authentication. Redirects to signin if no session.
  * Use in `beforeLoad` of protected routes.
  */
-export async function requireAuth({
-  params,
-}: {
-  params: { lang: string }
-}) {
+export async function requireAuth() {
   const result = await getAuthSession()
   const user = result?.user
   if (!user) {
     throw redirect({
-      to: '/$lang/signin',
-      params: { lang: params.lang },
+      to: '/signin',
     })
   }
   return { user }
@@ -102,12 +92,8 @@ export async function requireAuth({
  * Require admin role. Redirects to signin or home page.
  * Use in `beforeLoad` of admin routes.
  */
-export async function requireAdmin({
-  params,
-}: {
-  params: { lang: string }
-}) {
-  const { user } = await requireAuth({ params })
+export async function requireAdmin() {
+  const { user } = await requireAuth()
   const { can, Action, Subject, Role } = await import('@libs/permissions')
   const appUser = {
     ...user,
@@ -116,8 +102,7 @@ export async function requireAdmin({
 
   if (!can(appUser, Action.MANAGE, Subject.ALL)) {
     throw redirect({
-      to: '/$lang',
-      params: { lang: params.lang },
+      to: '/',
     })
   }
 
@@ -128,23 +113,17 @@ export async function requireAdmin({
  * Require active subscription. Redirects to signin or pricing.
  * Use in `beforeLoad` of subscription-protected routes.
  */
-export async function requireSubscription({
-  params,
-}: {
-  params: { lang: string }
-}) {
+export async function requireSubscription() {
   const result = await getSubscriptionAccess()
   if (!result?.user) {
     throw redirect({
-      to: '/$lang/signin',
-      params: { lang: params.lang },
+      to: '/signin',
     })
   }
 
   if (!result.hasSubscription) {
     throw redirect({
-      to: '/$lang/pricing',
-      params: { lang: params.lang },
+      to: '/pricing',
     })
   }
 

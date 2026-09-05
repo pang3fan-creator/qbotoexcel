@@ -94,7 +94,7 @@ export function SignupForm({
     } else {
       const params = new URLSearchParams(window.location.search);
       const returnTo = params.get("returnTo");
-      navigate({ to: returnTo || `/$lang`, params: { lang: locale } });
+      navigate({ to: returnTo || '/' });
     }
 
     setLoading(false);
@@ -238,8 +238,8 @@ export function SignupForm({
         <div className="text-center text-sm">
           {t.auth.signup.haveAccount}{" "}
           <Link
-            to="/$lang/signin"
-            params={{ lang: locale }}
+            to="/signin"
+
             className="text-primary underline underline-offset-4 hover:underline"
           >
             {t.auth.signup.signinLink}

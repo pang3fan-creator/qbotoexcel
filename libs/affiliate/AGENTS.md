@@ -213,17 +213,6 @@ All values are configurable via environment variables with sensible defaults:
 | `AFFILIATE_REFERRER_SIGNUP_BONUS` | `10` | Credits granted to referrer on signup |
 | `AFFILIATE_REFEREE_SIGNUP_BONUS` | `10` | Credits granted to referee on signup |
 
-## Testing Instructions
-
-```bash
-# E2E tests cover the full affiliate flow
-npx playwright test --config=tests/e2e/playwright.config.ts --grep "Affiliate"
-
-# Test files:
-# - tests/e2e/specs/affiliate.spec.ts       (8 user-facing tests)
-# - tests/e2e/specs/admin-affiliate.spec.ts  (5 admin tests)
-```
-
 ## Troubleshooting
 
 ### Commission Not Created

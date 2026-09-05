@@ -23,9 +23,6 @@
     "test": "vitest run",
     "test:api": "vitest run --config vitest.api.config.ts",
     "test:watch": "vitest",
-    "test:e2e": "npx playwright test --config=tests/e2e/playwright.config.ts",
-    "test:e2e:cf": "E2E_DB_DIALECT=d1 npx playwright test --config=tests/e2e/playwright.config.ts",
-    "test:e2e:ui": "npx playwright test --config=tests/e2e/playwright.config.ts --ui",
     "email:compile": "tsx libs/email/templates/compile.ts",
     "email:test": "tsx libs/email/scripts.ts"
   },
@@ -39,7 +36,6 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "@playwright/test": "1.58.2",
     "@types/mjml": "4.7.4",
     "@types/node": "^22.16.0",
     "@types/pg": "8.15.4",

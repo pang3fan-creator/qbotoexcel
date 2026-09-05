@@ -8,7 +8,7 @@
  * @see https://github.com/radix-ui/primitives/issues/3700
  */
 
-import { Link, useNavigate, useLocation } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Button } from "@libs/react-shared/ui/button";
 import { Logo } from "@libs/react-shared/ui/logo";
@@ -36,7 +36,6 @@ interface HeaderProps {
 export default function Header({ className }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navigate = useNavigate();
-  const location = useLocation();
   const { t, locale: currentLocale } = useTranslation();
   
   const { 
@@ -47,17 +46,14 @@ export default function Header({ className }: HeaderProps) {
 
   const handleSignOut = async () => {
     await authClientReact.signOut();
-    navigate({ to: `/${currentLocale}` });
+    navigate({ to: '/' });
   };
 
   const handleLanguageChange = (locale: SupportedLocale) => {
     if (locale === currentLocale) return;
     
-    const pathWithoutLocale = location.pathname.replace(`/${currentLocale}`, '') || '/';
-    
     document.cookie = `${config.app.i18n.cookieKey}=${locale}; path=/; max-age=31536000`;
-    
-    window.location.href = `/${locale}${pathWithoutLocale}`;
+    window.location.reload();
   };
 
   return (
@@ -66,7 +62,7 @@ export default function Header({ className }: HeaderProps) {
         <div className="flex h-16 items-center justify-between">
           {/* Logo and brand */}
           <div className="flex items-center">
-            <Link to="/$lang" params={{ lang: currentLocale }}>
+            <Link to="/" >
               <Logo size="md" />
             </Link>
           </div>
@@ -87,7 +83,7 @@ export default function Header({ className }: HeaderProps) {
               <DropdownMenuContent align="center" className="w-96 p-4">
                 <div className="space-y-1">
                   <DropdownMenuItem asChild className="p-0">
-                    <a href={`/${currentLocale}/ai`} className="group flex items-start gap-4 rounded-lg p-3 hover:bg-muted/50 transition-colors">
+                    <a href={`/ai`} className="group flex items-start gap-4 rounded-lg p-3 hover:bg-muted/50 transition-colors">
                       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-muted/50 group-hover:bg-primary-foreground">
                         <Bot className="h-6 w-6 text-muted-foreground group-hover:text-primary transition-colors" />
                       </div>
@@ -100,7 +96,7 @@ export default function Header({ className }: HeaderProps) {
                     </a>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild className="p-0">
-                    <a href={`/${currentLocale}/image-generate`} className="group flex items-start gap-4 rounded-lg p-3 hover:bg-muted/50 transition-colors">
+                    <a href={`/image-generate`} className="group flex items-start gap-4 rounded-lg p-3 hover:bg-muted/50 transition-colors">
                       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-muted/50 group-hover:bg-primary-foreground">
                         <ImageIcon className="h-6 w-6 text-muted-foreground group-hover:text-primary transition-colors" />
                       </div>
@@ -113,7 +109,7 @@ export default function Header({ className }: HeaderProps) {
                     </a>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild className="p-0">
-                    <a href={`/${currentLocale}/video-generate`} className="group flex items-start gap-4 rounded-lg p-3 hover:bg-muted/50 transition-colors">
+                    <a href={`/video-generate`} className="group flex items-start gap-4 rounded-lg p-3 hover:bg-muted/50 transition-colors">
                       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-muted/50 group-hover:bg-primary-foreground">
                         <VideoIcon className="h-6 w-6 text-muted-foreground group-hover:text-primary transition-colors" />
                       </div>
@@ -126,7 +122,7 @@ export default function Header({ className }: HeaderProps) {
                     </a>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild className="p-0">
-                    <a href={`/${currentLocale}/premium-features`} className="group flex items-start gap-4 rounded-lg p-3 hover:bg-muted/50 transition-colors">
+                    <a href={`/premium-features`} className="group flex items-start gap-4 rounded-lg p-3 hover:bg-muted/50 transition-colors">
                       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-muted/50 group-hover:bg-primary-foreground">
                         <Crown className="h-6 w-6 text-muted-foreground group-hover:text-primary transition-colors" />
                       </div>
@@ -139,7 +135,7 @@ export default function Header({ className }: HeaderProps) {
                     </a>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild className="p-0">
-                    <a href={`/${currentLocale}/upload`} className="group flex items-start gap-4 rounded-lg p-3 hover:bg-muted/50 transition-colors">
+                    <a href={`/upload`} className="group flex items-start gap-4 rounded-lg p-3 hover:bg-muted/50 transition-colors">
                       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-muted/50 group-hover:bg-primary-foreground">
                         <Upload className="h-6 w-6 text-muted-foreground group-hover:text-primary transition-colors" />
                       </div>
@@ -155,10 +151,10 @@ export default function Header({ className }: HeaderProps) {
               </DropdownMenuContent>
             </DropdownMenu>
             
-            <Link to="/$lang/blog" params={{ lang: currentLocale }} search={{ page: 1 }} className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+            <Link to="/blog"  search={{ page: 1 }} className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
               {t.header.navigation.blog}
             </Link>
-            <Link to="/$lang/pricing" params={{ lang: currentLocale }} className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+            <Link to="/pricing"  className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
               {t.header.navigation.pricing}
             </Link>
           </nav>
@@ -219,7 +215,7 @@ export default function Header({ className }: HeaderProps) {
                   <DropdownMenuSeparator />
                   <DropdownMenuGroup>
                     <DropdownMenuItem asChild>
-                      <a href={`/${currentLocale}/dashboard`} className="flex items-center">
+                      <a href={`/dashboard`} className="flex items-center">
                         <svg className="mr-2 h-4 w-4 text-muted-foreground" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                           <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
                           <circle cx="12" cy="12" r="3"></circle>
@@ -229,7 +225,7 @@ export default function Header({ className }: HeaderProps) {
                     </DropdownMenuItem>
                     {user.role === 'admin' && (
                       <DropdownMenuItem asChild>
-                        <a href={`/${currentLocale}/admin`} className="flex items-center">
+                        <a href={`/admin`} className="flex items-center">
                           <svg className="mr-2 h-4 w-4 text-muted-foreground" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M3 3v18h18V3H3zm16 16H5V5h14v14z"/>
                             <path d="M8 8h8m-8 4h8m-8 4h5"/>
@@ -252,12 +248,12 @@ export default function Header({ className }: HeaderProps) {
               </DropdownMenu>
             ) : (
               <>
-                <Link to="/$lang/signin" params={{ lang: currentLocale }}>
+                <Link to="/signin" >
                   <Button variant="ghost" className="text-sm font-medium">
                     {t.header.auth.signIn}
                   </Button>
                 </Link>
-                <Link to="/$lang/signup" params={{ lang: currentLocale }}>
+                <Link to="/signup" >
                   <Button variant="default" className="text-sm font-medium rounded-full">
                     {t.header.auth.getStarted}
                   </Button>
@@ -297,35 +293,35 @@ export default function Header({ className }: HeaderProps) {
                 {t.header.navigation.demos}
               </p>
               <div className="space-y-1">
-                <a href={`/${currentLocale}/ai`} className="flex items-center gap-3 px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-muted" onClick={() => setIsMenuOpen(false)}>
+                <a href={`/ai`} className="flex items-center gap-3 px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-muted" onClick={() => setIsMenuOpen(false)}>
                   <Bot className="h-5 w-5 text-muted-foreground" />
                   <div>
                     <span className="block">{t.header.demos.ai.title}</span>
                     <span className="block text-xs text-muted-foreground">{t.header.demos.ai.description}</span>
                   </div>
                 </a>
-                <a href={`/${currentLocale}/image-generate`} className="flex items-center gap-3 px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-muted" onClick={() => setIsMenuOpen(false)}>
+                <a href={`/image-generate`} className="flex items-center gap-3 px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-muted" onClick={() => setIsMenuOpen(false)}>
                   <ImageIcon className="h-5 w-5 text-muted-foreground" />
                   <div>
                     <span className="block">{t.header.demos.aiImage.title}</span>
                     <span className="block text-xs text-muted-foreground">{t.header.demos.aiImage.description}</span>
                   </div>
                 </a>
-                <a href={`/${currentLocale}/video-generate`} className="flex items-center gap-3 px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-muted" onClick={() => setIsMenuOpen(false)}>
+                <a href={`/video-generate`} className="flex items-center gap-3 px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-muted" onClick={() => setIsMenuOpen(false)}>
                   <VideoIcon className="h-5 w-5 text-muted-foreground" />
                   <div>
                     <span className="block">{t.header.demos.aiVideo.title}</span>
                     <span className="block text-xs text-muted-foreground">{t.header.demos.aiVideo.description}</span>
                   </div>
                 </a>
-                <a href={`/${currentLocale}/premium-features`} className="flex items-center gap-3 px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-muted" onClick={() => setIsMenuOpen(false)}>
+                <a href={`/premium-features`} className="flex items-center gap-3 px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-muted" onClick={() => setIsMenuOpen(false)}>
                   <Crown className="h-5 w-5 text-muted-foreground" />
                   <div>
                     <span className="block">{t.header.demos.premium.title}</span>
                     <span className="block text-xs text-muted-foreground">{t.header.demos.premium.description}</span>
                   </div>
                 </a>
-                <a href={`/${currentLocale}/upload`} className="flex items-center gap-3 px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-muted" onClick={() => setIsMenuOpen(false)}>
+                <a href={`/upload`} className="flex items-center gap-3 px-3 py-2 rounded-md text-base font-medium text-foreground hover:bg-muted" onClick={() => setIsMenuOpen(false)}>
                   <Upload className="h-5 w-5 text-muted-foreground" />
                   <div>
                     <span className="block">{t.header.demos.upload.title}</span>
@@ -335,10 +331,10 @@ export default function Header({ className }: HeaderProps) {
               </div>
             </div>
             <div className="border-t border-border my-2" />
-            <Link to="/$lang/blog" params={{ lang: currentLocale }} search={{ page: 1 }} className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:text-foreground hover:bg-muted" onClick={() => setIsMenuOpen(false)}>
+            <Link to="/blog"  search={{ page: 1 }} className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:text-foreground hover:bg-muted" onClick={() => setIsMenuOpen(false)}>
               {t.header.navigation.blog}
             </Link>
-            <Link to="/$lang/pricing" params={{ lang: currentLocale }} className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:text-foreground hover:bg-muted" onClick={() => setIsMenuOpen(false)}>
+            <Link to="/pricing"  className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:text-foreground hover:bg-muted" onClick={() => setIsMenuOpen(false)}>
               {t.header.navigation.pricing}
             </Link>
             
@@ -393,11 +389,11 @@ export default function Header({ className }: HeaderProps) {
                     <div className="text-sm font-medium text-muted-foreground">{user.email}</div>
                   </div>
                 </div>
-                <a href={`/${currentLocale}/settings`} className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:text-foreground hover:bg-muted">
+                <a href={`/settings`} className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:text-foreground hover:bg-muted">
                   {t.header.userMenu.personalSettings}
                 </a>
                 {user.role === 'admin' && (
-                  <a href={`/${currentLocale}/admin`} className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:text-foreground hover:bg-muted">
+                  <a href={`/admin`} className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:text-foreground hover:bg-muted">
                     {t.header.userMenu.adminPanel || 'Admin Panel'}
                   </a>
                 )}
@@ -410,12 +406,12 @@ export default function Header({ className }: HeaderProps) {
               </div>
             ) : (
               <div className="flex items-center justify-center space-x-4 px-4 py-2">
-                <Link to="/$lang/signin" params={{ lang: currentLocale }} className="w-1/2">
+                <Link to="/signin"  className="w-1/2">
                   <Button variant="outline" className="w-full text-sm font-medium">
                     {t.header.auth.signIn}
                   </Button>
                 </Link>
-                <Link to="/$lang/signup" params={{ lang: currentLocale }} className="w-1/2">
+                <Link to="/signup"  className="w-1/2">
                   <Button variant="default" className="w-full text-sm font-medium rounded-full">
                     {t.header.auth.getStarted}
                   </Button>

@@ -15,16 +15,16 @@ export function SiteFooter() {
         <Logo size="md" />
         <nav className="flex items-center gap-6 text-sm text-muted-foreground">
           <Link
-            to="/$lang/blog"
-            params={{ lang: locale }}
+            to="/blog"
+
             search={{ page: 1 }}
             className="hover:text-foreground transition-colors"
           >
             {t.header.navigation.blog}
           </Link>
           <Link
-            to="/$lang/pricing"
-            params={{ lang: locale }}
+            to="/pricing"
+
             className="hover:text-foreground transition-colors"
           >
             {t.header.navigation.pricing}

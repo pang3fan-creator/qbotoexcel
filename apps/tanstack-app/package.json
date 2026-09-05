@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "CF_DEPLOY=1 vite dev --port 7001",
+    "dev": "pnpm run db:migrate:local && CF_DEPLOY=1 vite dev --port 7001",
+    "db:migrate:local": "CI=1 wrangler d1 migrations apply DB --local --config wrangler.jsonc",
     "build": "CF_DEPLOY=1 vite build",
     "preview:cf": "pnpm run build && pnpm exec wrangler dev --port 7001",
     "deploy:cf": "pnpm run build && wrangler deploy",

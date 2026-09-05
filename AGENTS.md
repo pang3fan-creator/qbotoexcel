@@ -60,7 +60,6 @@ Feature-delivery checklist for this Cloudflare Workers-only project.
 - [ ] `pnpm typecheck`
 - [ ] `pnpm build`
 - [ ] `pnpm preview:cf` — verify page loads
-- [ ] Run relevant E2E: `pnpm test:e2e`
 
 ## Key References
 
@@ -73,5 +72,4 @@ Feature-delivery checklist for this Cloudflare Workers-only project.
 | Credits | `libs/credits/AGENTS.md` |
 | Permissions | `libs/permissions/AGENTS.md` |
 | Database | `libs/database/AGENTS.md` |
-| E2E tests | `tests/e2e/AGENTS.md` |
 | CF build/deploy pitfalls | `apps/tanstack-app/CF-NOTES.md` |

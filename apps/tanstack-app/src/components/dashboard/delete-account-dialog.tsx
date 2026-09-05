@@ -34,7 +34,7 @@ export function DeleteAccountDialog({ open, onOpenChange }: DeleteAccountDialogP
       return
     }
     toast.success(t.dashboard.accountManagement.deleteAccount.success)
-    window.location.href = `/${currentLocale}`
+    window.location.href = `/`
     setDeleteLoading(false)
     onOpenChange(false)
   }

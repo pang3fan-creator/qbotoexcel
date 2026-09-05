@@ -10,6 +10,11 @@ Known pitfalls and constraints when running TanStack Start on Cloudflare Workers
 | `pnpm preview:cf` | Full build + `wrangler dev` (closest to production) |
 | `pnpm build` | Production build (CF_DEPLOY=1 enabled by default) |
 
+`pnpm dev` automatically applies any pending migrations to the local D1 database
+configured by `wrangler.jsonc` before starting Vite. This only changes Wrangler's
+local persistence state; it never runs against the remote D1 database. To run the
+step manually, use `pnpm run db:migrate:local` from `apps/tanstack-app`.
+
 ## Known pitfalls
 
 ### 1. Duplicate React instances → "Invalid hook call"

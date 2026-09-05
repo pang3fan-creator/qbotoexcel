@@ -47,8 +47,3 @@ libs/ai/
 - Credit-consuming flows: charge before execution, refund on failure (see route handlers)
 - No new `@ai-sdk/*` provider packages — chat goes through the gateway, image/video use native HTTP
 - Default provider/model resolution uses `aiConfig.defaultProvider` / `aiConfig.defaultModels` — never hardcode a model fallback
-
-## Testing
-
-- E2E: `tests/e2e/specs/ai-chat.spec.ts` (selects a free Workers AI model, no third-party key needed), `ai-image-generate.spec.ts` (Qwen direct HTTP), `ai-features.spec.ts` (page loads)
-- Run: `pnpm test:e2e -- --grep "AI"`

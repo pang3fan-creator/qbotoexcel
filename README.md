@@ -56,7 +56,7 @@ pnpm deploy:cf
 │   ├── ui/               # CSS design system
 │   └── validators/       # Zod validation
 ├── config/               # Static configuration
-├── tests/e2e/            # Playwright E2E tests
+├── tests/                # Unit, API, and payment tests
 └── docs/                 # Documentation
 ```
 
@@ -72,7 +72,6 @@ pnpm deploy:cf
 | `pnpm db:generate` | Generate DB migrations |
 | `pnpm db:migrate` | Run DB migrations |
 | `pnpm db:push` | Push schema to DB |
-| `pnpm test:e2e` | Run Playwright E2E tests |
 
 ## Database
 

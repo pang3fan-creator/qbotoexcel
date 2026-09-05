@@ -49,7 +49,7 @@ export function ResendVerificationDialog({
 
     const { data, error } = await authClientReact.sendVerificationEmail({
       email,
-      callbackURL: `/${locale}`,
+      callbackURL: ``,
       fetchOptions: {
         headers: {
           "x-resend-source": "user-initiated",

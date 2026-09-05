@@ -9,33 +9,42 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
 import { Route as LangRouteImport } from './routes/$lang'
-import { Route as PaymentCancelRouteImport } from './routes/payment-cancel'
-import { Route as PaymentSuccessRouteImport } from './routes/payment-success'
-import { Route as LangauthRouteRouteImport } from './routes/$lang/(auth)/route'
-import { Route as LangrootRouteRouteImport } from './routes/$lang/(root)/route'
-import { Route as LangAdminRouteImport } from './routes/$lang/admin'
+import { Route as authRouteRouteImport } from './routes/(auth)/route'
+import { Route as rootRouteRouteImport } from './routes/(root)/route'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as LangIndexRouteImport } from './routes/$lang/index'
+import { Route as LangSplatRouteImport } from './routes/$lang/$'
+import { Route as authForgotPasswordRouteImport } from './routes/(auth)/forgot-password'
+import { Route as authResetPasswordRouteImport } from './routes/(auth)/reset-password'
+import { Route as authSigninRouteImport } from './routes/(auth)/signin'
+import { Route as authSignupRouteImport } from './routes/(auth)/signup'
+import { Route as rootIndexRouteImport } from './routes/(root)/index'
+import { Route as rootAiRouteImport } from './routes/(root)/ai'
+import { Route as rootDashboardRouteImport } from './routes/(root)/dashboard'
+import { Route as rootImageGenerateRouteImport } from './routes/(root)/image-generate'
+import { Route as rootPaymentCancelRouteImport } from './routes/(root)/payment-cancel'
+import { Route as rootPaymentSuccessRouteImport } from './routes/(root)/payment-success'
+import { Route as rootPremiumFeaturesRouteImport } from './routes/(root)/premium-features'
+import { Route as rootPricingRouteImport } from './routes/(root)/pricing'
+import { Route as rootUploadRouteImport } from './routes/(root)/upload'
+import { Route as rootVideoGenerateRouteImport } from './routes/(root)/video-generate'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiImageGenerateRouteImport } from './routes/api/image-generate'
 import { Route as ApiOrdersRouteImport } from './routes/api/orders'
 import { Route as ApiUploadRouteImport } from './routes/api/upload'
-import { Route as LangauthForgotPasswordRouteImport } from './routes/$lang/(auth)/forgot-password'
-import { Route as LangauthResetPasswordRouteImport } from './routes/$lang/(auth)/reset-password'
-import { Route as LangauthSigninRouteImport } from './routes/$lang/(auth)/signin'
-import { Route as LangauthSignupRouteImport } from './routes/$lang/(auth)/signup'
-import { Route as LangrootIndexRouteImport } from './routes/$lang/(root)/index'
-import { Route as LangrootAiRouteImport } from './routes/$lang/(root)/ai'
-import { Route as LangrootDashboardRouteImport } from './routes/$lang/(root)/dashboard'
-import { Route as LangrootImageGenerateRouteImport } from './routes/$lang/(root)/image-generate'
-import { Route as LangrootPaymentCancelRouteImport } from './routes/$lang/(root)/payment-cancel'
-import { Route as LangrootPaymentSuccessRouteImport } from './routes/$lang/(root)/payment-success'
-import { Route as LangrootPremiumFeaturesRouteImport } from './routes/$lang/(root)/premium-features'
-import { Route as LangrootPricingRouteImport } from './routes/$lang/(root)/pricing'
-import { Route as LangrootUploadRouteImport } from './routes/$lang/(root)/upload'
-import { Route as LangrootVideoGenerateRouteImport } from './routes/$lang/(root)/video-generate'
-import { Route as LangAdminIndexRouteImport } from './routes/$lang/admin/index'
+import { Route as rootBlogIndexRouteImport } from './routes/(root)/blog/index'
+import { Route as rootBlogSlugRouteImport } from './routes/(root)/blog/$slug'
+import { Route as AdminBlogIndexRouteImport } from './routes/admin/blog/index'
+import { Route as AdminCommissionsIndexRouteImport } from './routes/admin/commissions/index'
+import { Route as AdminCreditsIndexRouteImport } from './routes/admin/credits/index'
+import { Route as AdminOrdersIndexRouteImport } from './routes/admin/orders/index'
+import { Route as AdminPricingIndexRouteImport } from './routes/admin/pricing/index'
+import { Route as AdminSubscriptionsIndexRouteImport } from './routes/admin/subscriptions/index'
+import { Route as AdminUsersIndexRouteImport } from './routes/admin/users/index'
+import { Route as AdminWithdrawalsIndexRouteImport } from './routes/admin/withdrawals/index'
 import { Route as ApiAdminCommissionsRouteImport } from './routes/api/admin/commissions'
 import { Route as ApiAffiliateClaimRouteImport } from './routes/api/affiliate/claim'
 import { Route as ApiAffiliateCommissionsRouteImport } from './routes/api/affiliate/commissions'
@@ -58,16 +67,9 @@ import { Route as ApiVideoGenerateIndexRouteImport } from './routes/api/video-ge
 import { Route as ApiVideoGenerateStatusRouteImport } from './routes/api/video-generate/status'
 import { Route as ApiWithdrawalHistoryRouteImport } from './routes/api/withdrawal/history'
 import { Route as ApiWithdrawalRequestRouteImport } from './routes/api/withdrawal/request'
-import { Route as LangrootBlogIndexRouteImport } from './routes/$lang/(root)/blog/index'
-import { Route as LangrootBlogSlugRouteImport } from './routes/$lang/(root)/blog/$slug'
-import { Route as LangAdminBlogIndexRouteImport } from './routes/$lang/admin/blog/index'
-import { Route as LangAdminCommissionsIndexRouteImport } from './routes/$lang/admin/commissions/index'
-import { Route as LangAdminCreditsIndexRouteImport } from './routes/$lang/admin/credits/index'
-import { Route as LangAdminOrdersIndexRouteImport } from './routes/$lang/admin/orders/index'
-import { Route as LangAdminPricingIndexRouteImport } from './routes/$lang/admin/pricing/index'
-import { Route as LangAdminSubscriptionsIndexRouteImport } from './routes/$lang/admin/subscriptions/index'
-import { Route as LangAdminUsersIndexRouteImport } from './routes/$lang/admin/users/index'
-import { Route as LangAdminWithdrawalsIndexRouteImport } from './routes/$lang/admin/withdrawals/index'
+import { Route as AdminBlogIdIndexRouteImport } from './routes/admin/blog/$id/index'
+import { Route as AdminPricingIdIndexRouteImport } from './routes/admin/pricing/$id/index'
+import { Route as AdminUsersIdIndexRouteImport } from './routes/admin/users/$id/index'
 import { Route as ApiAdminBlogIndexRouteImport } from './routes/api/admin/blog/index'
 import { Route as ApiAdminBlogIdRouteImport } from './routes/api/admin/blog/$id'
 import { Route as ApiAdminOrdersIndexRouteImport } from './routes/api/admin/orders/index'
@@ -88,45 +90,112 @@ import { Route as ApiPaymentWebhookDodoRouteImport } from './routes/api/payment/
 import { Route as ApiPaymentWebhookPaypalRouteImport } from './routes/api/payment/webhook/paypal'
 import { Route as ApiPaymentWebhookStripeRouteImport } from './routes/api/payment/webhook/stripe'
 import { Route as ApiPaymentWebhookWaffoRouteImport } from './routes/api/payment/webhook/waffo'
-import { Route as LangAdminBlogIdIndexRouteImport } from './routes/$lang/admin/blog/$id/index'
-import { Route as LangAdminPricingIdIndexRouteImport } from './routes/$lang/admin/pricing/$id/index'
-import { Route as LangAdminUsersIdIndexRouteImport } from './routes/$lang/admin/users/$id/index'
 import { Route as ApiAdminCreditsTransactionsIndexRouteImport } from './routes/api/admin/credits/transactions/index'
 import { Route as ApiAdminUsersDeleteIndexRouteImport } from './routes/api/admin/users/delete/index'
 import { Route as ApiAdminUsersUpdateIndexRouteImport } from './routes/api/admin/users/update/index'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const LangRoute = LangRouteImport.update({
   id: '/$lang',
   path: '/$lang',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PaymentCancelRoute = PaymentCancelRouteImport.update({
-  id: '/payment-cancel',
-  path: '/payment-cancel',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PaymentSuccessRoute = PaymentSuccessRouteImport.update({
-  id: '/payment-success',
-  path: '/payment-success',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LangauthRouteRoute = LangauthRouteRouteImport.update({
+const authRouteRoute = authRouteRouteImport.update({
   id: '/(auth)',
-  getParentRoute: () => LangRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-const LangrootRouteRoute = LangrootRouteRouteImport.update({
+const rootRouteRoute = rootRouteRouteImport.update({
   id: '/(root)',
-  getParentRoute: () => LangRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-const LangAdminRoute = LangAdminRouteImport.update({
+const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LangIndexRoute = LangIndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => LangRoute,
+} as any)
+const LangSplatRoute = LangSplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => LangRoute,
+} as any)
+const authForgotPasswordRoute = authForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => authRouteRoute,
+} as any)
+const authResetPasswordRoute = authResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => authRouteRoute,
+} as any)
+const authSigninRoute = authSigninRouteImport.update({
+  id: '/signin',
+  path: '/signin',
+  getParentRoute: () => authRouteRoute,
+} as any)
+const authSignupRoute = authSignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => authRouteRoute,
+} as any)
+const rootIndexRoute = rootIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootAiRoute = rootAiRouteImport.update({
+  id: '/ai',
+  path: '/ai',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootDashboardRoute = rootDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootImageGenerateRoute = rootImageGenerateRouteImport.update({
+  id: '/image-generate',
+  path: '/image-generate',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootPaymentCancelRoute = rootPaymentCancelRouteImport.update({
+  id: '/payment-cancel',
+  path: '/payment-cancel',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootPaymentSuccessRoute = rootPaymentSuccessRouteImport.update({
+  id: '/payment-success',
+  path: '/payment-success',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootPremiumFeaturesRoute = rootPremiumFeaturesRouteImport.update({
+  id: '/premium-features',
+  path: '/premium-features',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootPricingRoute = rootPricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootUploadRoute = rootUploadRouteImport.update({
+  id: '/upload',
+  path: '/upload',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootVideoGenerateRoute = rootVideoGenerateRouteImport.update({
+  id: '/video-generate',
+  path: '/video-generate',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
 } as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
@@ -153,80 +222,55 @@ const ApiUploadRoute = ApiUploadRouteImport.update({
   path: '/api/upload',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LangauthForgotPasswordRoute = LangauthForgotPasswordRouteImport.update({
-  id: '/forgot-password',
-  path: '/forgot-password',
-  getParentRoute: () => LangauthRouteRoute,
+const rootBlogIndexRoute = rootBlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteRoute,
 } as any)
-const LangauthResetPasswordRoute = LangauthResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => LangauthRouteRoute,
+const rootBlogSlugRoute = rootBlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteRoute,
 } as any)
-const LangauthSigninRoute = LangauthSigninRouteImport.update({
-  id: '/signin',
-  path: '/signin',
-  getParentRoute: () => LangauthRouteRoute,
+const AdminBlogIndexRoute = AdminBlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => AdminRoute,
 } as any)
-const LangauthSignupRoute = LangauthSignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => LangauthRouteRoute,
+const AdminCommissionsIndexRoute = AdminCommissionsIndexRouteImport.update({
+  id: '/commissions/',
+  path: '/commissions/',
+  getParentRoute: () => AdminRoute,
 } as any)
-const LangrootIndexRoute = LangrootIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => LangrootRouteRoute,
+const AdminCreditsIndexRoute = AdminCreditsIndexRouteImport.update({
+  id: '/credits/',
+  path: '/credits/',
+  getParentRoute: () => AdminRoute,
 } as any)
-const LangrootAiRoute = LangrootAiRouteImport.update({
-  id: '/ai',
-  path: '/ai',
-  getParentRoute: () => LangrootRouteRoute,
+const AdminOrdersIndexRoute = AdminOrdersIndexRouteImport.update({
+  id: '/orders/',
+  path: '/orders/',
+  getParentRoute: () => AdminRoute,
 } as any)
-const LangrootDashboardRoute = LangrootDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => LangrootRouteRoute,
+const AdminPricingIndexRoute = AdminPricingIndexRouteImport.update({
+  id: '/pricing/',
+  path: '/pricing/',
+  getParentRoute: () => AdminRoute,
 } as any)
-const LangrootImageGenerateRoute = LangrootImageGenerateRouteImport.update({
-  id: '/image-generate',
-  path: '/image-generate',
-  getParentRoute: () => LangrootRouteRoute,
+const AdminSubscriptionsIndexRoute = AdminSubscriptionsIndexRouteImport.update({
+  id: '/subscriptions/',
+  path: '/subscriptions/',
+  getParentRoute: () => AdminRoute,
 } as any)
-const LangrootPaymentCancelRoute = LangrootPaymentCancelRouteImport.update({
-  id: '/payment-cancel',
-  path: '/payment-cancel',
-  getParentRoute: () => LangrootRouteRoute,
+const AdminUsersIndexRoute = AdminUsersIndexRouteImport.update({
+  id: '/users/',
+  path: '/users/',
+  getParentRoute: () => AdminRoute,
 } as any)
-const LangrootPaymentSuccessRoute = LangrootPaymentSuccessRouteImport.update({
-  id: '/payment-success',
-  path: '/payment-success',
-  getParentRoute: () => LangrootRouteRoute,
-} as any)
-const LangrootPremiumFeaturesRoute = LangrootPremiumFeaturesRouteImport.update({
-  id: '/premium-features',
-  path: '/premium-features',
-  getParentRoute: () => LangrootRouteRoute,
-} as any)
-const LangrootPricingRoute = LangrootPricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => LangrootRouteRoute,
-} as any)
-const LangrootUploadRoute = LangrootUploadRouteImport.update({
-  id: '/upload',
-  path: '/upload',
-  getParentRoute: () => LangrootRouteRoute,
-} as any)
-const LangrootVideoGenerateRoute = LangrootVideoGenerateRouteImport.update({
-  id: '/video-generate',
-  path: '/video-generate',
-  getParentRoute: () => LangrootRouteRoute,
-} as any)
-const LangAdminIndexRoute = LangAdminIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => LangAdminRoute,
+const AdminWithdrawalsIndexRoute = AdminWithdrawalsIndexRouteImport.update({
+  id: '/withdrawals/',
+  path: '/withdrawals/',
+  getParentRoute: () => AdminRoute,
 } as any)
 const ApiAdminCommissionsRoute = ApiAdminCommissionsRouteImport.update({
   id: '/api/admin/commissions',
@@ -338,59 +382,21 @@ const ApiWithdrawalRequestRoute = ApiWithdrawalRequestRouteImport.update({
   path: '/api/withdrawal/request',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LangrootBlogIndexRoute = LangrootBlogIndexRouteImport.update({
-  id: '/blog/',
-  path: '/blog/',
-  getParentRoute: () => LangrootRouteRoute,
+const AdminBlogIdIndexRoute = AdminBlogIdIndexRouteImport.update({
+  id: '/blog/$id/',
+  path: '/blog/$id/',
+  getParentRoute: () => AdminRoute,
 } as any)
-const LangrootBlogSlugRoute = LangrootBlogSlugRouteImport.update({
-  id: '/blog/$slug',
-  path: '/blog/$slug',
-  getParentRoute: () => LangrootRouteRoute,
+const AdminPricingIdIndexRoute = AdminPricingIdIndexRouteImport.update({
+  id: '/pricing/$id/',
+  path: '/pricing/$id/',
+  getParentRoute: () => AdminRoute,
 } as any)
-const LangAdminBlogIndexRoute = LangAdminBlogIndexRouteImport.update({
-  id: '/blog/',
-  path: '/blog/',
-  getParentRoute: () => LangAdminRoute,
+const AdminUsersIdIndexRoute = AdminUsersIdIndexRouteImport.update({
+  id: '/users/$id/',
+  path: '/users/$id/',
+  getParentRoute: () => AdminRoute,
 } as any)
-const LangAdminCommissionsIndexRoute =
-  LangAdminCommissionsIndexRouteImport.update({
-    id: '/commissions/',
-    path: '/commissions/',
-    getParentRoute: () => LangAdminRoute,
-  } as any)
-const LangAdminCreditsIndexRoute = LangAdminCreditsIndexRouteImport.update({
-  id: '/credits/',
-  path: '/credits/',
-  getParentRoute: () => LangAdminRoute,
-} as any)
-const LangAdminOrdersIndexRoute = LangAdminOrdersIndexRouteImport.update({
-  id: '/orders/',
-  path: '/orders/',
-  getParentRoute: () => LangAdminRoute,
-} as any)
-const LangAdminPricingIndexRoute = LangAdminPricingIndexRouteImport.update({
-  id: '/pricing/',
-  path: '/pricing/',
-  getParentRoute: () => LangAdminRoute,
-} as any)
-const LangAdminSubscriptionsIndexRoute =
-  LangAdminSubscriptionsIndexRouteImport.update({
-    id: '/subscriptions/',
-    path: '/subscriptions/',
-    getParentRoute: () => LangAdminRoute,
-  } as any)
-const LangAdminUsersIndexRoute = LangAdminUsersIndexRouteImport.update({
-  id: '/users/',
-  path: '/users/',
-  getParentRoute: () => LangAdminRoute,
-} as any)
-const LangAdminWithdrawalsIndexRoute =
-  LangAdminWithdrawalsIndexRouteImport.update({
-    id: '/withdrawals/',
-    path: '/withdrawals/',
-    getParentRoute: () => LangAdminRoute,
-  } as any)
 const ApiAdminBlogIndexRoute = ApiAdminBlogIndexRouteImport.update({
   id: '/api/admin/blog/',
   path: '/api/admin/blog/',
@@ -496,21 +502,6 @@ const ApiPaymentWebhookWaffoRoute = ApiPaymentWebhookWaffoRouteImport.update({
   path: '/api/payment/webhook/waffo',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LangAdminBlogIdIndexRoute = LangAdminBlogIdIndexRouteImport.update({
-  id: '/blog/$id/',
-  path: '/blog/$id/',
-  getParentRoute: () => LangAdminRoute,
-} as any)
-const LangAdminPricingIdIndexRoute = LangAdminPricingIdIndexRouteImport.update({
-  id: '/pricing/$id/',
-  path: '/pricing/$id/',
-  getParentRoute: () => LangAdminRoute,
-} as any)
-const LangAdminUsersIdIndexRoute = LangAdminUsersIdIndexRouteImport.update({
-  id: '/users/$id/',
-  path: '/users/$id/',
-  getParentRoute: () => LangAdminRoute,
-} as any)
 const ApiAdminCreditsTransactionsIndexRoute =
   ApiAdminCreditsTransactionsIndexRouteImport.update({
     id: '/api/admin/credits/transactions/',
@@ -531,29 +522,31 @@ const ApiAdminUsersUpdateIndexRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/$lang': typeof LangrootRouteRouteWithChildren
-  '/payment-cancel': typeof PaymentCancelRoute
-  '/payment-success': typeof PaymentSuccessRoute
-  '/$lang/admin': typeof LangAdminRouteWithChildren
+  '/$lang': typeof LangRouteWithChildren
+  '/admin': typeof AdminRouteWithChildren
+  '/$lang/$': typeof LangSplatRoute
+  '/forgot-password': typeof authForgotPasswordRoute
+  '/reset-password': typeof authResetPasswordRoute
+  '/signin': typeof authSigninRoute
+  '/signup': typeof authSignupRoute
+  '/ai': typeof rootAiRoute
+  '/dashboard': typeof rootDashboardRoute
+  '/image-generate': typeof rootImageGenerateRoute
+  '/payment-cancel': typeof rootPaymentCancelRoute
+  '/payment-success': typeof rootPaymentSuccessRoute
+  '/premium-features': typeof rootPremiumFeaturesRoute
+  '/pricing': typeof rootPricingRoute
+  '/upload': typeof rootUploadRoute
+  '/video-generate': typeof rootVideoGenerateRoute
   '/api/chat': typeof ApiChatRoute
   '/api/health': typeof ApiHealthRoute
   '/api/image-generate': typeof ApiImageGenerateRoute
   '/api/orders': typeof ApiOrdersRoute
   '/api/upload': typeof ApiUploadRoute
-  '/$lang/forgot-password': typeof LangauthForgotPasswordRoute
-  '/$lang/reset-password': typeof LangauthResetPasswordRoute
-  '/$lang/signin': typeof LangauthSigninRoute
-  '/$lang/signup': typeof LangauthSignupRoute
-  '/$lang/ai': typeof LangrootAiRoute
-  '/$lang/dashboard': typeof LangrootDashboardRoute
-  '/$lang/image-generate': typeof LangrootImageGenerateRoute
-  '/$lang/payment-cancel': typeof LangrootPaymentCancelRoute
-  '/$lang/payment-success': typeof LangrootPaymentSuccessRoute
-  '/$lang/premium-features': typeof LangrootPremiumFeaturesRoute
-  '/$lang/pricing': typeof LangrootPricingRoute
-  '/$lang/upload': typeof LangrootUploadRoute
-  '/$lang/video-generate': typeof LangrootVideoGenerateRoute
+  '/$lang/': typeof LangIndexRoute
+  '/': typeof rootIndexRoute
+  '/admin/': typeof AdminIndexRoute
+  '/blog/$slug': typeof rootBlogSlugRoute
   '/api/admin/commissions': typeof ApiAdminCommissionsRoute
   '/api/affiliate/claim': typeof ApiAffiliateClaimRoute
   '/api/affiliate/commissions': typeof ApiAffiliateCommissionsRoute
@@ -574,11 +567,17 @@ export interface FileRoutesByFullPath {
   '/api/video-generate/status': typeof ApiVideoGenerateStatusRoute
   '/api/withdrawal/history': typeof ApiWithdrawalHistoryRoute
   '/api/withdrawal/request': typeof ApiWithdrawalRequestRoute
-  '/$lang/': typeof LangrootIndexRoute
-  '/$lang/admin/': typeof LangAdminIndexRoute
+  '/blog/': typeof rootBlogIndexRoute
+  '/admin/blog/': typeof AdminBlogIndexRoute
+  '/admin/commissions/': typeof AdminCommissionsIndexRoute
+  '/admin/credits/': typeof AdminCreditsIndexRoute
+  '/admin/orders/': typeof AdminOrdersIndexRoute
+  '/admin/pricing/': typeof AdminPricingIndexRoute
+  '/admin/subscriptions/': typeof AdminSubscriptionsIndexRoute
+  '/admin/users/': typeof AdminUsersIndexRoute
+  '/admin/withdrawals/': typeof AdminWithdrawalsIndexRoute
   '/api/blog/': typeof ApiBlogIndexRoute
   '/api/video-generate/': typeof ApiVideoGenerateIndexRoute
-  '/$lang/blog/$slug': typeof LangrootBlogSlugRoute
   '/api/admin/blog/$id': typeof ApiAdminBlogIdRoute
   '/api/admin/pricing-plans/import': typeof ApiAdminPricingPlansImportRoute
   '/api/admin/pricing-plans/reorder': typeof ApiAdminPricingPlansReorderRoute
@@ -592,15 +591,9 @@ export interface FileRoutesByFullPath {
   '/api/payment/webhook/paypal': typeof ApiPaymentWebhookPaypalRoute
   '/api/payment/webhook/stripe': typeof ApiPaymentWebhookStripeRoute
   '/api/payment/webhook/waffo': typeof ApiPaymentWebhookWaffoRoute
-  '/$lang/blog/': typeof LangrootBlogIndexRoute
-  '/$lang/admin/blog/': typeof LangAdminBlogIndexRoute
-  '/$lang/admin/commissions/': typeof LangAdminCommissionsIndexRoute
-  '/$lang/admin/credits/': typeof LangAdminCreditsIndexRoute
-  '/$lang/admin/orders/': typeof LangAdminOrdersIndexRoute
-  '/$lang/admin/pricing/': typeof LangAdminPricingIndexRoute
-  '/$lang/admin/subscriptions/': typeof LangAdminSubscriptionsIndexRoute
-  '/$lang/admin/users/': typeof LangAdminUsersIndexRoute
-  '/$lang/admin/withdrawals/': typeof LangAdminWithdrawalsIndexRoute
+  '/admin/blog/$id/': typeof AdminBlogIdIndexRoute
+  '/admin/pricing/$id/': typeof AdminPricingIdIndexRoute
+  '/admin/users/$id/': typeof AdminUsersIdIndexRoute
   '/api/admin/blog/': typeof ApiAdminBlogIndexRoute
   '/api/admin/orders/': typeof ApiAdminOrdersIndexRoute
   '/api/admin/pricing-plans/': typeof ApiAdminPricingPlansIndexRoute
@@ -608,36 +601,34 @@ export interface FileRoutesByFullPath {
   '/api/admin/subscriptions/': typeof ApiAdminSubscriptionsIndexRoute
   '/api/admin/users/': typeof ApiAdminUsersIndexRoute
   '/api/admin/withdrawals/': typeof ApiAdminWithdrawalsIndexRoute
-  '/$lang/admin/blog/$id/': typeof LangAdminBlogIdIndexRoute
-  '/$lang/admin/pricing/$id/': typeof LangAdminPricingIdIndexRoute
-  '/$lang/admin/users/$id/': typeof LangAdminUsersIdIndexRoute
   '/api/admin/credits/transactions/': typeof ApiAdminCreditsTransactionsIndexRoute
   '/api/admin/users/delete/': typeof ApiAdminUsersDeleteIndexRoute
   '/api/admin/users/update/': typeof ApiAdminUsersUpdateIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/$lang': typeof LangrootIndexRoute
-  '/payment-cancel': typeof PaymentCancelRoute
-  '/payment-success': typeof PaymentSuccessRoute
+  '/$lang/$': typeof LangSplatRoute
+  '/forgot-password': typeof authForgotPasswordRoute
+  '/reset-password': typeof authResetPasswordRoute
+  '/signin': typeof authSigninRoute
+  '/signup': typeof authSignupRoute
+  '/ai': typeof rootAiRoute
+  '/dashboard': typeof rootDashboardRoute
+  '/image-generate': typeof rootImageGenerateRoute
+  '/payment-cancel': typeof rootPaymentCancelRoute
+  '/payment-success': typeof rootPaymentSuccessRoute
+  '/premium-features': typeof rootPremiumFeaturesRoute
+  '/pricing': typeof rootPricingRoute
+  '/upload': typeof rootUploadRoute
+  '/video-generate': typeof rootVideoGenerateRoute
   '/api/chat': typeof ApiChatRoute
   '/api/health': typeof ApiHealthRoute
   '/api/image-generate': typeof ApiImageGenerateRoute
   '/api/orders': typeof ApiOrdersRoute
   '/api/upload': typeof ApiUploadRoute
-  '/$lang/forgot-password': typeof LangauthForgotPasswordRoute
-  '/$lang/reset-password': typeof LangauthResetPasswordRoute
-  '/$lang/signin': typeof LangauthSigninRoute
-  '/$lang/signup': typeof LangauthSignupRoute
-  '/$lang/ai': typeof LangrootAiRoute
-  '/$lang/dashboard': typeof LangrootDashboardRoute
-  '/$lang/image-generate': typeof LangrootImageGenerateRoute
-  '/$lang/payment-cancel': typeof LangrootPaymentCancelRoute
-  '/$lang/payment-success': typeof LangrootPaymentSuccessRoute
-  '/$lang/premium-features': typeof LangrootPremiumFeaturesRoute
-  '/$lang/pricing': typeof LangrootPricingRoute
-  '/$lang/upload': typeof LangrootUploadRoute
-  '/$lang/video-generate': typeof LangrootVideoGenerateRoute
+  '/$lang': typeof LangIndexRoute
+  '/': typeof rootIndexRoute
+  '/admin': typeof AdminIndexRoute
+  '/blog/$slug': typeof rootBlogSlugRoute
   '/api/admin/commissions': typeof ApiAdminCommissionsRoute
   '/api/affiliate/claim': typeof ApiAffiliateClaimRoute
   '/api/affiliate/commissions': typeof ApiAffiliateCommissionsRoute
@@ -658,10 +649,17 @@ export interface FileRoutesByTo {
   '/api/video-generate/status': typeof ApiVideoGenerateStatusRoute
   '/api/withdrawal/history': typeof ApiWithdrawalHistoryRoute
   '/api/withdrawal/request': typeof ApiWithdrawalRequestRoute
-  '/$lang/admin': typeof LangAdminIndexRoute
+  '/blog': typeof rootBlogIndexRoute
+  '/admin/blog': typeof AdminBlogIndexRoute
+  '/admin/commissions': typeof AdminCommissionsIndexRoute
+  '/admin/credits': typeof AdminCreditsIndexRoute
+  '/admin/orders': typeof AdminOrdersIndexRoute
+  '/admin/pricing': typeof AdminPricingIndexRoute
+  '/admin/subscriptions': typeof AdminSubscriptionsIndexRoute
+  '/admin/users': typeof AdminUsersIndexRoute
+  '/admin/withdrawals': typeof AdminWithdrawalsIndexRoute
   '/api/blog': typeof ApiBlogIndexRoute
   '/api/video-generate': typeof ApiVideoGenerateIndexRoute
-  '/$lang/blog/$slug': typeof LangrootBlogSlugRoute
   '/api/admin/blog/$id': typeof ApiAdminBlogIdRoute
   '/api/admin/pricing-plans/import': typeof ApiAdminPricingPlansImportRoute
   '/api/admin/pricing-plans/reorder': typeof ApiAdminPricingPlansReorderRoute
@@ -675,15 +673,9 @@ export interface FileRoutesByTo {
   '/api/payment/webhook/paypal': typeof ApiPaymentWebhookPaypalRoute
   '/api/payment/webhook/stripe': typeof ApiPaymentWebhookStripeRoute
   '/api/payment/webhook/waffo': typeof ApiPaymentWebhookWaffoRoute
-  '/$lang/blog': typeof LangrootBlogIndexRoute
-  '/$lang/admin/blog': typeof LangAdminBlogIndexRoute
-  '/$lang/admin/commissions': typeof LangAdminCommissionsIndexRoute
-  '/$lang/admin/credits': typeof LangAdminCreditsIndexRoute
-  '/$lang/admin/orders': typeof LangAdminOrdersIndexRoute
-  '/$lang/admin/pricing': typeof LangAdminPricingIndexRoute
-  '/$lang/admin/subscriptions': typeof LangAdminSubscriptionsIndexRoute
-  '/$lang/admin/users': typeof LangAdminUsersIndexRoute
-  '/$lang/admin/withdrawals': typeof LangAdminWithdrawalsIndexRoute
+  '/admin/blog/$id': typeof AdminBlogIdIndexRoute
+  '/admin/pricing/$id': typeof AdminPricingIdIndexRoute
+  '/admin/users/$id': typeof AdminUsersIdIndexRoute
   '/api/admin/blog': typeof ApiAdminBlogIndexRoute
   '/api/admin/orders': typeof ApiAdminOrdersIndexRoute
   '/api/admin/pricing-plans': typeof ApiAdminPricingPlansIndexRoute
@@ -691,40 +683,39 @@ export interface FileRoutesByTo {
   '/api/admin/subscriptions': typeof ApiAdminSubscriptionsIndexRoute
   '/api/admin/users': typeof ApiAdminUsersIndexRoute
   '/api/admin/withdrawals': typeof ApiAdminWithdrawalsIndexRoute
-  '/$lang/admin/blog/$id': typeof LangAdminBlogIdIndexRoute
-  '/$lang/admin/pricing/$id': typeof LangAdminPricingIdIndexRoute
-  '/$lang/admin/users/$id': typeof LangAdminUsersIdIndexRoute
   '/api/admin/credits/transactions': typeof ApiAdminCreditsTransactionsIndexRoute
   '/api/admin/users/delete': typeof ApiAdminUsersDeleteIndexRoute
   '/api/admin/users/update': typeof ApiAdminUsersUpdateIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/(auth)': typeof authRouteRouteWithChildren
+  '/(root)': typeof rootRouteRouteWithChildren
   '/$lang': typeof LangRouteWithChildren
-  '/payment-cancel': typeof PaymentCancelRoute
-  '/payment-success': typeof PaymentSuccessRoute
-  '/$lang/(auth)': typeof LangauthRouteRouteWithChildren
-  '/$lang/(root)': typeof LangrootRouteRouteWithChildren
-  '/$lang/admin': typeof LangAdminRouteWithChildren
+  '/admin': typeof AdminRouteWithChildren
+  '/$lang/$': typeof LangSplatRoute
+  '/(auth)/forgot-password': typeof authForgotPasswordRoute
+  '/(auth)/reset-password': typeof authResetPasswordRoute
+  '/(auth)/signin': typeof authSigninRoute
+  '/(auth)/signup': typeof authSignupRoute
+  '/(root)/ai': typeof rootAiRoute
+  '/(root)/dashboard': typeof rootDashboardRoute
+  '/(root)/image-generate': typeof rootImageGenerateRoute
+  '/(root)/payment-cancel': typeof rootPaymentCancelRoute
+  '/(root)/payment-success': typeof rootPaymentSuccessRoute
+  '/(root)/premium-features': typeof rootPremiumFeaturesRoute
+  '/(root)/pricing': typeof rootPricingRoute
+  '/(root)/upload': typeof rootUploadRoute
+  '/(root)/video-generate': typeof rootVideoGenerateRoute
   '/api/chat': typeof ApiChatRoute
   '/api/health': typeof ApiHealthRoute
   '/api/image-generate': typeof ApiImageGenerateRoute
   '/api/orders': typeof ApiOrdersRoute
   '/api/upload': typeof ApiUploadRoute
-  '/$lang/(auth)/forgot-password': typeof LangauthForgotPasswordRoute
-  '/$lang/(auth)/reset-password': typeof LangauthResetPasswordRoute
-  '/$lang/(auth)/signin': typeof LangauthSigninRoute
-  '/$lang/(auth)/signup': typeof LangauthSignupRoute
-  '/$lang/(root)/ai': typeof LangrootAiRoute
-  '/$lang/(root)/dashboard': typeof LangrootDashboardRoute
-  '/$lang/(root)/image-generate': typeof LangrootImageGenerateRoute
-  '/$lang/(root)/payment-cancel': typeof LangrootPaymentCancelRoute
-  '/$lang/(root)/payment-success': typeof LangrootPaymentSuccessRoute
-  '/$lang/(root)/premium-features': typeof LangrootPremiumFeaturesRoute
-  '/$lang/(root)/pricing': typeof LangrootPricingRoute
-  '/$lang/(root)/upload': typeof LangrootUploadRoute
-  '/$lang/(root)/video-generate': typeof LangrootVideoGenerateRoute
+  '/$lang/': typeof LangIndexRoute
+  '/(root)/': typeof rootIndexRoute
+  '/admin/': typeof AdminIndexRoute
+  '/(root)/blog/$slug': typeof rootBlogSlugRoute
   '/api/admin/commissions': typeof ApiAdminCommissionsRoute
   '/api/affiliate/claim': typeof ApiAffiliateClaimRoute
   '/api/affiliate/commissions': typeof ApiAffiliateCommissionsRoute
@@ -745,11 +736,17 @@ export interface FileRoutesById {
   '/api/video-generate/status': typeof ApiVideoGenerateStatusRoute
   '/api/withdrawal/history': typeof ApiWithdrawalHistoryRoute
   '/api/withdrawal/request': typeof ApiWithdrawalRequestRoute
-  '/$lang/(root)/': typeof LangrootIndexRoute
-  '/$lang/admin/': typeof LangAdminIndexRoute
+  '/(root)/blog/': typeof rootBlogIndexRoute
+  '/admin/blog/': typeof AdminBlogIndexRoute
+  '/admin/commissions/': typeof AdminCommissionsIndexRoute
+  '/admin/credits/': typeof AdminCreditsIndexRoute
+  '/admin/orders/': typeof AdminOrdersIndexRoute
+  '/admin/pricing/': typeof AdminPricingIndexRoute
+  '/admin/subscriptions/': typeof AdminSubscriptionsIndexRoute
+  '/admin/users/': typeof AdminUsersIndexRoute
+  '/admin/withdrawals/': typeof AdminWithdrawalsIndexRoute
   '/api/blog/': typeof ApiBlogIndexRoute
   '/api/video-generate/': typeof ApiVideoGenerateIndexRoute
-  '/$lang/(root)/blog/$slug': typeof LangrootBlogSlugRoute
   '/api/admin/blog/$id': typeof ApiAdminBlogIdRoute
   '/api/admin/pricing-plans/import': typeof ApiAdminPricingPlansImportRoute
   '/api/admin/pricing-plans/reorder': typeof ApiAdminPricingPlansReorderRoute
@@ -763,15 +760,9 @@ export interface FileRoutesById {
   '/api/payment/webhook/paypal': typeof ApiPaymentWebhookPaypalRoute
   '/api/payment/webhook/stripe': typeof ApiPaymentWebhookStripeRoute
   '/api/payment/webhook/waffo': typeof ApiPaymentWebhookWaffoRoute
-  '/$lang/(root)/blog/': typeof LangrootBlogIndexRoute
-  '/$lang/admin/blog/': typeof LangAdminBlogIndexRoute
-  '/$lang/admin/commissions/': typeof LangAdminCommissionsIndexRoute
-  '/$lang/admin/credits/': typeof LangAdminCreditsIndexRoute
-  '/$lang/admin/orders/': typeof LangAdminOrdersIndexRoute
-  '/$lang/admin/pricing/': typeof LangAdminPricingIndexRoute
-  '/$lang/admin/subscriptions/': typeof LangAdminSubscriptionsIndexRoute
-  '/$lang/admin/users/': typeof LangAdminUsersIndexRoute
-  '/$lang/admin/withdrawals/': typeof LangAdminWithdrawalsIndexRoute
+  '/admin/blog/$id/': typeof AdminBlogIdIndexRoute
+  '/admin/pricing/$id/': typeof AdminPricingIdIndexRoute
+  '/admin/users/$id/': typeof AdminUsersIdIndexRoute
   '/api/admin/blog/': typeof ApiAdminBlogIndexRoute
   '/api/admin/orders/': typeof ApiAdminOrdersIndexRoute
   '/api/admin/pricing-plans/': typeof ApiAdminPricingPlansIndexRoute
@@ -779,9 +770,6 @@ export interface FileRoutesById {
   '/api/admin/subscriptions/': typeof ApiAdminSubscriptionsIndexRoute
   '/api/admin/users/': typeof ApiAdminUsersIndexRoute
   '/api/admin/withdrawals/': typeof ApiAdminWithdrawalsIndexRoute
-  '/$lang/admin/blog/$id/': typeof LangAdminBlogIdIndexRoute
-  '/$lang/admin/pricing/$id/': typeof LangAdminPricingIdIndexRoute
-  '/$lang/admin/users/$id/': typeof LangAdminUsersIdIndexRoute
   '/api/admin/credits/transactions/': typeof ApiAdminCreditsTransactionsIndexRoute
   '/api/admin/users/delete/': typeof ApiAdminUsersDeleteIndexRoute
   '/api/admin/users/update/': typeof ApiAdminUsersUpdateIndexRoute
@@ -789,29 +777,31 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
     | '/$lang'
+    | '/admin'
+    | '/$lang/$'
+    | '/forgot-password'
+    | '/reset-password'
+    | '/signin'
+    | '/signup'
+    | '/ai'
+    | '/dashboard'
+    | '/image-generate'
     | '/payment-cancel'
     | '/payment-success'
-    | '/$lang/admin'
+    | '/premium-features'
+    | '/pricing'
+    | '/upload'
+    | '/video-generate'
     | '/api/chat'
     | '/api/health'
     | '/api/image-generate'
     | '/api/orders'
     | '/api/upload'
-    | '/$lang/forgot-password'
-    | '/$lang/reset-password'
-    | '/$lang/signin'
-    | '/$lang/signup'
-    | '/$lang/ai'
-    | '/$lang/dashboard'
-    | '/$lang/image-generate'
-    | '/$lang/payment-cancel'
-    | '/$lang/payment-success'
-    | '/$lang/premium-features'
-    | '/$lang/pricing'
-    | '/$lang/upload'
-    | '/$lang/video-generate'
+    | '/$lang/'
+    | '/'
+    | '/admin/'
+    | '/blog/$slug'
     | '/api/admin/commissions'
     | '/api/affiliate/claim'
     | '/api/affiliate/commissions'
@@ -832,11 +822,17 @@ export interface FileRouteTypes {
     | '/api/video-generate/status'
     | '/api/withdrawal/history'
     | '/api/withdrawal/request'
-    | '/$lang/'
-    | '/$lang/admin/'
+    | '/blog/'
+    | '/admin/blog/'
+    | '/admin/commissions/'
+    | '/admin/credits/'
+    | '/admin/orders/'
+    | '/admin/pricing/'
+    | '/admin/subscriptions/'
+    | '/admin/users/'
+    | '/admin/withdrawals/'
     | '/api/blog/'
     | '/api/video-generate/'
-    | '/$lang/blog/$slug'
     | '/api/admin/blog/$id'
     | '/api/admin/pricing-plans/import'
     | '/api/admin/pricing-plans/reorder'
@@ -850,15 +846,9 @@ export interface FileRouteTypes {
     | '/api/payment/webhook/paypal'
     | '/api/payment/webhook/stripe'
     | '/api/payment/webhook/waffo'
-    | '/$lang/blog/'
-    | '/$lang/admin/blog/'
-    | '/$lang/admin/commissions/'
-    | '/$lang/admin/credits/'
-    | '/$lang/admin/orders/'
-    | '/$lang/admin/pricing/'
-    | '/$lang/admin/subscriptions/'
-    | '/$lang/admin/users/'
-    | '/$lang/admin/withdrawals/'
+    | '/admin/blog/$id/'
+    | '/admin/pricing/$id/'
+    | '/admin/users/$id/'
     | '/api/admin/blog/'
     | '/api/admin/orders/'
     | '/api/admin/pricing-plans/'
@@ -866,36 +856,34 @@ export interface FileRouteTypes {
     | '/api/admin/subscriptions/'
     | '/api/admin/users/'
     | '/api/admin/withdrawals/'
-    | '/$lang/admin/blog/$id/'
-    | '/$lang/admin/pricing/$id/'
-    | '/$lang/admin/users/$id/'
     | '/api/admin/credits/transactions/'
     | '/api/admin/users/delete/'
     | '/api/admin/users/update/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
-    | '/$lang'
+    | '/$lang/$'
+    | '/forgot-password'
+    | '/reset-password'
+    | '/signin'
+    | '/signup'
+    | '/ai'
+    | '/dashboard'
+    | '/image-generate'
     | '/payment-cancel'
     | '/payment-success'
+    | '/premium-features'
+    | '/pricing'
+    | '/upload'
+    | '/video-generate'
     | '/api/chat'
     | '/api/health'
     | '/api/image-generate'
     | '/api/orders'
     | '/api/upload'
-    | '/$lang/forgot-password'
-    | '/$lang/reset-password'
-    | '/$lang/signin'
-    | '/$lang/signup'
-    | '/$lang/ai'
-    | '/$lang/dashboard'
-    | '/$lang/image-generate'
-    | '/$lang/payment-cancel'
-    | '/$lang/payment-success'
-    | '/$lang/premium-features'
-    | '/$lang/pricing'
-    | '/$lang/upload'
-    | '/$lang/video-generate'
+    | '/$lang'
+    | '/'
+    | '/admin'
+    | '/blog/$slug'
     | '/api/admin/commissions'
     | '/api/affiliate/claim'
     | '/api/affiliate/commissions'
@@ -916,10 +904,17 @@ export interface FileRouteTypes {
     | '/api/video-generate/status'
     | '/api/withdrawal/history'
     | '/api/withdrawal/request'
-    | '/$lang/admin'
+    | '/blog'
+    | '/admin/blog'
+    | '/admin/commissions'
+    | '/admin/credits'
+    | '/admin/orders'
+    | '/admin/pricing'
+    | '/admin/subscriptions'
+    | '/admin/users'
+    | '/admin/withdrawals'
     | '/api/blog'
     | '/api/video-generate'
-    | '/$lang/blog/$slug'
     | '/api/admin/blog/$id'
     | '/api/admin/pricing-plans/import'
     | '/api/admin/pricing-plans/reorder'
@@ -933,15 +928,9 @@ export interface FileRouteTypes {
     | '/api/payment/webhook/paypal'
     | '/api/payment/webhook/stripe'
     | '/api/payment/webhook/waffo'
-    | '/$lang/blog'
-    | '/$lang/admin/blog'
-    | '/$lang/admin/commissions'
-    | '/$lang/admin/credits'
-    | '/$lang/admin/orders'
-    | '/$lang/admin/pricing'
-    | '/$lang/admin/subscriptions'
-    | '/$lang/admin/users'
-    | '/$lang/admin/withdrawals'
+    | '/admin/blog/$id'
+    | '/admin/pricing/$id'
+    | '/admin/users/$id'
     | '/api/admin/blog'
     | '/api/admin/orders'
     | '/api/admin/pricing-plans'
@@ -949,39 +938,38 @@ export interface FileRouteTypes {
     | '/api/admin/subscriptions'
     | '/api/admin/users'
     | '/api/admin/withdrawals'
-    | '/$lang/admin/blog/$id'
-    | '/$lang/admin/pricing/$id'
-    | '/$lang/admin/users/$id'
     | '/api/admin/credits/transactions'
     | '/api/admin/users/delete'
     | '/api/admin/users/update'
   id:
     | '__root__'
-    | '/'
+    | '/(auth)'
+    | '/(root)'
     | '/$lang'
-    | '/payment-cancel'
-    | '/payment-success'
-    | '/$lang/(auth)'
-    | '/$lang/(root)'
-    | '/$lang/admin'
+    | '/admin'
+    | '/$lang/$'
+    | '/(auth)/forgot-password'
+    | '/(auth)/reset-password'
+    | '/(auth)/signin'
+    | '/(auth)/signup'
+    | '/(root)/ai'
+    | '/(root)/dashboard'
+    | '/(root)/image-generate'
+    | '/(root)/payment-cancel'
+    | '/(root)/payment-success'
+    | '/(root)/premium-features'
+    | '/(root)/pricing'
+    | '/(root)/upload'
+    | '/(root)/video-generate'
     | '/api/chat'
     | '/api/health'
     | '/api/image-generate'
     | '/api/orders'
     | '/api/upload'
-    | '/$lang/(auth)/forgot-password'
-    | '/$lang/(auth)/reset-password'
-    | '/$lang/(auth)/signin'
-    | '/$lang/(auth)/signup'
-    | '/$lang/(root)/ai'
-    | '/$lang/(root)/dashboard'
-    | '/$lang/(root)/image-generate'
-    | '/$lang/(root)/payment-cancel'
-    | '/$lang/(root)/payment-success'
-    | '/$lang/(root)/premium-features'
-    | '/$lang/(root)/pricing'
-    | '/$lang/(root)/upload'
-    | '/$lang/(root)/video-generate'
+    | '/$lang/'
+    | '/(root)/'
+    | '/admin/'
+    | '/(root)/blog/$slug'
     | '/api/admin/commissions'
     | '/api/affiliate/claim'
     | '/api/affiliate/commissions'
@@ -1002,11 +990,17 @@ export interface FileRouteTypes {
     | '/api/video-generate/status'
     | '/api/withdrawal/history'
     | '/api/withdrawal/request'
-    | '/$lang/(root)/'
-    | '/$lang/admin/'
+    | '/(root)/blog/'
+    | '/admin/blog/'
+    | '/admin/commissions/'
+    | '/admin/credits/'
+    | '/admin/orders/'
+    | '/admin/pricing/'
+    | '/admin/subscriptions/'
+    | '/admin/users/'
+    | '/admin/withdrawals/'
     | '/api/blog/'
     | '/api/video-generate/'
-    | '/$lang/(root)/blog/$slug'
     | '/api/admin/blog/$id'
     | '/api/admin/pricing-plans/import'
     | '/api/admin/pricing-plans/reorder'
@@ -1020,15 +1014,9 @@ export interface FileRouteTypes {
     | '/api/payment/webhook/paypal'
     | '/api/payment/webhook/stripe'
     | '/api/payment/webhook/waffo'
-    | '/$lang/(root)/blog/'
-    | '/$lang/admin/blog/'
-    | '/$lang/admin/commissions/'
-    | '/$lang/admin/credits/'
-    | '/$lang/admin/orders/'
-    | '/$lang/admin/pricing/'
-    | '/$lang/admin/subscriptions/'
-    | '/$lang/admin/users/'
-    | '/$lang/admin/withdrawals/'
+    | '/admin/blog/$id/'
+    | '/admin/pricing/$id/'
+    | '/admin/users/$id/'
     | '/api/admin/blog/'
     | '/api/admin/orders/'
     | '/api/admin/pricing-plans/'
@@ -1036,19 +1024,16 @@ export interface FileRouteTypes {
     | '/api/admin/subscriptions/'
     | '/api/admin/users/'
     | '/api/admin/withdrawals/'
-    | '/$lang/admin/blog/$id/'
-    | '/$lang/admin/pricing/$id/'
-    | '/$lang/admin/users/$id/'
     | '/api/admin/credits/transactions/'
     | '/api/admin/users/delete/'
     | '/api/admin/users/update/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  authRouteRoute: typeof authRouteRouteWithChildren
+  rootRouteRoute: typeof rootRouteRouteWithChildren
   LangRoute: typeof LangRouteWithChildren
-  PaymentCancelRoute: typeof PaymentCancelRoute
-  PaymentSuccessRoute: typeof PaymentSuccessRoute
+  AdminRoute: typeof AdminRouteWithChildren
   ApiChatRoute: typeof ApiChatRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ApiImageGenerateRoute: typeof ApiImageGenerateRoute
@@ -1103,13 +1088,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/$lang': {
       id: '/$lang'
       path: '/$lang'
@@ -1117,40 +1095,145 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/payment-cancel': {
-      id: '/payment-cancel'
+    '/(auth)': {
+      id: '/(auth)'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof authRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(root)': {
+      id: '/(root)'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof rootRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang/': {
+      id: '/$lang/'
+      path: '/'
+      fullPath: '/$lang/'
+      preLoaderRoute: typeof LangIndexRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/$': {
+      id: '/$lang/$'
+      path: '/$'
+      fullPath: '/$lang/$'
+      preLoaderRoute: typeof LangSplatRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/(auth)/forgot-password': {
+      id: '/(auth)/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof authForgotPasswordRouteImport
+      parentRoute: typeof authRouteRoute
+    }
+    '/(auth)/reset-password': {
+      id: '/(auth)/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof authResetPasswordRouteImport
+      parentRoute: typeof authRouteRoute
+    }
+    '/(auth)/signin': {
+      id: '/(auth)/signin'
+      path: '/signin'
+      fullPath: '/signin'
+      preLoaderRoute: typeof authSigninRouteImport
+      parentRoute: typeof authRouteRoute
+    }
+    '/(auth)/signup': {
+      id: '/(auth)/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof authSignupRouteImport
+      parentRoute: typeof authRouteRoute
+    }
+    '/(root)/': {
+      id: '/(root)/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof rootIndexRouteImport
+      parentRoute: typeof rootRouteRoute
+    }
+    '/(root)/ai': {
+      id: '/(root)/ai'
+      path: '/ai'
+      fullPath: '/ai'
+      preLoaderRoute: typeof rootAiRouteImport
+      parentRoute: typeof rootRouteRoute
+    }
+    '/(root)/dashboard': {
+      id: '/(root)/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof rootDashboardRouteImport
+      parentRoute: typeof rootRouteRoute
+    }
+    '/(root)/image-generate': {
+      id: '/(root)/image-generate'
+      path: '/image-generate'
+      fullPath: '/image-generate'
+      preLoaderRoute: typeof rootImageGenerateRouteImport
+      parentRoute: typeof rootRouteRoute
+    }
+    '/(root)/payment-cancel': {
+      id: '/(root)/payment-cancel'
       path: '/payment-cancel'
       fullPath: '/payment-cancel'
-      preLoaderRoute: typeof PaymentCancelRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof rootPaymentCancelRouteImport
+      parentRoute: typeof rootRouteRoute
     }
-    '/payment-success': {
-      id: '/payment-success'
+    '/(root)/payment-success': {
+      id: '/(root)/payment-success'
       path: '/payment-success'
       fullPath: '/payment-success'
-      preLoaderRoute: typeof PaymentSuccessRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof rootPaymentSuccessRouteImport
+      parentRoute: typeof rootRouteRoute
     }
-    '/$lang/(auth)': {
-      id: '/$lang/(auth)'
-      path: ''
-      fullPath: '/$lang'
-      preLoaderRoute: typeof LangauthRouteRouteImport
-      parentRoute: typeof LangRoute
+    '/(root)/premium-features': {
+      id: '/(root)/premium-features'
+      path: '/premium-features'
+      fullPath: '/premium-features'
+      preLoaderRoute: typeof rootPremiumFeaturesRouteImport
+      parentRoute: typeof rootRouteRoute
     }
-    '/$lang/(root)': {
-      id: '/$lang/(root)'
-      path: ''
-      fullPath: '/$lang'
-      preLoaderRoute: typeof LangrootRouteRouteImport
-      parentRoute: typeof LangRoute
+    '/(root)/pricing': {
+      id: '/(root)/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof rootPricingRouteImport
+      parentRoute: typeof rootRouteRoute
     }
-    '/$lang/admin': {
-      id: '/$lang/admin'
-      path: '/admin'
-      fullPath: '/$lang/admin'
-      preLoaderRoute: typeof LangAdminRouteImport
-      parentRoute: typeof LangRoute
+    '/(root)/upload': {
+      id: '/(root)/upload'
+      path: '/upload'
+      fullPath: '/upload'
+      preLoaderRoute: typeof rootUploadRouteImport
+      parentRoute: typeof rootRouteRoute
+    }
+    '/(root)/video-generate': {
+      id: '/(root)/video-generate'
+      path: '/video-generate'
+      fullPath: '/video-generate'
+      preLoaderRoute: typeof rootVideoGenerateRouteImport
+      parentRoute: typeof rootRouteRoute
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/api/chat': {
       id: '/api/chat'
@@ -1187,110 +1270,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiUploadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$lang/(auth)/forgot-password': {
-      id: '/$lang/(auth)/forgot-password'
-      path: '/forgot-password'
-      fullPath: '/$lang/forgot-password'
-      preLoaderRoute: typeof LangauthForgotPasswordRouteImport
-      parentRoute: typeof LangauthRouteRoute
+    '/(root)/blog/': {
+      id: '/(root)/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof rootBlogIndexRouteImport
+      parentRoute: typeof rootRouteRoute
     }
-    '/$lang/(auth)/reset-password': {
-      id: '/$lang/(auth)/reset-password'
-      path: '/reset-password'
-      fullPath: '/$lang/reset-password'
-      preLoaderRoute: typeof LangauthResetPasswordRouteImport
-      parentRoute: typeof LangauthRouteRoute
+    '/(root)/blog/$slug': {
+      id: '/(root)/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof rootBlogSlugRouteImport
+      parentRoute: typeof rootRouteRoute
     }
-    '/$lang/(auth)/signin': {
-      id: '/$lang/(auth)/signin'
-      path: '/signin'
-      fullPath: '/$lang/signin'
-      preLoaderRoute: typeof LangauthSigninRouteImport
-      parentRoute: typeof LangauthRouteRoute
+    '/admin/blog/': {
+      id: '/admin/blog/'
+      path: '/blog'
+      fullPath: '/admin/blog/'
+      preLoaderRoute: typeof AdminBlogIndexRouteImport
+      parentRoute: typeof AdminRoute
     }
-    '/$lang/(auth)/signup': {
-      id: '/$lang/(auth)/signup'
-      path: '/signup'
-      fullPath: '/$lang/signup'
-      preLoaderRoute: typeof LangauthSignupRouteImport
-      parentRoute: typeof LangauthRouteRoute
+    '/admin/commissions/': {
+      id: '/admin/commissions/'
+      path: '/commissions'
+      fullPath: '/admin/commissions/'
+      preLoaderRoute: typeof AdminCommissionsIndexRouteImport
+      parentRoute: typeof AdminRoute
     }
-    '/$lang/(root)/': {
-      id: '/$lang/(root)/'
-      path: '/'
-      fullPath: '/$lang/'
-      preLoaderRoute: typeof LangrootIndexRouteImport
-      parentRoute: typeof LangrootRouteRoute
+    '/admin/credits/': {
+      id: '/admin/credits/'
+      path: '/credits'
+      fullPath: '/admin/credits/'
+      preLoaderRoute: typeof AdminCreditsIndexRouteImport
+      parentRoute: typeof AdminRoute
     }
-    '/$lang/(root)/ai': {
-      id: '/$lang/(root)/ai'
-      path: '/ai'
-      fullPath: '/$lang/ai'
-      preLoaderRoute: typeof LangrootAiRouteImport
-      parentRoute: typeof LangrootRouteRoute
+    '/admin/orders/': {
+      id: '/admin/orders/'
+      path: '/orders'
+      fullPath: '/admin/orders/'
+      preLoaderRoute: typeof AdminOrdersIndexRouteImport
+      parentRoute: typeof AdminRoute
     }
-    '/$lang/(root)/dashboard': {
-      id: '/$lang/(root)/dashboard'
-      path: '/dashboard'
-      fullPath: '/$lang/dashboard'
-      preLoaderRoute: typeof LangrootDashboardRouteImport
-      parentRoute: typeof LangrootRouteRoute
-    }
-    '/$lang/(root)/image-generate': {
-      id: '/$lang/(root)/image-generate'
-      path: '/image-generate'
-      fullPath: '/$lang/image-generate'
-      preLoaderRoute: typeof LangrootImageGenerateRouteImport
-      parentRoute: typeof LangrootRouteRoute
-    }
-    '/$lang/(root)/payment-cancel': {
-      id: '/$lang/(root)/payment-cancel'
-      path: '/payment-cancel'
-      fullPath: '/$lang/payment-cancel'
-      preLoaderRoute: typeof LangrootPaymentCancelRouteImport
-      parentRoute: typeof LangrootRouteRoute
-    }
-    '/$lang/(root)/payment-success': {
-      id: '/$lang/(root)/payment-success'
-      path: '/payment-success'
-      fullPath: '/$lang/payment-success'
-      preLoaderRoute: typeof LangrootPaymentSuccessRouteImport
-      parentRoute: typeof LangrootRouteRoute
-    }
-    '/$lang/(root)/premium-features': {
-      id: '/$lang/(root)/premium-features'
-      path: '/premium-features'
-      fullPath: '/$lang/premium-features'
-      preLoaderRoute: typeof LangrootPremiumFeaturesRouteImport
-      parentRoute: typeof LangrootRouteRoute
-    }
-    '/$lang/(root)/pricing': {
-      id: '/$lang/(root)/pricing'
+    '/admin/pricing/': {
+      id: '/admin/pricing/'
       path: '/pricing'
-      fullPath: '/$lang/pricing'
-      preLoaderRoute: typeof LangrootPricingRouteImport
-      parentRoute: typeof LangrootRouteRoute
+      fullPath: '/admin/pricing/'
+      preLoaderRoute: typeof AdminPricingIndexRouteImport
+      parentRoute: typeof AdminRoute
     }
-    '/$lang/(root)/upload': {
-      id: '/$lang/(root)/upload'
-      path: '/upload'
-      fullPath: '/$lang/upload'
-      preLoaderRoute: typeof LangrootUploadRouteImport
-      parentRoute: typeof LangrootRouteRoute
+    '/admin/subscriptions/': {
+      id: '/admin/subscriptions/'
+      path: '/subscriptions'
+      fullPath: '/admin/subscriptions/'
+      preLoaderRoute: typeof AdminSubscriptionsIndexRouteImport
+      parentRoute: typeof AdminRoute
     }
-    '/$lang/(root)/video-generate': {
-      id: '/$lang/(root)/video-generate'
-      path: '/video-generate'
-      fullPath: '/$lang/video-generate'
-      preLoaderRoute: typeof LangrootVideoGenerateRouteImport
-      parentRoute: typeof LangrootRouteRoute
+    '/admin/users/': {
+      id: '/admin/users/'
+      path: '/users'
+      fullPath: '/admin/users/'
+      preLoaderRoute: typeof AdminUsersIndexRouteImport
+      parentRoute: typeof AdminRoute
     }
-    '/$lang/admin/': {
-      id: '/$lang/admin/'
-      path: '/'
-      fullPath: '/$lang/admin/'
-      preLoaderRoute: typeof LangAdminIndexRouteImport
-      parentRoute: typeof LangAdminRoute
+    '/admin/withdrawals/': {
+      id: '/admin/withdrawals/'
+      path: '/withdrawals'
+      fullPath: '/admin/withdrawals/'
+      preLoaderRoute: typeof AdminWithdrawalsIndexRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/api/admin/commissions': {
       id: '/api/admin/commissions'
@@ -1446,75 +1494,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiWithdrawalRequestRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$lang/(root)/blog/': {
-      id: '/$lang/(root)/blog/'
-      path: '/blog'
-      fullPath: '/$lang/blog/'
-      preLoaderRoute: typeof LangrootBlogIndexRouteImport
-      parentRoute: typeof LangrootRouteRoute
+    '/admin/blog/$id/': {
+      id: '/admin/blog/$id/'
+      path: '/blog/$id'
+      fullPath: '/admin/blog/$id/'
+      preLoaderRoute: typeof AdminBlogIdIndexRouteImport
+      parentRoute: typeof AdminRoute
     }
-    '/$lang/(root)/blog/$slug': {
-      id: '/$lang/(root)/blog/$slug'
-      path: '/blog/$slug'
-      fullPath: '/$lang/blog/$slug'
-      preLoaderRoute: typeof LangrootBlogSlugRouteImport
-      parentRoute: typeof LangrootRouteRoute
+    '/admin/pricing/$id/': {
+      id: '/admin/pricing/$id/'
+      path: '/pricing/$id'
+      fullPath: '/admin/pricing/$id/'
+      preLoaderRoute: typeof AdminPricingIdIndexRouteImport
+      parentRoute: typeof AdminRoute
     }
-    '/$lang/admin/blog/': {
-      id: '/$lang/admin/blog/'
-      path: '/blog'
-      fullPath: '/$lang/admin/blog/'
-      preLoaderRoute: typeof LangAdminBlogIndexRouteImport
-      parentRoute: typeof LangAdminRoute
-    }
-    '/$lang/admin/commissions/': {
-      id: '/$lang/admin/commissions/'
-      path: '/commissions'
-      fullPath: '/$lang/admin/commissions/'
-      preLoaderRoute: typeof LangAdminCommissionsIndexRouteImport
-      parentRoute: typeof LangAdminRoute
-    }
-    '/$lang/admin/credits/': {
-      id: '/$lang/admin/credits/'
-      path: '/credits'
-      fullPath: '/$lang/admin/credits/'
-      preLoaderRoute: typeof LangAdminCreditsIndexRouteImport
-      parentRoute: typeof LangAdminRoute
-    }
-    '/$lang/admin/orders/': {
-      id: '/$lang/admin/orders/'
-      path: '/orders'
-      fullPath: '/$lang/admin/orders/'
-      preLoaderRoute: typeof LangAdminOrdersIndexRouteImport
-      parentRoute: typeof LangAdminRoute
-    }
-    '/$lang/admin/pricing/': {
-      id: '/$lang/admin/pricing/'
-      path: '/pricing'
-      fullPath: '/$lang/admin/pricing/'
-      preLoaderRoute: typeof LangAdminPricingIndexRouteImport
-      parentRoute: typeof LangAdminRoute
-    }
-    '/$lang/admin/subscriptions/': {
-      id: '/$lang/admin/subscriptions/'
-      path: '/subscriptions'
-      fullPath: '/$lang/admin/subscriptions/'
-      preLoaderRoute: typeof LangAdminSubscriptionsIndexRouteImport
-      parentRoute: typeof LangAdminRoute
-    }
-    '/$lang/admin/users/': {
-      id: '/$lang/admin/users/'
-      path: '/users'
-      fullPath: '/$lang/admin/users/'
-      preLoaderRoute: typeof LangAdminUsersIndexRouteImport
-      parentRoute: typeof LangAdminRoute
-    }
-    '/$lang/admin/withdrawals/': {
-      id: '/$lang/admin/withdrawals/'
-      path: '/withdrawals'
-      fullPath: '/$lang/admin/withdrawals/'
-      preLoaderRoute: typeof LangAdminWithdrawalsIndexRouteImport
-      parentRoute: typeof LangAdminRoute
+    '/admin/users/$id/': {
+      id: '/admin/users/$id/'
+      path: '/users/$id'
+      fullPath: '/admin/users/$id/'
+      preLoaderRoute: typeof AdminUsersIdIndexRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/api/admin/blog/': {
       id: '/api/admin/blog/'
@@ -1656,27 +1655,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPaymentWebhookWaffoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$lang/admin/blog/$id/': {
-      id: '/$lang/admin/blog/$id/'
-      path: '/blog/$id'
-      fullPath: '/$lang/admin/blog/$id/'
-      preLoaderRoute: typeof LangAdminBlogIdIndexRouteImport
-      parentRoute: typeof LangAdminRoute
-    }
-    '/$lang/admin/pricing/$id/': {
-      id: '/$lang/admin/pricing/$id/'
-      path: '/pricing/$id'
-      fullPath: '/$lang/admin/pricing/$id/'
-      preLoaderRoute: typeof LangAdminPricingIdIndexRouteImport
-      parentRoute: typeof LangAdminRoute
-    }
-    '/$lang/admin/users/$id/': {
-      id: '/$lang/admin/users/$id/'
-      path: '/users/$id'
-      fullPath: '/$lang/admin/users/$id/'
-      preLoaderRoute: typeof LangAdminUsersIdIndexRouteImport
-      parentRoute: typeof LangAdminRoute
-    }
     '/api/admin/credits/transactions/': {
       id: '/api/admin/credits/transactions/'
       path: '/api/admin/credits/transactions'
@@ -1701,111 +1679,107 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface LangauthRouteRouteChildren {
-  LangauthForgotPasswordRoute: typeof LangauthForgotPasswordRoute
-  LangauthResetPasswordRoute: typeof LangauthResetPasswordRoute
-  LangauthSigninRoute: typeof LangauthSigninRoute
-  LangauthSignupRoute: typeof LangauthSignupRoute
+interface authRouteRouteChildren {
+  authForgotPasswordRoute: typeof authForgotPasswordRoute
+  authResetPasswordRoute: typeof authResetPasswordRoute
+  authSigninRoute: typeof authSigninRoute
+  authSignupRoute: typeof authSignupRoute
 }
 
-const LangauthRouteRouteChildren: LangauthRouteRouteChildren = {
-  LangauthForgotPasswordRoute: LangauthForgotPasswordRoute,
-  LangauthResetPasswordRoute: LangauthResetPasswordRoute,
-  LangauthSigninRoute: LangauthSigninRoute,
-  LangauthSignupRoute: LangauthSignupRoute,
+const authRouteRouteChildren: authRouteRouteChildren = {
+  authForgotPasswordRoute: authForgotPasswordRoute,
+  authResetPasswordRoute: authResetPasswordRoute,
+  authSigninRoute: authSigninRoute,
+  authSignupRoute: authSignupRoute,
 }
 
-const LangauthRouteRouteWithChildren = LangauthRouteRoute._addFileChildren(
-  LangauthRouteRouteChildren,
+const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
+  authRouteRouteChildren,
 )
 
-interface LangrootRouteRouteChildren {
-  LangrootAiRoute: typeof LangrootAiRoute
-  LangrootDashboardRoute: typeof LangrootDashboardRoute
-  LangrootImageGenerateRoute: typeof LangrootImageGenerateRoute
-  LangrootPaymentCancelRoute: typeof LangrootPaymentCancelRoute
-  LangrootPaymentSuccessRoute: typeof LangrootPaymentSuccessRoute
-  LangrootPremiumFeaturesRoute: typeof LangrootPremiumFeaturesRoute
-  LangrootPricingRoute: typeof LangrootPricingRoute
-  LangrootUploadRoute: typeof LangrootUploadRoute
-  LangrootVideoGenerateRoute: typeof LangrootVideoGenerateRoute
-  LangrootIndexRoute: typeof LangrootIndexRoute
-  LangrootBlogSlugRoute: typeof LangrootBlogSlugRoute
-  LangrootBlogIndexRoute: typeof LangrootBlogIndexRoute
+interface rootRouteRouteChildren {
+  rootAiRoute: typeof rootAiRoute
+  rootDashboardRoute: typeof rootDashboardRoute
+  rootImageGenerateRoute: typeof rootImageGenerateRoute
+  rootPaymentCancelRoute: typeof rootPaymentCancelRoute
+  rootPaymentSuccessRoute: typeof rootPaymentSuccessRoute
+  rootPremiumFeaturesRoute: typeof rootPremiumFeaturesRoute
+  rootPricingRoute: typeof rootPricingRoute
+  rootUploadRoute: typeof rootUploadRoute
+  rootVideoGenerateRoute: typeof rootVideoGenerateRoute
+  rootIndexRoute: typeof rootIndexRoute
+  rootBlogSlugRoute: typeof rootBlogSlugRoute
+  rootBlogIndexRoute: typeof rootBlogIndexRoute
 }
 
-const LangrootRouteRouteChildren: LangrootRouteRouteChildren = {
-  LangrootAiRoute: LangrootAiRoute,
-  LangrootDashboardRoute: LangrootDashboardRoute,
-  LangrootImageGenerateRoute: LangrootImageGenerateRoute,
-  LangrootPaymentCancelRoute: LangrootPaymentCancelRoute,
-  LangrootPaymentSuccessRoute: LangrootPaymentSuccessRoute,
-  LangrootPremiumFeaturesRoute: LangrootPremiumFeaturesRoute,
-  LangrootPricingRoute: LangrootPricingRoute,
-  LangrootUploadRoute: LangrootUploadRoute,
-  LangrootVideoGenerateRoute: LangrootVideoGenerateRoute,
-  LangrootIndexRoute: LangrootIndexRoute,
-  LangrootBlogSlugRoute: LangrootBlogSlugRoute,
-  LangrootBlogIndexRoute: LangrootBlogIndexRoute,
+const rootRouteRouteChildren: rootRouteRouteChildren = {
+  rootAiRoute: rootAiRoute,
+  rootDashboardRoute: rootDashboardRoute,
+  rootImageGenerateRoute: rootImageGenerateRoute,
+  rootPaymentCancelRoute: rootPaymentCancelRoute,
+  rootPaymentSuccessRoute: rootPaymentSuccessRoute,
+  rootPremiumFeaturesRoute: rootPremiumFeaturesRoute,
+  rootPricingRoute: rootPricingRoute,
+  rootUploadRoute: rootUploadRoute,
+  rootVideoGenerateRoute: rootVideoGenerateRoute,
+  rootIndexRoute: rootIndexRoute,
+  rootBlogSlugRoute: rootBlogSlugRoute,
+  rootBlogIndexRoute: rootBlogIndexRoute,
 }
 
-const LangrootRouteRouteWithChildren = LangrootRouteRoute._addFileChildren(
-  LangrootRouteRouteChildren,
-)
-
-interface LangAdminRouteChildren {
-  LangAdminIndexRoute: typeof LangAdminIndexRoute
-  LangAdminBlogIndexRoute: typeof LangAdminBlogIndexRoute
-  LangAdminCommissionsIndexRoute: typeof LangAdminCommissionsIndexRoute
-  LangAdminCreditsIndexRoute: typeof LangAdminCreditsIndexRoute
-  LangAdminOrdersIndexRoute: typeof LangAdminOrdersIndexRoute
-  LangAdminPricingIndexRoute: typeof LangAdminPricingIndexRoute
-  LangAdminSubscriptionsIndexRoute: typeof LangAdminSubscriptionsIndexRoute
-  LangAdminUsersIndexRoute: typeof LangAdminUsersIndexRoute
-  LangAdminWithdrawalsIndexRoute: typeof LangAdminWithdrawalsIndexRoute
-  LangAdminBlogIdIndexRoute: typeof LangAdminBlogIdIndexRoute
-  LangAdminPricingIdIndexRoute: typeof LangAdminPricingIdIndexRoute
-  LangAdminUsersIdIndexRoute: typeof LangAdminUsersIdIndexRoute
-}
-
-const LangAdminRouteChildren: LangAdminRouteChildren = {
-  LangAdminIndexRoute: LangAdminIndexRoute,
-  LangAdminBlogIndexRoute: LangAdminBlogIndexRoute,
-  LangAdminCommissionsIndexRoute: LangAdminCommissionsIndexRoute,
-  LangAdminCreditsIndexRoute: LangAdminCreditsIndexRoute,
-  LangAdminOrdersIndexRoute: LangAdminOrdersIndexRoute,
-  LangAdminPricingIndexRoute: LangAdminPricingIndexRoute,
-  LangAdminSubscriptionsIndexRoute: LangAdminSubscriptionsIndexRoute,
-  LangAdminUsersIndexRoute: LangAdminUsersIndexRoute,
-  LangAdminWithdrawalsIndexRoute: LangAdminWithdrawalsIndexRoute,
-  LangAdminBlogIdIndexRoute: LangAdminBlogIdIndexRoute,
-  LangAdminPricingIdIndexRoute: LangAdminPricingIdIndexRoute,
-  LangAdminUsersIdIndexRoute: LangAdminUsersIdIndexRoute,
-}
-
-const LangAdminRouteWithChildren = LangAdminRoute._addFileChildren(
-  LangAdminRouteChildren,
+const rootRouteRouteWithChildren = rootRouteRoute._addFileChildren(
+  rootRouteRouteChildren,
 )
 
 interface LangRouteChildren {
-  LangauthRouteRoute: typeof LangauthRouteRouteWithChildren
-  LangrootRouteRoute: typeof LangrootRouteRouteWithChildren
-  LangAdminRoute: typeof LangAdminRouteWithChildren
+  LangSplatRoute: typeof LangSplatRoute
+  LangIndexRoute: typeof LangIndexRoute
 }
 
 const LangRouteChildren: LangRouteChildren = {
-  LangauthRouteRoute: LangauthRouteRouteWithChildren,
-  LangrootRouteRoute: LangrootRouteRouteWithChildren,
-  LangAdminRoute: LangAdminRouteWithChildren,
+  LangSplatRoute: LangSplatRoute,
+  LangIndexRoute: LangIndexRoute,
 }
 
 const LangRouteWithChildren = LangRoute._addFileChildren(LangRouteChildren)
 
+interface AdminRouteChildren {
+  AdminIndexRoute: typeof AdminIndexRoute
+  AdminBlogIndexRoute: typeof AdminBlogIndexRoute
+  AdminCommissionsIndexRoute: typeof AdminCommissionsIndexRoute
+  AdminCreditsIndexRoute: typeof AdminCreditsIndexRoute
+  AdminOrdersIndexRoute: typeof AdminOrdersIndexRoute
+  AdminPricingIndexRoute: typeof AdminPricingIndexRoute
+  AdminSubscriptionsIndexRoute: typeof AdminSubscriptionsIndexRoute
+  AdminUsersIndexRoute: typeof AdminUsersIndexRoute
+  AdminWithdrawalsIndexRoute: typeof AdminWithdrawalsIndexRoute
+  AdminBlogIdIndexRoute: typeof AdminBlogIdIndexRoute
+  AdminPricingIdIndexRoute: typeof AdminPricingIdIndexRoute
+  AdminUsersIdIndexRoute: typeof AdminUsersIdIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminIndexRoute: AdminIndexRoute,
+  AdminBlogIndexRoute: AdminBlogIndexRoute,
+  AdminCommissionsIndexRoute: AdminCommissionsIndexRoute,
+  AdminCreditsIndexRoute: AdminCreditsIndexRoute,
+  AdminOrdersIndexRoute: AdminOrdersIndexRoute,
+  AdminPricingIndexRoute: AdminPricingIndexRoute,
+  AdminSubscriptionsIndexRoute: AdminSubscriptionsIndexRoute,
+  AdminUsersIndexRoute: AdminUsersIndexRoute,
+  AdminWithdrawalsIndexRoute: AdminWithdrawalsIndexRoute,
+  AdminBlogIdIndexRoute: AdminBlogIdIndexRoute,
+  AdminPricingIdIndexRoute: AdminPricingIdIndexRoute,
+  AdminUsersIdIndexRoute: AdminUsersIdIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  authRouteRoute: authRouteRouteWithChildren,
+  rootRouteRoute: rootRouteRouteWithChildren,
   LangRoute: LangRouteWithChildren,
-  PaymentCancelRoute: PaymentCancelRoute,
-  PaymentSuccessRoute: PaymentSuccessRoute,
+  AdminRoute: AdminRouteWithChildren,
   ApiChatRoute: ApiChatRoute,
   ApiHealthRoute: ApiHealthRoute,
   ApiImageGenerateRoute: ApiImageGenerateRoute,
