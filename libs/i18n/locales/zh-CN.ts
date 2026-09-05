@@ -123,16 +123,6 @@ export const zhCN: Locale = {
         description: "为您的 TinyShip 账户创建新的安全密码。选择强密码来保护您的账户。",
         keywords: "新密码, 密码重置, 安全密码, 账户安全"
       },
-      phone: {
-        title: "TinyShip - 手机登录",
-        description: "使用手机号登录 TinyShip。通过短信验证进行快速安全的身份验证。",
-        keywords: "手机登录, 短信验证, 移动端认证, 手机号码"
-      },
-      wechat: {
-        title: "TinyShip - 微信登录",
-        description: "使用微信账户登录 TinyShip。为中国用户提供便捷的身份验证。",
-        keywords: "微信登录, WeChat登录, 社交登录, 中国认证"
-      }
     },
     signin: {
       title: "登录您的账户",
@@ -154,9 +144,7 @@ export const zhCN: Locale = {
       socialProviders: {
         google: "Google",
         github: "GitHub",
-        apple: "Apple",
-        wechat: "微信",
-        phone: "手机号码"
+        apple: "Apple"
       },
       errors: {
         invalidEmail: "请输入有效的邮箱地址",
@@ -218,33 +206,6 @@ export const zhCN: Locale = {
         captchaExpired: "验证码已过期，请重新验证"
       }
     },
-    phone: {
-      title: "手机号登录",
-      description: "输入您的手机号以接收验证码",
-      phoneNumber: "手机号",
-      phoneNumberPlaceholder: "请输入您的手机号",
-      countryCode: "国家/地区",
-      verificationCode: "验证码",
-      enterCode: "输入验证码",
-      sendingCode: "发送验证码中...",
-      verifying: "验证中...",
-      codeSentTo: "已发送验证码到",
-      resendIn: "重新发送",
-      seconds: "秒",
-      resendCode: "重新发送",
-      resendCountdown: "秒后可重新发送",
-      termsNotice: "点击继续即表示您同意我们的",
-      termsOfService: "服务条款",
-      privacyPolicy: "隐私政策",
-      errors: {
-        invalidPhone: "请输入有效的手机号",
-        requiredPhone: "请输入手机号",
-        requiredCountryCode: "请选择国家/地区",
-        invalidCode: "请输入有效的验证码",
-        requiredCode: "请输入验证码",
-        captchaRequired: "请完成验证码验证"
-      }
-    },
     forgetPassword: {
       title: "忘记密码",
       description: "重置密码并重新获得账户访问权限",
@@ -288,20 +249,6 @@ export const zhCN: Locale = {
         invalidToken: "重置链接无效或已过期，请重试。"
       }
     },
-    wechat: {
-      title: "微信登录",
-      description: "使用微信扫码登录",
-      scanQRCode: "请使用微信扫描二维码",
-      orUseOtherMethods: "或使用其他登录方式",
-      loadingQRCode: "加载二维码中...",
-      termsNotice: "点击继续即表示您同意我们的",
-      termsOfService: "服务条款",
-      privacyPolicy: "隐私政策",
-      errors: {
-        loadingFailed: "微信二维码加载失败",
-        networkError: "网络错误，请重试"
-      }
-    },
     // Better Auth 1.4 错误代码映射
     authErrors: {
       // 用户相关错误
@@ -343,13 +290,6 @@ export const zhCN: Locale = {
       FAILED_TO_UNLINK_LAST_ACCOUNT: "无法解除最后一个账户的关联",
       USER_ALREADY_HAS_PASSWORD: "用户已设置密码",
       
-      // 手机号错误
-      PHONE_NUMBER_ALREADY_EXISTS: "该手机号已被注册",
-      INVALID_PHONE_NUMBER: "手机号格式无效",
-      OTP_EXPIRED: "验证码已过期",
-      INVALID_OTP: "验证码错误",
-      OTP_TOO_MANY_ATTEMPTS: "验证尝试次数过多，请重新获取验证码",
-      
       // 提供商错误
       PROVIDER_NOT_FOUND: "提供商未找到",
       ID_TOKEN_NOT_SUPPORTED: "不支持 ID Token",
@@ -379,7 +319,6 @@ export const zhCN: Locale = {
       // 系统错误
       FAILED_TO_CREATE_VERIFICATION: "创建验证失败",
       EMAIL_SEND_FAILED: "邮件发送失败，请稍后重试",
-      SMS_SEND_FAILED: "短信发送失败，请稍后重试",
       UNKNOWN_ERROR: "发生未知错误"
     }
   },

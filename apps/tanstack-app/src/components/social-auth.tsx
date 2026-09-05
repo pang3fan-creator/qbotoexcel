@@ -5,7 +5,6 @@ import {
 } from "@libs/react-shared/ui/social-button";
 import { cn } from "@libs/ui/utils/cn";
 import { authClientReact } from "@libs/auth/authClient";
-import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "@/hooks/use-translation";
 import { toast } from "sonner";
 
@@ -16,8 +15,6 @@ interface SocialAuthProps extends React.HTMLAttributes<HTMLDivElement> {
 const defaultProviders: SocialProvider[] = [
   "google",
   "github",
-  "wechat",
-  "phone",
 ];
 
 export function SocialAuth({
@@ -25,8 +22,7 @@ export function SocialAuth({
   providers = defaultProviders,
   ...props
 }: SocialAuthProps) {
-  const navigate = useNavigate();
-  const { locale: currentLocale, t } = useTranslation();
+  const { t } = useTranslation();
   const [loadingProvider, setLoadingProvider] = useState<SocialProvider | null>(
     null
   );
@@ -36,44 +32,23 @@ export function SocialAuth({
 
     const params = new URLSearchParams(window.location.search);
     const returnTo = params.get("returnTo");
-    const queryString = returnTo
-      ? `?returnTo=${encodeURIComponent(returnTo)}`
-      : "";
+    setLoadingProvider(provider);
 
-    switch (provider) {
-      case "wechat":
-        navigate({
-          to: "/$lang/wechat",
-          params: { lang: currentLocale },
-          search: returnTo ? { returnTo } : undefined,
-        });
-        break;
-      case "phone":
-        navigate({
-          to: "/$lang/cellphone",
-          params: { lang: currentLocale },
-          search: returnTo ? { returnTo } : undefined,
-        });
-        break;
-      default:
-        setLoadingProvider(provider);
+    try {
+      const callbackURL = returnTo
+        ? `${window.location.origin}${returnTo}`
+        : undefined;
+      const { error } = await authClientReact.signIn.social({
+        provider,
+        ...(callbackURL && { callbackURL }),
+      });
 
-        try {
-          const callbackURL = returnTo
-            ? `${window.location.origin}${returnTo}`
-            : undefined;
-          const { data, error } = await authClientReact.signIn.social({
-            provider,
-            ...(callbackURL && { callbackURL }),
-          });
-
-          if (error) {
-            console.error("Social login error:", error);
-            toast.error(error.message || t.common.unexpectedError);
-          }
-        } finally {
-          setLoadingProvider(null);
-        }
+      if (error) {
+        console.error("Social login error:", error);
+        toast.error(error.message || t.common.unexpectedError);
+      }
+    } finally {
+      setLoadingProvider(null);
     }
   };
 

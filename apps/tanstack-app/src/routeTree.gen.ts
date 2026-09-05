@@ -21,12 +21,10 @@ import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiImageGenerateRouteImport } from './routes/api/image-generate'
 import { Route as ApiOrdersRouteImport } from './routes/api/orders'
 import { Route as ApiUploadRouteImport } from './routes/api/upload'
-import { Route as LangauthCellphoneRouteImport } from './routes/$lang/(auth)/cellphone'
 import { Route as LangauthForgotPasswordRouteImport } from './routes/$lang/(auth)/forgot-password'
 import { Route as LangauthResetPasswordRouteImport } from './routes/$lang/(auth)/reset-password'
 import { Route as LangauthSigninRouteImport } from './routes/$lang/(auth)/signin'
 import { Route as LangauthSignupRouteImport } from './routes/$lang/(auth)/signup'
-import { Route as LangauthWechatRouteImport } from './routes/$lang/(auth)/wechat'
 import { Route as LangrootIndexRouteImport } from './routes/$lang/(root)/index'
 import { Route as LangrootAiRouteImport } from './routes/$lang/(root)/ai'
 import { Route as LangrootDashboardRouteImport } from './routes/$lang/(root)/dashboard'
@@ -157,11 +155,6 @@ const ApiUploadRoute = ApiUploadRouteImport.update({
   path: '/api/upload',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LangauthCellphoneRoute = LangauthCellphoneRouteImport.update({
-  id: '/cellphone',
-  path: '/cellphone',
-  getParentRoute: () => LangauthRouteRoute,
-} as any)
 const LangauthForgotPasswordRoute = LangauthForgotPasswordRouteImport.update({
   id: '/forgot-password',
   path: '/forgot-password',
@@ -180,11 +173,6 @@ const LangauthSigninRoute = LangauthSigninRouteImport.update({
 const LangauthSignupRoute = LangauthSignupRouteImport.update({
   id: '/signup',
   path: '/signup',
-  getParentRoute: () => LangauthRouteRoute,
-} as any)
-const LangauthWechatRoute = LangauthWechatRouteImport.update({
-  id: '/wechat',
-  path: '/wechat',
   getParentRoute: () => LangauthRouteRoute,
 } as any)
 const LangrootIndexRoute = LangrootIndexRouteImport.update({
@@ -565,12 +553,10 @@ export interface FileRoutesByFullPath {
   '/api/image-generate': typeof ApiImageGenerateRoute
   '/api/orders': typeof ApiOrdersRoute
   '/api/upload': typeof ApiUploadRoute
-  '/$lang/cellphone': typeof LangauthCellphoneRoute
   '/$lang/forgot-password': typeof LangauthForgotPasswordRoute
   '/$lang/reset-password': typeof LangauthResetPasswordRoute
   '/$lang/signin': typeof LangauthSigninRoute
   '/$lang/signup': typeof LangauthSignupRoute
-  '/$lang/wechat': typeof LangauthWechatRoute
   '/$lang/ai': typeof LangrootAiRoute
   '/$lang/dashboard': typeof LangrootDashboardRoute
   '/$lang/image-generate': typeof LangrootImageGenerateRoute
@@ -653,12 +639,10 @@ export interface FileRoutesByTo {
   '/api/image-generate': typeof ApiImageGenerateRoute
   '/api/orders': typeof ApiOrdersRoute
   '/api/upload': typeof ApiUploadRoute
-  '/$lang/cellphone': typeof LangauthCellphoneRoute
   '/$lang/forgot-password': typeof LangauthForgotPasswordRoute
   '/$lang/reset-password': typeof LangauthResetPasswordRoute
   '/$lang/signin': typeof LangauthSigninRoute
   '/$lang/signup': typeof LangauthSignupRoute
-  '/$lang/wechat': typeof LangauthWechatRoute
   '/$lang/ai': typeof LangrootAiRoute
   '/$lang/dashboard': typeof LangrootDashboardRoute
   '/$lang/image-generate': typeof LangrootImageGenerateRoute
@@ -744,12 +728,10 @@ export interface FileRoutesById {
   '/api/image-generate': typeof ApiImageGenerateRoute
   '/api/orders': typeof ApiOrdersRoute
   '/api/upload': typeof ApiUploadRoute
-  '/$lang/(auth)/cellphone': typeof LangauthCellphoneRoute
   '/$lang/(auth)/forgot-password': typeof LangauthForgotPasswordRoute
   '/$lang/(auth)/reset-password': typeof LangauthResetPasswordRoute
   '/$lang/(auth)/signin': typeof LangauthSigninRoute
   '/$lang/(auth)/signup': typeof LangauthSignupRoute
-  '/$lang/(auth)/wechat': typeof LangauthWechatRoute
   '/$lang/(root)/ai': typeof LangrootAiRoute
   '/$lang/(root)/dashboard': typeof LangrootDashboardRoute
   '/$lang/(root)/image-generate': typeof LangrootImageGenerateRoute
@@ -835,12 +817,10 @@ export interface FileRouteTypes {
     | '/api/image-generate'
     | '/api/orders'
     | '/api/upload'
-    | '/$lang/cellphone'
     | '/$lang/forgot-password'
     | '/$lang/reset-password'
     | '/$lang/signin'
     | '/$lang/signup'
-    | '/$lang/wechat'
     | '/$lang/ai'
     | '/$lang/dashboard'
     | '/$lang/image-generate'
@@ -923,12 +903,10 @@ export interface FileRouteTypes {
     | '/api/image-generate'
     | '/api/orders'
     | '/api/upload'
-    | '/$lang/cellphone'
     | '/$lang/forgot-password'
     | '/$lang/reset-password'
     | '/$lang/signin'
     | '/$lang/signup'
-    | '/$lang/wechat'
     | '/$lang/ai'
     | '/$lang/dashboard'
     | '/$lang/image-generate'
@@ -1013,12 +991,10 @@ export interface FileRouteTypes {
     | '/api/image-generate'
     | '/api/orders'
     | '/api/upload'
-    | '/$lang/(auth)/cellphone'
     | '/$lang/(auth)/forgot-password'
     | '/$lang/(auth)/reset-password'
     | '/$lang/(auth)/signin'
     | '/$lang/(auth)/signup'
-    | '/$lang/(auth)/wechat'
     | '/$lang/(root)/ai'
     | '/$lang/(root)/dashboard'
     | '/$lang/(root)/image-generate'
@@ -1237,13 +1213,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiUploadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$lang/(auth)/cellphone': {
-      id: '/$lang/(auth)/cellphone'
-      path: '/cellphone'
-      fullPath: '/$lang/cellphone'
-      preLoaderRoute: typeof LangauthCellphoneRouteImport
-      parentRoute: typeof LangauthRouteRoute
-    }
     '/$lang/(auth)/forgot-password': {
       id: '/$lang/(auth)/forgot-password'
       path: '/forgot-password'
@@ -1270,13 +1239,6 @@ declare module '@tanstack/react-router' {
       path: '/signup'
       fullPath: '/$lang/signup'
       preLoaderRoute: typeof LangauthSignupRouteImport
-      parentRoute: typeof LangauthRouteRoute
-    }
-    '/$lang/(auth)/wechat': {
-      id: '/$lang/(auth)/wechat'
-      path: '/wechat'
-      fullPath: '/$lang/wechat'
-      preLoaderRoute: typeof LangauthWechatRouteImport
       parentRoute: typeof LangauthRouteRoute
     }
     '/$lang/(root)/': {
@@ -1780,21 +1742,17 @@ declare module '@tanstack/react-router' {
 }
 
 interface LangauthRouteRouteChildren {
-  LangauthCellphoneRoute: typeof LangauthCellphoneRoute
   LangauthForgotPasswordRoute: typeof LangauthForgotPasswordRoute
   LangauthResetPasswordRoute: typeof LangauthResetPasswordRoute
   LangauthSigninRoute: typeof LangauthSigninRoute
   LangauthSignupRoute: typeof LangauthSignupRoute
-  LangauthWechatRoute: typeof LangauthWechatRoute
 }
 
 const LangauthRouteRouteChildren: LangauthRouteRouteChildren = {
-  LangauthCellphoneRoute: LangauthCellphoneRoute,
   LangauthForgotPasswordRoute: LangauthForgotPasswordRoute,
   LangauthResetPasswordRoute: LangauthResetPasswordRoute,
   LangauthSigninRoute: LangauthSigninRoute,
   LangauthSignupRoute: LangauthSignupRoute,
-  LangauthWechatRoute: LangauthWechatRoute,
 }
 
 const LangauthRouteRouteWithChildren = LangauthRouteRoute._addFileChildren(

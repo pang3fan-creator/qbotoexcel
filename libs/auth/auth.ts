@@ -1,14 +1,11 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle"
-import { phoneNumber, admin, captcha } from "better-auth/plugins"
+import { admin, captcha } from "better-auth/plugins"
 import { validator, StandardAdapter } from "validation-better-auth"
 import { createAuthMiddleware, APIError } from "better-auth/api"
-import { nanoid } from "nanoid";
 
 import { db, user, account, session, verification, isSqliteDialect } from '@libs/database'
-import { sendSMS } from '@libs/sms'
 import { emailSignInSchema, emailSignUpSchema } from '@libs/validators/user'
-import { wechatPlugin } from './plugins/wechat'
 import { sendVerificationEmail, sendResetPasswordEmail } from '@libs/email'
 import { locales, defaultLocale, getTranslation, type SupportedLocale } from '@libs/i18n'
 import { config } from '@config'
@@ -207,7 +204,7 @@ export const auth = betterAuth({
   account: {
     accountLinking: {
       enabled: true,
-      trustedProviders: ["google", "github", "wechat"]
+      trustedProviders: ["google", "github"]
     }
   },
   plugins: [
@@ -221,73 +218,10 @@ export const auth = betterAuth({
       captcha({
         provider: "cloudflare-turnstile",
         secretKey: config.captcha.cloudflare.secretKey!,
-        endpoints: ["/sign-up/email", "/sign-in/email", "/request-password-reset", '/phone-number/send-otp', '/send-verification-email']
+        endpoints: ["/sign-up/email", "/sign-in/email", "/request-password-reset", '/send-verification-email']
       })
     ] : []),
 
-    // 添加微信登录插件
-    wechatPlugin({
-      appId: config.auth.socialProviders.wechat.appId!,
-      appSecret: config.auth.socialProviders.wechat.appSecret!,
-    }),
-
-    // https://www.better-auth.com/docs/plugins/phone-number
-    phoneNumber({
-      //otpLength: 4,
-      sendOTP: async ({ phoneNumber, code }, ctx) => {
-        // In better-auth 1.4+, sendOTP receives ctx with request inside
-        const request = ctx?.request;
-        console.log(`Attempting to send OTP to ${phoneNumber} with code ${code}`);
-        
-        // 开发环境：将 OTP 代码存储到 context 中，通过 hooks 返回
-        if (process.env.NODE_ENV === 'development' && request) {
-          (request as any).context = (request as any).context || {};
-          (request as any).context.otpCode = code;
-          console.log('📱 [DEVELOPMENT MODE] OTP code stored in context:', code);
-        }
-        
-        // 从 referer 中获取语言信息
-        const { locale } = getRefererInfo(request);
-        const t = getTranslation(locale as SupportedLocale);
-        
-        try {
-          const result = await sendSMS({
-            to: phoneNumber,
-            templateParams: { code },
-          });
-          console.log('SMS send result:', result);
-          if (!result.success) {
-            console.error('SMS sending failed:', result.error);
-            throw new APIError("INTERNAL_SERVER_ERROR", {
-              code: "SMS_SEND_FAILED",
-              message: t.auth.authErrors.SMS_SEND_FAILED
-            });
-          }
-        } catch (error) {
-          console.error('SMS send error:', error);
-          if (error instanceof APIError) throw error;
-          throw new APIError("INTERNAL_SERVER_ERROR", {
-            code: "SMS_SEND_FAILED",
-            message: t.auth.authErrors.SMS_SEND_FAILED
-          });
-        }
-      },
-      signUpOnVerification: {
-        getTempEmail: (phoneNumber) => {
-          // Generate unique virtual email, only used during user creation
-          // Subsequent logins are found via phoneNumber field
-          // Using .internal TLD to indicate internal-use virtual email
-          return `phone.${nanoid(8)}@tinyship.internal`;
-        },
-        //optionally, you can also pass `getTempName` function to generate a temporary name for the user
-        getTempName: (phoneNumber) => {
-          // 提取手机号的后4位作为临时用户名
-          const cleanPhone = phoneNumber.replace(/\D/g, ''); // 移除非数字字符
-          const suffix = cleanPhone.slice(-4); // 取后4位
-          return suffix;
-      }
-      }
-    }),
     // https://github.com/Daanish2003/validation-better-auth
     validator(
       [

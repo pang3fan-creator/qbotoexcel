@@ -1,6 +1,7 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "tinyship-cf",
+	"account_id": "193a40321e8006146cc5f8678aca6684",
 	"compatibility_date": "2026-03-17",
 	"compatibility_flags": [
 		"nodejs_compat"
@@ -11,8 +12,8 @@
 	},
 	"vars": {
 		"DB_DIALECT": "d1",
-		"APP_BASE_URL": "https://tinyship-cf.vikingmute.workers.dev",
-		"BETTER_AUTH_URL": "https://tinyship-cf.vikingmute.workers.dev",
+		"APP_BASE_URL": "https://tinyship-cf.pang3fan.workers.dev",
+		"BETTER_AUTH_URL": "https://tinyship-cf.pang3fan.workers.dev",
 		"VITE_STORAGE_PROVIDER": "r2",
 		"AFFILIATE_ENABLED": "true",
 		"VITE_AFFILIATE_ENABLED": "true",
@@ -30,11 +31,10 @@
 		{
 			"binding": "DB",
 			"database_name": "tinyship-db",
-			"database_id": "87ee7e74-c45a-447a-aa14-1a66130c306f",
+			"database_id": "f59caaab-2864-45e6-990b-2f5b25c2923b",
 			"migrations_dir": "../../libs/database/drizzle-sqlite"
 		}
 	],
-	"ai": {
-		"binding": "AI"
-	}
+	// AI is intentionally archived for the current MVP. Keep the AI code in
+	// libs/ai and restore this binding when AI features are needed again.
 }

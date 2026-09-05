@@ -5,12 +5,10 @@ import * as React from "react"
 import GoogleIcon from "@libs/ui/icons/google.svg"
 import GithubIcon from "@libs/ui/icons/github.svg"
 import AppleIcon from "@libs/ui/icons/apple.svg"
-import WeChatIcon from "@libs/ui/icons/wechat.svg"
-import PhoneIcon from "@libs/ui/icons/phone.svg"
 import { useSharedApp } from "../providers/app-context"
 import { Loader2 } from "lucide-react"
 
-export type SocialProvider = 'google' | 'github' | 'apple' | 'wechat' | 'phone';
+export type SocialProvider = 'google' | 'github' | 'apple';
 
 interface SocialButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   provider: SocialProvider;
@@ -22,8 +20,6 @@ const providerIcons = {
   google: GoogleIcon,
   github: GithubIcon,
   apple: AppleIcon,
-  wechat: WeChatIcon,
-  phone: PhoneIcon,
 } as const;
 
 export function SocialButton({ provider, className, onClick, loading, disabled, ...props }: SocialButtonProps) {
@@ -35,8 +31,6 @@ export function SocialButton({ provider, className, onClick, loading, disabled, 
     google: t.auth.signin.socialProviders.google,
     github: t.auth.signin.socialProviders.github,
     apple: t.auth.signin.socialProviders.apple,
-    wechat: t.auth.signin.socialProviders.wechat,
-    phone: t.auth.signin.socialProviders.phone,
   };
 
   return (

@@ -123,16 +123,6 @@ export const en: Locale = {
         description: "Create a new secure password for your TinyShip account. Choose a strong password to protect your account.",
         keywords: "new password, password reset, secure password, account security"
       },
-      phone: {
-        title: "TinyShip - Phone Login",
-        description: "Sign in to TinyShip using your phone number. Quick and secure authentication with SMS verification.",
-        keywords: "phone login, SMS verification, mobile authentication, phone number"
-      },
-      wechat: {
-        title: "TinyShip - WeChat Login",
-        description: "Sign in to TinyShip using your WeChat account. Convenient authentication for Chinese users.",
-        keywords: "WeChat login, 微信登录, social login, Chinese authentication"
-      }
     },
     signin: {
       title: "Sign in to your account",
@@ -154,9 +144,7 @@ export const en: Locale = {
       socialProviders: {
         google: "Google",
         github: "GitHub",
-        apple: "Apple",
-        wechat: "WeChat",
-        phone: "Phone"
+        apple: "Apple"
       },
       errors: {
         invalidEmail: "Please enter a valid email",
@@ -218,33 +206,6 @@ export const en: Locale = {
         captchaExpired: "Captcha verification expired, please try again"
       }
     },
-    phone: {
-      title: "Login with Phone",
-      description: "Enter your phone number to receive a verification code",
-      phoneNumber: "Phone Number",
-      phoneNumberPlaceholder: "Enter your phone number",
-      countryCode: "Country/Region",
-      verificationCode: "Verification Code",
-      enterCode: "Enter Verification Code",
-      sendingCode: "Sending code...",
-      verifying: "Verifying...",
-      codeSentTo: "Verification code sent to",
-      resendIn: "Resend in",
-      seconds: "seconds",
-      resendCode: "Resend Code",
-      resendCountdown: "seconds remaining",
-      termsNotice: "By clicking continue, you agree to our",
-      termsOfService: "Terms of Service",
-      privacyPolicy: "Privacy Policy",
-      errors: {
-        invalidPhone: "Please enter a valid phone number",
-        requiredPhone: "Phone number is required",
-        requiredCountryCode: "Please select country/region",
-        invalidCode: "Please enter a valid verification code",
-        requiredCode: "Verification code is required",
-        captchaRequired: "Please complete the captcha verification"
-      }
-    },
     forgetPassword: {
       title: "Forgot Password",
       description: "Reset your password and regain access to your account",
@@ -288,20 +249,6 @@ export const en: Locale = {
         invalidToken: "Invalid or expired reset link. Please try again."
       }
     },
-    wechat: {
-      title: "WeChat Login",
-      description: "Scan with WeChat to log in",
-      scanQRCode: "Please scan the QR code with WeChat",
-      orUseOtherMethods: "Or use other login methods",
-      loadingQRCode: "Loading QR code...",
-      termsNotice: "By clicking continue, you agree to our",
-      termsOfService: "Terms of Service",
-      privacyPolicy: "Privacy Policy",
-      errors: {
-        loadingFailed: "Failed to load WeChat QR code",
-        networkError: "Network error, please try again"
-      }
-    },
     // Auth error codes mapping for Better Auth 1.4
     authErrors: {
       // User errors
@@ -343,13 +290,6 @@ export const en: Locale = {
       FAILED_TO_UNLINK_LAST_ACCOUNT: "Cannot unlink your last account",
       USER_ALREADY_HAS_PASSWORD: "User already has a password",
       
-      // Phone number errors
-      PHONE_NUMBER_ALREADY_EXISTS: "Phone number is already registered",
-      INVALID_PHONE_NUMBER: "Invalid phone number format",
-      OTP_EXPIRED: "Verification code has expired",
-      INVALID_OTP: "Invalid verification code",
-      OTP_TOO_MANY_ATTEMPTS: "Too many verification attempts. Please request a new code",
-      
       // Provider errors
       PROVIDER_NOT_FOUND: "Provider not found",
       ID_TOKEN_NOT_SUPPORTED: "ID token not supported",
@@ -379,7 +319,6 @@ export const en: Locale = {
       // System errors
       FAILED_TO_CREATE_VERIFICATION: "Failed to create verification",
       EMAIL_SEND_FAILED: "Failed to send email. Please try again later",
-      SMS_SEND_FAILED: "Failed to send SMS. Please try again later",
       UNKNOWN_ERROR: "An unexpected error occurred"
     }
   },

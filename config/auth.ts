@@ -32,18 +32,6 @@ export const authConfig = {
       get clientSecret() {
         return getEnvForService('GITHUB_CLIENT_SECRET', 'GitHub Auth');
       }
-    },
-
-    /**
-     * WeChat OAuth Configuration
-     */
-    wechat: {
-      get appId() {
-        return getEnvForService('NEXT_PUBLIC_WECHAT_APP_ID', 'WeChat Auth');
-      },
-      get appSecret() {
-        return getEnvForService('WECHAT_APP_SECRET', 'WeChat Auth');
-      }
     }
   }
 } as const;
