@@ -13,6 +13,8 @@ import { Route as LangRouteImport } from './routes/$lang'
 import { Route as authRouteRouteImport } from './routes/(auth)/route'
 import { Route as rootRouteRouteImport } from './routes/(root)/route'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as LangIndexRouteImport } from './routes/$lang/index'
 import { Route as LangSplatRouteImport } from './routes/$lang/$'
 import { Route as authForgotPasswordRouteImport } from './routes/(auth)/forgot-password'
@@ -102,6 +104,16 @@ const rootRouteRoute = rootRouteRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LangIndexRoute = LangIndexRouteImport.update({
@@ -476,6 +488,8 @@ const ApiAdminUsersUpdateIndexRoute =
 export interface FileRoutesByFullPath {
   '/$lang': typeof LangRouteWithChildren
   '/admin': typeof AdminRouteWithChildren
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/$lang/$': typeof LangSplatRoute
   '/forgot-password': typeof authForgotPasswordRoute
   '/reset-password': typeof authResetPasswordRoute
@@ -550,6 +564,8 @@ export interface FileRoutesByFullPath {
   '/api/admin/users/update/': typeof ApiAdminUsersUpdateIndexRoute
 }
 export interface FileRoutesByTo {
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/$lang/$': typeof LangSplatRoute
   '/forgot-password': typeof authForgotPasswordRoute
   '/reset-password': typeof authResetPasswordRoute
@@ -629,6 +645,8 @@ export interface FileRoutesById {
   '/(root)': typeof rootRouteRouteWithChildren
   '/$lang': typeof LangRouteWithChildren
   '/admin': typeof AdminRouteWithChildren
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/$lang/$': typeof LangSplatRoute
   '/(auth)/forgot-password': typeof authForgotPasswordRoute
   '/(auth)/reset-password': typeof authResetPasswordRoute
@@ -707,6 +725,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/$lang'
     | '/admin'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/$lang/$'
     | '/forgot-password'
     | '/reset-password'
@@ -781,6 +801,8 @@ export interface FileRouteTypes {
     | '/api/admin/users/update/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/$lang/$'
     | '/forgot-password'
     | '/reset-password'
@@ -859,6 +881,8 @@ export interface FileRouteTypes {
     | '/(root)'
     | '/$lang'
     | '/admin'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/$lang/$'
     | '/(auth)/forgot-password'
     | '/(auth)/reset-password'
@@ -938,6 +962,8 @@ export interface RootRouteChildren {
   rootRouteRoute: typeof rootRouteRouteWithChildren
   LangRoute: typeof LangRouteWithChildren
   AdminRoute: typeof AdminRouteWithChildren
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ApiImageGenerateRoute: typeof ApiImageGenerateRoute
@@ -1018,6 +1044,20 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$lang/': {
@@ -1612,6 +1652,8 @@ const rootRouteChildren: RootRouteChildren = {
   rootRouteRoute: rootRouteRouteWithChildren,
   LangRoute: LangRouteWithChildren,
   AdminRoute: AdminRouteWithChildren,
+  RobotsDottxtRoute: RobotsDottxtRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiChatRoute: ApiChatRoute,
   ApiHealthRoute: ApiHealthRoute,
   ApiImageGenerateRoute: ApiImageGenerateRoute,
