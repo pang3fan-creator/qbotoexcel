@@ -43,7 +43,6 @@ const getStatusBadge = (status: string, t: any) => {
 const getProviderBadge = (provider: string, t: any) => {
   const providerConfig = {
     stripe: { label: t.admin.orders.table.search.stripe, variant: "outline" as const },
-    wechat: { label: t.admin.orders.table.search.wechat, variant: "outline" as const },
     creem: { label: t.admin.orders.table.search.creem, variant: "outline" as const },
   }
 

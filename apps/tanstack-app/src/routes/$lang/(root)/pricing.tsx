@@ -7,7 +7,6 @@ import { useState, useEffect, useMemo } from 'react'
 import { useLocation } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { authClientReact } from '@libs/auth/authClient'
-import QRCode from 'qrcode'
 import { motion } from 'framer-motion'
 import {
   Check,
@@ -16,13 +15,6 @@ import {
   Coins,
   CreditCard,
 } from 'lucide-react'
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from '@libs/react-shared/ui/dialog'
-import { Steps, Step } from '@libs/react-shared/ui/steps'
 import { Button } from '@libs/react-shared/ui/button'
 import { cn } from '@libs/ui/utils/cn'
 
@@ -47,11 +39,6 @@ function PricingPage() {
   const location = useLocation()
   const pathname = location.pathname
   const [loading, setLoading] = useState<string | null>(null)
-  const [qrCodeUrl, setQrCodeUrl] = useState<string | null>(null)
-  const [currentPlan, setCurrentPlan] = useState<Plan | null>(null)
-  const [currentStep, setCurrentStep] = useState(0)
-  const [orderId, setOrderId] = useState<string | null>(null)
-  const [pollingInterval, setPollingInterval] = useState<NodeJS.Timeout | null>(null)
 
   const { data: session, isPending } = authClientReact.useSession()
   const user = session?.user
@@ -114,42 +101,6 @@ function PricingPage() {
     return tabPlans.filter((plan) => (plan.provider || 'stripe') === activeProvider)
   }, [tabPlans, activeProvider])
 
-  useEffect(() => {
-    return () => {
-      if (pollingInterval) {
-        clearInterval(pollingInterval)
-      }
-    }
-  }, [pollingInterval])
-
-  const startPolling = (orderId: string) => {
-    if (pollingInterval) {
-      clearInterval(pollingInterval)
-    }
-
-    const interval = setInterval(async () => {
-      try {
-        const response = await fetch(`/api/payment/query?orderId=${orderId}&provider=wechat`)
-        const data = await response.json()
-
-        if (data.status === 'paid') {
-          clearInterval(interval)
-          setPollingInterval(null)
-          window.location.href = `/${currentLocale}/payment-success?provider=wechat`
-        } else if (data.status === 'failed') {
-          clearInterval(interval)
-          setPollingInterval(null)
-          toast.error(t.payment.result.failed)
-          closeQrCodeModal()
-        }
-      } catch (error) {
-        console.error('Payment polling error:', error)
-      }
-    }, 3000)
-
-    setPollingInterval(interval)
-  }
-
   const handleSubscribe = async (plan: Plan) => {
     try {
       if (!user) {
@@ -160,7 +111,6 @@ function PricingPage() {
 
       setLoading(plan.id)
       const provider = plan.provider || 'stripe'
-      setCurrentPlan(plan)
 
       const response = await fetch('/api/payment/initiate', {
         method: 'POST',
@@ -179,23 +129,8 @@ function PricingPage() {
         throw new Error(data.error || 'Failed to initiate payment')
       }
 
-      if (provider === 'wechat') {
-        if (data.paymentUrl) {
-          try {
-            const qrDataUrl = await QRCode.toDataURL(data.paymentUrl)
-            setQrCodeUrl(qrDataUrl)
-            setOrderId(data.providerOrderId)
-            setCurrentStep(1)
-            startPolling(data.providerOrderId)
-          } catch (err) {
-            console.error('QR code generation error:', err)
-            toast.error(t.common.unexpectedError)
-          }
-        }
-      } else {
-        if (data.paymentUrl) {
-          window.location.href = data.paymentUrl
-        }
+      if (data.paymentUrl) {
+        window.location.href = data.paymentUrl
       }
     } catch (error) {
       console.error('Payment error:', error)
@@ -204,46 +139,6 @@ function PricingPage() {
       setLoading(null)
     }
   }
-
-  const closeQrCodeModal = () => {
-    if (currentStep < 2 && orderId) {
-      const confirmCancel = window.confirm(t.payment.confirmCancel)
-      if (!confirmCancel) {
-        return
-      }
-
-      fetch(`/api/payment/cancel?orderId=${orderId}&provider=wechat`, {
-        method: 'POST',
-      })
-        .then((response) => {
-          if (response.ok) {
-            toast.info(t.payment.orderCanceled)
-          } else {
-            console.error('Failed to cancel order')
-            toast.error(t.common.unexpectedError)
-          }
-        })
-        .catch((error) => {
-          console.error('Cancel order error:', error)
-          toast.error(t.common.unexpectedError)
-        })
-    }
-
-    setQrCodeUrl(null)
-    setCurrentPlan(null)
-    setCurrentStep(0)
-    setOrderId(null)
-    if (pollingInterval) {
-      clearInterval(pollingInterval)
-      setPollingInterval(null)
-    }
-  }
-
-  const steps: Step[] = [
-    { title: t.payment.steps.initiate, description: t.payment.steps.initiateDesc },
-    { title: t.payment.steps.scan, description: t.payment.steps.scanDesc },
-    { title: t.payment.steps.pay, description: t.payment.steps.payDesc },
-  ]
 
   const providerLabels = t.pricing.providers as Record<string, string>
 
@@ -472,32 +367,6 @@ function PricingPage() {
           </div>
         </div>
       </section>
-
-      {/* Payment Modal */}
-      <Dialog open={!!qrCodeUrl} onOpenChange={(open) => !open && closeQrCodeModal()}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle className="text-center">
-              {currentPlan && (
-                <span>
-                  {currentPlan.currency === 'CNY' ? '¥' : '$'}
-                  {currentPlan.amount} -{' '}
-                  {currentPlan.i18n?.[currentLocale]?.name || 'Plan'}
-                </span>
-              )}
-            </DialogTitle>
-          </DialogHeader>
-          <div className="flex flex-col items-center space-y-6">
-            <Steps steps={steps} currentStep={currentStep} />
-            {qrCodeUrl && (
-              <div className="flex flex-col items-center space-y-4">
-                <img src={qrCodeUrl} alt="WeChat Pay QR Code" className="w-64 h-64" />
-                <p className="text-sm text-muted-foreground">{t.payment.scanQrCode}</p>
-              </div>
-            )}
-          </div>
-        </DialogContent>
-      </Dialog>
     </div>
   )
 }

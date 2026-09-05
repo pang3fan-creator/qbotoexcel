@@ -31,7 +31,7 @@
 | **佣金触发** | 被推荐用户的每笔成功付款 |
 | **注册奖励** | 推荐人和被推荐人各获得积分奖励（默认各 10 积分） |
 | **提现方式** | 用户申请 → 管理员手动审批处理 |
-| **支持的支付** | Stripe、WeChat Pay、Alipay、Creem、PayPal |
+| **支持的支付** | Stripe、Creem、PayPal、Dodo Payments、Waffo Pancake |
 | **开关控制** | 默认关闭；设置 `AFFILIATE_ENABLED=true` 后启用 |
 
 ## ⚡ 快速启用

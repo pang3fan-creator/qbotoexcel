@@ -20,7 +20,6 @@ export const Route = createFileRoute('/api/payment/cancel')({
           const { db } = await import('@libs/database')
           const { order } = await import('@libs/database/schema/order')
           const { eq } = await import('drizzle-orm')
-          const { createPaymentProvider } = await import('@libs/payment')
 
           const userOrder = await db
             .select({ id: order.id, userId: order.userId })
@@ -31,12 +30,7 @@ export const Route = createFileRoute('/api/payment/cancel')({
           if (!userOrder.length) return Response.json({ error: 'Order not found' }, { status: 404 })
           if (userOrder[0].userId !== session.user.id) return Response.json({ error: 'Access denied' }, { status: 403 })
 
-          if (provider === 'wechat') {
-            const wechatProvider = createPaymentProvider('wechat')
-            const success = await wechatProvider.closeOrder(orderId)
-            if (success) return Response.json({ success: true, message: 'Order canceled successfully' })
-            return Response.json({ error: 'Failed to cancel order' }, { status: 500 })
-          } else if (provider === 'stripe') {
+          if (provider === 'stripe') {
             return Response.json({ error: 'Canceling Stripe orders is not supported yet' }, { status: 501 })
           }
           return Response.json({ error: 'Unsupported payment provider' }, { status: 400 })

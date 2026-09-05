@@ -2,20 +2,12 @@
 
 ## Overview
 
-Unified payment integration library supporting WeChat Pay, Stripe, Creem, Alipay, PayPal, Dodo Payments, and Waffo Pancake. Handles one-time payments, recurring subscriptions, and **credit purchases** with webhook processing, database integration, and automated plan configuration from `@config`. Includes a complete credit system for AI-powered features with consumption tracking.
+Unified payment integration library supporting Stripe, Creem, PayPal, Dodo Payments, and Waffo Pancake. Handles one-time payments, recurring subscriptions, and **credit purchases** with webhook processing, database integration, and automated plan configuration from `@config`. Includes a complete credit system for AI-powered features with consumption tracking.
 
 ## Setup Commands
 
 ```bash
 # Environment variables (add to .env based on chosen providers):
-
-# WeChat Pay (China market, CNY only)
-WECHAT_PAY_APP_ID=wx1234567890abcdef
-WECHAT_PAY_MCH_ID=1234567890
-WECHAT_PAY_API_KEY=your-32-char-api-key
-WECHAT_PAY_NOTIFY_URL=https://yourdomain.com/api/payment/webhook/wechat
-WECHAT_PAY_PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----\n...\n-----END RSA PRIVATE KEY-----"
-WECHAT_PAY_PUBLIC_KEY="-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----"
 
 # Stripe (Global market)
 STRIPE_SECRET_KEY=sk_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -27,15 +19,6 @@ CREEM_API_KEY=creem_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 CREEM_SERVER_URL=https://api.creem.io
 CREEM_WEBHOOK_SECRET=whsec_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
-# Alipay (China market, CNY only)
-# Reference: https://opendocs.alipay.com/open/00dn7o (Sandbox environment)
-# Keys use Base64 string format (no PEM headers)
-ALIPAY_APP_ID=2021000000000000
-ALIPAY_APP_PRIVATE_KEY="MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC..."
-ALIPAY_PUBLIC_KEY="MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAgatiwfGM3RTw..."
-ALIPAY_NOTIFY_URL=https://yourdomain.com/api/payment/webhook/alipay
-ALIPAY_SANDBOX=false  # Set to "true" for sandbox testing
-
 # PayPal (Global market, supports subscriptions)
 # Reference: https://developer.paypal.com/docs/checkout/
 # Get credentials from: https://developer.paypal.com/dashboard/applications
@@ -44,10 +27,15 @@ PAYPAL_CLIENT_SECRET=ELxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 PAYPAL_WEBHOOK_ID=WH-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 PAYPAL_SANDBOX=true  # Set to "false" for production
 
+# Dodo Payments (Global market, Merchant of Record)
+DODO_PAYMENTS_API_KEY=TSxxxxxxxxxx
+DODO_PAYMENTS_WEBHOOK_KEY=whsec_xxxxxxxxxx
+DODO_PAYMENTS_TEST_MODE=true
+
 # Waffo Pancake (Global market, Merchant of Record)
 WAFFO_MERCHANT_ID=MER_xxxxxxxxxxxxxxxxxxxx
 WAFFO_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\\n...\\n-----END PRIVATE KEY-----"
-# Optional RSA public key override (not a webhook secret). SDK has built-in Test/Prod keys.
+# Optional dashboard RSA public key (not a webhook secret). SDK has built-in Test/Prod keys.
 # WAFFO_WEBHOOK_PUBLIC_KEY="-----BEGIN PUBLIC KEY-----\\n...\\n-----END PUBLIC KEY-----"
 
 # No additional installation - configured via @config
@@ -59,7 +47,7 @@ WAFFO_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\\n...\\n-----END PRIVATE KEY-----
 - Unified interface: `PaymentProvider` with `createPayment()` and `handleWebhook()` methods
 - Configuration integration: Payment plans from `config.payment.plans` with auto-pricing page generation
 - Database integration: Orders and subscriptions tracked via `@libs/database`
-- Multi-currency support: CNY (WeChat/Alipay), USD/EUR (Stripe/Creem/PayPal)
+- Multi-currency support: USD/EUR (Stripe/Creem/PayPal)
 - Webhook verification: Provider-specific signature validation
 
 ## Usage Examples
@@ -70,9 +58,7 @@ import { createPaymentProvider } from '@libs/payment';
 
 // Factory function creates type-safe provider instances
 const stripeProvider = createPaymentProvider('stripe');
-const wechatProvider = createPaymentProvider('wechat');
 const creemProvider = createPaymentProvider('creem');
-const alipayProvider = createPaymentProvider('alipay');
 
 // Create payment (unified interface)
 const paymentResult = await stripeProvider.createPayment({
@@ -117,19 +103,6 @@ export async function POST(request: Request) {
 export const config = {
   payment: {
     plans: {
-      // WeChat Pay (one-time only)
-      monthlyWechat: {
-        provider: 'wechat',
-        id: 'monthlyWechat',
-        amount: 0.01,
-        currency: 'CNY',
-        duration: { months: 1, type: 'one_time' },
-        i18n: {
-          'en': { name: 'WeChat Monthly', description: '...', features: [...] },
-          'zh-CN': { name: '微信月度', description: '...', features: [...] }
-        }
-      },
-      
       // Stripe (recurring subscription)
       monthly: {
         provider: 'stripe',
@@ -150,19 +123,6 @@ export const config = {
         duration: { months: 1, type: 'recurring' },
         creemProductId: 'prod_1M1c4ktVmvLgrNtpVB9oQf', // Required for Creem
         i18n: { /* ... */ }
-      },
-      
-      // Alipay (one-time only, similar to WeChat Pay)
-      monthlyAlipay: {
-        provider: 'alipay',
-        id: 'monthlyAlipay',
-        amount: 0.01,
-        currency: 'CNY',
-        duration: { months: 1, type: 'one_time' },
-        i18n: {
-          'en': { name: 'Alipay Monthly', description: '...', features: [...] },
-          'zh-CN': { name: '支付宝月度', description: '...', features: [...] }
-        }
       }
     }
   }
@@ -251,16 +211,14 @@ credits: {
 ## Common Tasks
 
 ### Provider Capabilities
-- **WeChat Pay**: One-time payments and credit purchases, CNY currency, requires business license
 - **Stripe**: Full subscription management, credit purchases, global currencies, customer portal
 - **Creem**: Developer-friendly, credit purchases, global currencies, simplified onboarding
-- **Alipay**: One-time payments and credit purchases, CNY currency, uses official `alipay-sdk`
 - **PayPal**: Full subscription management, credit purchases, global currencies, requires manual capture
 - **Dodo Payments**: Merchant of Record, hosted checkout, subscriptions and credits
 - **Waffo Pancake**: Merchant of Record, RSA-signed API, hosted checkout, subscriptions and credits
 
 ### Payment Types
-- **One-time**: Single payment (supported by all providers)
+- **One-time**: Single payment
 - **Recurring**: Subscription billing (Stripe, Creem, PayPal, Dodo, Waffo)
 - **Credits**: One-time credit purchase with automatic balance update (all providers)
 
@@ -291,10 +249,9 @@ credits: {
 # 2. Create test payment plans in config.ts
 # 3. Test payment flow: initiation → webhook → database update
 
-# WeChat Pay: Uses real 0.01 CNY payments (no sandbox)
 # Stripe: Use test mode keys (sk_test_..., pk_test_...)
 # Creem: Use test mode credentials
-# Alipay: Use sandbox credentials from Alipay Open Platform
+# PayPal: Use sandbox credentials
 
 # Webhook testing with tools like ngrok for local development
 # Verify signature validation and database updates
@@ -305,7 +262,6 @@ credits: {
 ### Environment Configuration
 - Verify provider credentials are valid and match environment (test/live)
 - Check webhook URLs are publicly accessible (use ngrok for local testing)
-- Ensure certificate formats are correct for WeChat Pay (PEM with \n)
 
 ### Payment Plan Issues
 - Confirm `stripePriceId`, `creemProductId`, or `paypalPlanId` exist in provider dashboards
@@ -323,10 +279,8 @@ credits: {
 - Ensure `amount` fields use string format for numeric database type
 
 ### Provider-Specific Issues
-- **WeChat Pay**: Certificate validation, public key configuration
 - **Stripe**: API version compatibility, webhook endpoint setup
 - **Creem**: API key permissions, product configuration
-- **Alipay**: Private key format (PEM), public key for signature verification, webhook returns "success"/"fail" plain text
 - **PayPal**: Plan ID must be pre-created in PayPal Dashboard, requires explicit capture after user approval, sandbox/production URL differences
 
 ## Architecture Notes

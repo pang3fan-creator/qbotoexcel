@@ -103,12 +103,8 @@ export function AdminOrdersCard({ limit = 10 }: AdminOrdersCardProps) {
     switch (provider) {
       case 'stripe':
         return t.dashboard.orders.provider.stripe
-      case 'wechat':
-        return t.dashboard.orders.provider.wechat
       case 'creem':
         return t.dashboard.orders.provider.creem
-      case 'alipay':
-        return t.dashboard.orders.provider.alipay
       case 'dodo':
         return t.dashboard.orders.provider.dodo
       case 'waffo':

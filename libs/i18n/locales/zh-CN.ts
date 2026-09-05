@@ -518,9 +518,7 @@ export const zhCN: Locale = {
           refunded: "已退款",
           canceled: "已取消",
           stripe: "Stripe",
-          wechat: "微信支付",
           creem: "Creem",
-          alipay: "支付宝",
           dodo: "Dodo Payments",
           waffo: "Waffo"
         },
@@ -708,8 +706,6 @@ export const zhCN: Locale = {
           allProviders: "所有提供商",
           stripe: "Stripe",
           creem: "Creem",
-          wechat: "微信支付",
-          alipay: "支付宝",
           dodo: "Dodo Payments",
           waffo: "Waffo",
           userEmail: "用户邮箱",
@@ -986,9 +982,7 @@ export const zhCN: Locale = {
       paypal: "PayPal",
       creem: "Creem",
       dodo: "Dodo",
-      waffo: "Waffo",
-      wechat: "微信支付",
-      alipay: "支付宝"
+      waffo: "Waffo"
     },
     recommendedBadge: "推荐选择",
     lifetimeBadge: "一次购买，终身使用",
@@ -1082,14 +1076,9 @@ export const zhCN: Locale = {
     steps: {
       initiate: "初始化",
       initiateDesc: "准备支付",
-      scan: "扫码",
-      scanDesc: "请扫描二维码",
       pay: "支付",
       payDesc: "确认支付"
-    },
-    scanQrCode: "请使用微信扫描二维码完成支付",
-    confirmCancel: "您的支付尚未完成，确定要取消吗？",
-    orderCanceled: "您的订单已取消"
+    }
   },
   subscription: {
     metadata: {
@@ -1297,9 +1286,7 @@ export const zhCN: Locale = {
       },
       provider: {
         stripe: "Stripe",
-        wechat: "微信支付",
         creem: "Creem",
-        alipay: "支付宝",
         dodo: "Dodo Payments",
         waffo: "Waffo"
       },
@@ -1337,7 +1324,6 @@ export const zhCN: Locale = {
         facebook: "Facebook",
         apple: "Apple",
         discord: "Discord",
-        wechat: "微信",
         "phone-number": "手机号"
       }
     },

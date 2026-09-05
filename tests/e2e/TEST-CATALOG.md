@@ -34,7 +34,6 @@
 - [24. Waffo 支付流程测试](#24-waffo-支付流程测试)
 
 ### 待实现 (Backlog)
-- [19. 支付宝支付流程测试](#19-支付宝支付流程测试)
 - [20. 博客功能测试](#20-博客功能测试)
 
 ### 追踪
@@ -643,54 +642,6 @@ PayPal 重定向到 /api/payment/return/paypal?order_id=xxx&token=xxx&PayerID=xx
 
 ---
 
-### 19. 支付宝支付流程测试
-
-**计划文件：** `specs/alipay-payment.spec.ts` ｜ **优先级：** P2
-
-> ⚠️ **前置条件：**
-> 1. `.env` 中配置了支付宝**沙盒**环境的 App ID、私钥和公钥
-> 2. 支付宝沙盒环境已开通（参考 [支付宝沙盒文档](https://opendocs.alipay.com/open/00dn7o)）
-> 3. `ALIPAY_SANDBOX=true` 已设置
-> 4. 沙盒买家账号已准备好
-
-支付宝使用 PC 网站支付（`alipay.trade.page.pay`），用户跳转到支付宝页面完成支付，支付宝通过异步通知（notify_url）回调后端。
-
-#### A) 订阅购买
-
-| # | 测试名称 | 具体流程 |
-|---|---------|---------|
-| 1 | 点击支付宝计划跳转到支付宝 | API 注册用户 → 打开定价页 → 找到 "Alipay Monthly Plan / 支付宝月度" 标题 → 点击 CTA 按钮 → 等待 URL 跳转到 `alipay.com` 或 `alipaydev.com`（沙盒） |
-| 2 | 在支付宝沙盒中完成支付 | 跳转到支付宝页面 → 使用沙盒买家账号登录并支付 → 等待重定向回 `/payment-success?provider=alipay` |
-| 3 | 异步通知处理后仪表盘更新 | 支付宝发送异步通知到 `/api/payment/webhook/alipay` → 后端验签并更新订单 → 用户访问仪表盘验证订阅状态 |
-
-#### 支付宝支付链路图
-
-```
-用户登录
-  ↓
-打开 /pricing 定价页
-  ↓
-点击 "Alipay Monthly Plan" 的 CTA 按钮
-  ↓
-前端调用 POST /api/payment/initiate { planId: 'monthlyAlipay', provider: 'alipay' }
-  ↓
-后端调用 alipay.trade.page.pay → 生成支付页面 URL
-  ↓
-浏览器跳转到 alipay.com / alipaydev.com（支付宝页面）
-  ↓
-用户登录沙盒买家账号 → 确认支付
-  ↓
-支付宝同步跳转到 /payment-success?provider=alipay
-  ↓
-同时支付宝异步通知 → POST /api/payment/webhook/alipay
-  ↓
-后端验签 → 更新订单状态 → 创建订阅
-  ↓
-用户在仪表盘查看订阅状态
-```
-
-> **注意：** 微信支付使用 Native 扫码支付（二维码），不适合 Playwright 自动化测试（无法模拟扫码），暂不计划添加。
-
 ---
 
 ### 20. 博客功能测试
@@ -967,7 +918,6 @@ Stripe 发送 webhook → stripe listen 转发到 /api/payment/webhook/stripe
 
 | 优先级 | 编号 | 测试名称 | 前置条件 | 预计用例数 |
 |--------|------|----------|----------|-----------|
-| P2 | 19 | 支付宝支付流程 | 支付宝沙盒 App ID/密钥 + 沙盒买家账号 | 3 |
 | ✅ | 20 | 博客功能 | blog_post 表已创建 + 管理员账号 | 11 |
 
 ---

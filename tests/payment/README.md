@@ -18,7 +18,6 @@ tests/payment/
 确保已配置所需的环境变量：
 - Stripe: `STRIPE_SECRET_KEY`, `STRIPE_PUBLIC_KEY`, `STRIPE_WEBHOOK_SECRET`
 - Creem: `CREEM_API_KEY`, `CREEM_WEBHOOK_SECRET`
-- WeChat Pay: `WECHAT_PAY_APP_ID`, `WECHAT_PAY_MCH_ID`, `WECHAT_PAY_API_KEY`（可选）
 - 基础: `DATABASE_URL`, `APP_BASE_URL`
 
 ### 2. 开始测试
@@ -67,11 +66,6 @@ tests/payment/
 - `STRIPE_PUBLIC_KEY`: Stripe 公钥
 - `STRIPE_WEBHOOK_SECRET`: Webhook 密钥
 
-**WeChat Pay 配置（可选）**:
-- `WECHAT_PAY_APP_ID`: 微信应用 ID
-- `WECHAT_PAY_MCH_ID`: 商户号
-- `WECHAT_PAY_API_KEY`: API 密钥
-
 **Creem 配置**:
 - `CREEM_API_KEY`: Creem API 密钥
 - `CREEM_WEBHOOK_SECRET`: Webhook 密钥
@@ -95,10 +89,7 @@ tests/payment/
 
 ### 测试结果
 ✅ Stripe 月度订阅支付
-✅ Creem 年度订阅支付  
-❌ WeChat Pay 扫码支付
-   问题: 二维码无法显示
-   解决: 检查微信支付配置
+✅ Creem 年度订阅支付
 
 ### 发现的问题
 1. 支付成功页面加载慢
@@ -113,7 +104,6 @@ tests/payment/
 
 ### 支付提供商
 - ✅ Stripe（月度/年度订阅）
-- ✅ WeChat Pay（扫码支付）
 - ✅ Creem（订阅管理）
 
 ### 支付流程
@@ -167,7 +157,6 @@ tests/payment/
 3. **查看支付提供商仪表板**:
    - Stripe Dashboard: 查看支付事件和日志
    - Creem Dashboard: 监控订阅状态
-   - WeChat Pay 商户平台: 检查支付记录
 
 ## 📚 相关文档
 
@@ -175,7 +164,6 @@ tests/payment/
 - [手动测试详细指南](./manual-test-guide.md)
 - [Stripe 集成文档](../../libs/payment/providers/stripe.ts)
 - [Creem 集成文档](../../libs/payment/CREEM.md)
-- [WeChat Pay 集成文档](../../libs/payment/providers/wechat.ts)
 
 ## 🔄 定期测试建议
 

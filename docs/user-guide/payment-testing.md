@@ -8,7 +8,6 @@
 
 - [🔧 测试环境设置](#-测试环境设置)
   - [Stripe 测试模式](#stripe-测试模式)
-  - [微信支付测试](#微信支付测试)
   - [Creem 测试模式](#creem-测试模式)
   - [Dodo Payments 测试模式](#dodo-payments-测试模式)
   - [Waffo Pancake 测试模式](#waffo-pancake-测试模式)
@@ -35,10 +34,6 @@ STRIPE_WEBHOOK_SECRET=whsec_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 - **成功支付**: `4242424242424242`
 - **失败支付**: `4000000000000002`  
 - **需要验证**: `4000002500003155`
-
-### 微信支付测试
-
-微信支付没有测试沙盒环境，可以使用小金额直接进行测试 - 比如一个订单 0.01 元。
 
 ### Creem 测试模式
 
@@ -93,14 +88,13 @@ WAFFO_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----"
 | 支付方式 | 推荐方案 |
 |---------|---------|
 | Stripe | Stripe CLI（无需内网穿透） |
-| 微信支付 | ngrok / Cloudflare Tunnel |
 | Creem | ngrok / Cloudflare Tunnel |
 | Dodo Payments | ngrok / Cloudflare Tunnel |
 | Waffo Pancake | ngrok / Cloudflare Tunnel |
 
 ### 内网穿透工具
 
-针对微信支付、Creem、Dodo Payments 和 Waffo Pancake，需要使用内网穿透工具：
+针对 Creem、Dodo Payments 和 Waffo Pancake，需要使用内网穿透工具：
 
 - [ngrok 文档地址](https://ngrok.com/docs/getting-started/)
 - [cloudflare 文档地址](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/)
@@ -111,7 +105,6 @@ npx ngrok http 7001
 ```
 
 将隧道地址配置到各支付平台：
-- 微信支付: `https://abc123.ngrok.io/api/payment/webhook/wechat`
 - Creem: `https://abc123.ngrok.io/api/payment/webhook/creem`
 - Dodo Payments: `https://abc123.ngrok.io/api/payment/webhook/dodo`
 - Waffo Pancake: `https://abc123.ngrok.io/api/payment/webhook/waffo`
@@ -130,7 +123,7 @@ Stripe 支持两种本地 webhook 测试方式：
 brew install stripe/stripe-cli/stripe
 
 # Windows
-scoop bucket add stripe https://github.com/stripe/scoop-stripe-cli.git
+scoop bucket add stripe https://github.com/scoop-stripe-cli.git
 scoop install stripe
 
 # 2. 登录到 Stripe 账户
@@ -272,12 +265,6 @@ open http://localhost:7001/pricing
 | `4000 0000 0000 9995` | 资金不足 |
 | `4000 0025 0000 3155` | 需要 3D Secure 验证 |
 
-### 微信支付测试
-
-- 使用真实微信扫码支付
-- 建议使用 0.01 元进行测试
-- 测试完成后可申请退款
-
 ### Creem 测试
 
 - 使用 Creem 提供的测试卡号
@@ -314,4 +301,3 @@ open http://localhost:7001/pricing
 - [Dodo Payments 配置](./payment/dodo.md) - Dodo Payments 详细配置
 - [Waffo Pancake 配置](./payment/waffo.md) - Waffo Pancake 详细配置
 - [积分系统指南](./credits.md) - 配置积分充值和消耗
-

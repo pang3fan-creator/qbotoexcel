@@ -83,13 +83,11 @@ import { Route as ApiAdminWithdrawalsIdRouteImport } from './routes/api/admin/wi
 import { Route as ApiPaymentReturnPaypalRouteImport } from './routes/api/payment/return/paypal'
 import { Route as ApiPaymentVerifyCreemRouteImport } from './routes/api/payment/verify/creem'
 import { Route as ApiPaymentVerifyStripeRouteImport } from './routes/api/payment/verify/stripe'
-import { Route as ApiPaymentWebhookAlipayRouteImport } from './routes/api/payment/webhook/alipay'
 import { Route as ApiPaymentWebhookCreemRouteImport } from './routes/api/payment/webhook/creem'
 import { Route as ApiPaymentWebhookDodoRouteImport } from './routes/api/payment/webhook/dodo'
 import { Route as ApiPaymentWebhookPaypalRouteImport } from './routes/api/payment/webhook/paypal'
 import { Route as ApiPaymentWebhookStripeRouteImport } from './routes/api/payment/webhook/stripe'
 import { Route as ApiPaymentWebhookWaffoRouteImport } from './routes/api/payment/webhook/waffo'
-import { Route as ApiPaymentWebhookWechatRouteImport } from './routes/api/payment/webhook/wechat'
 import { Route as LangAdminBlogIdIndexRouteImport } from './routes/$lang/admin/blog/$id/index'
 import { Route as LangAdminPricingIdIndexRouteImport } from './routes/$lang/admin/pricing/$id/index'
 import { Route as LangAdminUsersIdIndexRouteImport } from './routes/$lang/admin/users/$id/index'
@@ -473,11 +471,6 @@ const ApiPaymentVerifyStripeRoute = ApiPaymentVerifyStripeRouteImport.update({
   path: '/api/payment/verify/stripe',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPaymentWebhookAlipayRoute = ApiPaymentWebhookAlipayRouteImport.update({
-  id: '/api/payment/webhook/alipay',
-  path: '/api/payment/webhook/alipay',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPaymentWebhookCreemRoute = ApiPaymentWebhookCreemRouteImport.update({
   id: '/api/payment/webhook/creem',
   path: '/api/payment/webhook/creem',
@@ -501,11 +494,6 @@ const ApiPaymentWebhookStripeRoute = ApiPaymentWebhookStripeRouteImport.update({
 const ApiPaymentWebhookWaffoRoute = ApiPaymentWebhookWaffoRouteImport.update({
   id: '/api/payment/webhook/waffo',
   path: '/api/payment/webhook/waffo',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiPaymentWebhookWechatRoute = ApiPaymentWebhookWechatRouteImport.update({
-  id: '/api/payment/webhook/wechat',
-  path: '/api/payment/webhook/wechat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LangAdminBlogIdIndexRoute = LangAdminBlogIdIndexRouteImport.update({
@@ -599,13 +587,11 @@ export interface FileRoutesByFullPath {
   '/api/payment/return/paypal': typeof ApiPaymentReturnPaypalRoute
   '/api/payment/verify/creem': typeof ApiPaymentVerifyCreemRoute
   '/api/payment/verify/stripe': typeof ApiPaymentVerifyStripeRoute
-  '/api/payment/webhook/alipay': typeof ApiPaymentWebhookAlipayRoute
   '/api/payment/webhook/creem': typeof ApiPaymentWebhookCreemRoute
   '/api/payment/webhook/dodo': typeof ApiPaymentWebhookDodoRoute
   '/api/payment/webhook/paypal': typeof ApiPaymentWebhookPaypalRoute
   '/api/payment/webhook/stripe': typeof ApiPaymentWebhookStripeRoute
   '/api/payment/webhook/waffo': typeof ApiPaymentWebhookWaffoRoute
-  '/api/payment/webhook/wechat': typeof ApiPaymentWebhookWechatRoute
   '/$lang/blog/': typeof LangrootBlogIndexRoute
   '/$lang/admin/blog/': typeof LangAdminBlogIndexRoute
   '/$lang/admin/commissions/': typeof LangAdminCommissionsIndexRoute
@@ -684,13 +670,11 @@ export interface FileRoutesByTo {
   '/api/payment/return/paypal': typeof ApiPaymentReturnPaypalRoute
   '/api/payment/verify/creem': typeof ApiPaymentVerifyCreemRoute
   '/api/payment/verify/stripe': typeof ApiPaymentVerifyStripeRoute
-  '/api/payment/webhook/alipay': typeof ApiPaymentWebhookAlipayRoute
   '/api/payment/webhook/creem': typeof ApiPaymentWebhookCreemRoute
   '/api/payment/webhook/dodo': typeof ApiPaymentWebhookDodoRoute
   '/api/payment/webhook/paypal': typeof ApiPaymentWebhookPaypalRoute
   '/api/payment/webhook/stripe': typeof ApiPaymentWebhookStripeRoute
   '/api/payment/webhook/waffo': typeof ApiPaymentWebhookWaffoRoute
-  '/api/payment/webhook/wechat': typeof ApiPaymentWebhookWechatRoute
   '/$lang/blog': typeof LangrootBlogIndexRoute
   '/$lang/admin/blog': typeof LangAdminBlogIndexRoute
   '/$lang/admin/commissions': typeof LangAdminCommissionsIndexRoute
@@ -774,13 +758,11 @@ export interface FileRoutesById {
   '/api/payment/return/paypal': typeof ApiPaymentReturnPaypalRoute
   '/api/payment/verify/creem': typeof ApiPaymentVerifyCreemRoute
   '/api/payment/verify/stripe': typeof ApiPaymentVerifyStripeRoute
-  '/api/payment/webhook/alipay': typeof ApiPaymentWebhookAlipayRoute
   '/api/payment/webhook/creem': typeof ApiPaymentWebhookCreemRoute
   '/api/payment/webhook/dodo': typeof ApiPaymentWebhookDodoRoute
   '/api/payment/webhook/paypal': typeof ApiPaymentWebhookPaypalRoute
   '/api/payment/webhook/stripe': typeof ApiPaymentWebhookStripeRoute
   '/api/payment/webhook/waffo': typeof ApiPaymentWebhookWaffoRoute
-  '/api/payment/webhook/wechat': typeof ApiPaymentWebhookWechatRoute
   '/$lang/(root)/blog/': typeof LangrootBlogIndexRoute
   '/$lang/admin/blog/': typeof LangAdminBlogIndexRoute
   '/$lang/admin/commissions/': typeof LangAdminCommissionsIndexRoute
@@ -863,13 +845,11 @@ export interface FileRouteTypes {
     | '/api/payment/return/paypal'
     | '/api/payment/verify/creem'
     | '/api/payment/verify/stripe'
-    | '/api/payment/webhook/alipay'
     | '/api/payment/webhook/creem'
     | '/api/payment/webhook/dodo'
     | '/api/payment/webhook/paypal'
     | '/api/payment/webhook/stripe'
     | '/api/payment/webhook/waffo'
-    | '/api/payment/webhook/wechat'
     | '/$lang/blog/'
     | '/$lang/admin/blog/'
     | '/$lang/admin/commissions/'
@@ -948,13 +928,11 @@ export interface FileRouteTypes {
     | '/api/payment/return/paypal'
     | '/api/payment/verify/creem'
     | '/api/payment/verify/stripe'
-    | '/api/payment/webhook/alipay'
     | '/api/payment/webhook/creem'
     | '/api/payment/webhook/dodo'
     | '/api/payment/webhook/paypal'
     | '/api/payment/webhook/stripe'
     | '/api/payment/webhook/waffo'
-    | '/api/payment/webhook/wechat'
     | '/$lang/blog'
     | '/$lang/admin/blog'
     | '/$lang/admin/commissions'
@@ -1037,13 +1015,11 @@ export interface FileRouteTypes {
     | '/api/payment/return/paypal'
     | '/api/payment/verify/creem'
     | '/api/payment/verify/stripe'
-    | '/api/payment/webhook/alipay'
     | '/api/payment/webhook/creem'
     | '/api/payment/webhook/dodo'
     | '/api/payment/webhook/paypal'
     | '/api/payment/webhook/stripe'
     | '/api/payment/webhook/waffo'
-    | '/api/payment/webhook/wechat'
     | '/$lang/(root)/blog/'
     | '/$lang/admin/blog/'
     | '/$lang/admin/commissions/'
@@ -1108,13 +1084,11 @@ export interface RootRouteChildren {
   ApiPaymentReturnPaypalRoute: typeof ApiPaymentReturnPaypalRoute
   ApiPaymentVerifyCreemRoute: typeof ApiPaymentVerifyCreemRoute
   ApiPaymentVerifyStripeRoute: typeof ApiPaymentVerifyStripeRoute
-  ApiPaymentWebhookAlipayRoute: typeof ApiPaymentWebhookAlipayRoute
   ApiPaymentWebhookCreemRoute: typeof ApiPaymentWebhookCreemRoute
   ApiPaymentWebhookDodoRoute: typeof ApiPaymentWebhookDodoRoute
   ApiPaymentWebhookPaypalRoute: typeof ApiPaymentWebhookPaypalRoute
   ApiPaymentWebhookStripeRoute: typeof ApiPaymentWebhookStripeRoute
   ApiPaymentWebhookWaffoRoute: typeof ApiPaymentWebhookWaffoRoute
-  ApiPaymentWebhookWechatRoute: typeof ApiPaymentWebhookWechatRoute
   ApiAdminBlogIndexRoute: typeof ApiAdminBlogIndexRoute
   ApiAdminOrdersIndexRoute: typeof ApiAdminOrdersIndexRoute
   ApiAdminPricingPlansIndexRoute: typeof ApiAdminPricingPlansIndexRoute
@@ -1647,13 +1621,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPaymentVerifyStripeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/payment/webhook/alipay': {
-      id: '/api/payment/webhook/alipay'
-      path: '/api/payment/webhook/alipay'
-      fullPath: '/api/payment/webhook/alipay'
-      preLoaderRoute: typeof ApiPaymentWebhookAlipayRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/payment/webhook/creem': {
       id: '/api/payment/webhook/creem'
       path: '/api/payment/webhook/creem'
@@ -1687,13 +1654,6 @@ declare module '@tanstack/react-router' {
       path: '/api/payment/webhook/waffo'
       fullPath: '/api/payment/webhook/waffo'
       preLoaderRoute: typeof ApiPaymentWebhookWaffoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/payment/webhook/wechat': {
-      id: '/api/payment/webhook/wechat'
-      path: '/api/payment/webhook/wechat'
-      fullPath: '/api/payment/webhook/wechat'
-      preLoaderRoute: typeof ApiPaymentWebhookWechatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$lang/admin/blog/$id/': {
@@ -1881,13 +1841,11 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPaymentReturnPaypalRoute: ApiPaymentReturnPaypalRoute,
   ApiPaymentVerifyCreemRoute: ApiPaymentVerifyCreemRoute,
   ApiPaymentVerifyStripeRoute: ApiPaymentVerifyStripeRoute,
-  ApiPaymentWebhookAlipayRoute: ApiPaymentWebhookAlipayRoute,
   ApiPaymentWebhookCreemRoute: ApiPaymentWebhookCreemRoute,
   ApiPaymentWebhookDodoRoute: ApiPaymentWebhookDodoRoute,
   ApiPaymentWebhookPaypalRoute: ApiPaymentWebhookPaypalRoute,
   ApiPaymentWebhookStripeRoute: ApiPaymentWebhookStripeRoute,
   ApiPaymentWebhookWaffoRoute: ApiPaymentWebhookWaffoRoute,
-  ApiPaymentWebhookWechatRoute: ApiPaymentWebhookWechatRoute,
   ApiAdminBlogIndexRoute: ApiAdminBlogIndexRoute,
   ApiAdminOrdersIndexRoute: ApiAdminOrdersIndexRoute,
   ApiAdminPricingPlansIndexRoute: ApiAdminPricingPlansIndexRoute,

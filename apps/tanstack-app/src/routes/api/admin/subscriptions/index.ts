@@ -13,7 +13,7 @@ export const Route = createFileRoute('/api/admin/subscriptions/')({
           const { db } = await import('@libs/database')
           const { subscription } = await import('@libs/database/schema/subscription')
           const { user } = await import('@libs/database/schema/user')
-          const { eq, and, or, like, desc, asc, count, isNotNull, isNull } = await import('drizzle-orm')
+          const { eq, and, or, like, desc, asc, count, isNotNull } = await import('drizzle-orm')
 
           const { searchParams } = new URL(request.url)
 
@@ -104,18 +104,6 @@ export const Route = createFileRoute('/api/admin/subscriptions/')({
               )
             } else if (providerFilter === 'waffo') {
               whereConditions.push(isNotNull(subscription.waffoOrderId))
-            } else if (providerFilter === 'wechat') {
-              whereConditions.push(
-                and(
-                  isNull(subscription.stripeCustomerId),
-                  isNull(subscription.stripeSubscriptionId),
-                  isNull(subscription.creemCustomerId),
-                  isNull(subscription.creemSubscriptionId),
-                  isNull(subscription.dodoCustomerId),
-                  isNull(subscription.dodoSubscriptionId),
-                  isNull(subscription.waffoOrderId),
-                ),
-              )
             }
           }
 

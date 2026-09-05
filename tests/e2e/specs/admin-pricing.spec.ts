@@ -368,19 +368,19 @@ test.describe('Admin Pricing Management', () => {
       page.locator('text=/Stripe Price ID/').first()
     ).toBeVisible();
 
-    // Switch provider to WeChat via shadcn Select
+    // Switch provider to PayPal via shadcn Select
     const selectTrigger = page.locator('[data-slot="select-trigger"]').first();
     await selectTrigger.scrollIntoViewIfNeeded();
     await selectTrigger.click();
-    const wechatOption = page.locator('[role="option"]').filter({ hasText: 'Wechat' });
-    if (await wechatOption.isVisible()) {
-      await wechatOption.click();
+    const paypalOption = page.locator('[role="option"]').filter({ hasText: 'Paypal' });
+    if (await paypalOption.isVisible()) {
+      await paypalOption.click();
     }
 
     await page.waitForTimeout(500);
 
     await expect(
-      page.locator('text=/No additional|无需额外/').first()
+      page.locator('text=/PayPal Plan ID/').first()
     ).toBeVisible();
 
     await page.close();

@@ -2,7 +2,7 @@
 
 ## 概述
 
-本测试计划涵盖所有三种支付提供商（Stripe、WeChat Pay、Creem）的完整支付流程，包括正常流程、异常处理、webhook验证等。
+本测试计划涵盖所有支付提供商（Stripe、Creem、PayPal、Dodo Payments、Waffo Pancake）的完整支付流程，包括正常流程、异常处理、webhook验证等。
 
 ## 测试环境准备
 
@@ -10,7 +10,6 @@
 手动检查以下环境变量是否正确配置：
 - `STRIPE_SECRET_KEY`, `STRIPE_PUBLIC_KEY`, `STRIPE_WEBHOOK_SECRET`
 - `CREEM_API_KEY`, `CREEM_WEBHOOK_SECRET`
-- `WECHAT_PAY_APP_ID`, `WECHAT_PAY_MCH_ID`, `WECHAT_PAY_API_KEY`（如需要）
 - `DATABASE_URL`, `APP_BASE_URL`
 
 ### 2. 测试数据准备
@@ -38,8 +37,6 @@
 | Stripe | 月度订阅 | USD | 正常支付 |
 | Stripe | 年度订阅 | USD | 支付失败 |
 | Stripe | 一次性 | USD | 取消支付 |
-| WeChat Pay | 月度订阅 | CNY | 正常支付 |
-| WeChat Pay | 一次性 | CNY | 支付超时 |
 | Creem | 月度订阅 | USD | 正常支付 |
 | Creem | 年度订阅 | EUR | 退款处理 |
 
@@ -82,21 +79,7 @@
 2. 支付中断恢复
 3. 重复支付防护
 
-#### 3.2 WeChat Pay 支付流程
-
-**正常流程**:
-1. 创建用户账号
-2. 选择微信支付计划
-3. 扫码支付
-4. 验证支付结果
-5. 订阅状态确认
-
-**异常流程**:
-1. 二维码过期
-2. 支付超时
-3. 网络中断
-
-#### 3.3 Creem 支付流程
+#### 3.2 Creem 支付流程
 
 **正常流程**:
 1. 创建用户账号
@@ -143,7 +126,7 @@
 
 ### 每次发布前必测项目
 
-- [ ] 三种支付方式基本流程
+- [ ] 各支付方式基本流程
 - [ ] Webhook 处理正确性
 - [ ] 客户门户功能
 - [ ] 订阅管理功能
@@ -247,7 +230,6 @@
 - Sentry (错误监控)
 - Datadog (性能监控)
 - Stripe Dashboard
-- WeChat Pay 商户平台
 - Creem Dashboard
 
 ## 测试数据管理

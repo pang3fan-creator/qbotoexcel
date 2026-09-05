@@ -28,12 +28,10 @@ A full-stack SaaS starter kit running exclusively on **Cloudflare Workers**.
   - [Email/Password](./auth/email.md)
   - [Google OAuth](./auth/google.md)
   - [GitHub OAuth](./auth/github.md)
-  - [WeChat](./auth/wechat.md)
 
 ### Payments
 - **[Payment Overview](./payment/overview.md)**
   - [Stripe](./payment/stripe.md)
-  - [WeChat Pay](./payment/wechat.md)
   - [PayPal](./payment/paypal.md)
   - [Creem](./payment/creem.md)
   - [Dodo](./payment/dodo.md)

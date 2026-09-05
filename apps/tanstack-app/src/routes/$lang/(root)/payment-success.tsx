@@ -24,8 +24,6 @@ function PaymentSuccessPage() {
       provider === 'paypal' && params.get('subscription') === 'true'
 
     const skipVerification =
-      provider === 'wechat' ||
-      provider === 'alipay' ||
       provider === 'dodo' ||
       provider === 'waffo' ||
       isPaypalSubscription ||

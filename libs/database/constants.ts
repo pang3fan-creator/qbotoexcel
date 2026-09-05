@@ -17,7 +17,6 @@ export const orderStatus = {
 
 // Payment provider constants
 export const paymentProviders = {
-  WECHAT: "wechat",
   STRIPE: "stripe",
   CREEM: "creem",
   PAYPAL: "paypal",

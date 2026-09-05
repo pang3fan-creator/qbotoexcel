@@ -8,7 +8,7 @@ import { useTranslation } from "@/hooks/use-translation"
 type SearchField = "id" | "userId" | "planId" | "stripeSubscriptionId" | "creemSubscriptionId" | "dodoSubscriptionId" | "waffoOrderId" | "userEmail"
 type SubscriptionStatus = "active" | "canceled" | "expired" | "trialing" | "past_due" | "inactive" | "all"
 type PaymentType = "one_time" | "recurring" | "all"
-type PaymentProvider = "stripe" | "creem" | "dodo" | "wechat" | "all"
+type PaymentProvider = "stripe" | "creem" | "dodo" | "all"
 
 export function Search() {
   const { t } = useTranslation()
@@ -179,7 +179,6 @@ export function Search() {
           <SelectItem value="creem">{t.admin.subscriptions.table.search.creem}</SelectItem>
           <SelectItem value="dodo">{t.admin.subscriptions.table.search.dodo}</SelectItem>
           <SelectItem value="waffo">{t.admin.subscriptions.table.search.waffo}</SelectItem>
-          <SelectItem value="wechat">{t.admin.subscriptions.table.search.wechat}</SelectItem>
         </SelectContent>
       </Select>
     </form>

@@ -62,10 +62,6 @@ export const Route = createFileRoute('/api/payment/initiate')({
               const currentOrder = await db.query.order.findFirst({ where: eq(order.id, orderId) })
               if (currentOrder?.status === orderStatus.PENDING) {
                 await db.update(order).set({ status: orderStatus.CANCELED, updatedAt: new Date() }).where(eq(order.id, orderId))
-                if (provider === paymentProviders.WECHAT) {
-                  const paymentProvider = createPaymentProvider('wechat')
-                  await paymentProvider.closeOrder(orderId)
-                }
               }
             } catch (error) {
               console.error(`Failed to process expired order ${orderId}:`, error)

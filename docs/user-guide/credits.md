@@ -33,7 +33,7 @@
 | 特性 | 说明 |
 |------|------|
 | **付费模式** | 一次性购买，按需消耗 |
-| **支持的支付方式** | WeChat Pay、Stripe、Creem |
+| **支持的支付方式** | Stripe、Creem、PayPal、Dodo Payments、Waffo Pancake |
 | **消耗模式** | 固定消耗 / 动态消耗（按 token） |
 | **与订阅关系** | 并行运行，用户可同时拥有 |
 

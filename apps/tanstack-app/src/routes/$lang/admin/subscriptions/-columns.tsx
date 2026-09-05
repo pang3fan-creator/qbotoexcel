@@ -92,7 +92,7 @@ const getProviderDisplay = (subscription: Subscription) => {
   if (subscription.waffoOrderId) {
     return 'Waffo'
   }
-  return 'WeChat'
+  return '—'
 }
 
 const SortableHeader = ({ column, title, t }: { column: any; title: string; t: any }) => {

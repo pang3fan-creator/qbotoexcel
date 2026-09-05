@@ -2,7 +2,7 @@
 
 ## Overview
 
-Authentication service built on Better Auth with Drizzle adapter. Supports email/password, OAuth (Google, GitHub, WeChat), role-based access control, email verification, and password reset.
+Authentication service built on Better Auth with Drizzle adapter. Supports email/password, OAuth (Google, GitHub), role-based access control, email verification, and password reset.
 
 ## Environment Variables
 
@@ -25,7 +25,7 @@ TURNSTILE_SECRET_KEY=""
 - **Server**: `libs/auth/auth.ts` — Better Auth instance with plugins
 - **Client**: `libs/auth/authClient.ts` — React client (`authClientReact`)
 - **Config**: `config/auth.ts` — functional settings
-- **Plugins**: admin, phoneNumber, captcha, wechat, validator
+- **Plugins**: admin, captcha, validator
 
 ## Usage
 
@@ -82,7 +82,5 @@ export const Route = createFileRoute('/$lang/dashboard')({
 
 ## Notes
 
-- SMS/phone OTP is currently disabled (SMS providers removed)
-- WeChat OAuth requires WECHAT_APP_ID + WECHAT_APP_SECRET
 - Rate limiting is built into Better Auth
 - Email verification uses `@libs/email`

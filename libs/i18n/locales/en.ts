@@ -511,9 +511,7 @@ export const en: Locale = {
           filterByProvider: "Payment provider",
           allProviders: "All Providers",
           stripe: "Stripe",
-          wechat: "WeChat",
           creem: "Creem",
-          alipay: "Alipay",
           dodo: "Dodo Payments",
           waffo: "Waffo"
         },
@@ -701,8 +699,6 @@ export const en: Locale = {
           allProviders: "All providers",
           stripe: "Stripe",
           creem: "Creem",
-          wechat: "WeChat",
-          alipay: "Alipay",
           dodo: "Dodo Payments",
           waffo: "Waffo",
           userEmail: "User Email",
@@ -979,9 +975,7 @@ export const en: Locale = {
       paypal: "PayPal",
       creem: "Creem",
       dodo: "Dodo",
-      waffo: "Waffo",
-      wechat: "WeChat Pay",
-      alipay: "Alipay"
+      waffo: "Waffo"
     },
     recommendedBadge: "Recommended",
     lifetimeBadge: "One-time purchase, lifetime access",
@@ -1075,14 +1069,9 @@ export const en: Locale = {
     steps: {
       initiate: "Initialize",
       initiateDesc: "Prepare payment",
-      scan: "Scan",
-      scanDesc: "Scan QR code",
       pay: "Pay",
       payDesc: "Confirm payment"
-    },
-    scanQrCode: "Please scan the QR code with WeChat to complete the payment",
-    confirmCancel: "Your payment is not complete. Are you sure you want to cancel?",
-    orderCanceled: "Your order has been canceled"
+    }
   },
   subscription: {
     metadata: {
@@ -1290,9 +1279,7 @@ export const en: Locale = {
       },
       provider: {
         stripe: "Stripe",
-        wechat: "WeChat Pay",
         creem: "Creem",
-        alipay: "Alipay",
         dodo: "Dodo Payments",
         waffo: "Waffo"
       },
@@ -1330,7 +1317,6 @@ export const en: Locale = {
         facebook: "Facebook",
         apple: "Apple",
         discord: "Discord",
-        wechat: "WeChat",
         "phone-number": "Phone Number"
       }
     },

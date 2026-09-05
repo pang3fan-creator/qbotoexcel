@@ -26,7 +26,7 @@ interface I18nFields {
 
 const EMPTY_I18N: I18nFields = { name: '', description: '', duration: '', features: '' }
 
-const PROVIDERS = ['stripe', 'wechat', 'alipay', 'paypal', 'creem', 'dodo', 'waffo']
+const PROVIDERS = ['stripe', 'paypal', 'creem', 'dodo', 'waffo']
 const CURRENCIES = ['USD', 'CNY', 'EUR', 'GBP', 'JPY']
 const DURATION_TYPES = ['recurring', 'one_time', 'credits']
 
@@ -36,8 +36,6 @@ const PROVIDER_ID_FIELDS: Record<string, { field: string; key: string; placehold
   creem: { field: 'creemProductId', key: 'creemProductId', placeholder: 'prod_xxx' },
   dodo: { field: 'dodoProductId', key: 'dodoProductId', placeholder: 'pdt_xxx' },
   waffo: { field: 'waffoProductId', key: 'waffoProductId', placeholder: 'PROD_xxx' },
-  wechat: null,
-  alipay: null,
 }
 
 function PricingFormPage() {

@@ -7,7 +7,6 @@ export const Route = createFileRoute('/api/payment/query')({
       GET: withCfDb(async ({ request }) => {
         try {
           const { auth } = await import('@libs/auth')
-          const { createPaymentProvider } = await import('@libs/payment')
           const { db } = await import('@libs/database')
           const { order } = await import('@libs/database/schema')
           const { eq } = await import('drizzle-orm')
@@ -17,7 +16,7 @@ export const Route = createFileRoute('/api/payment/query')({
 
           const url = new URL(request.url)
           const orderId = url.searchParams.get('orderId')
-          const provider = url.searchParams.get('provider') as 'wechat' | 'stripe'
+          const provider = url.searchParams.get('provider') as 'stripe'
 
           if (!orderId || !provider) return Response.json({ error: 'Missing orderId or provider' }, { status: 400 })
 
@@ -26,11 +25,6 @@ export const Route = createFileRoute('/api/payment/query')({
           if (userOrder[0].userId !== session.user.id) return Response.json({ error: 'Access denied' }, { status: 403 })
           if (userOrder[0].provider !== provider) return Response.json({ error: 'Provider mismatch' }, { status: 400 })
 
-          if (provider === 'wechat') {
-            const wechatProvider = createPaymentProvider('wechat')
-            const result = await wechatProvider.queryOrder(orderId)
-            return Response.json(result)
-          }
           return Response.json({ error: 'Unsupported provider' }, { status: 400 })
         } catch (error) {
           console.error('Payment query error:', error)

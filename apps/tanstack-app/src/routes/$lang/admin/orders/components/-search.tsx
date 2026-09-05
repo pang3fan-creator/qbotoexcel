@@ -7,7 +7,7 @@ import { useTranslation } from "@/hooks/use-translation"
 
 type SearchField = "id" | "userId" | "planId" | "userEmail" | "providerOrderId"
 type OrderStatus = "pending" | "paid" | "failed" | "refunded" | "canceled" | "all"
-type PaymentProvider = "stripe" | "wechat" | "creem" | "all"
+type PaymentProvider = "stripe" | "creem" | "all"
 
 export function Search() {
   const { t } = useTranslation()
@@ -146,7 +146,6 @@ export function Search() {
         <SelectContent>
           <SelectItem value="all">{t.admin.orders.table.search.allProviders}</SelectItem>
           <SelectItem value="stripe">{t.admin.orders.table.search.stripe}</SelectItem>
-          <SelectItem value="wechat">{t.admin.orders.table.search.wechat}</SelectItem>
           <SelectItem value="creem">{t.admin.orders.table.search.creem}</SelectItem>
         </SelectContent>
       </Select>
