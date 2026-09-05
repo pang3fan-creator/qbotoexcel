@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { Button } from '@libs/react-shared/ui/button'
 import { Badge } from '@libs/react-shared/ui/badge'
 import { ShoppingCart, Clock, CheckCircle, XCircle, AlertCircle, RotateCcw } from 'lucide-react'
 import { useTranslation } from '@/hooks/use-translation'
@@ -134,7 +133,6 @@ export function OrdersCard() {
       {ordersData.length === 0 ? (
         <div className="p-6 text-center">
           <p className="text-muted-foreground mb-4">{t.dashboard.orders.noOrdersDescription}</p>
-          <Button variant="outline" asChild><a href={`/pricing`}>{t.dashboard.subscription.viewPlans}</a></Button>
         </div>
       ) : (
         <>

@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Button } from '@libs/react-shared/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@libs/react-shared/ui/card'
 import { Badge } from '@libs/react-shared/ui/badge'
-import { Coins, TrendingUp, TrendingDown, History, ArrowRight, Loader2, Gift, RotateCcw } from 'lucide-react'
+import { Coins, TrendingUp, TrendingDown, History, Loader2, Gift, RotateCcw } from 'lucide-react'
 import { useTranslation } from '@/hooks/use-translation'
 import {
   Pagination,
@@ -181,11 +180,6 @@ export function CreditsCard() {
           </div>
         )}
 
-        <Button asChild className="w-full">
-          <a href={`/pricing`}>
-            <Coins className="mr-2 h-4 w-4" />{t.dashboard.credits.buyMore}<ArrowRight className="ml-2 h-4 w-4" />
-          </a>
-        </Button>
       </CardContent>
     </Card>
   )

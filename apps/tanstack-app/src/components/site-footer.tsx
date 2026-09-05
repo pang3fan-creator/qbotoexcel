@@ -1,4 +1,3 @@
-import { Link } from '@tanstack/react-router'
 import { Logo } from '@libs/react-shared/ui/logo'
 import { useTranslation } from '@/hooks/use-translation'
 
@@ -7,29 +6,12 @@ import { useTranslation } from '@/hooks/use-translation'
  * Rendered by the (root) layout; admin uses its own layout and is unaffected.
  */
 export function SiteFooter() {
-  const { t, locale } = useTranslation()
+  const { t } = useTranslation()
 
   return (
     <footer className="border-t border-border py-10">
       <div className="container px-4 md:px-6 flex flex-col md:flex-row justify-between items-center gap-5">
         <Logo size="md" />
-        <nav className="flex items-center gap-6 text-sm text-muted-foreground">
-          <Link
-            to="/blog"
-
-            search={{ page: 1 }}
-            className="hover:text-foreground transition-colors"
-          >
-            {t.header.navigation.blog}
-          </Link>
-          <Link
-            to="/pricing"
-
-            className="hover:text-foreground transition-colors"
-          >
-            {t.header.navigation.pricing}
-          </Link>
-        </nav>
         <p className="text-sm text-muted-foreground">
           {t.home.footer.copyright.replace('{year}', new Date().getFullYear().toString())}
         </p>

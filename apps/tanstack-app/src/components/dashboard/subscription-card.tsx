@@ -105,7 +105,6 @@ export function SubscriptionCard() {
           <CardHeader><CardTitle>{t.subscription.noSubscription.title}</CardTitle></CardHeader>
           <CardContent>
             <p className="mb-4">{t.subscription.noSubscription.description}</p>
-            <Button asChild><a href={`/pricing`}>{t.subscription.noSubscription.viewPlans}</a></Button>
           </CardContent>
         </Card>
       </div>

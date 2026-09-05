@@ -62,7 +62,7 @@ function PaymentSuccessPage() {
         setIsValid(true)
       } catch (error) {
         console.error('Session verification failed:', error)
-        window.location.replace(`/pricing`)
+        window.location.replace(`/`)
       } finally {
         setIsVerifying(false)
       }

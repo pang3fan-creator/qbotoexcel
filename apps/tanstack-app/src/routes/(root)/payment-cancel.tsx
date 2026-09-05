@@ -26,12 +26,6 @@ function PaymentCancelPage() {
         </p>
 
         <div className="flex flex-col gap-4 pt-6 sm:flex-row">
-          <Button asChild>
-            <a href={`/pricing`}>
-              {t.payment.result.cancel.actions.tryAgain}
-            </a>
-          </Button>
-
           <Button variant="outline" asChild>
             <a href="/support">
               {t.payment.result.cancel.actions.contactSupport}

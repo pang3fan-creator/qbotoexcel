@@ -110,7 +110,7 @@ export async function requireAdmin() {
 }
 
 /**
- * Require active subscription. Redirects to signin or pricing.
+ * Require active subscription. Redirects to signin or home.
  * Use in `beforeLoad` of subscription-protected routes.
  */
 export async function requireSubscription() {
@@ -123,7 +123,7 @@ export async function requireSubscription() {
 
   if (!result.hasSubscription) {
     throw redirect({
-      to: '/pricing',
+      to: '/',
     })
   }
 

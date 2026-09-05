@@ -20,23 +20,15 @@ import { Route as authResetPasswordRouteImport } from './routes/(auth)/reset-pas
 import { Route as authSigninRouteImport } from './routes/(auth)/signin'
 import { Route as authSignupRouteImport } from './routes/(auth)/signup'
 import { Route as rootIndexRouteImport } from './routes/(root)/index'
-import { Route as rootAiRouteImport } from './routes/(root)/ai'
 import { Route as rootDashboardRouteImport } from './routes/(root)/dashboard'
-import { Route as rootImageGenerateRouteImport } from './routes/(root)/image-generate'
 import { Route as rootPaymentCancelRouteImport } from './routes/(root)/payment-cancel'
 import { Route as rootPaymentSuccessRouteImport } from './routes/(root)/payment-success'
-import { Route as rootPremiumFeaturesRouteImport } from './routes/(root)/premium-features'
-import { Route as rootPricingRouteImport } from './routes/(root)/pricing'
-import { Route as rootUploadRouteImport } from './routes/(root)/upload'
-import { Route as rootVideoGenerateRouteImport } from './routes/(root)/video-generate'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiImageGenerateRouteImport } from './routes/api/image-generate'
 import { Route as ApiOrdersRouteImport } from './routes/api/orders'
 import { Route as ApiUploadRouteImport } from './routes/api/upload'
-import { Route as rootBlogIndexRouteImport } from './routes/(root)/blog/index'
-import { Route as rootBlogSlugRouteImport } from './routes/(root)/blog/$slug'
 import { Route as AdminBlogIndexRouteImport } from './routes/admin/blog/index'
 import { Route as AdminCommissionsIndexRouteImport } from './routes/admin/commissions/index'
 import { Route as AdminCreditsIndexRouteImport } from './routes/admin/credits/index'
@@ -147,19 +139,9 @@ const rootIndexRoute = rootIndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteRoute,
 } as any)
-const rootAiRoute = rootAiRouteImport.update({
-  id: '/ai',
-  path: '/ai',
-  getParentRoute: () => rootRouteRoute,
-} as any)
 const rootDashboardRoute = rootDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
-  getParentRoute: () => rootRouteRoute,
-} as any)
-const rootImageGenerateRoute = rootImageGenerateRouteImport.update({
-  id: '/image-generate',
-  path: '/image-generate',
   getParentRoute: () => rootRouteRoute,
 } as any)
 const rootPaymentCancelRoute = rootPaymentCancelRouteImport.update({
@@ -170,26 +152,6 @@ const rootPaymentCancelRoute = rootPaymentCancelRouteImport.update({
 const rootPaymentSuccessRoute = rootPaymentSuccessRouteImport.update({
   id: '/payment-success',
   path: '/payment-success',
-  getParentRoute: () => rootRouteRoute,
-} as any)
-const rootPremiumFeaturesRoute = rootPremiumFeaturesRouteImport.update({
-  id: '/premium-features',
-  path: '/premium-features',
-  getParentRoute: () => rootRouteRoute,
-} as any)
-const rootPricingRoute = rootPricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => rootRouteRoute,
-} as any)
-const rootUploadRoute = rootUploadRouteImport.update({
-  id: '/upload',
-  path: '/upload',
-  getParentRoute: () => rootRouteRoute,
-} as any)
-const rootVideoGenerateRoute = rootVideoGenerateRouteImport.update({
-  id: '/video-generate',
-  path: '/video-generate',
   getParentRoute: () => rootRouteRoute,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -221,16 +183,6 @@ const ApiUploadRoute = ApiUploadRouteImport.update({
   id: '/api/upload',
   path: '/api/upload',
   getParentRoute: () => rootRouteImport,
-} as any)
-const rootBlogIndexRoute = rootBlogIndexRouteImport.update({
-  id: '/blog/',
-  path: '/blog/',
-  getParentRoute: () => rootRouteRoute,
-} as any)
-const rootBlogSlugRoute = rootBlogSlugRouteImport.update({
-  id: '/blog/$slug',
-  path: '/blog/$slug',
-  getParentRoute: () => rootRouteRoute,
 } as any)
 const AdminBlogIndexRoute = AdminBlogIndexRouteImport.update({
   id: '/blog/',
@@ -529,15 +481,9 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof authResetPasswordRoute
   '/signin': typeof authSigninRoute
   '/signup': typeof authSignupRoute
-  '/ai': typeof rootAiRoute
   '/dashboard': typeof rootDashboardRoute
-  '/image-generate': typeof rootImageGenerateRoute
   '/payment-cancel': typeof rootPaymentCancelRoute
   '/payment-success': typeof rootPaymentSuccessRoute
-  '/premium-features': typeof rootPremiumFeaturesRoute
-  '/pricing': typeof rootPricingRoute
-  '/upload': typeof rootUploadRoute
-  '/video-generate': typeof rootVideoGenerateRoute
   '/api/chat': typeof ApiChatRoute
   '/api/health': typeof ApiHealthRoute
   '/api/image-generate': typeof ApiImageGenerateRoute
@@ -546,7 +492,6 @@ export interface FileRoutesByFullPath {
   '/$lang/': typeof LangIndexRoute
   '/': typeof rootIndexRoute
   '/admin/': typeof AdminIndexRoute
-  '/blog/$slug': typeof rootBlogSlugRoute
   '/api/admin/commissions': typeof ApiAdminCommissionsRoute
   '/api/affiliate/claim': typeof ApiAffiliateClaimRoute
   '/api/affiliate/commissions': typeof ApiAffiliateCommissionsRoute
@@ -567,7 +512,6 @@ export interface FileRoutesByFullPath {
   '/api/video-generate/status': typeof ApiVideoGenerateStatusRoute
   '/api/withdrawal/history': typeof ApiWithdrawalHistoryRoute
   '/api/withdrawal/request': typeof ApiWithdrawalRequestRoute
-  '/blog/': typeof rootBlogIndexRoute
   '/admin/blog/': typeof AdminBlogIndexRoute
   '/admin/commissions/': typeof AdminCommissionsIndexRoute
   '/admin/credits/': typeof AdminCreditsIndexRoute
@@ -611,15 +555,9 @@ export interface FileRoutesByTo {
   '/reset-password': typeof authResetPasswordRoute
   '/signin': typeof authSigninRoute
   '/signup': typeof authSignupRoute
-  '/ai': typeof rootAiRoute
   '/dashboard': typeof rootDashboardRoute
-  '/image-generate': typeof rootImageGenerateRoute
   '/payment-cancel': typeof rootPaymentCancelRoute
   '/payment-success': typeof rootPaymentSuccessRoute
-  '/premium-features': typeof rootPremiumFeaturesRoute
-  '/pricing': typeof rootPricingRoute
-  '/upload': typeof rootUploadRoute
-  '/video-generate': typeof rootVideoGenerateRoute
   '/api/chat': typeof ApiChatRoute
   '/api/health': typeof ApiHealthRoute
   '/api/image-generate': typeof ApiImageGenerateRoute
@@ -628,7 +566,6 @@ export interface FileRoutesByTo {
   '/$lang': typeof LangIndexRoute
   '/': typeof rootIndexRoute
   '/admin': typeof AdminIndexRoute
-  '/blog/$slug': typeof rootBlogSlugRoute
   '/api/admin/commissions': typeof ApiAdminCommissionsRoute
   '/api/affiliate/claim': typeof ApiAffiliateClaimRoute
   '/api/affiliate/commissions': typeof ApiAffiliateCommissionsRoute
@@ -649,7 +586,6 @@ export interface FileRoutesByTo {
   '/api/video-generate/status': typeof ApiVideoGenerateStatusRoute
   '/api/withdrawal/history': typeof ApiWithdrawalHistoryRoute
   '/api/withdrawal/request': typeof ApiWithdrawalRequestRoute
-  '/blog': typeof rootBlogIndexRoute
   '/admin/blog': typeof AdminBlogIndexRoute
   '/admin/commissions': typeof AdminCommissionsIndexRoute
   '/admin/credits': typeof AdminCreditsIndexRoute
@@ -698,15 +634,9 @@ export interface FileRoutesById {
   '/(auth)/reset-password': typeof authResetPasswordRoute
   '/(auth)/signin': typeof authSigninRoute
   '/(auth)/signup': typeof authSignupRoute
-  '/(root)/ai': typeof rootAiRoute
   '/(root)/dashboard': typeof rootDashboardRoute
-  '/(root)/image-generate': typeof rootImageGenerateRoute
   '/(root)/payment-cancel': typeof rootPaymentCancelRoute
   '/(root)/payment-success': typeof rootPaymentSuccessRoute
-  '/(root)/premium-features': typeof rootPremiumFeaturesRoute
-  '/(root)/pricing': typeof rootPricingRoute
-  '/(root)/upload': typeof rootUploadRoute
-  '/(root)/video-generate': typeof rootVideoGenerateRoute
   '/api/chat': typeof ApiChatRoute
   '/api/health': typeof ApiHealthRoute
   '/api/image-generate': typeof ApiImageGenerateRoute
@@ -715,7 +645,6 @@ export interface FileRoutesById {
   '/$lang/': typeof LangIndexRoute
   '/(root)/': typeof rootIndexRoute
   '/admin/': typeof AdminIndexRoute
-  '/(root)/blog/$slug': typeof rootBlogSlugRoute
   '/api/admin/commissions': typeof ApiAdminCommissionsRoute
   '/api/affiliate/claim': typeof ApiAffiliateClaimRoute
   '/api/affiliate/commissions': typeof ApiAffiliateCommissionsRoute
@@ -736,7 +665,6 @@ export interface FileRoutesById {
   '/api/video-generate/status': typeof ApiVideoGenerateStatusRoute
   '/api/withdrawal/history': typeof ApiWithdrawalHistoryRoute
   '/api/withdrawal/request': typeof ApiWithdrawalRequestRoute
-  '/(root)/blog/': typeof rootBlogIndexRoute
   '/admin/blog/': typeof AdminBlogIndexRoute
   '/admin/commissions/': typeof AdminCommissionsIndexRoute
   '/admin/credits/': typeof AdminCreditsIndexRoute
@@ -784,15 +712,9 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/signin'
     | '/signup'
-    | '/ai'
     | '/dashboard'
-    | '/image-generate'
     | '/payment-cancel'
     | '/payment-success'
-    | '/premium-features'
-    | '/pricing'
-    | '/upload'
-    | '/video-generate'
     | '/api/chat'
     | '/api/health'
     | '/api/image-generate'
@@ -801,7 +723,6 @@ export interface FileRouteTypes {
     | '/$lang/'
     | '/'
     | '/admin/'
-    | '/blog/$slug'
     | '/api/admin/commissions'
     | '/api/affiliate/claim'
     | '/api/affiliate/commissions'
@@ -822,7 +743,6 @@ export interface FileRouteTypes {
     | '/api/video-generate/status'
     | '/api/withdrawal/history'
     | '/api/withdrawal/request'
-    | '/blog/'
     | '/admin/blog/'
     | '/admin/commissions/'
     | '/admin/credits/'
@@ -866,15 +786,9 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/signin'
     | '/signup'
-    | '/ai'
     | '/dashboard'
-    | '/image-generate'
     | '/payment-cancel'
     | '/payment-success'
-    | '/premium-features'
-    | '/pricing'
-    | '/upload'
-    | '/video-generate'
     | '/api/chat'
     | '/api/health'
     | '/api/image-generate'
@@ -883,7 +797,6 @@ export interface FileRouteTypes {
     | '/$lang'
     | '/'
     | '/admin'
-    | '/blog/$slug'
     | '/api/admin/commissions'
     | '/api/affiliate/claim'
     | '/api/affiliate/commissions'
@@ -904,7 +817,6 @@ export interface FileRouteTypes {
     | '/api/video-generate/status'
     | '/api/withdrawal/history'
     | '/api/withdrawal/request'
-    | '/blog'
     | '/admin/blog'
     | '/admin/commissions'
     | '/admin/credits'
@@ -952,15 +864,9 @@ export interface FileRouteTypes {
     | '/(auth)/reset-password'
     | '/(auth)/signin'
     | '/(auth)/signup'
-    | '/(root)/ai'
     | '/(root)/dashboard'
-    | '/(root)/image-generate'
     | '/(root)/payment-cancel'
     | '/(root)/payment-success'
-    | '/(root)/premium-features'
-    | '/(root)/pricing'
-    | '/(root)/upload'
-    | '/(root)/video-generate'
     | '/api/chat'
     | '/api/health'
     | '/api/image-generate'
@@ -969,7 +875,6 @@ export interface FileRouteTypes {
     | '/$lang/'
     | '/(root)/'
     | '/admin/'
-    | '/(root)/blog/$slug'
     | '/api/admin/commissions'
     | '/api/affiliate/claim'
     | '/api/affiliate/commissions'
@@ -990,7 +895,6 @@ export interface FileRouteTypes {
     | '/api/video-generate/status'
     | '/api/withdrawal/history'
     | '/api/withdrawal/request'
-    | '/(root)/blog/'
     | '/admin/blog/'
     | '/admin/commissions/'
     | '/admin/credits/'
@@ -1165,25 +1069,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof rootIndexRouteImport
       parentRoute: typeof rootRouteRoute
     }
-    '/(root)/ai': {
-      id: '/(root)/ai'
-      path: '/ai'
-      fullPath: '/ai'
-      preLoaderRoute: typeof rootAiRouteImport
-      parentRoute: typeof rootRouteRoute
-    }
     '/(root)/dashboard': {
       id: '/(root)/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof rootDashboardRouteImport
-      parentRoute: typeof rootRouteRoute
-    }
-    '/(root)/image-generate': {
-      id: '/(root)/image-generate'
-      path: '/image-generate'
-      fullPath: '/image-generate'
-      preLoaderRoute: typeof rootImageGenerateRouteImport
       parentRoute: typeof rootRouteRoute
     }
     '/(root)/payment-cancel': {
@@ -1198,34 +1088,6 @@ declare module '@tanstack/react-router' {
       path: '/payment-success'
       fullPath: '/payment-success'
       preLoaderRoute: typeof rootPaymentSuccessRouteImport
-      parentRoute: typeof rootRouteRoute
-    }
-    '/(root)/premium-features': {
-      id: '/(root)/premium-features'
-      path: '/premium-features'
-      fullPath: '/premium-features'
-      preLoaderRoute: typeof rootPremiumFeaturesRouteImport
-      parentRoute: typeof rootRouteRoute
-    }
-    '/(root)/pricing': {
-      id: '/(root)/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof rootPricingRouteImport
-      parentRoute: typeof rootRouteRoute
-    }
-    '/(root)/upload': {
-      id: '/(root)/upload'
-      path: '/upload'
-      fullPath: '/upload'
-      preLoaderRoute: typeof rootUploadRouteImport
-      parentRoute: typeof rootRouteRoute
-    }
-    '/(root)/video-generate': {
-      id: '/(root)/video-generate'
-      path: '/video-generate'
-      fullPath: '/video-generate'
-      preLoaderRoute: typeof rootVideoGenerateRouteImport
       parentRoute: typeof rootRouteRoute
     }
     '/admin/': {
@@ -1269,20 +1131,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/upload'
       preLoaderRoute: typeof ApiUploadRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/(root)/blog/': {
-      id: '/(root)/blog/'
-      path: '/blog'
-      fullPath: '/blog/'
-      preLoaderRoute: typeof rootBlogIndexRouteImport
-      parentRoute: typeof rootRouteRoute
-    }
-    '/(root)/blog/$slug': {
-      id: '/(root)/blog/$slug'
-      path: '/blog/$slug'
-      fullPath: '/blog/$slug'
-      preLoaderRoute: typeof rootBlogSlugRouteImport
-      parentRoute: typeof rootRouteRoute
     }
     '/admin/blog/': {
       id: '/admin/blog/'
@@ -1698,33 +1546,17 @@ const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
 )
 
 interface rootRouteRouteChildren {
-  rootAiRoute: typeof rootAiRoute
   rootDashboardRoute: typeof rootDashboardRoute
-  rootImageGenerateRoute: typeof rootImageGenerateRoute
   rootPaymentCancelRoute: typeof rootPaymentCancelRoute
   rootPaymentSuccessRoute: typeof rootPaymentSuccessRoute
-  rootPremiumFeaturesRoute: typeof rootPremiumFeaturesRoute
-  rootPricingRoute: typeof rootPricingRoute
-  rootUploadRoute: typeof rootUploadRoute
-  rootVideoGenerateRoute: typeof rootVideoGenerateRoute
   rootIndexRoute: typeof rootIndexRoute
-  rootBlogSlugRoute: typeof rootBlogSlugRoute
-  rootBlogIndexRoute: typeof rootBlogIndexRoute
 }
 
 const rootRouteRouteChildren: rootRouteRouteChildren = {
-  rootAiRoute: rootAiRoute,
   rootDashboardRoute: rootDashboardRoute,
-  rootImageGenerateRoute: rootImageGenerateRoute,
   rootPaymentCancelRoute: rootPaymentCancelRoute,
   rootPaymentSuccessRoute: rootPaymentSuccessRoute,
-  rootPremiumFeaturesRoute: rootPremiumFeaturesRoute,
-  rootPricingRoute: rootPricingRoute,
-  rootUploadRoute: rootUploadRoute,
-  rootVideoGenerateRoute: rootVideoGenerateRoute,
   rootIndexRoute: rootIndexRoute,
-  rootBlogSlugRoute: rootBlogSlugRoute,
-  rootBlogIndexRoute: rootBlogIndexRoute,
 }
 
 const rootRouteRouteWithChildren = rootRouteRoute._addFileChildren(
