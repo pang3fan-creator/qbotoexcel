@@ -1,0 +1,4 @@
+packages:
+  - 'apps/*'
+  - '!**/node_modules'
+  - '!**/dist'

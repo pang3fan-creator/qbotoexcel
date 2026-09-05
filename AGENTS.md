@@ -1,0 +1,77 @@
+# AGENTS.md
+
+## Purpose
+
+Feature-delivery checklist for this Cloudflare Workers-only project.
+
+## Scope
+
+- Single app: `apps/tanstack-app` (TanStack Start + React + Vite)
+- Runtime: **Cloudflare Workers** exclusively
+- Database: D1 (native SQLite) or PostgreSQL via Hyperdrive
+- Storage: R2 native binding
+- Shared logic: `libs/*` + `config/*`
+
+## Golden Rules
+
+1. No hardcoded user-facing strings — use i18n keys.
+2. API routes are thin adapters — core logic lives in `libs/*`.
+3. All code must be Cloudflare Workers compatible (no `fs`, `path`, `child_process`).
+4. Credit-consuming features must have charge + refund paths.
+5. Finish with typecheck + build verification.
+
+## New Feature Checklist
+
+### 1) Architecture
+
+- [ ] Domain logic in `libs/*`, static config in `config/*`
+- [ ] Route handlers (`src/routes/api/`) are orchestration only
+- [ ] Reuse existing abstractions before adding env vars
+
+### 2) API Design
+
+- [ ] Validate input (required fields, enums, limits)
+- [ ] Clear error messages, no leaked secrets in logs
+- [ ] Consistent response shape
+
+### 3) Auth & Permissions
+
+- [ ] `beforeLoad` guards on protected routes
+- [ ] API user resolution via session
+
+### 4) i18n
+
+- [ ] Keys in `libs/i18n/locales/en.ts` first
+- [ ] Mirror in `libs/i18n/locales/zh-CN.ts`
+
+### 5) Credits (if applicable)
+
+- [ ] Cost mapping in `config/credits.ts`
+- [ ] Consume before execution, refund on failure
+
+### 6) Workers Compatibility
+
+- [ ] No Node.js-only APIs in runtime code
+- [ ] R2 binding for storage (not SDK)
+- [ ] Hyperdrive or D1 for database access
+
+### 7) Verification
+
+- [ ] `pnpm typecheck`
+- [ ] `pnpm build`
+- [ ] `pnpm preview:cf` — verify page loads
+- [ ] Run relevant E2E: `pnpm test:e2e`
+
+## Key References
+
+| Resource | Path |
+|----------|------|
+| App structure | `apps/tanstack-app/AGENTS.md` |
+| CF pitfalls | `apps/tanstack-app/CF-NOTES.md` |
+| i18n | `libs/i18n/AGENTS.md` |
+| AI providers | `libs/ai/AGENTS.md` |
+| Credits | `libs/credits/AGENTS.md` |
+| Permissions | `libs/permissions/AGENTS.md` |
+| Database | `libs/database/AGENTS.md` |
+| E2E tests | `tests/e2e/AGENTS.md` |
+| Deployment | `docs/user-guide/deployment/cloudflare-workers.md` |

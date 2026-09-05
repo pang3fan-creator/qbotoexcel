@@ -1,0 +1,128 @@
+# AGENTS.md
+
+## Overview
+
+TanStack Start application — the sole frontend app in this TinyShip Cloudflare Workers edition. Built on TanStack Router + TanStack Start + Vite + Cloudflare Workers. Uses `libs/react-shared` for shared React components and all business logic via `libs/*` and `config/*`.
+
+## Setup Commands
+
+```bash
+# Install dependencies (from monorepo root)
+pnpm install
+
+# Development (Cloudflare Workers local)
+pnpm dev
+
+# Build for Cloudflare Workers
+pnpm build
+
+# Preview with wrangler
+pnpm preview:cf
+
+# Deploy to Cloudflare Workers
+pnpm deploy:cf
+
+# Typecheck
+pnpm typecheck
+```
+
+## Code Style
+
+- TypeScript strict mode, React 19 JSX
+- File-system routing via TanStack Router (`src/routes/`)
+- `$lang` route param for i18n (e.g., `/$lang/dashboard`)
+- Route groups: `(auth)` for auth pages, `(root)` for main pages, `admin` for admin
+- Server API routes in `src/routes/api/` using `createAPIFileRoute`
+- Server functions via `createServerFn` for type-safe RPC
+- Shared UI from `@libs/react-shared/ui/*`
+- App-specific components in `src/components/`
+- Single `useTranslation` hook in `src/hooks/use-translation.ts`
+
+## Directory Structure
+
+```
+apps/tanstack-app/
+├── src/
+│   ├── routes/                    # TanStack Router file-system routes
+│   │   ├── __root.tsx             # Root layout (providers, global header, toaster)
+│   │   ├── index.tsx              # / redirect to /$lang
+│   │   ├── $lang/
+│   │   │   ├── (auth)/            # Auth pages (signin, signup, forgot-password, etc.)
+│   │   │   ├── (root)/            # Main pages (home, dashboard, pricing, AI, upload, etc.)
+│   │   │   └── admin.tsx          # Admin layout + admin sub-pages
+│   │   └── api/                   # Server API routes
+│   │       ├── auth/$.ts          # Better Auth catch-all
+│   │       ├── chat.ts            # AI chat streaming
+│   │       ├── credits/           # Credits balance, status, transactions
+│   │       ├── payment/           # Payment initiate, verify, webhook, cancel
+│   │       ├── admin/             # Admin API routes
+│   │       └── ...
+│   ├── components/                # App-specific React components
+│   ├── hooks/
+│   │   └── use-translation.ts     # i18n hook using TanStack Router params
+│   ├── router.tsx                 # Router creation
+│   └── routeTree.gen.ts           # Auto-generated route tree
+├── public/                        # Static assets (favicon, manifest, logo)
+├── vite.config.ts                 # Vite + Cloudflare plugin (always CF mode)
+├── tsconfig.json                  # TypeScript config with path aliases
+├── wrangler.jsonc                 # Cloudflare Workers config (D1, R2, Hyperdrive)
+├── .dev.vars.example              # CF local dev vars template
+└── package.json
+```
+
+## Adding Pages and Routes
+
+### New Page
+
+```tsx
+// src/routes/$lang/(root)/my-page.tsx
+import { createFileRoute } from '@tanstack/react-router'
+import { useTranslation } from '@/hooks/use-translation'
+
+export const Route = createFileRoute('/$lang/(root)/my-page')({
+  component: MyPage,
+})
+
+function MyPage() {
+  const { t } = useTranslation()
+  return <div>{t.myPage.title}</div>
+}
+```
+
+### API Route
+
+```tsx
+// src/routes/api/my-endpoint.ts
+import { createAPIFileRoute } from '@tanstack/react-start/api'
+import { json } from '@tanstack/react-start'
+
+export const APIRoute = createAPIFileRoute('/api/my-endpoint')({
+  GET: async ({ request }) => {
+    return json({ status: 'ok' })
+  },
+})
+```
+
+## Cloudflare Workers Notes
+
+- Always uses `@cloudflare/vite-plugin` (no Nitro fallback)
+- D1 access via `withCfDb()` wrapper in `src/lib/with-request-db.ts`
+- R2 uploads use native binding (no AWS SDK)
+- No `require()` in any CF-reachable code path
+- See `CF-NOTES.md` for known Workers pitfalls
+
+## Testing
+
+```bash
+# Typecheck
+pnpm typecheck
+
+# Build verification
+pnpm build
+
+# Local Workers preview
+pnpm preview:cf
+
+# E2E (start app first, then from repo root)
+pnpm test:e2e
+```

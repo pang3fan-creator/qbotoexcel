@@ -1,0 +1,118 @@
+# ==========================================================================
+# Local Development Environment Variables
+# Copy this file to `.dev.vars` (do NOT commit `.dev.vars`)
+#
+# This is the ONLY env file for local dev. The @cloudflare/vite-plugin
+# reads .dev.vars and makes all values available via the workerd `env` object.
+# Static vars (non-secret) are in wrangler.jsonc under "vars".
+# ==========================================================================
+
+# Application
+APP_BASE_URL=http://localhost:7001
+BETTER_AUTH_URL=http://localhost:7001
+
+# Database
+# For local dev with D1: wrangler.jsonc sets DB_DIALECT=d1, no DATABASE_URL needed.
+# For PostgreSQL: uncomment below
+# DATABASE_URL=postgresql://username:password@localhost:5432/tinyship
+
+# Auth
+BETTER_AUTH_SECRET=replace-with-a-random-32-char-min-secret
+
+# --------------------------------------------------------------------------
+# OAuth (optional)
+# --------------------------------------------------------------------------
+# GOOGLE_CLIENT_ID=
+# GOOGLE_CLIENT_SECRET=
+# GITHUB_CLIENT_ID=
+# GITHUB_CLIENT_SECRET=
+# VITE_WECHAT_APP_ID=
+# WECHAT_APP_SECRET=
+
+# --------------------------------------------------------------------------
+# Email (optional)
+# --------------------------------------------------------------------------
+# RESEND_API_KEY=
+# EMAIL_DEFAULT_FROM=noreply@yourdomain.com
+
+# --------------------------------------------------------------------------
+# AI Configuration — Cloudflare AI Gateway
+# --------------------------------------------------------------------------
+# Chat goes through env.AI binding + AI Gateway (no API key needed for Workers AI)
+# AI_GATEWAY_ID=default
+
+# API keys for third-party providers (BYOK via AI Gateway or direct HTTP)
+# OPENAI_API_KEY=          # Chat (via Gateway) + DALL-E image (via Gateway)
+# DEEPSEEK_API_KEY=        # Chat (via Gateway)
+# FAL_API_KEY=             # Image/video (via Gateway)
+# GOOGLE_GENERATIVE_AI_API_KEY=  # Gemini image (via Gateway)
+# QWEN_API_KEY=            # Qwen image (DashScope direct, not in Gateway)
+# VOLCENGINE_ACCESS_KEY_ID=      # Video (Volcengine direct, not in Gateway)
+
+# --------------------------------------------------------------------------
+# Payment (optional)
+# --------------------------------------------------------------------------
+# PRICING_MODE=static
+
+## Stripe
+# STRIPE_PUBLIC_KEY=
+# STRIPE_SECRET_KEY=
+# STRIPE_WEBHOOK_SECRET=
+
+## CREEM
+# CREEM_API_KEY=
+# CREEM_WEBHOOK_SECRET=
+# CREEM_SERVER_URL=https://test-api.creem.io
+
+## PayPal
+# PAYPAL_CLIENT_ID=
+# PAYPAL_CLIENT_SECRET=
+# PAYPAL_WEBHOOK_ID=
+# PAYPAL_SANDBOX=true
+
+## Dodo Payments
+# DODO_PAYMENTS_API_KEY=
+# DODO_PAYMENTS_WEBHOOK_KEY=
+# DODO_PAYMENTS_TEST_MODE=true
+
+## Waffo Pancake
+# WAFFO_MERCHANT_ID=
+# WAFFO_PRIVATE_KEY=
+# Optional: Dashboard RSA public key override (SDK has built-in Test/Prod keys)
+# WAFFO_WEBHOOK_PUBLIC_KEY=
+
+## WeChat Pay
+# WECHAT_PAY_APP_ID=
+# WECHAT_PAY_MCH_ID=
+# WECHAT_PAY_API_KEY=
+
+## Alipay
+# ALIPAY_APP_ID=
+# ALIPAY_APP_PRIVATE_KEY=
+# ALIPAY_PUBLIC_KEY=
+
+# --------------------------------------------------------------------------
+# Affiliate (optional)
+# --------------------------------------------------------------------------
+AFFILIATE_ENABLED=true
+# AFFILIATE_COMMISSION_RATE=0.20
+# AFFILIATE_MIN_WITHDRAWAL=100
+
+# --------------------------------------------------------------------------
+# Captcha — Cloudflare Turnstile (optional)
+# --------------------------------------------------------------------------
+# TURNSTILE_SECRET_KEY=
+# VITE_TURNSTILE_SITE_KEY=
+
+# --------------------------------------------------------------------------
+# Storage — Cloudflare R2
+# --------------------------------------------------------------------------
+# R2 binding is configured in wrangler.jsonc. These are only needed for
+# wrangler dev (preview:cf) uploads.
+# R2_PUBLIC_URL=https://your-r2-custom-domain.example
+
+# --------------------------------------------------------------------------
+# Cloudflare credentials (for Email Sending API, etc.)
+# --------------------------------------------------------------------------
+# CLOUDFLARE_ACCOUNT_ID=
+# CLOUDFLARE_API_TOKEN=

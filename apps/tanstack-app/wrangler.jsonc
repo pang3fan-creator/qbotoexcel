@@ -1,0 +1,40 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "tinyship-cf",
+	"compatibility_date": "2026-03-17",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"main": "@tanstack/react-start/server-entry",
+	"observability": {
+		"enabled": true
+	},
+	"vars": {
+		"DB_DIALECT": "d1",
+		"APP_BASE_URL": "https://tinyship-cf.vikingmute.workers.dev",
+		"BETTER_AUTH_URL": "https://tinyship-cf.vikingmute.workers.dev",
+		"VITE_STORAGE_PROVIDER": "r2",
+		"AFFILIATE_ENABLED": "true",
+		"VITE_AFFILIATE_ENABLED": "true",
+		"AFFILIATE_FIXED_COMMISSION_AMOUNT": "50",
+		"AI_GATEWAY_ID": "tinyship",
+		"PRICING_MODE": "dynamic"
+	},
+	"r2_buckets": [
+		{
+			"binding": "R2_BUCKET",
+			"bucket_name": "tinyship"
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "tinyship-db",
+			"database_id": "87ee7e74-c45a-447a-aa14-1a66130c306f",
+			"migrations_dir": "../../libs/database/drizzle-sqlite"
+		}
+	],
+	"ai": {
+		"binding": "AI"
+	}
+}
