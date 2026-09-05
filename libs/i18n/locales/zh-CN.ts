@@ -1790,9 +1790,25 @@ export const zhCN: Locale = {
   },
   home: {
     metadata: {
-      title: "TinyShip - 现代化全栈 SaaS 开发启动器",
-      description: "现代化、功能齐全的 monorepo 启动套件，用于构建支持国内外双市场的 SaaS 应用程序。基于 Next.js/Nuxt.js、TypeScript 和完整认证系统构建。",
-      keywords: "SaaS, monorepo, 启动套件, Next.js, Nuxt.js, TypeScript, 认证, 国际化, 中国市场, 国际市场"
+      title: "QBO 转 Excel - 在线转换 QBO 为 XLSX 和 CSV",
+      description: "在浏览器中将 QuickBooks QBO 文件转换为 Excel 或 CSV，快速、私密、易用。",
+      keywords: "QBO 转 Excel, QBO 转换器, QBO 转 CSV, QBO 转 XLSX"
+    },
+    converter: {
+      title: "QBO 转 Excel",
+      description: "直接在浏览器中将 QuickBooks QBO 文件转换为 Excel 或 CSV。",
+      uploadTitle: "上传 QBO 文件",
+      uploadDescription: "将 QBO 文件拖到这里，或从设备中选择文件。",
+      dropzone: "将 .qbo 文件拖到这里，或点击选择文件",
+      fileHint: "文件只在本地处理，不会上传。",
+      convert: "转换 QBO 文件",
+      converting: "转换中……",
+      downloadExcel: "下载 Excel",
+      downloadCsv: "下载 CSV",
+      removeFile: "移除文件",
+      privacy: "你的财务数据始终保留在浏览器中。",
+      success: "已成功转换 {count} 条交易记录。",
+      errors: { invalidFile: "请选择有效的 QBO 文件。", noTransactions: "该 QBO 文件中没有找到交易记录。" }
     },
     hero: {
       title: "虽然是小船，也能载你远航",

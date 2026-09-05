@@ -1508,9 +1508,25 @@ export const en: Locale = {
   },
   home: {
     metadata: {
-      title: "TinyShip - Modern Full-Stack SaaS Development Starter",
-      description: "A modern, full-featured monorepo starter kit for building SaaS applications with support for both domestic (China) and international markets. Built with Next.js/Nuxt.js, TypeScript, and comprehensive authentication.",
-      keywords: "SaaS, monorepo, starter kit, Next.js, Nuxt.js, TypeScript, authentication, i18n, China market, international"
+      title: "QBO to Excel Converter - Convert QBO to XLSX & CSV Online",
+      description: "Convert QuickBooks QBO files to Excel or CSV in your browser. Fast, private, and easy to use.",
+      keywords: "QBO to Excel, QBO converter, QBO to CSV, QBO to XLSX"
+    },
+    converter: {
+      title: "QBO to Excel Converter",
+      description: "Convert QuickBooks QBO files to Excel or CSV directly in your browser.",
+      uploadTitle: "Upload your QBO file",
+      uploadDescription: "Drop a QBO file here or choose one from your device.",
+      dropzone: "Drag and drop your .qbo file here, or click to browse",
+      fileHint: "Your file is processed locally and never uploaded.",
+      convert: "Convert QBO file",
+      converting: "Converting...",
+      downloadExcel: "Download Excel",
+      downloadCsv: "Download CSV",
+      removeFile: "Remove file",
+      privacy: "Your financial data stays in your browser.",
+      success: "Converted {count} transactions successfully.",
+      errors: { invalidFile: "Please choose a valid QBO file.", noTransactions: "No transactions were found in this QBO file." }
     },
     hero: {
       title: "Though it's a small boat, it can take you far",
