@@ -6,7 +6,6 @@ import { Button } from '@libs/react-shared/ui/button'
 import { cn } from '@libs/ui/utils/cn'
 import { useTranslation } from '@/hooks/use-translation'
 import { getTranslations, seoHead } from '@/lib/seo'
-import { config } from '@config'
 import { QboConverter } from '@/components/qbo/qbo-converter'
 
 // 优势卡片图标（8 张）
@@ -42,7 +41,7 @@ export const Route = createFileRoute('/(root)/')({
   head: () =>
     seoHead('en', (t) => t.home.metadata, {
       jsonLd: buildJsonLd('en'),
-      canonicalUrl: new URL('/', config.app.baseUrl).href,
+      canonicalUrl: '/',
     }),
   component: HomePage,
 })
