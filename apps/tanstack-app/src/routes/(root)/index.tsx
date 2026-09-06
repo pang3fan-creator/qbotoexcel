@@ -77,29 +77,29 @@ function HomePage() {
 
       {/* How to Convert QBO to Excel */}
       <section className="border-b border-border">
-        <div className="container px-4 py-16 md:px-6 md:py-20">
-          <motion.div className="mx-auto max-w-3xl" {...fadeUp} transition={{ duration: 0.5 }}>
+        <div className="container px-4 py-14 md:px-6 md:py-20">
+          <motion.div className="mx-auto max-w-5xl" {...fadeUp} transition={{ duration: 0.5 }}>
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.howTo.title}</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.howTo.intro}</p>
-            <ol className="mt-8 space-y-4">
+            <ol className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
               {t.home.howTo.steps.map((step: string, index: number) => (
-                <li key={step} className="flex items-start gap-3">
-                  <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-chart-1 font-mono text-sm font-semibold text-background">
+                <li key={step} className="border border-border p-5">
+                  <span className="flex size-8 items-center justify-center rounded-full bg-chart-1 font-mono text-sm font-semibold text-background">
                     {index + 1}
                   </span>
-                  <span className="text-muted-foreground">{step}</span>
+                  <span className="mt-4 block text-sm leading-relaxed text-foreground">{step}</span>
                 </li>
               ))}
             </ol>
-            <p className="mt-8 text-muted-foreground">{t.home.howTo.closing}</p>
+            <p className="mt-6 text-muted-foreground">{t.home.howTo.closing}</p>
           </motion.div>
         </div>
       </section>
 
       {/* What is a QBO file + What data is extracted */}
       <section className="border-b border-border bg-muted/40">
-        <div className="container px-4 py-16 md:px-6 md:py-20">
-          <div className="mx-auto max-w-3xl space-y-16">
+        <div className="container px-4 py-14 md:px-6 md:py-20">
+          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16">
             <motion.div {...fadeUp} transition={{ duration: 0.5 }}>
               <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.whatIsQbo.title}</h2>
               <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.whatIsQbo.body}</p>
@@ -127,12 +127,12 @@ function HomePage() {
 
       {/* Should I convert */}
       <section className="border-b border-border">
-        <div className="container px-4 py-16 md:px-6 md:py-20">
-          <motion.div className="mx-auto max-w-3xl" {...fadeUp} transition={{ duration: 0.5 }}>
+        <div className="container px-4 py-14 md:px-6 md:py-20">
+          <motion.div className="mx-auto max-w-6xl" {...fadeUp} transition={{ duration: 0.5 }}>
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.shouldConvert.title}</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.shouldConvert.intro}</p>
-            <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
-              <div>
+            <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="border border-border p-6">
                 <h3 className="text-lg font-semibold text-foreground">{t.home.shouldConvert.whenTitle}</h3>
                 <ul className="mt-4 space-y-2.5">
                   {t.home.shouldConvert.whenItems.map((item: string) => (
@@ -143,7 +143,7 @@ function HomePage() {
                   ))}
                 </ul>
               </div>
-              <div>
+              <div className="border border-border p-6">
                 <h3 className="text-lg font-semibold text-foreground">{t.home.shouldConvert.notTitle}</h3>
                 <ul className="mt-4 space-y-2.5">
                   {t.home.shouldConvert.notItems.map((item: string) => (
@@ -161,15 +161,15 @@ function HomePage() {
 
       {/* XLSX vs CSV */}
       <section className="border-b border-border bg-muted/40">
-        <div className="container px-4 py-16 md:px-6 md:py-20">
-          <motion.div className="mx-auto max-w-3xl" {...fadeUp} transition={{ duration: 0.5 }}>
+        <div className="container px-4 py-14 md:px-6 md:py-20">
+          <motion.div className="mx-auto max-w-6xl" {...fadeUp} transition={{ duration: 0.5 }}>
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.formatCompare.title}</h2>
-            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-              <div className="rounded-lg border border-border p-6">
+            <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="border border-border p-6 md:p-8">
                 <h3 className="text-lg font-semibold text-foreground">{t.home.formatCompare.xlsxTitle}</h3>
                 <p className="mt-2 text-muted-foreground">{t.home.formatCompare.xlsx}</p>
               </div>
-              <div className="rounded-lg border border-border p-6">
+              <div className="border border-border p-6 md:p-8">
                 <h3 className="text-lg font-semibold text-foreground">{t.home.formatCompare.csvTitle}</h3>
                 <p className="mt-2 text-muted-foreground">{t.home.formatCompare.csv}</p>
               </div>
@@ -181,8 +181,8 @@ function HomePage() {
 
       {/* Features cards */}
       <section id="features" className="border-b border-border">
-        <div className="container px-4 py-20 md:px-6 md:py-28">
-          <motion.div className="mb-14 max-w-2xl" {...fadeUp} transition={{ duration: 0.5 }}>
+        <div className="container px-4 py-16 md:px-6 md:py-24">
+          <motion.div className="mb-10 max-w-2xl" {...fadeUp} transition={{ duration: 0.5 }}>
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.features.title}</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.features.subtitle}</p>
           </motion.div>
@@ -190,7 +190,7 @@ function HomePage() {
             {t.home.features.items.map((feature: { title: string; description: string }, index: number) => {
               const Icon = iconMap[index % iconMap.length]
               return (
-                <motion.div key={feature.title} className="border border-border p-8 transition-colors hover:border-foreground/25" {...fadeUp} transition={{ duration: 0.4, delay: (index % 2) * 0.08 }}>
+                <motion.div key={feature.title} className="min-h-52 border border-border p-6 transition-colors hover:border-foreground/25 md:p-7" {...fadeUp} transition={{ duration: 0.4, delay: (index % 2) * 0.08 }}>
                   <Icon className="size-6 text-chart-1" />
                   <h3 className="mt-5 text-lg font-semibold text-foreground">{feature.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
@@ -203,8 +203,8 @@ function HomePage() {
 
       {/* Application features — interactive */}
       <section className="border-b border-border bg-muted/40">
-        <div className="container px-4 py-20 md:px-6 md:py-28">
-          <motion.div className="mb-14 max-w-2xl" {...fadeUp} transition={{ duration: 0.5 }}>
+        <div className="container px-4 py-16 md:px-6 md:py-24">
+          <motion.div className="mb-10 max-w-2xl" {...fadeUp} transition={{ duration: 0.5 }}>
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.appFeatures.title}</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.appFeatures.subtitle}</p>
           </motion.div>
@@ -238,7 +238,7 @@ function HomePage() {
 
       {/* Roadmap */}
       <section className="border-b border-border">
-        <div className="container px-4 py-16 md:px-6 md:py-20">
+        <div className="container px-4 py-12 md:px-6 md:py-16">
           <motion.div className="mx-auto max-w-3xl" {...fadeUp} transition={{ duration: 0.5 }}>
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.roadmap.title}</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.roadmap.body}</p>
@@ -248,7 +248,7 @@ function HomePage() {
 
       {/* Tech chips */}
       <section className="border-b border-border bg-muted/40">
-        <div className="container px-4 py-12 md:px-6 md:py-16">
+        <div className="container px-4 py-8 md:px-6 md:py-10">
           <motion.h3 className="mb-5 text-center text-sm font-medium text-muted-foreground" {...fadeUp}>{t.home.techStack.title}</motion.h3>
           <motion.div className="flex flex-wrap justify-center gap-2" {...fadeUp}>
             {t.home.techStack.items.map((tech: string) => (
@@ -260,7 +260,7 @@ function HomePage() {
 
       {/* FAQ */}
       <section className="border-b border-border">
-        <div className="container px-4 py-16 md:px-6 md:py-20">
+        <div className="container px-4 py-12 md:px-6 md:py-16">
           <motion.div className="mx-auto max-w-3xl" {...fadeUp} transition={{ duration: 0.5 }}>
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.faq.title}</h2>
             <div className="mt-8 space-y-4">
@@ -277,7 +277,7 @@ function HomePage() {
 
       {/* Final CTA */}
       <section className="bg-primary text-primary-foreground">
-        <div className="container px-4 py-20 md:px-6 md:py-28">
+        <div className="container px-4 py-16 md:px-6 md:py-20">
           <motion.div className="max-w-2xl" {...fadeUp} transition={{ duration: 0.5 }}>
             <h2 className="text-balance text-3xl font-bold tracking-tight md:text-4xl">{t.home.cta.title}</h2>
             <p className="mt-4 text-lg leading-relaxed text-primary-foreground/75">{t.home.cta.subtitle}</p>
