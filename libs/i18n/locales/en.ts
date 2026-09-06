@@ -1420,8 +1420,8 @@ export const en: Locale = {
   },
   home: {
     metadata: {
-      title: "QBO to Excel Converter - Convert QBO to XLSX & CSV Online",
-      description: "Convert QuickBooks QBO files to Excel or CSV in your browser. Fast, private, and easy to use.",
+      title: "QBO to Excel Converter – Convert QBO to XLSX or CSV Online",
+      description: "Convert QuickBooks QBO files to Excel (XLSX) or CSV in your browser. Free, private, and no QuickBooks installation required.",
       keywords: "QBO to Excel, QBO converter, QBO to CSV, QBO to XLSX"
     },
     converter: {
@@ -1441,190 +1441,142 @@ export const en: Locale = {
       errors: { invalidFile: "Please choose a valid QBO file.", noTransactions: "No transactions were found in this QBO file." }
     },
     hero: {
-      title: "Though it's a small boat, it can take you far",
-      titlePrefix: "Though it's a small ",
-      titleHighlight: "boat",
-      titleSuffix: ", it can take you far",
-      subtitle: "Modern full-stack SaaS development platform with dual-market support for both domestic and international markets. One purchase, lifetime use, quickly build your business project.",
-      buttons: {
-        purchase: "Buy Now",
-        demo: "View Demo"
-      },
-      features: {
-        lifetime: "One purchase, lifetime use",
-        earlyBird: "Early bird pricing - limited time"
-      }
+      title: "QBO to Excel Converter",
+      subtitle: "Convert QuickBooks QBO files to Excel (XLSX) or CSV right in your browser."
+    },
+    howTo: {
+      title: "How to Convert QBO to Excel",
+      intro: "Here's how to convert a QBO file to Excel, no QuickBooks required.",
+      steps: [
+        "Upload your .qbo file",
+        "It converts locally in your browser",
+        "Download the XLSX or CSV you need"
+      ],
+      closing: "That's it—your QuickBooks transactions are now in a spreadsheet you can sort, filter, or send to your accountant. The conversion runs locally in your browser, and you can download the result when it is ready—no QuickBooks installation required. So if you need to convert QBO to Excel for a bank reconciliation, this is all you need."
+    },
+    whatIsQbo: {
+      title: "What Is a QBO File?",
+      body: "A QBO file is a bank transaction file used by QuickBooks to import or exchange account activity. It is a transaction stream, not a full ledger backup, so it holds the individual deposits and withdrawals that hit a bank account rather than your whole company's books. If you have exported bank activity from QuickBooks, you have seen a .qbo file. The catch is that QuickBooks does not make it easy to sort those transactions in a plain spreadsheet, which is exactly why you usually want to convert QBO to Excel."
+    },
+    dataFields: {
+      title: "What Data Does the Converter Extract?",
+      intro: "The XLSX and CSV output include the fields you need to reconcile and analyze transactions. Each transaction becomes a row, so you can filter by date, total up an account, or match entries against a bank statement. Not every QBO to Excel job needs every column, but these cover the common cases. The columns are:",
+      fields: [
+        { name: "Date", desc: "when the transaction posted." },
+        { name: "Transaction Type", desc: "the kind of entry, like a debit or a payment." },
+        { name: "Amount", desc: "the signed value of the transaction." },
+        { name: "Name", desc: "who the transaction was for, taken from the payee value when available." },
+        { name: "Memo", desc: "any note attached to the entry." },
+        { name: "Transaction ID", desc: "a reference value for the transaction." },
+        { name: "Account", desc: "the account it belongs to." }
+      ],
+      closing: "That is enough to do monthly reconciliation, filter and sort records, or hand a clean table to your accountant. When you convert QBO to Excel, these columns are what you work with, and they come straight from the source file. If you are moving the data into another program, the CSV version is the friction-free option, because it drops the formatting and just gives you the values."
+    },
+    shouldConvert: {
+      title: "Should I Convert QBO to Excel?",
+      intro: "If your goal is to convert QBO to Excel for monthly reconciliation, or to get your transactions into a spreadsheet you can shape, this is the right tool.",
+      whenTitle: "It makes sense when you want to",
+      whenItems: [
+        "reconcile monthly bank activity",
+        "send transaction detail to your accountant",
+        "filter and sort records in Excel",
+        "build a simple cash-flow report",
+        "pass transactions to another system",
+        "keep a table your whole team can read"
+      ],
+      notTitle: "It is not a substitute for QuickBooks",
+      notItems: [
+        "it is not a full company ledger backup",
+        "it does not replace QuickBooks accounting",
+        "the current version handles a single QBO file",
+        "it does not connect to your bank account",
+        "it does not modify your original QBO file",
+        "it does not offer accounting advice"
+      ]
+    },
+    formatCompare: {
+      title: "XLSX vs CSV: Which Output Should I Download?",
+      xlsxTitle: "XLSX",
+      xlsx: "XLSX is the easiest choice for opening transaction data in Excel, filtering rows, and sorting records. The file comes as a single sheet, so you can add your own formulas and summaries after the conversion. That makes it a good fit when you want to build a monthly report or a cash-flow view on top of the exported rows.",
+      csvTitle: "CSV",
+      csv: "CSV is a lightweight plain-text format that works well with spreadsheets, databases, scripts, and accounting tools. It keeps the data simple, so it is easy to import into a tool that expects a clean two-dimensional table rather than a formatted workbook.",
+      judgment: "After the conversion you can download either format. Whether you convert QBO to Excel for a quick check or to hand off to accounting, pick the format that fits the next step. Use XLSX when you are going to keep working in Excel, and CSV when you need to import the data into another tool or a database."
     },
     features: {
-      title: "Full-Stack SaaS Development Platform",
-      subtitle: "From three-framework support to AI integration, from globalization to localization, TinyShip provides complete modern technology solutions for your business projects.",
+      title: "Why Use This QBO to Excel Converter?",
+      subtitle: "A small tool built around converting QBO to Excel for real bookkeeping.",
       items: [
-        {
-          title: "Three-Framework Support",
-          description: "Flexibly choose Next.js, Nuxt.js, or TanStack Start. Both React and Vue developers can find familiar tech stacks while enjoying the same powerful backend capabilities.",
-          className: "col-span-1 row-span-1"
-        },
-        {
-          title: "Comprehensive Authentication",
-          description: "Enterprise-grade authentication system based on Better-Auth, supporting email/phone/OAuth login, 2FA multi-factor authentication, session management and complete authentication system.",
-          className: "col-span-1 row-span-1"
-        },
-        {
-          title: "Global + Localization",
-          description: "Supports international markets with Stripe, PayPal, Creem, Dodo Payments, and OAuth login, while deeply adapting to China's domestic market with WeChat login, WeChat Pay, and Alipay.",
-          className: "col-span-2 row-span-1"
-        },
-        {
-          title: "Two-database support",
-          description: "SQLite and PostgreSQL work out of the box; on Cloudflare, extend to D1 or connect PostgreSQL through Hyperdrive.",
-          className: "col-span-1 row-span-1"
-        },
-        {
-          title: "No Vendor Lock-in Architecture",
-          description: "Open Monorepo architecture with libs abstract interface design, freely choose any cloud service providers, databases, payment providers, avoid technology binding.",
-          className: "col-span-2 row-span-1"
-        },
-        {
-          title: "Built for agents",
-          description: "Skills for setup, auth, payments, AI, and deployment give agents project workflows they can understand and execute directly.",
-          className: "col-span-1 row-span-1"
-        },
-        {
-          title: "AI product capabilities",
-          description: "Ship chat, image generation, video generation, and multi-model access with Vercel AI SDK, so AI features reach your product faster.",
-          className: "col-span-1 row-span-1"
-        },
-        {
-          title: "Cloudflare-native delivery",
-          description: "One purchase includes full TinyShip and TinyShip CF, a lightweight project built for Cloudflare Workers. Choose the project that fits your runtime.",
-          className: "col-span-1 row-span-1"
-        }
-      ],
-      techStack: {
-        title: "Built on Modern Technology Stack",
-        items: [
-          "Next.js / Nuxt.js / TanStack Start",
-          "Cloudflare",
-          "TailwindCSS v4",
-          "Better-Auth",
-          "Vercel AI SDK",
-          "TypeScript + Zod",
-          "shadcn/ui + Magic UI",
-          "Drizzle ORM + SQLite + PostgreSQL"
-        ]
-      }
+        { title: "Local processing", description: "Your QBO file is processed locally and is not uploaded to our server, which is what keeps the whole thing private." },
+        { title: "XLSX export", description: "Get a workbook you can open straight in Excel. The output lands as a single sheet, ready for you to filter, sort, or build your own totals." },
+        { title: "CSV export", description: "Get a plain-text table ready to import elsewhere. Because it is unformatted, it drops cleanly into a database, a script, or another accounting tool." },
+        { title: "No QuickBooks installation required", description: "You do not need a QuickBooks installation to run the conversion. If you have a QBO file sitting in an email or a download folder, you can convert QBO to Excel here without buying or installing anything." },
+        { title: "Single-file workflow", description: "Drop in one .qbo file and get back a clean result. This release is focused on a single file at a time, so the flow stays simple and predictable." },
+        { title: "Transaction field extraction", description: "We pull out date, amount, name, memo, and more. Each transaction becomes a row with the fields you actually need to reconcile it." },
+        { title: "Privacy-focused", description: "Your financial data is processed locally, not uploaded. You do not have to worry about who else might see a file full of your bank activity." },
+        { title: "Ready-to-download output", description: "Once it converts, you can download the file directly without an extra processing step." }
+      ]
     },
-    applicationFeatures: {
-      title: "Core Application Features",
-      subtitle: "From dual-system market support to three-framework architecture and AI integration, TinyShip provides complete technical solutions for your business projects.",
+    appFeatures: {
+      title: "How the Converter Works",
+      subtitle: "A closer look at what happens when you convert QBO to Excel from a QBO file.",
       items: [
         {
-          title: "Dual System Support",
-          subtitle: "One codebase, dual market coverage",
-          description: "Perfect adaptation to different market needs domestically and internationally. Domestic support for WeChat login, phone login, WeChat Pay, Alipay and other localized features; International support for mainstream OAuth login (Google, GitHub, Apple), Stripe, PayPal, Creem, and Dodo Payments. One codebase, dual market coverage.",
-          highlights: [
-            "WeChat login & phone login",
-            "OAuth login (Google, GitHub, Apple)",
-            "WeChat Pay & Alipay & Stripe & PayPal & Creem & Dodo Payments",
-            "Seamless domestic and international switching"
-          ],
-          imageTitle: "Dual System Architecture"
+          title: "Upload and parse",
+          subtitle: "Drop in a QBO file",
+          description: "Drag a .qbo file into the box or pick it from your device. That is all the setup a QBO to Excel conversion needs—the converter reads the transaction records it finds.",
+          highlights: ["Drag-and-drop upload", "Detects transaction records", "Shows the parsed count"]
         },
         {
-          title: "Three-Framework Support",
-          subtitle: "Next.js, Nuxt.js, and TanStack Start",
-          description: "Choose Next.js, Nuxt.js, or TanStack Start based on team preference. With monorepo shared libraries, auth, payment, permissions, and data-layer capabilities stay reusable while keeping architecture consistent.",
-          highlights: [
-            "Next.js: mature React full-stack framework with strong ecosystem",
-            "Nuxt.js: Vue full-stack framework with productive conventions",
-            "TanStack Start: lightweight full-stack option with flexibility and type safety",
-            "Monorepo architecture with shared auth, payment, permissions, and data layer"
-          ],
-          imageTitle: "Three-Framework Architecture"
+          title: "What gets extracted",
+          subtitle: "The transaction fields",
+          description: "Each transaction becomes a row with the date, type, amount, name, memo, transaction ID, and account.",
+          highlights: ["Date", "Type", "Amount", "Name / memo", "Transaction ID"]
         },
         {
-          title: "AI Ready Integration",
-          subtitle: "Based on Vercel AI SDK, plug and play",
-          description: "Complete AI solution based on Vercel AI SDK. Supports credits system, AI chat, AI image generation, AI video generation, multiple AI model switching (OpenAI, Deepseek, Gemini, Qwen, etc.), making your application instantly AI-capable.",
-          highlights: [
-            "Credits system",
-            "AI chat",
-            "AI image generation",
-            "AI video generation",
-            "Multi-model support (OpenAI, Deepseek, Gemini, Qwen, etc.)",
-          ],
-          imageTitle: "AI Integration"
+          title: "XLSX vs CSV",
+          subtitle: "Two output formats",
+          description: "After the conversion you can download a spreadsheet for Excel or a plain-text CSV for importing into another tool.",
+          highlights: ["XLSX for Excel", "CSV for import", "Ready to download"]
         },
         {
-          title: "Full Cloudflare compatibility",
-          subtitle: "A lightweight runtime native to Workers",
-          description: "TinyShip CF is built for Cloudflare Workers, organizing Workers, D1 or Hyperdrive, R2, email, and Turnstile into a lightweight full-stack delivery path. The full repo and Cloudflare edition are included in one purchase.",
-          highlights: [
-            "Cloudflare Workers",
-            "D1 or Hyperdrive data layer",
-            "R2, email, and Turnstile",
-            "TinyShip and TinyShip CF"
-          ],
-          imageTitle: "Cloudflare runtime"
+          title: "Privacy and boundaries",
+          subtitle: "Local and single-file",
+          description: "Everything runs in your browser. This release handles one QBO file at a time and does not upload your data.",
+          highlights: ["Local only", "Single file", "No server upload"]
         }
       ]
     },
-    stats: {
-      title: "Trusted Choice",
+    roadmap: {
+      title: "What's coming next",
+      body: "The current version converts one QBO file at a time. Future releases may add batch workflows, support for related financial formats such as OFX and QFX, and paid plans for higher-volume use. These are planned directions, not features in the current version. For now, the simplest way to get a QBO to Excel file is the single-file converter."
+    },
+    techStack: {
+      title: "Formats and features",
+      items: ["XLSX", "CSV", "QuickBooks QBO", "Local Processing", "Browser", "No install"]
+    },
+    faq: {
+      title: "Frequently Asked Questions",
       items: [
-        {
-          value: "10000",
-          suffix: "+",
-          label: "Users Choice"
-        },
-        {
-          value: "3",
-          suffix: "",
-          label: "Frontend Framework Support"
-        },
-        {
-          value: "50",
-          suffix: "+",
-          label: "Built-in Feature Modules"
-        },
-        {
-          value: "99",
-          suffix: "%",
-          label: "User Satisfaction"
-        }
+        { question: "How do I convert a QBO file to Excel?", answer: "Upload your .qbo file, let the conversion run in your browser, then download the XLSX result for use in Excel." },
+        { question: "How do I convert QBO to CSV?", answer: "Upload the file, convert it in your browser, then download the CSV result." },
+        { question: "How do I convert QBO to XLSX?", answer: "Upload the file, convert it in your browser, then download the XLSX result, which opens directly in Excel." },
+        { question: "Do I need QuickBooks to use this?", answer: "No. The conversion runs in your browser, so you can convert QBO to Excel without installing QuickBooks." },
+        { question: "Is my financial data safe?", answer: "Yes. Your QBO file is processed locally and is not uploaded to our server." },
+        { question: "What fields are in the output?", answer: "Date, transaction type, amount, name, memo, transaction ID, and account." },
+        { question: "Is it free?", answer: "Yes, it is free to use. On a single QBO file, there is no charge." },
+        { question: "Can I convert multiple QBO files?", answer: "The current version converts one QBO file at a time." },
+        { question: "Does it work with OFX or QFX files?", answer: "This version handles QBO files." },
+        { question: "What is the difference between XLSX and CSV?", answer: "XLSX opens neatly in Excel; CSV is a plain-text table that imports into many other tools." }
       ]
     },
-    testimonials: {
-      title: "Real User Feedback",
-      items: [
-        {
-          quote: "The early bird price was so worth it! Complete source code and lifetime updates helped me quickly build my own SaaS project, paid back in a month.",
-          author: "Zhang Wei",
-          role: "Independent Developer"
-        },
-        {
-          quote: "Technical support is great, problems are solved quickly. Dual framework support allows the team to choose familiar tech stacks.",
-          author: "Li Xiaoming",
-          role: "Startup CTO"
-        },
-        {
-          quote: "International features are particularly useful, internationalization and payments are all configured, saving us a lot of development time.",
-          author: "Wang Fang",
-          role: "Product Manager"
-        }
-      ]
-    },
-    finalCta: {
-      title: "Ready to start your voyage?",
-      subtitle: "One purchase, lifetime access to the full source code. Pick your framework and start building your next project today.",
-      buttons: {
-        purchase: "Buy Now",
-        demo: "View Demo"
-      }
+    cta: {
+      title: "Convert QBO to Excel now",
+      subtitle: "Free to use, processed locally, with no QuickBooks installation required.",
+      button: "Convert QBO to Excel now"
     },
     footer: {
-      copyright: "© {year} TinyShip. All rights reserved.",
-      description: "TinyShip"
+      copyright: "© {year} QBOtoExcel. All rights reserved.",
+      description: "QBOtoExcel"
     },
     common: {
       demoInterface: "Feature Demo Interface",
