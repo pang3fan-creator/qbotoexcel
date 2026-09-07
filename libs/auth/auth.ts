@@ -37,7 +37,7 @@ function getRefererInfo(request?: Request): { locale: string; lastSegment: strin
 }
 
 export const auth = betterAuth({
-  appName: 'tinyship',
+  appName: 'QBOtoExcel',
   trustedOrigins: [
     ...(process.env.APP_BASE_URL ? [process.env.APP_BASE_URL] : []),
     ...(process.env.BETTER_AUTH_URL ? [process.env.BETTER_AUTH_URL] : []),

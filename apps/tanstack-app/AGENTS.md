@@ -2,7 +2,7 @@
 
 ## Overview
 
-TanStack Start application — the sole frontend app in this TinyShip Cloudflare Workers edition. Built on TanStack Router + TanStack Start + Vite + Cloudflare Workers. Uses `libs/react-shared` for shared React components and all business logic via `libs/*` and `config/*`.
+TanStack Start application — the sole frontend app in this QBOtoExcel Cloudflare Workers edition. Built on TanStack Router + TanStack Start + Vite + Cloudflare Workers. Uses `libs/react-shared` for shared React components and all business logic via `libs/*` and `config/*`.
 
 ## Setup Commands
 

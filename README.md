@@ -1,6 +1,6 @@
-# TinyShip - Cloudflare Workers Edition
+# QBOtoExcel - Cloudflare Workers Edition
 
-A full-stack SaaS template built on **TanStack Start** and deployed exclusively to **Cloudflare Workers**.
+A QBO to Excel converter built on **TanStack Start** and deployed exclusively to **Cloudflare Workers**.
 
 ## Stack
 

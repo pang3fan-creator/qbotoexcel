@@ -14,7 +14,7 @@ BETTER_AUTH_URL=http://localhost:7001
 # Database
 # For local dev with D1: wrangler.jsonc sets DB_DIALECT=d1, no DATABASE_URL needed.
 # For PostgreSQL: uncomment below
-# DATABASE_URL=postgresql://username:password@localhost:5432/tinyship
+# DATABASE_URL=postgresql://username:password@localhost:5432/qbotoexcel
 
 # Auth
 BETTER_AUTH_SECRET=replace-with-a-random-32-char-min-secret

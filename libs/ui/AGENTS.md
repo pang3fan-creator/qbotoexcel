@@ -2,7 +2,7 @@
 
 ## Overview
 
-TinyShip UI Library - A pure CSS design system built on shadcn/ui standards. Provides CSS variables, chart colors, and gradients on a single **Claude** color theme with toggleable light/dark modes. Zero dependencies.
+QBOtoExcel UI Library - A pure CSS design system built on shadcn/ui standards. Provides CSS variables, chart colors, and gradients on a single **Claude** color theme with toggleable light/dark modes. Zero dependencies.
 
 ## Setup Commands
 

@@ -87,7 +87,7 @@ export const config = {
       /**
        * Storage key for theme persistence
        */
-      storageKey: 'tinyship-ui-theme'
+      storageKey: 'qbotoexcel-ui-theme'
     },
 
     /**

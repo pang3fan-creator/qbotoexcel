@@ -143,11 +143,11 @@ async function seedDatabase() {
           await db.insert(blogPost).values([
             {
               id: crypto.randomUUID(),
-              title: "Getting Started with TinyShip",
-              slug: "getting-started-with-tinyship",
-              content: "# Getting Started\n\nWelcome to **TinyShip**! This is a modern SaaS starter kit.\n\n## Features\n\n- Next.js & Nuxt.js support\n- Authentication\n- Payment integration\n\n```javascript\nconsole.log(\"Hello TinyShip!\");\n```\n\nEnjoy building your SaaS!",
+              title: "Getting Started with QBOtoExcel",
+              slug: "getting-started-with-qbotoexcel",
+              content: "# Getting Started\n\nWelcome to **QBOtoExcel**! Convert QuickBooks QBO files to Excel (XLSX) or CSV in your browser.\n\n## Features\n\n- Convert QBO to Excel or CSV\n- Local, private processing\n- XLSX and CSV export\n\n```javascript\nconsole.log(\"Hello QBOtoExcel!\");\n```\n\nEnjoy converting your QBO files!",
               coverImage: "https://static.vikingz.me/uploads/m7i5mVxdOw0oP8Y6iIPfpGgHJK5i1VVd/1773209769094-z7o70l.png",
-              excerpt: "Learn how to get started with TinyShip, the modern SaaS development platform.",
+              excerpt: "Learn how to get started with QBOtoExcel, the browser-based QBO to Excel converter.",
               authorId: adminId,
               status: "published",
               publishedAt: new Date(),

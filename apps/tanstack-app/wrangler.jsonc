@@ -1,6 +1,6 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "tinyship-cf",
+	"name": "qbotoexcel",
 	"account_id": "193a40321e8006146cc5f8678aca6684",
 	"compatibility_date": "2026-03-17",
 	"compatibility_flags": [
@@ -12,8 +12,8 @@
 	},
 	"vars": {
 		"DB_DIALECT": "d1",
-		"APP_BASE_URL": "https://tinyship-cf.pang3fan.workers.dev",
-		"BETTER_AUTH_URL": "https://tinyship-cf.pang3fan.workers.dev",
+		"APP_BASE_URL": "https://qbotoexcel.com",
+		"BETTER_AUTH_URL": "https://qbotoexcel.com",
 		"VITE_STORAGE_PROVIDER": "r2",
 		"AFFILIATE_ENABLED": "true",
 		"VITE_AFFILIATE_ENABLED": "true",

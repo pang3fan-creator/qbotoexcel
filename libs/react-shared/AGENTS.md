@@ -114,10 +114,10 @@ import { SharedAppProvider } from '@libs/react-shared'
 
 ```bash
 # Verify shared components compile in both apps
-pnpm --filter @tinyship/tanstack-app typecheck
+pnpm --filter @qbotoexcel/tanstack-app typecheck
 
 pnpm build
-pnpm --filter @tinyship/tanstack-app build
+pnpm --filter @qbotoexcel/tanstack-app build
 ```
 
 ## Troubleshooting
