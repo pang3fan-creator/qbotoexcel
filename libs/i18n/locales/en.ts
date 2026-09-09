@@ -1421,8 +1421,8 @@ export const en: Locale = {
   },
   home: {
     metadata: {
-      title: "QBO to Excel Converter – Convert QBO to XLSX or CSV Online",
-      description: "Convert QuickBooks QBO files to Excel (XLSX) or CSV in your browser. Free, private, and no QuickBooks installation required.",
+      title: "QBO to Excel Converter – Online Conversion",
+      description: "Convert QuickBooks QBO to Excel online for free. This QBO to Excel converter turns bank transactions into XLSX or CSV you can open in your spreadsheet.",
       keywords: "QBO to Excel, QBO converter, QBO to CSV, QBO to XLSX"
     },
     converter: {
@@ -1598,8 +1598,8 @@ export const en: Locale = {
   formatPages: {
     qboToCsv: {
       metadata: {
-        title: "QBO to CSV Converter – Convert QuickBooks QBO to CSV",
-        description: "Convert a QuickBooks QBO file to CSV in your browser. Download a clean transaction table for spreadsheets, databases, or accounting tools.",
+        title: "QBO to CSV Converter – Export Transactions",
+        description: "Turn a QuickBooks QBO file into a clean QBO to CSV download in your browser. One row per transaction for a spreadsheet, database, or accounting tool. Free.",
         keywords: "QBO to CSV, QBO to CSV converter, convert QBO to CSV"
       },
       hero: { title: "QBO to CSV Converter", subtitle: "Convert a QuickBooks QBO file into a clean CSV transaction table in your browser." },
@@ -1644,8 +1644,8 @@ export const en: Locale = {
     },
     qboToXlsx: {
       metadata: {
-        title: "QBO to XLSX Converter – Convert QuickBooks QBO to Excel",
-        description: "Convert a QuickBooks QBO file to XLSX in your browser. Open the transaction workbook in Excel and continue sorting, filtering, and reporting.",
+        title: "QBO to XLSX Converter – Export to Excel",
+        description: "Convert a QuickBooks QBO file to a QBO to XLSX workbook in your browser. Each transaction becomes a row in Excel, ready to sort, filter, and total up.",
         keywords: "QBO to XLSX, QBO to Excel converter, convert QBO to XLSX"
       },
       hero: { title: "QBO to XLSX Converter", subtitle: "Convert a QuickBooks QBO file into an Excel-compatible XLSX workbook in your browser." },
