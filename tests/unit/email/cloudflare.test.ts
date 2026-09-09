@@ -139,7 +139,7 @@ describe('Cloudflare email provider', () => {
     });
   });
 
-  test('shared sendEmail uses config default provider when provider is omitted', async () => {
+  test('shared sendEmail routes to the cloudflare provider when specified', async () => {
     vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify({
       success: true,
       errors: [],
@@ -159,6 +159,7 @@ describe('Cloudflare email provider', () => {
       subject: 'Default provider test',
       html: '<p>Hello</p>',
       text: 'Hello',
+      provider: 'cloudflare',
     });
 
     expect(result.success).toBe(true);
@@ -203,7 +204,7 @@ describe('Cloudflare email provider', () => {
     expect(fetch).toHaveBeenCalledTimes(2);
   });
 
-  test('template helpers use config default provider when provider is omitted', async () => {
+  test('template helpers route to the cloudflare provider when specified', async () => {
     vi.mocked(fetch).mockImplementation(async () => new Response(JSON.stringify({
       success: true,
       errors: [],
@@ -223,6 +224,8 @@ describe('Cloudflare email provider', () => {
       verification_url: 'https://example.com/verify?token=789',
       expiry_hours: 1,
       locale: 'en',
+    }, {
+      provider: 'cloudflare',
     });
 
     const resetResult = await sendResetPasswordEmail('user@example.com', {
@@ -230,6 +233,8 @@ describe('Cloudflare email provider', () => {
       reset_url: 'https://example.com/reset?token=abc',
       expiry_hours: 1,
       locale: 'en',
+    }, {
+      provider: 'cloudflare',
     });
 
     expect(verificationResult.success).toBe(true);

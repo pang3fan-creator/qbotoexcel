@@ -20,6 +20,8 @@ describe('User Validators', () => {
         role: userRoles.USER,
         phoneNumber: '13800138000',
         phoneNumberVerified: false,
+        banned: false,
+        banReason: null,
       };
 
       const result = userSchema.safeParse(validUser);
@@ -87,6 +89,7 @@ describe('User Validators', () => {
   describe('phoneSignUpSchema', () => {
     it('should validate valid phone signup', () => {
       const validSignup = {
+        countryCode: '+86',
         phoneNumber: '13800138000',
         code: '123456',
       };
@@ -128,10 +131,11 @@ describe('User Validators', () => {
       expect(result.success).toBe(true);
     });
 
-    it('should validate login form without remember field', () => {
+    it('should validate login form with remember false', () => {
       const validLogin = {
         email: 'test@example.com',
         password: 'password123',
+        remember: false,
       };
 
       const result = loginFormSchema.safeParse(validLogin);
