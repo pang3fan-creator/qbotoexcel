@@ -1,8 +1,9 @@
+import { Link } from '@tanstack/react-router'
 import { Logo } from '@libs/react-shared/ui/logo'
 import { useTranslation } from '@/hooks/use-translation'
 
 /**
- * Site-wide footer for all (root) pages: logo, primary navigation, copyright.
+ * Site-wide footer for all (root) pages: logo, legal navigation, copyright.
  * Rendered by the (root) layout; admin uses its own layout and is unaffected.
  */
 export function SiteFooter() {
@@ -12,6 +13,17 @@ export function SiteFooter() {
     <footer className="border-t border-border py-10">
       <div className="container px-4 md:px-6 flex flex-col md:flex-row justify-between items-center gap-5">
         <Logo size="md" />
+        <div className="flex items-center gap-6 text-sm text-muted-foreground">
+          <Link to="/privacy" className="transition-colors hover:text-foreground">
+            {t.home.footer.privacy}
+          </Link>
+          <Link to="/terms" className="transition-colors hover:text-foreground">
+            {t.home.footer.terms}
+          </Link>
+          <a href={`mailto:hello@qbotoexcel.com`} className="transition-colors hover:text-foreground">
+            {t.home.footer.contact}
+          </a>
+        </div>
         <p className="text-sm text-muted-foreground">
           {t.home.footer.copyright.replace('{year}', new Date().getFullYear().toString())}
         </p>

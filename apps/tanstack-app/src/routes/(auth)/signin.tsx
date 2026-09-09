@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { seoHead } from '@/lib/seo'
 import { LoginForm } from '@/components/login-form'
 import { SocialAuth } from '@/components/social-auth'
@@ -12,7 +12,9 @@ import {
 import { useTranslation } from '@/hooks/use-translation'
 
 export const Route = createFileRoute('/(auth)/signin')({
-  head: ({ params }) => seoHead('en', (t) => t.auth.metadata.signin),
+  head: ({ params }) => seoHead('en', (t) => t.auth.metadata.signin, {
+    robots: 'noindex, nofollow',
+  }),
   component: SigninPage,
 })
 
@@ -37,8 +39,8 @@ function SigninPage() {
         </div>
         <div className="text-muted-foreground *:[a]:hover:text-primary text-balance text-center text-xs *:[a]:underline *:[a]:underline-offset-4">
           {t.auth.signin.termsNotice}{' '}
-          <a href="#">{t.auth.signin.termsOfService}</a>{' '}
-          {t.common.and} <a href="#">{t.auth.signin.privacyPolicy}</a>.
+          <Link to="/terms">{t.auth.signin.termsOfService}</Link>{' '}
+          {t.common.and} <Link to="/privacy">{t.auth.signin.privacyPolicy}</Link>.
         </div>
       </CardContent>
     </Card>

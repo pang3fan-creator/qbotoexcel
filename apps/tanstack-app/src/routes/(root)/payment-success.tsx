@@ -6,7 +6,9 @@ import { CheckCircle2, Loader2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 export const Route = createFileRoute('/(root)/payment-success')({
-  head: ({ params }) => seoHead('en', (t) => t.payment.metadata.success),
+  head: ({ params }) => seoHead('en', (t) => t.payment.metadata.success, {
+    robots: 'noindex, nofollow',
+  }),
   component: PaymentSuccessPage,
 })
 

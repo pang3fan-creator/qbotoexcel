@@ -21,7 +21,9 @@ import type { z } from 'zod'
 import { useTranslation } from '@/hooks/use-translation'
 
 export const Route = createFileRoute('/(auth)/reset-password')({
-  head: ({ params }) => seoHead('en', (t) => t.auth.metadata.resetPassword),
+  head: ({ params }) => seoHead('en', (t) => t.auth.metadata.resetPassword, {
+    robots: 'noindex, nofollow',
+  }),
   component: ResetPasswordPage,
 })
 

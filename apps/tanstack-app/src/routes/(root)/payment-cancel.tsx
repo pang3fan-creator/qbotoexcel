@@ -5,7 +5,9 @@ import { Button } from '@libs/react-shared/ui/button'
 import { XCircle } from 'lucide-react'
 
 export const Route = createFileRoute('/(root)/payment-cancel')({
-  head: ({ params }) => seoHead('en', (t) => t.payment.metadata.cancel),
+  head: ({ params }) => seoHead('en', (t) => t.payment.metadata.cancel, {
+    robots: 'noindex, nofollow',
+  }),
   component: PaymentCancelPage,
 })
 

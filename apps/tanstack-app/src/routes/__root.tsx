@@ -22,7 +22,12 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'QBOtoExcel' },
+      { title: config.app.name },
+      { property: 'og:site_name', content: config.app.name },
+      { property: 'og:locale', content: config.app.i18n.ogLocale },
+      { property: 'og:image', content: `${config.app.baseUrl}/og-image.png` },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:image', content: `${config.app.baseUrl}/og-image.png` },
     ],
     links: [
       { rel: 'icon', href: '/favicon.ico' },

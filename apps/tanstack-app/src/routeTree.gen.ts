@@ -25,6 +25,8 @@ import { Route as rootIndexRouteImport } from './routes/(root)/index'
 import { Route as rootDashboardRouteImport } from './routes/(root)/dashboard'
 import { Route as rootPaymentCancelRouteImport } from './routes/(root)/payment-cancel'
 import { Route as rootPaymentSuccessRouteImport } from './routes/(root)/payment-success'
+import { Route as rootPrivacyRouteImport } from './routes/(root)/privacy'
+import { Route as rootTermsRouteImport } from './routes/(root)/terms'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
@@ -164,6 +166,16 @@ const rootPaymentCancelRoute = rootPaymentCancelRouteImport.update({
 const rootPaymentSuccessRoute = rootPaymentSuccessRouteImport.update({
   id: '/payment-success',
   path: '/payment-success',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootPrivacyRoute = rootPrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootTermsRoute = rootTermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteRoute,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -498,6 +510,8 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof rootDashboardRoute
   '/payment-cancel': typeof rootPaymentCancelRoute
   '/payment-success': typeof rootPaymentSuccessRoute
+  '/privacy': typeof rootPrivacyRoute
+  '/terms': typeof rootTermsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/health': typeof ApiHealthRoute
   '/api/image-generate': typeof ApiImageGenerateRoute
@@ -574,6 +588,8 @@ export interface FileRoutesByTo {
   '/dashboard': typeof rootDashboardRoute
   '/payment-cancel': typeof rootPaymentCancelRoute
   '/payment-success': typeof rootPaymentSuccessRoute
+  '/privacy': typeof rootPrivacyRoute
+  '/terms': typeof rootTermsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/health': typeof ApiHealthRoute
   '/api/image-generate': typeof ApiImageGenerateRoute
@@ -655,6 +671,8 @@ export interface FileRoutesById {
   '/(root)/dashboard': typeof rootDashboardRoute
   '/(root)/payment-cancel': typeof rootPaymentCancelRoute
   '/(root)/payment-success': typeof rootPaymentSuccessRoute
+  '/(root)/privacy': typeof rootPrivacyRoute
+  '/(root)/terms': typeof rootTermsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/health': typeof ApiHealthRoute
   '/api/image-generate': typeof ApiImageGenerateRoute
@@ -735,6 +753,8 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/payment-cancel'
     | '/payment-success'
+    | '/privacy'
+    | '/terms'
     | '/api/chat'
     | '/api/health'
     | '/api/image-generate'
@@ -811,6 +831,8 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/payment-cancel'
     | '/payment-success'
+    | '/privacy'
+    | '/terms'
     | '/api/chat'
     | '/api/health'
     | '/api/image-generate'
@@ -891,6 +913,8 @@ export interface FileRouteTypes {
     | '/(root)/dashboard'
     | '/(root)/payment-cancel'
     | '/(root)/payment-success'
+    | '/(root)/privacy'
+    | '/(root)/terms'
     | '/api/chat'
     | '/api/health'
     | '/api/image-generate'
@@ -1128,6 +1152,20 @@ declare module '@tanstack/react-router' {
       path: '/payment-success'
       fullPath: '/payment-success'
       preLoaderRoute: typeof rootPaymentSuccessRouteImport
+      parentRoute: typeof rootRouteRoute
+    }
+    '/(root)/privacy': {
+      id: '/(root)/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof rootPrivacyRouteImport
+      parentRoute: typeof rootRouteRoute
+    }
+    '/(root)/terms': {
+      id: '/(root)/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof rootTermsRouteImport
       parentRoute: typeof rootRouteRoute
     }
     '/admin/': {
@@ -1589,6 +1627,8 @@ interface rootRouteRouteChildren {
   rootDashboardRoute: typeof rootDashboardRoute
   rootPaymentCancelRoute: typeof rootPaymentCancelRoute
   rootPaymentSuccessRoute: typeof rootPaymentSuccessRoute
+  rootPrivacyRoute: typeof rootPrivacyRoute
+  rootTermsRoute: typeof rootTermsRoute
   rootIndexRoute: typeof rootIndexRoute
 }
 
@@ -1596,6 +1636,8 @@ const rootRouteRouteChildren: rootRouteRouteChildren = {
   rootDashboardRoute: rootDashboardRoute,
   rootPaymentCancelRoute: rootPaymentCancelRoute,
   rootPaymentSuccessRoute: rootPaymentSuccessRoute,
+  rootPrivacyRoute: rootPrivacyRoute,
+  rootTermsRoute: rootTermsRoute,
   rootIndexRoute: rootIndexRoute,
 }
 

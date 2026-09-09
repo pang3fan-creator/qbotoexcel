@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { seoHead } from '@/lib/seo'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -23,7 +23,9 @@ import { useTranslation } from '@/hooks/use-translation'
 import { config } from '@config'
 
 export const Route = createFileRoute('/(auth)/forgot-password')({
-  head: ({ params }) => seoHead('en', (t) => t.auth.metadata.forgotPassword),
+  head: ({ params }) => seoHead('en', (t) => t.auth.metadata.forgotPassword, {
+    robots: 'noindex, nofollow',
+  }),
   component: ForgotPasswordPage,
 })
 
@@ -159,9 +161,9 @@ function ForgotPasswordPage() {
             )}
             <div className="text-muted-foreground *:[a]:hover:text-primary text-balance text-center text-xs *:[a]:underline *:[a]:underline-offset-4">
               {t.auth.forgetPassword.termsNotice}{' '}
-              <a href="#">{t.auth.forgetPassword.termsOfService}</a>{' '}
+              <Link to="/terms">{t.auth.forgetPassword.termsOfService}</Link>{' '}
               {t.common.and}{' '}
-              <a href="#">{t.auth.forgetPassword.privacyPolicy}</a>.
+              <Link to="/privacy">{t.auth.forgetPassword.privacyPolicy}</Link>.
             </div>
           </CardContent>
         </>

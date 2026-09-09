@@ -13,7 +13,9 @@ export const Route = createFileRoute('/(root)/dashboard')({
   beforeLoad: async () => {
     await requireAuth()
   },
-  head: ({ params }) => seoHead('en', (t) => t.dashboard.metadata),
+  head: ({ params }) => seoHead('en', (t) => t.dashboard.metadata, {
+    robots: 'noindex, nofollow',
+  }),
   component: DashboardPage,
 })
 

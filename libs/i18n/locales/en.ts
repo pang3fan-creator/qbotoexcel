@@ -1576,13 +1576,58 @@ export const en: Locale = {
     },
     footer: {
       copyright: "© {year} QBOtoExcel. All rights reserved.",
-      description: "QBOtoExcel"
+      description: "QBOtoExcel",
+      navTitle: "Legal",
+      privacy: "Privacy Policy",
+      terms: "Terms of Service",
+      about: "About",
+      contact: "Contact",
     },
     common: {
       demoInterface: "Feature Demo Interface",
       techArchitecture: "Enterprise-grade technical architecture, production-verified",
       learnMore: "Learn More"
     }
+  },
+  legal: {
+    privacy: {
+      metadata: {
+        title: "Privacy Policy – QBOtoExcel",
+        description: "How QBOtoExcel handles your data. All QBO conversion runs locally in your browser; no financial data is uploaded to our servers.",
+      },
+      title: "Privacy Policy",
+      updated: "Last updated: September 9, 2026",
+      sections: [
+        { heading: "Your data stays on your device", body: "QBOtoExcel converts QBO files entirely in your browser. Your file contents are never transmitted to our servers, so your financial data remains under your control at all times. The conversion runs locally, and the downloaded XLSX or CSV file is produced from data that never leaves your device." },
+        { heading: "What we collect", body: "We do not collect, store, or process the contents of the QBO files you convert. Because the conversion is client-side, we have no access to the transaction data itself. The only data we may handle is basic, non-identifying information needed to operate the site, such as anonymized analytics about which pages are visited and how the site performs." },
+        { heading: "Data retention", body: "We do not retain your QBO files or any derived conversion output. Since nothing is uploaded, there is nothing for us to store, archive, or delete on our side. Any temporary, non-identifying analytics data is kept only as long as needed for site operation and is not tied to your conversion activity." },
+        { heading: "Cookies", body: "We may use strictly necessary cookies for core site functionality, such as remembering your preferences or maintaining a session. Any analytics cookies are limited to aggregate, non-identifying usage data. We do not use cookies to track the contents of the files you convert." },
+        { heading: "Third-party services", body: "The converter runs locally and does not send your QBO file contents to any third party. Where we use service providers for site infrastructure or analytics, they receive only aggregated, non-identifying information and are bound by their own privacy obligations. The QBO converter does not upload file contents, and any transaction data you convert stays on your device." },
+        { heading: "Children's privacy", body: "QBOtoExcel is not directed to children under the age of 13, and we do not knowingly collect information from them. Because we do not collect the contents of converted files or require an account to use the converter, we do not hold personal information from children." },
+        { heading: "Your rights", body: "Depending on your jurisdiction, you may have rights to access, correct, or delete personal data. Because we do not store your conversion data, there is no personal data for us to access, correct, or delete in connection with your conversions. You can contact us at any time with questions about this policy or to exercise any rights you may have." },
+        { heading: "Changes to this policy", body: "We may update this Privacy Policy from time to time to reflect changes in how the site operates or for legal reasons. When we make material changes, we will update the date shown at the top of this page. Continued use of the site after a change means you accept the updated policy." },
+        { heading: "Contact", body: "If you have questions about this Privacy Policy or how your data is handled, please reach out via email. We are happy to clarify how the local conversion works and what we do and do not collect." },
+      ],
+    },
+    terms: {
+      metadata: {
+        title: "Terms of Service – QBOtoExcel",
+        description: "The terms that govern your use of the QBOtoExcel converter, including a free-of-charge single-file allowance and provider disclaimers.",
+      },
+      title: "Terms of Service",
+      updated: "Last updated: September 9, 2026",
+      sections: [
+        { heading: "Use of the service", body: "QBOtoExcel is provided as a browser-based tool for converting QBO bank transaction files to XLSX or CSV. You agree to use the service only for lawful purposes and only with files you are authorized to process. You are responsible for ensuring you have the right to convert any file you upload and that its use complies with applicable laws." },
+        { heading: "Free usage", body: "The current version is free to use for a single QBO file at a time. Future releases may introduce paid plans for batch or higher-volume workflows, which will be governed by their own terms. You are not required to create an account to use the converter in its current form." },
+        { heading: "No warranty", body: "The service is provided \"as is\" without warranty of any kind, express or implied. While we aim for accurate parsing of standard QBO files, we do not guarantee that every file will convert correctly, that the output will be complete, or that the service will be uninterrupted or free of errors. Always review the converted output against your original records." },
+        { heading: "Limitation of liability", body: "To the fullest extent permitted by law, QBOtoExcel is not liable for any indirect, incidental, special, or consequential damages arising from your use of the converter, including any loss of data or financial loss. The converter is a convenience tool and is not a substitute for professional accounting or financial advice." },
+        { heading: "Intellectual property", body: "The QBOtoExcel name, site design, and content belong to QBOtoExcel and are protected by applicable intellectual property laws. Your QBO files remain yours, and any XLSX or CSV file you generate belongs to you." },
+        { heading: "Termination and suspension", body: "We may suspend or discontinue any part of the service at any time and without notice, including the introduction of usage limits or the removal of particular features. You may stop using the service at any time. Sections of these terms that by their nature should survive, such as disclaimers and limitations of liability, will continue to apply." },
+        { heading: "Changes to these terms", body: "We may revise these Terms of Service from time to time to reflect changes in the service or for legal reasons. When we make material changes, we will update the date shown at the top of this page. Your continued use of the service after a change constitutes acceptance of the updated terms." },
+        { heading: "Governing law", body: "These terms are governed by the laws applicable to the location where the service is operated, without regard to conflict-of-law principles. Any disputes arising from these terms or your use of the service will be resolved in the courts of that jurisdiction." },
+        { heading: "Contact", body: "If you have questions about these Terms of Service, please get in touch via email and we will be glad to help." },
+      ],
+    },
   },
   ai: {
     metadata: {

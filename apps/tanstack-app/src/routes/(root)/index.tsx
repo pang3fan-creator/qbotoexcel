@@ -6,6 +6,7 @@ import { Button } from '@libs/react-shared/ui/button'
 import { cn } from '@libs/ui/utils/cn'
 import { useTranslation } from '@/hooks/use-translation'
 import { getTranslations, seoHead } from '@/lib/seo'
+import { config } from '@config'
 import { QboConverter } from '@/components/qbo/qbo-converter'
 
 // 优势卡片图标（8 张）
@@ -15,14 +16,30 @@ const fadeUp = { initial: { opacity: 0, y: 16 }, whileInView: { opacity: 1, y: 0
 
 function buildJsonLd(lang: string) {
   const t = getTranslations(lang).home
+  const siteUrl = config.app.baseUrl
+  const brand = config.app.name
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'Organization',
+        name: brand,
+        url: siteUrl,
+        logo: { '@type': 'ImageObject', url: `${siteUrl}/logo.svg` },
+      },
       {
         '@type': 'SoftwareApplication',
         name: t.hero.title,
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Any',
+        url: siteUrl,
+        datePublished: '2026-09-01',
+        dateModified: '2026-09-09',
+        publisher: {
+          '@type': 'Organization',
+          name: brand,
+          url: siteUrl,
+        },
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       },
       {
@@ -42,6 +59,12 @@ export const Route = createFileRoute('/(root)/')({
     seoHead('en', (t) => t.home.metadata, {
       jsonLd: buildJsonLd('en'),
       canonicalUrl: '/',
+      robots: 'index, follow',
+      social: {
+        ogTitle: getTranslations('en').home.hero.title,
+        url: `${config.app.baseUrl}/`,
+        type: 'website',
+      },
     }),
   component: HomePage,
 })

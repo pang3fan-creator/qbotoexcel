@@ -101,6 +101,11 @@ export const config = {
        */
       defaultLocale: 'en' as const,
       /**
+       * BCP-47 locale used for Open Graph / social metadata (e.g. og:locale).
+       * Kept separate from defaultLocale, which is the app routing locale.
+       */
+      ogLocale: 'en_US' as const,
+      /**
        * Available locales
        */
       locales: ['en'] as const,

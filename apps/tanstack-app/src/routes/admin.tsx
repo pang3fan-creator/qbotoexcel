@@ -9,6 +9,9 @@ export const Route = createFileRoute('/admin')({
   beforeLoad: async () => {
     await requireAdmin()
   },
+  head: () => ({
+    meta: [{ name: 'robots', content: 'noindex, nofollow' }],
+  }),
   component: AdminLayout,
 })
 
