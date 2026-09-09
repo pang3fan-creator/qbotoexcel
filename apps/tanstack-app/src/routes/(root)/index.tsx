@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, Check, Database, EyeOff, FileSpreadsheet, Globe, Lock, Shield, Timer, FileDown } from 'lucide-react'
@@ -199,6 +199,19 @@ function HomePage() {
             </div>
             <p className="mt-6 text-muted-foreground">{t.home.formatCompare.judgment}</p>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Related format pages */}
+      <section className="border-b border-border">
+        <div className="container px-4 py-10 md:px-6 md:py-14">
+          <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4">
+            <p className="font-semibold text-foreground">{t.home.related.title}</p>
+            <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
+              <Link to="/qbo-to-csv" className="hover:text-foreground">{t.home.related.csv}</Link>
+              <Link to="/qbo-to-xlsx" className="hover:text-foreground">{t.home.related.xlsx}</Link>
+            </div>
+          </div>
         </div>
       </section>
 

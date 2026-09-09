@@ -16,7 +16,13 @@ function downloadBlob(blob: Blob, fileName: string) {
   URL.revokeObjectURL(url)
 }
 
-export function QboConverter() {
+export type QboOutputFocus = 'xlsx' | 'csv' | 'both'
+
+interface QboConverterProps {
+  outputFocus?: QboOutputFocus
+}
+
+export function QboConverter({ outputFocus = 'both' }: QboConverterProps) {
   const { t } = useTranslation()
   const inputRef = useRef<HTMLInputElement>(null)
   const [file, setFile] = useState<File | null>(null)
@@ -53,6 +59,9 @@ export function QboConverter() {
   }
 
   const baseName = file?.name.replace(/\.qbo$/i, '') || 'transactions'
+  const downloadFormats: Array<'xlsx' | 'csv'> = outputFocus === 'csv'
+    ? ['csv', 'xlsx']
+    : ['xlsx', 'csv']
 
   return (
     <Card id="converter" className="shadow-sm">
@@ -91,8 +100,19 @@ export function QboConverter() {
           <div className="space-y-3 rounded-md border bg-muted/20 p-4">
             <p className="text-sm font-medium">{t.home.converter.success.replace('{count}', String(transactions.length))}</p>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <Button variant="outline" onClick={() => downloadBlob(toXlsx(transactions), `${baseName}.xlsx`)}><Download className="mr-2 size-4" />{t.home.converter.downloadExcel}</Button>
-              <Button variant="outline" onClick={() => downloadBlob(toCsv(transactions), `${baseName}.csv`)}><Download className="mr-2 size-4" />{t.home.converter.downloadCsv}</Button>
+              {downloadFormats.map((format) => (
+                <Button
+                  key={format}
+                  variant="outline"
+                  onClick={() => downloadBlob(
+                    format === 'xlsx' ? toXlsx(transactions) : toCsv(transactions),
+                    `${baseName}.${format}`,
+                  )}
+                >
+                  <Download className="mr-2 size-4" />
+                  {format === 'xlsx' ? t.home.converter.downloadExcel : t.home.converter.downloadCsv}
+                </Button>
+              ))}
             </div>
           </div>
         )}

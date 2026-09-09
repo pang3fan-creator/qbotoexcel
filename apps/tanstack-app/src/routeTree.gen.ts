@@ -26,6 +26,8 @@ import { Route as rootDashboardRouteImport } from './routes/(root)/dashboard'
 import { Route as rootPaymentCancelRouteImport } from './routes/(root)/payment-cancel'
 import { Route as rootPaymentSuccessRouteImport } from './routes/(root)/payment-success'
 import { Route as rootPrivacyRouteImport } from './routes/(root)/privacy'
+import { Route as rootQboToCsvRouteImport } from './routes/(root)/qbo-to-csv'
+import { Route as rootQboToXlsxRouteImport } from './routes/(root)/qbo-to-xlsx'
 import { Route as rootTermsRouteImport } from './routes/(root)/terms'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
@@ -171,6 +173,16 @@ const rootPaymentSuccessRoute = rootPaymentSuccessRouteImport.update({
 const rootPrivacyRoute = rootPrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootQboToCsvRoute = rootQboToCsvRouteImport.update({
+  id: '/qbo-to-csv',
+  path: '/qbo-to-csv',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootQboToXlsxRoute = rootQboToXlsxRouteImport.update({
+  id: '/qbo-to-xlsx',
+  path: '/qbo-to-xlsx',
   getParentRoute: () => rootRouteRoute,
 } as any)
 const rootTermsRoute = rootTermsRouteImport.update({
@@ -511,6 +523,8 @@ export interface FileRoutesByFullPath {
   '/payment-cancel': typeof rootPaymentCancelRoute
   '/payment-success': typeof rootPaymentSuccessRoute
   '/privacy': typeof rootPrivacyRoute
+  '/qbo-to-csv': typeof rootQboToCsvRoute
+  '/qbo-to-xlsx': typeof rootQboToXlsxRoute
   '/terms': typeof rootTermsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/health': typeof ApiHealthRoute
@@ -589,6 +603,8 @@ export interface FileRoutesByTo {
   '/payment-cancel': typeof rootPaymentCancelRoute
   '/payment-success': typeof rootPaymentSuccessRoute
   '/privacy': typeof rootPrivacyRoute
+  '/qbo-to-csv': typeof rootQboToCsvRoute
+  '/qbo-to-xlsx': typeof rootQboToXlsxRoute
   '/terms': typeof rootTermsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/health': typeof ApiHealthRoute
@@ -672,6 +688,8 @@ export interface FileRoutesById {
   '/(root)/payment-cancel': typeof rootPaymentCancelRoute
   '/(root)/payment-success': typeof rootPaymentSuccessRoute
   '/(root)/privacy': typeof rootPrivacyRoute
+  '/(root)/qbo-to-csv': typeof rootQboToCsvRoute
+  '/(root)/qbo-to-xlsx': typeof rootQboToXlsxRoute
   '/(root)/terms': typeof rootTermsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/health': typeof ApiHealthRoute
@@ -754,6 +772,8 @@ export interface FileRouteTypes {
     | '/payment-cancel'
     | '/payment-success'
     | '/privacy'
+    | '/qbo-to-csv'
+    | '/qbo-to-xlsx'
     | '/terms'
     | '/api/chat'
     | '/api/health'
@@ -832,6 +852,8 @@ export interface FileRouteTypes {
     | '/payment-cancel'
     | '/payment-success'
     | '/privacy'
+    | '/qbo-to-csv'
+    | '/qbo-to-xlsx'
     | '/terms'
     | '/api/chat'
     | '/api/health'
@@ -914,6 +936,8 @@ export interface FileRouteTypes {
     | '/(root)/payment-cancel'
     | '/(root)/payment-success'
     | '/(root)/privacy'
+    | '/(root)/qbo-to-csv'
+    | '/(root)/qbo-to-xlsx'
     | '/(root)/terms'
     | '/api/chat'
     | '/api/health'
@@ -1159,6 +1183,20 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof rootPrivacyRouteImport
+      parentRoute: typeof rootRouteRoute
+    }
+    '/(root)/qbo-to-csv': {
+      id: '/(root)/qbo-to-csv'
+      path: '/qbo-to-csv'
+      fullPath: '/qbo-to-csv'
+      preLoaderRoute: typeof rootQboToCsvRouteImport
+      parentRoute: typeof rootRouteRoute
+    }
+    '/(root)/qbo-to-xlsx': {
+      id: '/(root)/qbo-to-xlsx'
+      path: '/qbo-to-xlsx'
+      fullPath: '/qbo-to-xlsx'
+      preLoaderRoute: typeof rootQboToXlsxRouteImport
       parentRoute: typeof rootRouteRoute
     }
     '/(root)/terms': {
@@ -1628,6 +1666,8 @@ interface rootRouteRouteChildren {
   rootPaymentCancelRoute: typeof rootPaymentCancelRoute
   rootPaymentSuccessRoute: typeof rootPaymentSuccessRoute
   rootPrivacyRoute: typeof rootPrivacyRoute
+  rootQboToCsvRoute: typeof rootQboToCsvRoute
+  rootQboToXlsxRoute: typeof rootQboToXlsxRoute
   rootTermsRoute: typeof rootTermsRoute
   rootIndexRoute: typeof rootIndexRoute
 }
@@ -1637,6 +1677,8 @@ const rootRouteRouteChildren: rootRouteRouteChildren = {
   rootPaymentCancelRoute: rootPaymentCancelRoute,
   rootPaymentSuccessRoute: rootPaymentSuccessRoute,
   rootPrivacyRoute: rootPrivacyRoute,
+  rootQboToCsvRoute: rootQboToCsvRoute,
+  rootQboToXlsxRoute: rootQboToXlsxRoute,
   rootTermsRoute: rootTermsRoute,
   rootIndexRoute: rootIndexRoute,
 }
