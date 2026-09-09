@@ -1628,6 +1628,24 @@ export const en: Locale = {
           { title: "Single-file workflow", body: "The current version handles one QBO file at a time and does not modify the original file." }
         ]
       },
+      troubleshooting: {
+        title: "Why CSV Columns Look Off, and How to Fix It",
+        intro: "CSV is a plain-text format, so how it opens depends on the delimiter and the character encoding your spreadsheet assumes. The exported file is UTF-8 with a byte-order mark to help Excel read it correctly, but a few settings can still push columns into the wrong cells.",
+        items: [
+          { title: "Check the delimiter when you import", body: "This export separates columns with a comma. If every transaction lands in one cell, your spreadsheet is splitting on a different character. When you import, pick comma as the delimiter and the rows line up." },
+          { title: "Why accented names and symbols matter", body: "The file begins with a UTF-8 byte-order mark, which is what tells Excel to read accented names and currency symbols correctly. If you see odd characters instead of a name, the file was opened with the wrong encoding rather than saved with bad data." },
+          { title: "Open it explicitly instead of double-clicking", body: "In some regions a double-click opens the file in a locale-aware editor that assumes a semicolon separator. Open the CSV inside your spreadsheet and set the import options yourself, choosing comma and text format for the ID and account columns so no value loses its formatting." }
+        ]
+      },
+      scenarios: {
+        title: "Ways to Put the CSV to Work",
+        intro: "Because CSV is just plain rows, it fits into almost any tool that expects a table. A few everyday situations where the export saves time:",
+        items: [
+          "Reconcile in the spreadsheet you already use. Drop the rows into Google Sheets or Excel for a quick look at pending and posted transactions before you attach them to a client or a report.",
+          "Feed an existing script or connector. If you already run a small bookkeeping script or a data connector, the rows go straight in without reformatting into a workbook first — no styling, just values.",
+          "Send a lightweight export to your accountant. A CSV is easy to review and easy to pull into whatever tool your accountant prefers, without forcing them to use your own workbook layout."
+        ]
+      },
       faq: {
         title: "QBO to CSV Questions",
         items: [
@@ -1635,7 +1653,7 @@ export const en: Locale = {
           { question: "What fields are included in the CSV?", answer: "The output can include date, transaction type, amount, name, memo, transaction ID, and account from each parsed transaction." },
           { question: "Can I open the CSV in Excel?", answer: "Yes. CSV is a standard table format that Excel and many other spreadsheet applications can open." },
           { question: "Is my QBO file uploaded?", answer: "No. The QBO file is processed locally in your browser and is not uploaded to our server." },
-          { question: "Can I convert multiple QBO files?", answer: "The current version converts one QBO file at a time." },
+          { question: "Why do my CSV columns show up misaligned?", answer: "The export uses a comma as the separator. If your spreadsheet imports a different delimiter, the columns shift. Choose comma as the delimiter when you import and the rows align." },
           { question: "Should I choose CSV or XLSX?", answer: "Choose CSV for a simple import or data handoff. Choose XLSX when you want to continue working in an Excel workbook." }
         ]
       },
@@ -1674,6 +1692,32 @@ export const en: Locale = {
           { title: "Local processing", body: "The file is parsed in your browser and its QBO contents are not uploaded to our server." }
         ]
       },
+      fieldGuide: {
+        title: "What Each Column in the Workbook Means",
+        intro: "The XLSX file opens with a Transactions worksheet. Each row is one transaction, and the seven columns map to the fields parsed from your QBO file. A quick reference for what each one holds:",
+        columnLabel: "Column",
+        valueLabel: "What it holds",
+        rows: [
+          { field: "Date", description: "The posted date, shown as YYYY-MM-DD." },
+          { field: "Type", description: "The transaction type from the QBO record, such as a debit or credit code." },
+          { field: "Amount", description: "The signed transaction amount as a number, ready to sum or chart." },
+          { field: "Name", description: "The name or payee linked to the transaction." },
+          { field: "Memo", description: "The description or note that came with the transaction." },
+          { field: "Transaction ID", description: "The unique identifier from the file (the FITID, or check number when no FITID was present)." },
+          { field: "Account", description: "The account the transaction belongs to, taken from the QBO file." }
+        ]
+      },
+      excelWorkflow: {
+        title: "What to Do With the Workbook After You Export",
+        intro: "The workbook is a clean starting point, not a finished report. Once you open it in Excel, a few quick steps turn the rows into the summary you need:",
+        steps: [
+          { title: "Turn the header row into a filter", body: "Select the header row and enable AutoFilter so you can narrow by type, amount, or account." },
+          { title: "Sort to spot outstanding items", body: "Sort by the Date or Amount column to see the newest or largest transactions first." },
+          { title: "Total up with SUM", body: "Highlight the Amount column and use AutoSum to get a running total for the visible rows." },
+          { title: "Break it down with SUMIF", body: "Use SUMIF to add up every transaction of one type or in one account without moving a value." },
+          { title: "Build a pivot table for a bigger picture", body: "Create a PivotTable over the range to group by month, type, or account and get a cash-flow breakdown." }
+        ]
+      },
       faq: {
         title: "QBO to XLSX Questions",
         items: [
@@ -1682,7 +1726,7 @@ export const en: Locale = {
           { question: "How many worksheets are created?", answer: "The current XLSX export contains one worksheet named Transactions." },
           { question: "Can I use the XLSX file in Excel?", answer: "Yes. XLSX is the standard modern workbook format for Excel and compatible spreadsheet applications." },
           { question: "Is my QBO file uploaded?", answer: "No. The QBO file is processed locally in your browser and is not uploaded to our server." },
-          { question: "Can I convert multiple QBO files?", answer: "The current version converts one QBO file at a time." }
+          { question: "Does the workbook come with formatting or a finished report?", answer: "No. The export creates one plain Transactions worksheet with values only. You add the filters, formulas, and summaries you need in Excel afterward." }
         ]
       },
       related: { title: "Related QBO converters", home: "QBO to Excel", csv: "QBO to CSV", xlsx: "QBO to XLSX" },

@@ -16,6 +16,16 @@ interface FormatFaqItem {
   answer: string
 }
 
+interface FieldGuideRow {
+  field: string
+  description: string
+}
+
+interface WorkflowStep {
+  title: string
+  body: string
+}
+
 interface FormatPageProps {
   format: QboFormatPage
   outputFocus: QboOutputFocus
@@ -24,6 +34,8 @@ interface FormatPageProps {
 export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
   const { t } = useTranslation()
   const page = t.formatPages[format]
+  const isCsv = format === 'qboToCsv'
+  const isXlsx = format === 'qboToXlsx'
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -100,6 +112,88 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
           </div>
         </div>
       </section>
+
+      {isCsv && (
+        <>
+          <section className="border-b border-border">
+            <div className="container px-4 py-14 md:px-6 md:py-20">
+              <div className="mx-auto max-w-4xl">
+                <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.formatPages.qboToCsv.troubleshooting.title}</h2>
+                <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.formatPages.qboToCsv.troubleshooting.intro}</p>
+                <div className="mt-8 grid gap-4 md:grid-cols-2">
+                  {t.formatPages.qboToCsv.troubleshooting.items.map((point: FormatPoint) => (
+                    <div key={point.title} className="border border-border p-6">
+                      <h3 className="text-lg font-semibold text-foreground">{point.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{point.body}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+          <section className="border-b border-border bg-muted/40">
+            <div className="container px-4 py-14 md:px-6 md:py-20">
+              <div className="mx-auto max-w-4xl">
+                <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.formatPages.qboToCsv.scenarios.title}</h2>
+                <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.formatPages.qboToCsv.scenarios.intro}</p>
+                <div className="mt-6 space-y-4">
+                  {t.formatPages.qboToCsv.scenarios.items.map((item: string) => (
+                    <p key={item} className="text-lg leading-relaxed text-muted-foreground">{item}</p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
+      {isXlsx && (
+        <>
+          <section className="border-b border-border">
+            <div className="container px-4 py-14 md:px-6 md:py-20">
+              <div className="mx-auto max-w-4xl">
+                <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.formatPages.qboToXlsx.fieldGuide.title}</h2>
+                <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.formatPages.qboToXlsx.fieldGuide.intro}</p>
+                <div className="mt-8 overflow-hidden rounded-lg border border-border">
+                  <table className="w-full text-left text-sm">
+                    <thead className="bg-muted/40">
+                      <tr>
+                        <th className="px-4 py-3 font-semibold text-foreground">{t.formatPages.qboToXlsx.fieldGuide.columnLabel}</th>
+                        <th className="px-4 py-3 font-semibold text-foreground">{t.formatPages.qboToXlsx.fieldGuide.valueLabel}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {t.formatPages.qboToXlsx.fieldGuide.rows.map((row: FieldGuideRow) => (
+                        <tr key={row.field} className="border-t border-border">
+                          <td className="px-4 py-3 font-medium text-foreground">{row.field}</td>
+                          <td className="px-4 py-3 text-muted-foreground">{row.description}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section className="border-b border-border bg-muted/40">
+            <div className="container px-4 py-14 md:px-6 md:py-20">
+              <div className="mx-auto max-w-4xl">
+                <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.formatPages.qboToXlsx.excelWorkflow.title}</h2>
+                <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.formatPages.qboToXlsx.excelWorkflow.intro}</p>
+                <ol className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {t.formatPages.qboToXlsx.excelWorkflow.steps.map((step: WorkflowStep, index: number) => (
+                    <li key={step.title} className="border border-border p-5">
+                      <span className="flex size-8 items-center justify-center rounded-full bg-chart-1 font-mono text-sm font-semibold text-background">{index + 1}</span>
+                      <span className="mt-4 block text-sm font-semibold text-foreground">{step.title}</span>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
 
       <section className="border-b border-border bg-muted/40">
         <div className="container px-4 py-14 md:px-6 md:py-20">
