@@ -41,7 +41,7 @@ function PlanCard({ plan, href, recommended, badge, disabled }: { plan: PlanFeat
         </span>
       )}
       <div className="min-h-14">
-        <h3 className="text-lg font-semibold text-foreground">{plan.name}</h3>
+        <h2 className="text-lg font-semibold text-foreground">{plan.name}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{plan.tagline}</p>
       </div>
       <div className="mt-5 border-y border-border py-5 flex items-baseline gap-2">
@@ -103,7 +103,7 @@ function PricingPage() {
         <div className="container px-4 py-16 md:px-6 md:py-24">
           <div className="mx-auto grid max-w-3xl items-stretch gap-5 md:grid-cols-2">
             <PlanCard plan={free} recommended href="/#converter" />
-            <PlanCard plan={pro} badge={t.pricing.pro.badge} disabled />
+            <PlanCard plan={pro} badge={t.pricing.pro.badge} href="mailto:hello@qbotoexcel.com?subject=QBO to Excel Pro waitlist" />
           </div>
         </div>
       </section>

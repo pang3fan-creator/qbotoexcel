@@ -974,7 +974,7 @@ export const en: Locale = {
       features: [
         "Batch conversion — multiple .qbo files at once",
         "OFX / QFX file support",
-        "Higher daily conversion quotas",
+        "Early access to new features",
         "Priority support"
       ],
       cta: "Join the Pro waitlist"
