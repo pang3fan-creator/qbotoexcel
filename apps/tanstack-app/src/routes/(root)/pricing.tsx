@@ -87,11 +87,11 @@ function PricingPage() {
       {/* Header — left aligned, plain type */}
       <section className="border-b border-border">
         <div className="container px-4 py-20 md:px-6 md:py-28">
-          <div className="max-w-2xl">
-            <h1 className="text-balance text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:text-5xl">
+          <div className="mx-auto max-w-2xl text-center">
+            <h1 className="text-balance text-center text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:text-5xl">
               {t.pricing.hero.title}
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
               {t.pricing.hero.subtitle}
             </p>
           </div>
