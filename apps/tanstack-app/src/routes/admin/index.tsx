@@ -7,7 +7,7 @@ import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 import { AdminOrdersCard } from '@/components/admin/admin-orders-card'
 
 export const Route = createFileRoute('/admin/')({
-  head: ({ params }) => seoHead('en', (t) => t.admin.metadata),
+  head: ({ params }) => seoHead('en', (t) => t.admin.metadata, { robots: 'noindex, nofollow' }),
   component: AdminDashboard,
 })
 
