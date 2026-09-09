@@ -61,7 +61,7 @@ export const Route = createFileRoute('/(root)/')({
       canonicalUrl: '/',
       robots: 'index, follow',
       social: {
-        ogTitle: getTranslations('en').home.hero.title,
+        ogTitle: `${getTranslations('en').home.hero.title} | ${config.app.name}`,
         url: `${config.app.baseUrl}/`,
         type: 'website',
       },

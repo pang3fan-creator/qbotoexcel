@@ -56,7 +56,7 @@ describe('seoHead', () => {
 
   it('emits the base meta tags (title/description/keywords)', () => {
     const head = seoHead('en', () => extract(t), {})
-    expect(head.meta[0]).toEqual({ title: 'Page Title' })
+    expect(head.meta[0]).toEqual({ title: 'Page Title | QBOtoExcel' })
     expect(metaByName(head.meta, 'description')).toEqual(['A description'])
     expect(metaByName(head.meta, 'keywords')).toEqual(['a, b'])
   })

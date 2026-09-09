@@ -48,9 +48,13 @@ export function seoHead(
 ): HeadConfig {
   const t = getTranslations(lang)
   const seo = extract(t)
+  // Append the brand name as a consistent suffix to every page title so the
+  // <title>, og:title and twitter:title all read "<page> | QBOtoExcel".
+  const brand = config.app.name
+  const pageTitle = seo.title.includes(brand) ? seo.title : `${seo.title} | ${brand}`
   const head: HeadConfig = {
     meta: [
-      { title: seo.title },
+      { title: pageTitle },
       ...(seo.description ? [{ name: 'description', content: seo.description }] : []),
       ...(seo.keywords ? [{ name: 'keywords', content: seo.keywords }] : []),
       ...(options?.robots ? [{ name: 'robots', content: options.robots }] : []),
@@ -68,7 +72,7 @@ export function seoHead(
 
   if (options?.social) {
     const social = options.social
-    const ogTitle = social.ogTitle ?? seo.title
+    const ogTitle = social.ogTitle ?? pageTitle
     const ogDesc = seo.description
     const type = social.type ?? 'website'
     const absUrl = social.url ? new URL(social.url, config.app.baseUrl).href : undefined

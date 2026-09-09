@@ -94,22 +94,22 @@ export const en: Locale = {
   auth: {
     metadata: {
       signin: {
-        title: "QBOtoExcel - Sign In",
+        title: "Sign In",
         description: "Sign in to your QBOtoExcel account to access your dashboard, manage subscriptions, and use premium features.",
         keywords: "sign in, login, authentication, account access, dashboard"
       },
       signup: {
-        title: "QBOtoExcel - Create Account",
+        title: "Create Account",
         description: "Create your QBOtoExcel account and start building amazing SaaS applications with our comprehensive starter kit.",
         keywords: "sign up, register, create account, new user, get started"
       },
       forgotPassword: {
-        title: "QBOtoExcel - Reset Password",
+        title: "Reset Password",
         description: "Reset your QBOtoExcel account password securely. Enter your email to receive password reset instructions.",
         keywords: "forgot password, reset password, password recovery, account recovery"
       },
       resetPassword: {
-        title: "QBOtoExcel - Create New Password",
+        title: "Create New Password",
         description: "Create a new secure password for your QBOtoExcel account. Choose a strong password to protect your account.",
         keywords: "new password, password reset, secure password, account security"
       },
@@ -314,7 +314,7 @@ export const en: Locale = {
   },
   admin: {
     metadata: {
-      title: "QBOtoExcel - Admin Dashboard",
+      title: "Admin Dashboard",
       description: "Comprehensive admin dashboard for managing users, subscriptions, orders, and system analytics in your SaaS application.",
       keywords: "admin, dashboard, management, SaaS, analytics, users, subscriptions, orders"
     },
@@ -947,7 +947,7 @@ export const en: Locale = {
   },
   pricing: {
     metadata: {
-      title: "QBOtoExcel - Pricing Plans",
+      title: "Pricing Plans",
       description: "Choose the perfect plan for your needs. Flexible pricing options including monthly, yearly, and lifetime subscriptions with premium features.",
       keywords: "pricing, plans, subscription, monthly, yearly, lifetime, premium, features"
     },
@@ -1024,12 +1024,12 @@ export const en: Locale = {
   payment: {
     metadata: {
       success: {
-        title: "QBOtoExcel - Payment Successful",
+        title: "Payment Successful",
         description: "Your payment has been processed successfully. Thank you for your subscription and welcome to our premium features.",
         keywords: "payment, success, subscription, confirmation, premium"
       },
       cancel: {
-        title: "QBOtoExcel - Payment Cancelled",
+        title: "Payment Cancelled",
         description: "Your payment was cancelled. You can retry the payment or contact our support team for assistance.",
         keywords: "payment, cancelled, retry, support, subscription"
       }
@@ -1063,7 +1063,7 @@ export const en: Locale = {
   },
   subscription: {
     metadata: {
-      title: "QBOtoExcel - My Subscription",
+      title: "My Subscription",
       description: "Manage your subscription plan, view billing history, and update payment methods in your subscription dashboard.",
       keywords: "subscription, billing, payment, plan, management, dashboard"
     },
@@ -1092,7 +1092,7 @@ export const en: Locale = {
   },
   dashboard: {
     metadata: {
-      title: "QBOtoExcel - Dashboard",
+      title: "Dashboard",
       description: "Manage your account, subscriptions, and profile settings in your personalized dashboard.",
       keywords: "dashboard, account, profile, subscription, settings, management"
     },
@@ -1692,7 +1692,7 @@ export const en: Locale = {
   legal: {
     privacy: {
       metadata: {
-        title: "Privacy Policy – QBOtoExcel",
+        title: "Privacy Policy",
         description: "How QBOtoExcel handles your data. All QBO conversion runs locally in your browser; no financial data is uploaded to our servers.",
       },
       title: "Privacy Policy",
@@ -1711,7 +1711,7 @@ export const en: Locale = {
     },
     terms: {
       metadata: {
-        title: "Terms of Service – QBOtoExcel",
+        title: "Terms of Service",
         description: "The terms that govern your use of the QBOtoExcel converter, including a free-of-charge single-file allowance and provider disclaimers.",
       },
       title: "Terms of Service",
