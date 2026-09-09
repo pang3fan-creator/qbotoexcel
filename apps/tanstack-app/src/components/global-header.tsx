@@ -78,6 +78,9 @@ export default function Header({ className }: HeaderProps) {
             <Link to="/qbo-to-xlsx" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
               {t.header.navigation.xlsx}
             </Link>
+            <Link to="/pricing" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+              {t.header.navigation.pricing}
+            </Link>
           </nav>
 
           {/* User menu or Auth buttons */}
@@ -213,6 +216,7 @@ export default function Header({ className }: HeaderProps) {
               <Link to="/" className="block py-2 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.home}</Link>
               <Link to="/qbo-to-csv" className="block py-2 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.csv}</Link>
               <Link to="/qbo-to-xlsx" className="block py-2 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.xlsx}</Link>
+              <Link to="/pricing" className="block py-2 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.pricing}</Link>
             </div>
             {/* Mobile Theme and Language Controls */}
             <div className="border-t border-border pt-3 mt-3 space-y-2">

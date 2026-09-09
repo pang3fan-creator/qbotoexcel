@@ -952,9 +952,10 @@ export const en: Locale = {
       keywords: "pricing, plans, subscription, monthly, yearly, lifetime, premium, features"
     },
     title: "Pricing",
-    subtitle: "One integration, payments for both markets",
-    description: "Domestic and international payment channels, all wired in out of the box. Time-based subscriptions or credit packs — pick the model that fits your business.",
+    subtitle: "Convert QBO transactions in the browser, free for everyday use",
+    description: "QBOtoExcel converts a single QBO file right in your browser at no charge. A paid plan is planned for batch workflows and higher-volume conversion needs — coming soon.",
     cta: "Get started",
+    comingSoon: "Paid plans are coming soon. The free converter is fully available today.",
     allProviders: "All",
     noPlans: "No plans of this type for the selected provider.",
     providers: {

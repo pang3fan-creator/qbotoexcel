@@ -25,6 +25,7 @@ import { Route as rootIndexRouteImport } from './routes/(root)/index'
 import { Route as rootDashboardRouteImport } from './routes/(root)/dashboard'
 import { Route as rootPaymentCancelRouteImport } from './routes/(root)/payment-cancel'
 import { Route as rootPaymentSuccessRouteImport } from './routes/(root)/payment-success'
+import { Route as rootPricingRouteImport } from './routes/(root)/pricing'
 import { Route as rootPrivacyRouteImport } from './routes/(root)/privacy'
 import { Route as rootQboToCsvRouteImport } from './routes/(root)/qbo-to-csv'
 import { Route as rootQboToXlsxRouteImport } from './routes/(root)/qbo-to-xlsx'
@@ -168,6 +169,11 @@ const rootPaymentCancelRoute = rootPaymentCancelRouteImport.update({
 const rootPaymentSuccessRoute = rootPaymentSuccessRouteImport.update({
   id: '/payment-success',
   path: '/payment-success',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootPricingRoute = rootPricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteRoute,
 } as any)
 const rootPrivacyRoute = rootPrivacyRouteImport.update({
@@ -522,6 +528,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof rootDashboardRoute
   '/payment-cancel': typeof rootPaymentCancelRoute
   '/payment-success': typeof rootPaymentSuccessRoute
+  '/pricing': typeof rootPricingRoute
   '/privacy': typeof rootPrivacyRoute
   '/qbo-to-csv': typeof rootQboToCsvRoute
   '/qbo-to-xlsx': typeof rootQboToXlsxRoute
@@ -602,6 +609,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof rootDashboardRoute
   '/payment-cancel': typeof rootPaymentCancelRoute
   '/payment-success': typeof rootPaymentSuccessRoute
+  '/pricing': typeof rootPricingRoute
   '/privacy': typeof rootPrivacyRoute
   '/qbo-to-csv': typeof rootQboToCsvRoute
   '/qbo-to-xlsx': typeof rootQboToXlsxRoute
@@ -687,6 +695,7 @@ export interface FileRoutesById {
   '/(root)/dashboard': typeof rootDashboardRoute
   '/(root)/payment-cancel': typeof rootPaymentCancelRoute
   '/(root)/payment-success': typeof rootPaymentSuccessRoute
+  '/(root)/pricing': typeof rootPricingRoute
   '/(root)/privacy': typeof rootPrivacyRoute
   '/(root)/qbo-to-csv': typeof rootQboToCsvRoute
   '/(root)/qbo-to-xlsx': typeof rootQboToXlsxRoute
@@ -771,6 +780,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/payment-cancel'
     | '/payment-success'
+    | '/pricing'
     | '/privacy'
     | '/qbo-to-csv'
     | '/qbo-to-xlsx'
@@ -851,6 +861,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/payment-cancel'
     | '/payment-success'
+    | '/pricing'
     | '/privacy'
     | '/qbo-to-csv'
     | '/qbo-to-xlsx'
@@ -935,6 +946,7 @@ export interface FileRouteTypes {
     | '/(root)/dashboard'
     | '/(root)/payment-cancel'
     | '/(root)/payment-success'
+    | '/(root)/pricing'
     | '/(root)/privacy'
     | '/(root)/qbo-to-csv'
     | '/(root)/qbo-to-xlsx'
@@ -1176,6 +1188,13 @@ declare module '@tanstack/react-router' {
       path: '/payment-success'
       fullPath: '/payment-success'
       preLoaderRoute: typeof rootPaymentSuccessRouteImport
+      parentRoute: typeof rootRouteRoute
+    }
+    '/(root)/pricing': {
+      id: '/(root)/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof rootPricingRouteImport
       parentRoute: typeof rootRouteRoute
     }
     '/(root)/privacy': {
@@ -1665,6 +1684,7 @@ interface rootRouteRouteChildren {
   rootDashboardRoute: typeof rootDashboardRoute
   rootPaymentCancelRoute: typeof rootPaymentCancelRoute
   rootPaymentSuccessRoute: typeof rootPaymentSuccessRoute
+  rootPricingRoute: typeof rootPricingRoute
   rootPrivacyRoute: typeof rootPrivacyRoute
   rootQboToCsvRoute: typeof rootQboToCsvRoute
   rootQboToXlsxRoute: typeof rootQboToXlsxRoute
@@ -1676,6 +1696,7 @@ const rootRouteRouteChildren: rootRouteRouteChildren = {
   rootDashboardRoute: rootDashboardRoute,
   rootPaymentCancelRoute: rootPaymentCancelRoute,
   rootPaymentSuccessRoute: rootPaymentSuccessRoute,
+  rootPricingRoute: rootPricingRoute,
   rootPrivacyRoute: rootPrivacyRoute,
   rootQboToCsvRoute: rootQboToCsvRoute,
   rootQboToXlsxRoute: rootQboToXlsxRoute,

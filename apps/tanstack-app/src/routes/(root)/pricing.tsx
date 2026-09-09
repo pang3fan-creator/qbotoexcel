@@ -1,0 +1,320 @@
+import { createFileRoute } from '@tanstack/react-router'
+import { seoHead } from '@/lib/seo'
+import { config } from '@config'
+import { useTranslation } from '@/hooks/use-translation'
+import type { Plan } from '@config'
+import { useState, useEffect, useMemo } from 'react'
+import { toast } from 'sonner'
+import { authClientReact } from '@libs/auth/authClient'
+import { motion } from 'framer-motion'
+import {
+  Check,
+  ArrowRight,
+  Coins,
+  CreditCard,
+} from 'lucide-react'
+import { Button } from '@libs/react-shared/ui/button'
+import { cn } from '@libs/ui/utils/cn'
+
+type PricingTab = 'subscription' | 'credits'
+
+/**
+ * Presentation labels for payment providers come from the shared i18n
+ * catalogs (pricing.providers); unknown providers fall back to the
+ * capitalized key so newly configured providers still render.
+ */
+function providerLabel(provider: string, labels: Record<string, string>): string {
+  return labels[provider] ?? provider.charAt(0).toUpperCase() + provider.slice(1)
+}
+
+export const Route = createFileRoute('/(root)/pricing')({
+  head: () => seoHead('en', (t) => t.pricing.metadata, {
+    canonicalUrl: '/pricing',
+    robots: 'index, follow',
+    social: { url: '/pricing', type: 'website' },
+  }),
+  component: PricingPage,
+})
+
+function PricingPage() {
+  const { t, locale: currentLocale } = useTranslation()
+  const { isPending } = authClientReact.useSession()
+  const [activeTab, setActiveTab] = useState<PricingTab>('subscription')
+  const [dynamicPlans, setDynamicPlans] = useState<Plan[] | null>(null)
+
+  useEffect(() => {
+    fetch('/api/pricing/plans?locale=' + currentLocale)
+      .then(res => res.json())
+      .then(data => setDynamicPlans(data.plans || []))
+      .catch(() => setDynamicPlans(null))
+  }, [currentLocale])
+
+  const allPlans = useMemo(() => {
+    if (dynamicPlans !== null) {
+      return dynamicPlans
+    }
+    return Object.values(config.payment.plans) as unknown as Plan[]
+  }, [dynamicPlans])
+
+  const { subscriptionPlans, creditPlans } = useMemo(() => {
+    const subscription: Plan[] = []
+    const credits: Plan[] = []
+
+    allPlans.forEach((plan) => {
+      if ((plan as any).duration?.type === 'credits') {
+        credits.push(plan)
+      } else {
+        subscription.push(plan)
+      }
+    })
+
+    return { subscriptionPlans: subscription, creditPlans: credits }
+  }, [allPlans])
+
+  const tabPlans = activeTab === 'subscription' ? subscriptionPlans : creditPlans
+
+  /** Providers present in the current plan catalog, in order of first appearance. */
+  const providers = useMemo(() => {
+    const seen: string[] = []
+    allPlans.forEach((plan) => {
+      const provider = plan.provider || 'stripe'
+      if (!seen.includes(provider)) seen.push(provider)
+    })
+    return seen
+  }, [allPlans])
+
+  const [activeProvider, setActiveProvider] = useState<string>('all')
+
+  // Focus the recommended plan's provider once the catalog loads.
+  useEffect(() => {
+    const recommended = allPlans.find((plan) => plan.recommended)
+    if (recommended?.provider) {
+      setActiveProvider(recommended.provider)
+    }
+  }, [allPlans])
+
+  const plans = useMemo(() => {
+    if (activeProvider === 'all') return tabPlans
+    return tabPlans.filter((plan) => (plan.provider || 'stripe') === activeProvider)
+  }, [tabPlans, activeProvider])
+
+  const handleSubscribe = (plan: Plan) => {
+    // Pricing page is a presentation MVP for now. Real checkout is not enabled
+    // yet, so selecting a plan surfaces a "coming soon" notice instead of
+    // attempting payment.
+    toast.info(t.pricing.comingSoon)
+    void plan
+  }
+
+  const providerLabels = t.pricing.providers as Record<string, string>
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header — left aligned, plain type */}
+      <section className="border-b border-border">
+        <div className="container px-4 md:px-6 py-20 md:py-28">
+          <motion.div
+            className="max-w-2xl"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground text-balance">
+              {t.pricing.subtitle}
+            </h1>
+            <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
+              {t.pricing.description}
+            </p>
+            <p className="mt-6 font-mono text-sm text-muted-foreground">
+              {Object.keys(config.payment.providers)
+                .map((provider) => providerLabel(provider, providerLabels))
+                .join(' · ')}
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Plans */}
+      <section className="border-b border-border">
+        <div className="container px-4 md:px-6 py-16 md:py-24">
+          {/* Tab Switcher */}
+          {creditPlans.length > 0 && (
+            <motion.div
+              className="mb-12"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+            >
+              <div className="inline-flex border border-border">
+                <button
+                  data-pricing-tab="subscription"
+                  onClick={() => setActiveTab('subscription')}
+                  className={cn(
+                    'flex items-center gap-2 px-5 py-2.5 text-sm font-medium transition-colors',
+                    activeTab === 'subscription'
+                      ? 'bg-primary text-primary-foreground'
+                      : 'text-muted-foreground hover:text-foreground'
+                  )}
+                >
+                  <CreditCard className="h-4 w-4" />
+                  {t.pricing.tabs.subscription}
+                </button>
+                <button
+                  data-pricing-tab="credits"
+                  onClick={() => setActiveTab('credits')}
+                  className={cn(
+                    'flex items-center gap-2 px-5 py-2.5 text-sm font-medium border-l border-border transition-colors',
+                    activeTab === 'credits'
+                      ? 'bg-primary text-primary-foreground'
+                      : 'text-muted-foreground hover:text-foreground'
+                  )}
+                >
+                  <Coins className="h-4 w-4" />
+                  {t.pricing.tabs.credits}
+                </button>
+              </div>
+            </motion.div>
+          )}
+
+          {/* Provider filter — only shown when multiple providers are configured */}
+          {providers.length > 1 && (
+            <motion.div
+              className="flex flex-wrap gap-x-6 gap-y-2 mb-10 font-mono text-sm"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.05 }}
+            >
+              {['all', ...providers].map((provider) => (
+                <button
+                  key={provider}
+                  data-provider-filter={provider}
+                  onClick={() => setActiveProvider(provider)}
+                  className={cn(
+                    'pb-1 border-b-2 transition-colors',
+                    activeProvider === provider
+                      ? 'border-chart-1 text-foreground'
+                      : 'border-transparent text-muted-foreground hover:text-foreground'
+                  )}
+                >
+                  {provider === 'all'
+                    ? t.pricing.allProviders
+                    : providerLabel(provider, providerLabels)}
+                </button>
+              ))}
+            </motion.div>
+          )}
+
+          {plans.length === 0 && (
+            <p className="py-16 text-center text-muted-foreground">{t.pricing.noPlans}</p>
+          )}
+
+          <div
+            className={cn(
+              'grid gap-5 items-stretch',
+              plans.length === 1
+                ? 'grid-cols-1 max-w-md'
+                : plans.length === 2
+                  ? 'grid-cols-1 md:grid-cols-2 max-w-3xl'
+                  : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+            )}
+          >
+            {plans.map((plan, index) => {
+              const i18n =
+                plan.i18n && typeof plan.i18n === 'object' ? plan.i18n[currentLocale] : undefined
+              const isRecommended = plan.recommended
+              const isLifetime = plan.id === 'lifetime'
+              const isCreditPack = plan.duration?.type === 'credits'
+
+              const features = i18n?.features || []
+
+              return (
+                <motion.div
+                  key={plan.id}
+                  data-plan-id={plan.id}
+                  data-plan-provider={plan.provider || 'stripe'}
+                  className={cn(
+                    'relative border bg-background p-7 flex flex-col transition-colors',
+                    isRecommended
+                      ? 'border-chart-1 border-2'
+                      : 'border-border hover:border-foreground/25'
+                  )}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: index * 0.06 }}
+                  viewport={{ once: true }}
+                >
+                  {isRecommended && (
+                    <span className="absolute -top-px right-6 bg-chart-1 text-white px-2.5 py-1 text-xs font-medium">
+                      {t.pricing.recommendedBadge}
+                    </span>
+                  )}
+
+                  {/* Plan header — fixed rhythm so prices align across cards */}
+                  <div className="min-h-14">
+                    <h3 className="text-lg font-semibold text-foreground">
+                      {i18n?.name ?? 'Plan'}
+                    </h3>
+                    <p className="mt-1 text-sm text-muted-foreground line-clamp-1">
+                      {i18n?.description || ''}
+                    </p>
+                  </div>
+
+                  {/* Price */}
+                  <div className="mt-5 border-y border-border py-5 flex items-baseline gap-2">
+                    {(plan as any).originalPrice && (
+                      <span className="font-mono text-base line-through text-muted-foreground tabular-nums">
+                        {plan.currency === 'CNY' ? '¥' : '$'}
+                        {(plan as any).originalPrice}
+                      </span>
+                    )}
+                    <span className="font-mono text-4xl font-semibold text-foreground tabular-nums">
+                      {plan.currency === 'CNY' ? '¥' : '$'}
+                      {plan.amount}
+                    </span>
+                    <span className="text-sm text-muted-foreground">
+                      /{i18n?.duration || ''}
+                    </span>
+                  </div>
+
+                  {isCreditPack && (
+                    <p className="mt-3 font-mono text-xs uppercase tracking-wider text-chart-1">
+                      {t.pricing.creditsBadge}
+                    </p>
+                  )}
+
+                  {/* Features */}
+                  <ul className="mt-6 space-y-3 flex-1">
+                    {features.map((feature: string) => (
+                      <li key={feature} className="flex items-start gap-2.5">
+                        <Check className="h-4 w-4 shrink-0 mt-0.5 text-chart-1" />
+                        <span className="text-sm text-foreground leading-6">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* CTA — pinned to bottom across cards */}
+                  <Button
+                    onClick={() => handleSubscribe(plan)}
+                    disabled={isPending}
+                    variant={isRecommended ? 'default' : 'outline'}
+                    className="mt-8 w-full"
+                  >
+                    <span className="flex items-center justify-center gap-2">
+                      <span>{t.pricing.cta}</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </span>
+                  </Button>
+                  {isLifetime && (
+                    <p className="mt-3 text-center text-xs text-muted-foreground">
+                      {t.pricing.lifetimeBadge}
+                    </p>
+                  )}
+                </motion.div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
