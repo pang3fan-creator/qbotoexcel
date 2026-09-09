@@ -947,9 +947,46 @@ export const en: Locale = {
   },
   pricing: {
     metadata: {
-      title: "Pricing Plans",
-      description: "Choose the perfect plan for your needs. Flexible pricing options including monthly, yearly, and lifetime subscriptions with premium features.",
-      keywords: "pricing, plans, subscription, monthly, yearly, lifetime, premium, features"
+      title: "QBO to Excel – Free & Pro Pricing",
+      description: "QBO to Excel is free for everyday use — convert a single QBO file to XLSX or CSV in your browser with no account. Pro adds batch and OFX support later.",
+      keywords: "QBO to Excel pricing, free QBO to Excel converter, QBO to Excel"
+    },
+    hero: {
+      title: "QBO to Excel — Free for Everyday Use",
+      subtitle: "Convert a single QBO file to XLSX or CSV right in your browser. No account, no upload, no per-file cost."
+    },
+    free: {
+      name: "Free",
+      tagline: "Available now",
+      price: "$0",
+      features: [
+        "Convert a single .qbo file to XLSX or CSV",
+        "Runs entirely in your browser — nothing uploaded",
+        "No account or sign-up required",
+        "Unlimited single-file conversions"
+      ],
+      cta: "Convert a QBO file now"
+    },
+    pro: {
+      name: "Pro",
+      badge: "Coming soon",
+      price: "$10/mo (planned)",
+      features: [
+        "Batch conversion — multiple .qbo files at once",
+        "OFX / QFX file support",
+        "Higher daily conversion quotas",
+        "Priority support"
+      ],
+      cta: "Join the Pro waitlist"
+    },
+    faq: {
+      title: "Pricing questions",
+      items: [
+        { question: "Is QBO to Excel free?", answer: "Yes. Converting a single QBO file to XLSX or CSV is free in your browser, with no account and no file limit." },
+        { question: "What does Pro add?", answer: "Pro will add batch conversion for multiple files, OFX/QFX support, and higher daily quotas once it launches." },
+        { question: "Why does it run locally?", answer: "QBO files are processed in your browser, so your transaction data never leaves your device." },
+        { question: "When is Pro available?", answer: "Pro is still in progress. You can keep using the free converter today, and we'll announce Pro when it's ready." }
+      ]
     },
     title: "Pricing",
     subtitle: "Convert QBO transactions in the browser, free for everyday use",
