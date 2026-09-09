@@ -2094,6 +2094,9 @@ export const en: Locale = {
   },
   header: {
     navigation: {
+      home: "Home",
+      csv: "QBO to CSV",
+      xlsx: "QBO to XLSX",
       ai: "AI Demo",
       premiumFeatures: "Premium Features",
       pricing: "Pricing",

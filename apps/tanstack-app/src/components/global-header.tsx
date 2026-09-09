@@ -67,6 +67,19 @@ export default function Header({ className }: HeaderProps) {
             </Link>
           </div>
 
+          {/* Primary navigation */}
+          <nav className="hidden md:flex items-center gap-6">
+            <Link to="/" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+              {t.header.navigation.home}
+            </Link>
+            <Link to="/qbo-to-csv" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+              {t.header.navigation.csv}
+            </Link>
+            <Link to="/qbo-to-xlsx" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+              {t.header.navigation.xlsx}
+            </Link>
+          </nav>
+
           {/* User menu or Auth buttons */}
           <div className="hidden md:flex items-center space-x-4">
             {/* Dark Mode Toggle */}
@@ -195,6 +208,12 @@ export default function Header({ className }: HeaderProps) {
       {isMenuOpen && (
         <div className="md:hidden bg-background border-t border-border">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+            {/* Primary navigation */}
+            <div className="px-3 py-2">
+              <Link to="/" className="block py-2 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.home}</Link>
+              <Link to="/qbo-to-csv" className="block py-2 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.csv}</Link>
+              <Link to="/qbo-to-xlsx" className="block py-2 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.xlsx}</Link>
+            </div>
             {/* Mobile Theme and Language Controls */}
             <div className="border-t border-border pt-3 mt-3 space-y-2">
               <div className="flex items-center justify-between px-3 py-2">
