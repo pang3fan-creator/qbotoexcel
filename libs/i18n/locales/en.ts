@@ -1452,7 +1452,7 @@ export const en: Locale = {
         "It converts locally in your browser",
         "Download the XLSX or CSV you need"
       ],
-      closing: "That's it—your QuickBooks transactions are now in a spreadsheet you can sort, filter, or send to your accountant. The conversion runs locally in your browser, and you can download the result when it is ready—no QuickBooks installation required. So if you need to convert QBO to Excel for a bank reconciliation, this is all you need."
+      closing: "That's it—your QuickBooks transactions are now in a spreadsheet you can sort, filter, or send to your accountant. The conversion runs locally in your browser, and you can download the result when it is ready—no QuickBooks installation required. So if you need this for a bank reconciliation, this is all you need."
     },
     whatIsQbo: {
       title: "What Is a QBO File?",
@@ -1460,7 +1460,7 @@ export const en: Locale = {
     },
     dataFields: {
       title: "What Data Does the Converter Extract?",
-      intro: "The XLSX and CSV output include the fields you need to reconcile and analyze transactions. Each transaction becomes a row, so you can filter by date, total up an account, or match entries against a bank statement. Not every QBO to Excel job needs every column, but these cover the common cases. The columns are:",
+      intro: "The XLSX and CSV output include the fields you need to reconcile and analyze transactions. Each transaction becomes a row, so you can filter by date, total up an account, or match entries against a bank statement. Not every conversion job needs every column, but these cover the common cases. The columns are:",
       fields: [
         { name: "Date", desc: "when the transaction posted." },
         { name: "Transaction Type", desc: "the kind of entry, like a debit or a payment." },
@@ -1470,7 +1470,7 @@ export const en: Locale = {
         { name: "Transaction ID", desc: "a reference value for the transaction." },
         { name: "Account", desc: "the account it belongs to." }
       ],
-      closing: "That is enough to do monthly reconciliation, filter and sort records, or hand a clean table to your accountant. When you convert QBO to Excel, these columns are what you work with, and they come straight from the source file. If you are moving the data into another program, the CSV version is the friction-free option, because it drops the formatting and just gives you the values."
+      closing: "That is enough to do monthly reconciliation, filter and sort records, or hand a clean table to your accountant. When you export these columns, they are what you work with, and they come straight from the source file. If you are moving the data into another program, the CSV version is the friction-free option, because it drops the formatting and just gives you the values."
     },
     shouldConvert: {
       title: "Should I Convert QBO to Excel?",
@@ -1504,12 +1504,12 @@ export const en: Locale = {
     },
     features: {
       title: "Why Use This QBO to Excel Converter?",
-      subtitle: "A small tool built around converting QBO to Excel for real bookkeeping.",
+      subtitle: "A small tool built around this conversion for real bookkeeping.",
       items: [
         { title: "Local processing", description: "Your QBO file is processed locally and is not uploaded to our server, which is what keeps the whole thing private." },
         { title: "XLSX export", description: "Get a workbook you can open straight in Excel. The output lands as a single sheet, ready for you to filter, sort, or build your own totals." },
         { title: "CSV export", description: "Get a plain-text table ready to import elsewhere. Because it is unformatted, it drops cleanly into a database, a script, or another accounting tool." },
-        { title: "No QuickBooks installation required", description: "You do not need a QuickBooks installation to run the conversion. If you have a QBO file sitting in an email or a download folder, you can convert QBO to Excel here without buying or installing anything." },
+        { title: "No QuickBooks installation required", description: "You do not need a QuickBooks installation to run the conversion. If you have a QBO file sitting in an email or a download folder, you can do the conversion here without buying or installing anything." },
         { title: "Single-file workflow", description: "Drop in one .qbo file and get back a clean result. This release is focused on a single file at a time, so the flow stays simple and predictable." },
         { title: "Transaction field extraction", description: "We pull out date, amount, name, memo, and more. Each transaction becomes a row with the fields you actually need to reconcile it." },
         { title: "Privacy-focused", description: "Your financial data is processed locally, not uploaded. You do not have to worry about who else might see a file full of your bank activity." },
@@ -1523,7 +1523,7 @@ export const en: Locale = {
         {
           title: "Upload and parse",
           subtitle: "Drop in a QBO file",
-          description: "Drag a .qbo file into the box or pick it from your device. That is all the setup a QBO to Excel conversion needs—the converter reads the transaction records it finds.",
+          description: "Drag a .qbo file into the box or pick it from your device. That is all the setup a conversion needs—the converter reads the transaction records it finds.",
           highlights: ["Drag-and-drop upload", "Detects transaction records", "Shows the parsed count"]
         },
         {
@@ -1560,7 +1560,7 @@ export const en: Locale = {
         { question: "How do I convert a QBO file to Excel?", answer: "Upload your .qbo file, let the conversion run in your browser, then download the XLSX result for use in Excel." },
         { question: "How do I convert QBO to CSV?", answer: "Upload the file, convert it in your browser, then download the CSV result." },
         { question: "How do I convert QBO to XLSX?", answer: "Upload the file, convert it in your browser, then download the XLSX result, which opens directly in Excel." },
-        { question: "Do I need QuickBooks to use this?", answer: "No. The conversion runs in your browser, so you can convert QBO to Excel without installing QuickBooks." },
+        { question: "Do I need QuickBooks to use this?", answer: "No. The conversion runs in your browser, so you can convert without installing QuickBooks." },
         { question: "Is my financial data safe?", answer: "Yes. Your QBO file is processed locally and is not uploaded to our server." },
         { question: "What fields are in the output?", answer: "Date, transaction type, amount, name, memo, transaction ID, and account." },
         { question: "Is it free?", answer: "Yes, it is free to use. On a single QBO file, there is no charge." },
