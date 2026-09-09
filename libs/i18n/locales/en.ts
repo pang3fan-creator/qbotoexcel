@@ -1458,8 +1458,8 @@ export const en: Locale = {
   },
   home: {
     metadata: {
-      title: "QBO to Excel Converter – Online Conversion",
-      description: "Convert QuickBooks QBO to Excel online for free. This QBO to Excel converter turns bank transactions into XLSX or CSV you can open in your spreadsheet.",
+      title: "QBO to Excel Converter – Free & Local",
+      description: "Convert QuickBooks QBO to Excel free in your browser. This converter turns bank transactions into XLSX or CSV — processed locally, nothing uploaded.",
       keywords: "QBO to Excel, QBO converter, QBO to CSV, QBO to XLSX"
     },
     converter: {
@@ -1586,7 +1586,7 @@ export const en: Locale = {
     },
     roadmap: {
       title: "What's coming next",
-      body: "The current version converts one QBO file at a time. Future releases may add batch workflows, support for related financial formats such as OFX and QFX, and paid plans for higher-volume use. These are planned directions, not features in the current version. For now, the simplest way to get a QBO to Excel file is the single-file converter."
+      body: "The current version converts one QBO file at a time. Coming next: batch workflows for multiple files, support for related financial formats such as OFX and QFX, and a paid Pro plan for higher-volume use. These are on the roadmap, not features in the current version. For now, the simplest way to get a QBO to Excel file is the single-file converter."
     },
     techStack: {
       title: "Formats and features",
