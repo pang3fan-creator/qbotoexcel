@@ -5,7 +5,7 @@ import { ArrowRight, Check, Database, EyeOff, FileSpreadsheet, Globe, Lock, Shie
 import { Button } from '@libs/react-shared/ui/button'
 import { cn } from '@libs/ui/utils/cn'
 import { useTranslation } from '@/hooks/use-translation'
-import { getTranslations, seoHead } from '@/lib/seo'
+import { getTranslations, safeBaseUrl, seoHead } from '@/lib/seo'
 import { config } from '@config'
 import { QboConverter } from '@/components/qbo/qbo-converter'
 
@@ -16,7 +16,7 @@ const fadeUp = { initial: { opacity: 0, y: 16 }, whileInView: { opacity: 1, y: 0
 
 function buildJsonLd(lang: string) {
   const t = getTranslations(lang).home
-  const siteUrl = config.app.baseUrl
+  const siteUrl = safeBaseUrl()
   const brand = config.app.name
   return {
     '@context': 'https://schema.org',
@@ -62,7 +62,7 @@ export const Route = createFileRoute('/(root)/')({
       robots: 'index, follow',
       social: {
         ogTitle: `${getTranslations('en').home.hero.title} | ${config.app.name}`,
-        url: `${config.app.baseUrl}/`,
+        url: '/',
         type: 'website',
       },
     }),

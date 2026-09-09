@@ -9,6 +9,7 @@ import {
   useRouterState,
 } from '@tanstack/react-router'
 import { config } from '@config'
+import { safeBaseUrl } from '@/lib/seo'
 import { getPublicFeatureFlags } from '@/lib/feature-flags'
 import { locales } from '@libs/i18n'
 import { ThemeProvider } from '@libs/react-shared/hooks/use-theme'
@@ -18,21 +19,25 @@ import '../styles.css'
 
 export const Route = createRootRoute({
   loader: () => getPublicFeatureFlags(),
-  head: () => ({
-    meta: [
-      { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: config.app.name },
-      { property: 'og:site_name', content: config.app.name },
-      { property: 'og:locale', content: config.app.i18n.ogLocale },
-      { property: 'og:image', content: `${config.app.baseUrl}/og-image.png` },
-      { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:image', content: `${config.app.baseUrl}/og-image.png` },
-    ],
-    links: [
-      { rel: 'icon', href: '/favicon.ico' },
-    ],
-  }),
+  head: () => {
+    const base = safeBaseUrl()
+    const image = base ? `${base}/og-image.png` : '/og-image.png'
+    return {
+      meta: [
+        { charSet: 'utf-8' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { title: config.app.name },
+        { property: 'og:site_name', content: config.app.name },
+        { property: 'og:locale', content: config.app.i18n.ogLocale },
+        { property: 'og:image', content: image },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:image', content: image },
+      ],
+      links: [
+        { rel: 'icon', href: '/favicon.ico' },
+      ],
+    }
+  },
   component: RootComponent,
 })
 

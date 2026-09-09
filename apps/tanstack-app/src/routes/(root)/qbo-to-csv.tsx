@@ -1,11 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { config } from '@config'
-import { getTranslations, seoHead } from '@/lib/seo'
+import { getTranslations, safeBaseUrl, seoHead } from '@/lib/seo'
 import { FormatConverterPage } from '@/components/qbo/format-converter-page'
 
 function buildJsonLd() {
   const page = getTranslations('en').formatPages.qboToCsv
-  const siteUrl = config.app.baseUrl
+  const siteUrl = safeBaseUrl()
   return {
     '@context': 'https://schema.org',
     '@graph': [

@@ -31,6 +31,28 @@ export function getTranslations(lang: string): Translations {
 }
 
 /**
+ * Safely read the app base URL. `config.app.baseUrl` is a getter that reads
+ * `process.env.APP_BASE_URL` and throws when it is missing. On the client
+ * hydration path `process.env` is unavailable, so accessing the getter would
+ * crash rendering; return an empty string there so URL resolution falls back to
+ * relative paths. On the server keep reading the getter so a missing
+ * `APP_BASE_URL` still fails fast as a configuration error.
+ */
+export function safeBaseUrl(): string {
+  if (typeof window !== 'undefined') return ''
+  return config.app.baseUrl
+}
+
+/**
+ * Resolve a page path to an absolute URL when the app base URL is available
+ * (server-side), otherwise keep the relative path (client hydration).
+ */
+function resolveUrl(path: string): string {
+  const base = safeBaseUrl()
+  return base ? new URL(path, base).href : path
+}
+
+/**
  * Build a TanStack Router `head()` return value from i18n metadata keys.
  * Optionally attaches a JSON-LD structured-data script and a self-referencing
  * canonical link, so callers get a type-safe `head()` without hand-building it.
@@ -66,8 +88,7 @@ export function seoHead(
   }
 
   if (options?.canonicalUrl) {
-    const canonical = new URL(options.canonicalUrl, config.app.baseUrl).href
-    head.links = [{ rel: 'canonical', href: canonical }]
+    head.links = [{ rel: 'canonical', href: resolveUrl(options.canonicalUrl) }]
   }
 
   if (options?.social) {
@@ -75,7 +96,7 @@ export function seoHead(
     const ogTitle = social.ogTitle ?? pageTitle
     const ogDesc = seo.description
     const type = social.type ?? 'website'
-    const absUrl = social.url ? new URL(social.url, config.app.baseUrl).href : undefined
+    const absUrl = social.url ? resolveUrl(social.url) : undefined
     const socialMeta: HeadConfig['meta'] = []
     if (ogTitle) socialMeta.push({ property: 'og:title', content: ogTitle })
     if (ogDesc) socialMeta.push({ property: 'og:description', content: ogDesc })
