@@ -7,7 +7,7 @@ export const emailConfig = {
   /**
    * Default Email Provider
    */
-  defaultProvider: 'resend',
+  defaultProvider: 'cloudflare',
 
   /**
    * Default Sender Email

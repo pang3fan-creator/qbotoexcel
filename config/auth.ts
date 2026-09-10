@@ -4,7 +4,7 @@
 import { getEnvForService } from './utils';
 
 export const authConfig = {
-  requireEmailVerification: false,
+  requireEmailVerification: true,
 
   /**
    * Social Login Providers Configuration

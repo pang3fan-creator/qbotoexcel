@@ -20,20 +20,20 @@ BETTER_AUTH_URL=http://localhost:7001
 BETTER_AUTH_SECRET=replace-with-a-random-32-char-min-secret
 
 # --------------------------------------------------------------------------
-# OAuth (optional)
+# OAuth (required for the enabled Google and GitHub sign-in buttons)
 # --------------------------------------------------------------------------
-# GOOGLE_CLIENT_ID=
-# GOOGLE_CLIENT_SECRET=
-# GITHUB_CLIENT_ID=
-# GITHUB_CLIENT_SECRET=
-# VITE_WECHAT_APP_ID=
-# WECHAT_APP_SECRET=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
 
 # --------------------------------------------------------------------------
-# Email (optional)
+# Email (required for email verification and password reset)
+# Uses the Cloudflare Email Sending REST API.
 # --------------------------------------------------------------------------
-# RESEND_API_KEY=
-# EMAIL_DEFAULT_FROM=noreply@yourdomain.com
+EMAIL_DEFAULT_FROM=noreply@qbotoexcel.com
+# CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN are reused from the
+# "Cloudflare credentials" section below.
 
 # --------------------------------------------------------------------------
 # AI Configuration — Cloudflare AI Gateway
@@ -112,7 +112,7 @@ AFFILIATE_ENABLED=true
 # R2_PUBLIC_URL=https://your-r2-custom-domain.example
 
 # --------------------------------------------------------------------------
-# Cloudflare credentials (for Email Sending API, etc.)
+# Cloudflare credentials (required for Cloudflare Email Sending)
 # --------------------------------------------------------------------------
-# CLOUDFLARE_ACCOUNT_ID=
-# CLOUDFLARE_API_TOKEN=
+CLOUDFLARE_ACCOUNT_ID=
+CLOUDFLARE_API_TOKEN=
