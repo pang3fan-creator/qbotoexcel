@@ -28,7 +28,20 @@ export function SiteFooter() {
           {t.home.footer.copyright.replace('{year}', new Date().getFullYear().toString())}
         </p>
       </div>
-      <div className="container px-4 md:px-6 mt-8 flex justify-center">
+      <div className="container px-4 md:px-6 mt-8 flex flex-wrap items-center justify-center gap-6">
+        <a
+          href="https://www.toolpilot.ai/"
+          target="_blank"
+          rel="noopener nofollow"
+        >
+          <img
+            src="https://www.toolpilot.ai/cdn/shop/files/f-w_690x151_crop_center.png"
+            alt={t.home.footer.featuredOnToolpilot}
+            width={228}
+            height={50}
+            loading="lazy"
+          />
+        </a>
         <a
           href="https://toolhunter.ai/ai-tool/qbo-to-excel?ref=badge"
           target="_blank"
