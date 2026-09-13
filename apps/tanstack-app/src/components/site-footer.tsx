@@ -28,6 +28,21 @@ export function SiteFooter() {
           {t.home.footer.copyright.replace('{year}', new Date().getFullYear().toString())}
         </p>
       </div>
+      <div className="container px-4 md:px-6 mt-8 flex justify-center">
+        <a
+          href="https://toolhunter.ai/ai-tool/qbo-to-excel?ref=badge"
+          target="_blank"
+          rel="noopener nofollow"
+        >
+          <img
+            src="https://toolhunter.ai/badge/qbo-to-excel.svg?theme=light"
+            alt={t.home.footer.featuredOnToolhunter}
+            width={200}
+            height={50}
+            loading="lazy"
+          />
+        </a>
+      </div>
     </footer>
   )
 }

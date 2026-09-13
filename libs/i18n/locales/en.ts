@@ -1625,6 +1625,7 @@ export const en: Locale = {
       terms: "Terms of Service",
       about: "About",
       contact: "Contact",
+      featuredOnToolhunter: "Featured on Toolhunter",
     },
     common: {
       demoInterface: "Feature Demo Interface",
