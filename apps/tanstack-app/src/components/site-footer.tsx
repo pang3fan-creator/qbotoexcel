@@ -30,6 +30,19 @@ export function SiteFooter() {
       </div>
       <div className="container px-4 md:px-6 mt-8 flex flex-wrap items-center justify-center gap-6">
         <a
+          href="https://twelve.tools"
+          target="_blank"
+          rel="noopener nofollow"
+        >
+          <img
+            src="https://twelve.tools/badge0-white.svg"
+            alt={t.home.footer.featuredOnTwelveTools}
+            width={148}
+            height={40}
+            loading="lazy"
+          />
+        </a>
+        <a
           href="https://www.toolpilot.ai/"
           target="_blank"
           rel="noopener nofollow"
