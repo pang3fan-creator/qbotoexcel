@@ -1625,6 +1625,8 @@ export const en: Locale = {
       terms: "Terms of Service",
       about: "About",
       contact: "Contact",
+      featuredOnAiheron: "Featured on AiHeron",
+      aiheronTitle: "智鹭AI导航",
       featuredOnTwelveTools: "Featured on Twelve Tools",
       featuredOnToolpilot: "Featured on Toolpilot",
       featuredOnToolhunter: "Featured on Toolhunter",

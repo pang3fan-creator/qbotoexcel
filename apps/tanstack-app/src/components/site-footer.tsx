@@ -30,6 +30,20 @@ export function SiteFooter() {
       </div>
       <div className="container px-4 md:px-6 mt-8 flex flex-wrap items-center justify-center gap-6">
         <a
+          href="https://www.aiheron.com/"
+          title={t.home.footer.aiheronTitle}
+          target="_blank"
+          rel="noopener nofollow"
+        >
+          <img
+            src={'https://frogdr.com/aiheron.com/badge-white.svg?badge=1&s=ui'}
+            alt={t.home.footer.featuredOnAiheron}
+            width={232}
+            height={50}
+            loading="lazy"
+          />
+        </a>
+        <a
           href="https://twelve.tools"
           target="_blank"
           rel="noopener nofollow"
