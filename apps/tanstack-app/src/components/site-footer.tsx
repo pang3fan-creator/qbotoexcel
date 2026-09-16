@@ -3,11 +3,53 @@ import { Logo } from '@libs/react-shared/ui/logo'
 import { useTranslation } from '@/hooks/use-translation'
 
 /**
- * Site-wide footer for all (root) pages: logo, legal navigation, copyright.
+ * Site-wide footer for all (root) pages: logo, legal navigation, copyright,
+ * and a single-row, horizontally scrollable strip of directory badges.
  * Rendered by the (root) layout; admin uses its own layout and is unaffected.
  */
 export function SiteFooter() {
   const { t } = useTranslation()
+
+  // Newest badge first. Display dimensions assume a uniform 40px height (h-10).
+  const badges = [
+    {
+      href: 'https://xinquji.com',
+      src: 'https://xinquji.com/badge?lang=en',
+      alt: t.home.footer.featuredOnXinquji,
+      rel: 'noopener noreferrer nofollow',
+      width: 148,
+      height: 40,
+    },
+    {
+      href: 'https://www.aiheron.com/',
+      src: 'https://frogdr.com/aiheron.com/badge-white.svg?badge=1&s=ui',
+      alt: t.home.footer.featuredOnAiheron,
+      title: t.home.footer.aiheronTitle,
+      width: 185,
+      height: 40,
+    },
+    {
+      href: 'https://twelve.tools',
+      src: 'https://twelve.tools/badge0-white.svg',
+      alt: t.home.footer.featuredOnTwelveTools,
+      width: 148,
+      height: 40,
+    },
+    {
+      href: 'https://www.toolpilot.ai/',
+      src: 'https://www.toolpilot.ai/cdn/shop/files/f-w_690x151_crop_center.png',
+      alt: t.home.footer.featuredOnToolpilot,
+      width: 183,
+      height: 40,
+    },
+    {
+      href: 'https://toolhunter.ai/ai-tool/qbo-to-excel?ref=badge',
+      src: 'https://toolhunter.ai/badge/qbo-to-excel.svg?theme=light',
+      alt: t.home.footer.featuredOnToolhunter,
+      width: 160,
+      height: 40,
+    },
+  ]
 
   return (
     <footer className="border-t border-border py-10">
@@ -28,73 +70,30 @@ export function SiteFooter() {
           {t.home.footer.copyright.replace('{year}', new Date().getFullYear().toString())}
         </p>
       </div>
-      <div className="container px-4 md:px-6 mt-8 flex flex-wrap items-center justify-center gap-6">
-        <a
-          href="https://xinquji.com"
-          target="_blank"
-          rel="noopener noreferrer nofollow"
-        >
-          <img
-            src="https://xinquji.com/badge?lang=en"
-            alt={t.home.footer.featuredOnXinquji}
-            width={200}
-            height={54}
-            loading="lazy"
-          />
-        </a>
-        <a
-          href="https://www.aiheron.com/"
-          title={t.home.footer.aiheronTitle}
-          target="_blank"
-          rel="noopener nofollow"
-        >
-          <img
-            src={'https://frogdr.com/aiheron.com/badge-white.svg?badge=1&s=ui'}
-            alt={t.home.footer.featuredOnAiheron}
-            width={232}
-            height={50}
-            loading="lazy"
-          />
-        </a>
-        <a
-          href="https://twelve.tools"
-          target="_blank"
-          rel="noopener nofollow"
-        >
-          <img
-            src="https://twelve.tools/badge0-white.svg"
-            alt={t.home.footer.featuredOnTwelveTools}
-            width={148}
-            height={40}
-            loading="lazy"
-          />
-        </a>
-        <a
-          href="https://www.toolpilot.ai/"
-          target="_blank"
-          rel="noopener nofollow"
-        >
-          <img
-            src="https://www.toolpilot.ai/cdn/shop/files/f-w_690x151_crop_center.png"
-            alt={t.home.footer.featuredOnToolpilot}
-            width={228}
-            height={50}
-            loading="lazy"
-          />
-        </a>
-        <a
-          href="https://toolhunter.ai/ai-tool/qbo-to-excel?ref=badge"
-          target="_blank"
-          rel="noopener nofollow"
-        >
-          <img
-            src="https://toolhunter.ai/badge/qbo-to-excel.svg?theme=light"
-            alt={t.home.footer.featuredOnToolhunter}
-            width={200}
-            height={50}
-            loading="lazy"
-          />
-        </a>
+      <div className="container px-4 md:px-6 mt-8">
+        <div className="overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border">
+          <div className="mx-auto flex w-max items-center gap-4">
+            {badges.map((badge) => (
+              <a
+                key={badge.href}
+                href={badge.href}
+                title={badge.title}
+                target="_blank"
+                rel={badge.rel ?? 'noopener nofollow'}
+                className="shrink-0"
+              >
+                <img
+                  src={badge.src}
+                  alt={badge.alt}
+                  width={badge.width}
+                  height={badge.height}
+                  loading="lazy"
+                  className="h-10 w-auto"
+                />
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
     </footer>
   )
