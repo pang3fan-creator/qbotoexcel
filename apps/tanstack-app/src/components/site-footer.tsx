@@ -30,6 +30,19 @@ export function SiteFooter() {
       </div>
       <div className="container px-4 md:px-6 mt-8 flex flex-wrap items-center justify-center gap-6">
         <a
+          href="https://xinquji.com"
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+        >
+          <img
+            src="https://xinquji.com/badge?lang=en"
+            alt={t.home.footer.featuredOnXinquji}
+            width={200}
+            height={54}
+            loading="lazy"
+          />
+        </a>
+        <a
           href="https://www.aiheron.com/"
           title={t.home.footer.aiheronTitle}
           target="_blank"
