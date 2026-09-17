@@ -13,6 +13,14 @@ export function SiteFooter() {
   // Newest badge first. Display dimensions assume a uniform 40px height (h-10).
   const badges = [
     {
+      href: 'https://sellwithboost.com',
+      src: 'https://sellwithboost.com/badge/listing.svg',
+      alt: t.home.footer.listedOnSellWithBoost,
+      rel: 'noopener noreferrer nofollow',
+      width: 160,
+      height: 40,
+    },
+    {
       href: 'https://submitaitools.org',
       src: 'https://submitaitools.org/static_submitaitools/images/submitaitools.png',
       alt: t.home.footer.featuredOnSubmitAiTools,
