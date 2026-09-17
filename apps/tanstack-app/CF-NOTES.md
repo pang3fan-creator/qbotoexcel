@@ -15,6 +15,40 @@ configured by `wrangler.jsonc` before starting Vite. This only changes Wrangler'
 local persistence state; it never runs against the remote D1 database. To run the
 step manually, use `pnpm run db:migrate:local` from `apps/tanstack-app`.
 
+## Zone settings (Cloudflare dashboard — not in `wrangler.jsonc`)
+
+These are **per-zone** settings. They are not versioned with the Worker, so a new domain
+or a rebuilt zone silently loses them. Cloudflare serves both HTTP and HTTPS by default
+and returns the full page over plain HTTP — the Worker is never asked to redirect.
+
+| Setting | Location | Required value |
+|---------|----------|----------------|
+| Always Use HTTPS | SSL/TLS → Edge Certificates | **On** |
+| HSTS | SSL/TLS → Edge Certificates | On, `max-age=15552000` (6 months) |
+| Include subDomains | SSL/TLS → Edge Certificates → HSTS | Only if **every** subdomain serves HTTPS |
+| Preload | SSL/TLS → Edge Certificates → HSTS | **Off** unless committed long-term |
+| No-Sniff header | SSL/TLS → Edge Certificates → HSTS | Optional (`X-Content-Type-Options: nosniff`) |
+
+**HSTS is cached by the browser, not by the server.** Once a browser sees the header it
+forces HTTPS for the whole `max-age`, even if the setting is later turned off. Start at
+6 months; raising it to 12 months later is safe, lowering it early is not. Enabling
+Preload requires `max-age >= 12 months` + `includeSubDomains` and removal takes months.
+
+Verify after any domain/zone change:
+
+```bash
+curl -sI http://qbotoexcel.com/ | grep -iE '^HTTP|^location'
+# HTTP/1.1 301 Moved Permanently
+# Location: https://qbotoexcel.com/
+
+curl -sI https://qbotoexcel.com/ | grep -i 'strict-transport-security'
+# strict-transport-security: max-age=15552000; includeSubDomains
+```
+
+Also check one deep link (`http://qbotoexcel.com/pricing`) — the redirect must preserve
+the path. `wrangler dev` serves plain HTTP on `localhost`, so never implement this
+redirect in application code; it would break local development.
+
 ## Known pitfalls
 
 ### 1. Duplicate React instances → "Invalid hook call"
