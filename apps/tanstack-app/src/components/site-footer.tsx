@@ -13,13 +13,6 @@ export function SiteFooter() {
   // Newest badge first. Display dimensions assume a uniform 40px height (h-10).
   const badges = [
     {
-      href: 'https://tooldirs.com',
-      src: 'https://tooldirs.com/badge/badge_transparent.svg',
-      alt: t.home.footer.featuredOnToolDirs,
-      width: 126,
-      height: 40,
-    },
-    {
       href: 'https://uno.directory',
       src: 'https://uno.directory/uno-directory.svg',
       alt: t.home.footer.listedOnUnoDirectory,
