@@ -1625,6 +1625,7 @@ export const en: Locale = {
       terms: "Terms of Service",
       about: "About",
       contact: "Contact",
+      verifiedOnDang: "Verified on DANG!",
       listedOnSellWithBoost: "Listed on Sell With Boost",
       featuredOnSubmitAiTools: "Featured on SubmitAITools.org",
       featuredOnFuun: "Featured on Fuun.fun",

@@ -13,6 +13,13 @@ export function SiteFooter() {
   // Newest badge first. Display dimensions assume a uniform 40px height (h-10).
   const badges = [
     {
+      href: 'https://dang.ai',
+      src: 'https://assets.dang.ai/badges/dang-verified-light.png',
+      alt: t.home.footer.verifiedOnDang,
+      width: 111,
+      height: 40,
+    },
+    {
       href: 'https://sellwithboost.com',
       src: 'https://sellwithboost.com/badge/listing.svg',
       alt: t.home.footer.listedOnSellWithBoost,
