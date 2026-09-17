@@ -119,6 +119,23 @@ export function SiteFooter() {
       <div className="container px-4 md:px-6 mt-8">
         <div className="overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border">
           <div className="mx-auto flex w-max items-center gap-4">
+            <a
+              href="https://launched.tools/tools/qbotoexcel"
+              target="_blank"
+              rel="noopener nofollow"
+              className="inline-flex shrink-0 items-center gap-2 rounded-[10px] border border-[#D4D7C9] bg-white px-3 py-2"
+            >
+              <span className="flex size-[22px] items-center justify-center rounded-md bg-[#C6F94E]">
+                <svg width="13" height="13" viewBox="128 120 264 264" aria-hidden="true">
+                  <path d="M214 120 L392 120 L392 298 Z" fill="#15170F" />
+                  <path d="M156 356 L322 190" stroke="#15170F" strokeWidth="78" fill="none" />
+                </svg>
+              </span>
+              <span className="flex flex-col leading-[1.2]">
+                <span className="text-xs font-bold text-[#15170F]">{t.home.footer.featuredOnLaunchedTools}</span>
+                <span className="text-[10px] text-[#878C79]">{t.home.footer.launchedToolsReviewed}</span>
+              </span>
+            </a>
             {badges.map((badge) => (
               <a
                 key={badge.href}

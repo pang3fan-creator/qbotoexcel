@@ -1625,6 +1625,8 @@ export const en: Locale = {
       terms: "Terms of Service",
       about: "About",
       contact: "Contact",
+      featuredOnLaunchedTools: "Featured on launched.tools",
+      launchedToolsReviewed: "REVIEWED ✓",
       listedOnUnoDirectory: "Listed on Uno Directory",
       featuredOnAiAgentsDirectory: "QBOtoExcel - Featured on AI Agents Directory",
       aiAgentsDirectoryTitle: "Discover QBOtoExcel on AI Agents Directory",
