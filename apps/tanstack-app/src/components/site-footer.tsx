@@ -13,6 +13,14 @@ export function SiteFooter() {
   // Newest badge first. Display dimensions assume a uniform 40px height (h-10).
   const badges = [
     {
+      href: 'https://fuun.fun',
+      src: 'https://pic1.imgdb.cn/i/0341I88YnpkSEo9lQrPJew.svg',
+      alt: t.home.footer.featuredOnFuun,
+      rel: 'noopener noreferrer nofollow',
+      width: 148,
+      height: 40,
+    },
+    {
       href: 'https://xinquji.com',
       src: 'https://xinquji.com/badge?lang=en',
       alt: t.home.footer.featuredOnXinquji,

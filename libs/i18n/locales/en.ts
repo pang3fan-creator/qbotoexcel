@@ -1625,6 +1625,7 @@ export const en: Locale = {
       terms: "Terms of Service",
       about: "About",
       contact: "Contact",
+      featuredOnFuun: "Featured on Fuun.fun",
       featuredOnXinquji: "Featured on Xinquji.com",
       featuredOnAiheron: "Featured on AiHeron",
       aiheronTitle: "智鹭AI导航",
