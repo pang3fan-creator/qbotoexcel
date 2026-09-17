@@ -13,6 +13,13 @@ export function SiteFooter() {
   // Newest badge first. Display dimensions assume a uniform 40px height (h-10).
   const badges = [
     {
+      href: 'https://dofollow.tools',
+      src: 'https://dofollow.tools/badge/badge_dark.svg',
+      alt: t.home.footer.featuredOnDofollowTools,
+      width: 139,
+      height: 40,
+    },
+    {
       href: 'https://aiagentsdirectory.com/agent/qbotoexcel',
       src: 'https://aiagentsdirectory.com/featured-badge.svg?v=2024',
       alt: t.home.footer.featuredOnAiAgentsDirectory,
