@@ -28,14 +28,6 @@ export function SiteFooter() {
   // Newest badge first. Display dimensions assume a uniform 40px height (h-10).
   const badges: Badge[] = [
     {
-      href: 'https://openhunts.com',
-      src: 'https://cdn.openhunts.com/badges/club.webp',
-      alt: t.home.footer.openHuntsClubMember,
-      title: t.home.footer.openHuntsTitle,
-      width: 185,
-      height: 40,
-    },
-    {
       href: 'https://launched.tools/tools/qbotoexcel',
       anchorClassName: 'inline-flex shrink-0 items-center gap-2 rounded-[10px] border border-[#D4D7C9] bg-white px-3 py-2',
       content: (

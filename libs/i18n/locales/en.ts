@@ -1625,8 +1625,6 @@ export const en: Locale = {
       terms: "Terms of Service",
       about: "About",
       contact: "Contact",
-      openHuntsClubMember: "OpenHunts Club Member",
-      openHuntsTitle: "OpenHunts Club",
       featuredOnLaunchedTools: "Featured on launched.tools",
       launchedToolsReviewed: "REVIEWED ✓",
       listedOnUnoDirectory: "Listed on Uno Directory",
