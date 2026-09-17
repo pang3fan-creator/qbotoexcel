@@ -13,6 +13,14 @@ export function SiteFooter() {
   // Newest badge first. Display dimensions assume a uniform 40px height (h-10).
   const badges = [
     {
+      href: 'https://aiagentsdirectory.com/agent/qbotoexcel',
+      src: 'https://aiagentsdirectory.com/featured-badge.svg?v=2024',
+      alt: t.home.footer.featuredOnAiAgentsDirectory,
+      title: t.home.footer.aiAgentsDirectoryTitle,
+      width: 160,
+      height: 40,
+    },
+    {
       href: 'https://dang.ai',
       src: 'https://assets.dang.ai/badges/dang-verified-light.png',
       alt: t.home.footer.verifiedOnDang,
