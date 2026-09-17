@@ -1625,6 +1625,8 @@ export const en: Locale = {
       terms: "Terms of Service",
       about: "About",
       contact: "Contact",
+      boworaFeaturedOn: "Featured on",
+      boworaName: "Bowora",
       featuredOnLaunchedTools: "Featured on launched.tools",
       launchedToolsReviewed: "REVIEWED ✓",
       listedOnUnoDirectory: "Listed on Uno Directory",
