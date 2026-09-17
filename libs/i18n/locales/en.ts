@@ -1625,7 +1625,6 @@ export const en: Locale = {
       terms: "Terms of Service",
       about: "About",
       contact: "Contact",
-      featuredOnDofollowTools: "Featured on Dofollow.Tools",
       featuredOnAiAgentsDirectory: "QBOtoExcel - Featured on AI Agents Directory",
       aiAgentsDirectoryTitle: "Discover QBOtoExcel on AI Agents Directory",
       verifiedOnDang: "Verified on DANG!",
