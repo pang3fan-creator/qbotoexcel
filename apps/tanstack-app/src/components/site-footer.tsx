@@ -13,6 +13,14 @@ export function SiteFooter() {
   // Newest badge first. Display dimensions assume a uniform 40px height (h-10).
   const badges = [
     {
+      href: 'https://submitaitools.org',
+      src: 'https://submitaitools.org/static_submitaitools/images/submitaitools.png',
+      alt: t.home.footer.featuredOnSubmitAiTools,
+      width: 120,
+      height: 40,
+      className: 'rounded-md',
+    },
+    {
       href: 'https://fuun.fun',
       src: 'https://pic1.imgdb.cn/i/0341I88YnpkSEo9lQrPJew.svg',
       alt: t.home.footer.featuredOnFuun,
@@ -96,7 +104,7 @@ export function SiteFooter() {
                   width={badge.width}
                   height={badge.height}
                   loading="lazy"
-                  className="h-10 w-auto"
+                  className={`h-10 w-auto${badge.className ? ` ${badge.className}` : ''}`}
                 />
               </a>
             ))}
