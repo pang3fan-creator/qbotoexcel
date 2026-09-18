@@ -28,6 +28,13 @@ export function SiteFooter() {
   // Newest badge first. Display dimensions assume a uniform 40px height (h-10).
   const badges: Badge[] = [
     {
+      href: 'https://altern.ai/ai/qbo-to-excel-converter',
+      src: 'https://data.altern.ai/alternbadge.png',
+      alt: t.home.footer.featuredOnAltern,
+      width: 114,
+      height: 40,
+    },
+    {
       href: 'https://bowora.com/?via=07g9xedp',
       anchorClassName: 'inline-flex shrink-0 items-center gap-2 rounded-lg border border-[#E8E8E8] bg-white px-3 py-2',
       content: (
