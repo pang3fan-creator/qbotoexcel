@@ -1625,7 +1625,7 @@ export const en: Locale = {
       terms: "Terms of Service",
       about: "About",
       contact: "Contact",
-      featuredOnAidirs: "Featured on Aidirs.best",
+      aiToolGoName: "AiToolGo",
       featuredOnAltern: "Featured on Altern",
       boworaFeaturedOn: "Featured on",
       boworaName: "Bowora",
