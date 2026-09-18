@@ -28,6 +28,13 @@ export function SiteFooter() {
   // Newest badge first. Display dimensions assume a uniform 40px height (h-10).
   const badges: Badge[] = [
     {
+      href: 'https://aidirs.best/item/qbo-to-excel-converter',
+      src: 'https://aidirs.best/light.svg',
+      alt: t.home.footer.featuredOnAidirs,
+      width: 143,
+      height: 40,
+    },
+    {
       href: 'https://altern.ai/ai/qbo-to-excel-converter',
       src: 'https://data.altern.ai/alternbadge.png',
       alt: t.home.footer.featuredOnAltern,
