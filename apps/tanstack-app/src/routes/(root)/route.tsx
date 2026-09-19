@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet } from '@tanstack/react-router'
+import { createFileRoute, Outlet, useRouterState } from '@tanstack/react-router'
 import Header from '@/components/global-header'
 import { SiteFooter } from '@/components/site-footer'
 import { SharedAppProvider } from '@libs/react-shared/providers/app-context'
@@ -10,11 +10,12 @@ export const Route = createFileRoute('/(root)')({
 
 function RootLayout() {
   const { t, locale } = useTranslation()
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
   return (
     <SharedAppProvider value={{ t, locale }}>
       <Header />
       <main><Outlet /></main>
-      <SiteFooter />
+      <SiteFooter showBadges={pathname === '/'} />
     </SharedAppProvider>
   )
 }

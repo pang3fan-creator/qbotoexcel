@@ -96,22 +96,18 @@ export const en: Locale = {
       signin: {
         title: "Sign In",
         description: "Sign in to your QBOtoExcel account to access your dashboard, manage subscriptions, and use premium features.",
-        keywords: "sign in, login, authentication, account access, dashboard"
       },
       signup: {
         title: "Create Account",
         description: "Create your QBOtoExcel account and start building amazing SaaS applications with our comprehensive starter kit.",
-        keywords: "sign up, register, create account, new user, get started"
       },
       forgotPassword: {
         title: "Reset Password",
         description: "Reset your QBOtoExcel account password securely. Enter your email to receive password reset instructions.",
-        keywords: "forgot password, reset password, password recovery, account recovery"
       },
       resetPassword: {
         title: "Create New Password",
         description: "Create a new secure password for your QBOtoExcel account. Choose a strong password to protect your account.",
-        keywords: "new password, password reset, secure password, account security"
       },
     },
     signin: {
@@ -316,7 +312,6 @@ export const en: Locale = {
     metadata: {
       title: "Admin Dashboard",
       description: "Comprehensive admin dashboard for managing users, subscriptions, orders, and system analytics in your SaaS application.",
-      keywords: "admin, dashboard, management, SaaS, analytics, users, subscriptions, orders"
     },
     dashboard: {
       title: "Admin Dashboard",
@@ -949,7 +944,6 @@ export const en: Locale = {
     metadata: {
       title: "QBO to Excel – Free & Pro Pricing",
       description: "QBO to Excel is free for everyday use — convert a single QBO file to XLSX or CSV in your browser with no account. Pro adds batch and OFX support later.",
-      keywords: "QBO to Excel pricing, free QBO to Excel converter, QBO to Excel"
     },
     hero: {
       title: "QBO to Excel — Free for Everyday Use",
@@ -1063,12 +1057,10 @@ export const en: Locale = {
       success: {
         title: "Payment Successful",
         description: "Your payment has been processed successfully. Thank you for your subscription and welcome to our premium features.",
-        keywords: "payment, success, subscription, confirmation, premium"
       },
       cancel: {
         title: "Payment Cancelled",
         description: "Your payment was cancelled. You can retry the payment or contact our support team for assistance.",
-        keywords: "payment, cancelled, retry, support, subscription"
       }
     },
     result: {
@@ -1102,7 +1094,6 @@ export const en: Locale = {
     metadata: {
       title: "My Subscription",
       description: "Manage your subscription plan, view billing history, and update payment methods in your subscription dashboard.",
-      keywords: "subscription, billing, payment, plan, management, dashboard"
     },
     title: "My Subscription",
     overview: {
@@ -1131,7 +1122,6 @@ export const en: Locale = {
     metadata: {
       title: "Dashboard",
       description: "Manage your account, subscriptions, and profile settings in your personalized dashboard.",
-      keywords: "dashboard, account, profile, subscription, settings, management"
     },
     title: "Dashboard",
     description: "Manage your account and subscriptions",
@@ -1460,7 +1450,6 @@ export const en: Locale = {
     metadata: {
       title: "QBO to Excel Converter – Free & Local",
       description: "Convert QuickBooks QBO to Excel free in your browser. This converter turns bank transactions into XLSX or CSV — processed locally, nothing uploaded.",
-      keywords: "QBO to Excel, QBO converter, QBO to CSV, QBO to XLSX"
     },
     converter: {
       title: "QBO to Excel Converter",
@@ -1656,7 +1645,6 @@ export const en: Locale = {
       metadata: {
         title: "QBO to CSV Converter – Export Transactions",
         description: "Turn a QuickBooks QBO file into a clean QBO to CSV download in your browser. One row per transaction for a spreadsheet, database, or accounting tool. Free.",
-        keywords: "QBO to CSV, QBO to CSV converter, convert QBO to CSV"
       },
       hero: { title: "QBO to CSV Converter", subtitle: "Convert a QuickBooks QBO file into a clean CSV transaction table in your browser." },
       howTo: {
@@ -1720,7 +1708,6 @@ export const en: Locale = {
       metadata: {
         title: "QBO to XLSX Converter – Export to Excel",
         description: "Convert a QuickBooks QBO file to a QBO to XLSX workbook in your browser. Each transaction becomes a row in Excel, ready to sort, filter, and total up.",
-        keywords: "QBO to XLSX, QBO to Excel converter, convert QBO to XLSX"
       },
       hero: { title: "QBO to XLSX Converter", subtitle: "Convert a QuickBooks QBO file into an Excel-compatible XLSX workbook in your browser." },
       howTo: {
@@ -1833,7 +1820,6 @@ export const en: Locale = {
     metadata: {
       title: "QBOtoExcel - AI Assistant",
       description: "Interact with powerful AI models including GPT-4, Qwen, and DeepSeek. Get AI assistance for coding, writing, and problem-solving.",
-      keywords: "AI, assistant, chatbot, GPT-4, artificial intelligence, machine learning, conversation"
     },
     chat: {
       title: "AI Assistant",
@@ -1893,7 +1879,6 @@ export const en: Locale = {
       metadata: {
         title: "QBOtoExcel - AI Image Generation",
         description: "Generate stunning images using AI. Powered by Qwen-Image 3.0, fal.ai, OpenAI GPT Image 2, and Google Gemini.",
-        keywords: "AI, image generation, DALL-E, Flux, Qwen, Gemini, text to image, art, creative"
       },
       title: "AI Image Generation",
       description: "Generate stunning images from text prompts using multiple AI providers",
@@ -1966,7 +1951,6 @@ export const en: Locale = {
       metadata: {
         title: "QBOtoExcel - AI Video Generation",
         description: "Generate stunning videos using AI. Powered by fal.ai, Volcengine Seedance, and Aliyun Wanxiang.",
-        keywords: "AI, video generation, text to video, Seedance, Wanxiang, Luma, creative"
       },
       title: "AI Video Generation",
       description: "Generate stunning videos from text prompts using multiple AI providers",
@@ -2059,7 +2043,6 @@ export const en: Locale = {
     metadata: {
       title: "QBOtoExcel - Premium Features",
       description: "Explore all the premium features available with your subscription. Access advanced tools, AI assistance, and enhanced functionality.",
-      keywords: "premium, features, advanced, tools, subscription, benefits, enhanced"
     },
     title: "Premium Features",
     description: "Thank you for your subscription! Here are all the premium features you can now access.",
@@ -2309,7 +2292,6 @@ export const en: Locale = {
     metadata: {
       title: "QBOtoExcel - Blog",
       description: "Read the latest articles and updates from the QBOtoExcel team.",
-      keywords: "blog, articles, updates, QBOtoExcel, SaaS"
     },
     title: "Blog",
     subtitle: "Latest articles and updates",

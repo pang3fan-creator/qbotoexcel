@@ -56,10 +56,13 @@ function resolveUrl(path: string): string {
  * Build a TanStack Router `head()` return value from i18n metadata keys.
  * Optionally attaches a JSON-LD structured-data script and a self-referencing
  * canonical link, so callers get a type-safe `head()` without hand-building it.
+ *
+ * Meta keywords are intentionally never emitted; seoHead drops any `keywords`
+ * the extractor returns, so the tag can never reach a page.
  */
 export function seoHead(
   lang: string,
-  extract: (t: Translations) => { title: string; description?: string; keywords?: string },
+  extract: (t: Translations) => { title: string; description?: string },
   options?: {
     jsonLd?: object
     canonicalUrl?: string
@@ -78,7 +81,6 @@ export function seoHead(
     meta: [
       { title: pageTitle },
       ...(seo.description ? [{ name: 'description', content: seo.description }] : []),
-      ...(seo.keywords ? [{ name: 'keywords', content: seo.keywords }] : []),
       ...(options?.robots ? [{ name: 'robots', content: options.robots }] : []),
     ],
   }

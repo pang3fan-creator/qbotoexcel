@@ -1,6 +1,7 @@
 import { describe, expect, it, beforeEach, afterEach } from 'vitest'
 import { seoHead } from '../../../apps/tanstack-app/src/lib/seo'
 
+// The extractor may supply `keywords`; seoHead must still drop it.
 const extract = (t: any) => ({ title: t.title, description: t.description, keywords: t.keywords })
 const t = { title: 'Page Title', description: 'A description', keywords: 'a, b' }
 
@@ -54,11 +55,12 @@ describe('seoHead', () => {
     expect(metaByName(withoutRobots.meta, 'robots')).toEqual([])
   })
 
-  it('emits the base meta tags (title/description/keywords)', () => {
+  it('emits the base meta tags and never emits meta keywords', () => {
     const head = seoHead('en', () => extract(t), {})
     expect(head.meta[0]).toEqual({ title: 'Page Title | QBOtoExcel' })
     expect(metaByName(head.meta, 'description')).toEqual(['A description'])
-    expect(metaByName(head.meta, 'keywords')).toEqual(['a, b'])
+    // Meta keywords are deliberately unsupported, even when the metadata has them.
+    expect(metaByName(head.meta, 'keywords')).toEqual([])
   })
 
   it('normalizes a relative og:url to an absolute URL and does not repeat site-wide tags', () => {

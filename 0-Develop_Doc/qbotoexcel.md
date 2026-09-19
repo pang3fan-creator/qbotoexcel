@@ -35,7 +35,7 @@ let me fetch both competitor pages and search the keyword database in parallel.�
 | 要素              | 它的做法                                                     | 你该抄的点                                                   |
 | ----------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | **Title**         | 直接对准 GSC #1 查询词 **「Reduce Excel File Size Online Free」** | **Title 就是用户真实搜的话**，不是品牌名                     |
-| **Meta keywords** | 一大串目标长尾词                                             | 虽然 keywords 没权重，但能帮你理清词簇                       |
+| **Meta keywords** | 一大串目标长尾词                                             | **不抄**：已决定全站不输出 meta keywords（`lib/seo.ts`），仅用于梳理词簇 |
 | **Schema**        | WebPage + SoftwareApplication（含 **aggregateRating 4.8/1250**）+ **FAQPage** | **两个必加**：软件应用评分（建立信任）+ FAQ结构化（吃全部长尾词） |
 | **hreflang**      | en/es/fr/de/id/ar 六语                                       | 比你想象的更重要                                             |
 | **内容区**        | size-target pills（压缩到 X MB）、large-file banner、MB→KB callout、FAQ、use-cases、how-to | **每一个模块吃一个长尾词簇**——按用户搜索意图分块             |
