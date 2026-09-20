@@ -25,6 +25,14 @@ export function FooterBadges() {
   // Newest badge first. Display dimensions assume a uniform 40px height (h-10).
   const badges: Badge[] = [
     {
+      href: 'https://newtool.site/item/qbotoexcel',
+      src: 'https://newtool.site/badges/newtool-light.svg',
+      alt: t.home.footer.featuredOnNewTool,
+      rel: 'noopener noreferrer nofollow',
+      width: 156,
+      height: 40,
+    },
+    {
       href: 'https://nextlaunch.io/projects/qbotoexcel',
       src: 'https://nextlaunch.io/images/badges/nextlaunch-badge-light.svg',
       alt: t.home.footer.featuredOnNextLaunch,
