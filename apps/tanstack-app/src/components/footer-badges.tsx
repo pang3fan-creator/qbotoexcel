@@ -25,11 +25,11 @@ export function FooterBadges() {
   // Newest badge first. Display dimensions assume a uniform 40px height (h-10).
   const badges: Badge[] = [
     {
-      href: 'https://gets.tools',
-      src: 'https://gets.tools/badge/badge_light.svg',
-      alt: t.home.footer.featuredOnGetsTools,
+      href: 'https://turbo0.com/item/qbo-to-excel-converter',
+      src: 'https://img.turbo0.com/badge-listed-light.svg',
+      alt: t.home.footer.listedOnTurbo0,
       rel: 'noopener noreferrer nofollow',
-      width: 114,
+      width: 120,
       height: 40,
     },
     {
