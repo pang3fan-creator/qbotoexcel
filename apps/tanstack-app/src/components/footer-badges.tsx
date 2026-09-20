@@ -25,14 +25,6 @@ export function FooterBadges() {
   // Newest badge first. Display dimensions assume a uniform 40px height (h-10).
   const badges: Badge[] = [
     {
-      href: 'https://turbo0.com/item/qbo-to-excel-converter',
-      src: 'https://img.turbo0.com/badge-listed-light.svg',
-      alt: t.home.footer.listedOnTurbo0,
-      rel: 'noopener noreferrer nofollow',
-      width: 120,
-      height: 40,
-    },
-    {
       href: 'https://nextlaunch.io/projects/qbotoexcel',
       src: 'https://nextlaunch.io/images/badges/nextlaunch-badge-light.svg',
       alt: t.home.footer.featuredOnNextLaunch,
