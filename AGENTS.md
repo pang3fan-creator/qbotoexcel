@@ -61,6 +61,15 @@ Feature-delivery checklist for this Cloudflare Workers-only project.
 - [ ] `pnpm build`
 - [ ] `pnpm preview:cf` — verify page loads
 
+Test scope (decide by change type, not by habit):
+
+| Change type | Required before commit |
+|-------------|------------------------|
+| Badge/footer data, i18n copy, CSS/class-only | `pnpm typecheck` + `pnpm build` |
+| Logic: converter, API routes, credits, payments, auth, database | `pnpm typecheck` + `pnpm build` + full `pnpm test` |
+
+Badge/footer and copy changes have no test coverage, so a full `pnpm test` run adds no signal for them.
+
 ## Key References
 
 | Resource | Path |
