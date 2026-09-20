@@ -25,14 +25,6 @@ export function FooterBadges() {
   // Newest badge first. Display dimensions assume a uniform 40px height (h-10).
   const badges: Badge[] = [
     {
-      href: 'https://aiindex.tools',
-      src: 'https://aiindex.tools/badge-featured-light.svg',
-      alt: t.home.footer.featuredOnAiIndex,
-      rel: 'noopener noreferrer nofollow',
-      width: 144,
-      height: 40,
-    },
-    {
       href: 'https://nextlaunch.io/projects/qbotoexcel',
       src: 'https://nextlaunch.io/images/badges/nextlaunch-badge-light.svg',
       alt: t.home.footer.featuredOnNextLaunch,
