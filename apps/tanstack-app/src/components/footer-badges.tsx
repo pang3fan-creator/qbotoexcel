@@ -25,6 +25,14 @@ export function FooterBadges() {
   // Newest badge first. Display dimensions assume a uniform 40px height (h-10).
   const badges: Badge[] = [
     {
+      href: 'https://www.saashub.com/qbotoexcel?utm_source=badge&utm_campaign=badge&utm_content=qbotoexcel&badge_variant=color&badge_kind=approved',
+      src: 'https://cdn-b.saashub.com/img/badges/approved-color.png?v=1',
+      alt: t.home.footer.approvedOnSaashub,
+      rel: 'noopener noreferrer nofollow',
+      width: 120,
+      height: 40,
+    },
+    {
       href: 'https://describepicture.cc/',
       title: t.home.footer.aiImageDescriberName,
       anchorClassName: 'inline-flex shrink-0 items-center gap-2 rounded-lg border border-[#E8E8E8] bg-white px-3 py-2',

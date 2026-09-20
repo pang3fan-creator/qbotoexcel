@@ -1614,6 +1614,7 @@ export const en: Locale = {
       terms: "Terms of Service",
       about: "About",
       contact: "Contact",
+      approvedOnSaashub: "Approved on SaaSHub",
       aiImageDescriberName: "AI Image Describer",
       featuredOnNewTool: "Featured on NewTool.site",
       featuredOnNextLaunch: "Featured on Next Launch",
