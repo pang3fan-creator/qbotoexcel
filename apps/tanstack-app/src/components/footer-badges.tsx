@@ -25,6 +25,14 @@ export function FooterBadges() {
   // Newest badge first. Display dimensions assume a uniform 40px height (h-10).
   const badges: Badge[] = [
     {
+      href: 'https://tinyhunt.dev/projects/qbotoexcel?utm_source=badge',
+      src: 'https://r2.direasy-multi-tenant.focusapps.app/uploads/616d0b1a-3979-4b8c-94d1-b4f1fedd3ead/1783232956807/nynif7cioz/featured-on-light.svg',
+      alt: t.home.footer.featuredOnTinyHunt,
+      rel: 'noopener noreferrer nofollow',
+      width: 136,
+      height: 40,
+    },
+    {
       href: 'https://www.aitoolgo.com',
       title: t.home.footer.aiToolGoName,
       anchorClassName: 'inline-flex shrink-0 items-center rounded-lg border border-[#E8E8E8] bg-white px-3 py-2',
