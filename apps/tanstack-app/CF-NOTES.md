@@ -185,3 +185,36 @@ WebSocket error.
   (wrangler, Node, curl) do not, which is why `workers.dev` sites can load in a browser
   while `wrangler dev` crashes on the same machine.
 - Production (deployed on Cloudflare) is unaffected — this is a local-dev-only issue.
+
+### 9. `wrangler deploy` times out calling `api.cloudflare.com` while curl works
+
+**Symptom:** `pnpm deploy:cf` fails after ~10s with
+`The request to Cloudflare's API timed out.` or `fetch failed`. Retrying does not help.
+`curl` to the same URL succeeds instantly, so the network looks fine.
+
+**Root cause:** Node's TLS 1.3 ClientHello is larger than curl's (Node 24 / OpenSSL 3.5
+offer a post-quantum key share). On paths with a reduced MTU and broken PMTUD (e.g. a
+VPN/TUN interface with `mtu 1380`), the TCP connection succeeds but the TLS handshake
+packets are silently dropped and wrangler's 10s API timeout fires.
+
+**Confirm you are hitting this:**
+
+```bash
+# curl succeeds...
+curl -s -o /dev/null -w '%{http_code}\n' --max-time 15 https://api.cloudflare.com/client/v4/
+# ...but Node stalls at the TLS handshake (UND_ERR_CONNECT_TIMEOUT after ~10s)
+node -e "fetch('https://api.cloudflare.com/client/v4/').catch(e=>console.log(e.cause?.code))"
+# ...and forcing TLS 1.2 makes Node succeed
+NODE_OPTIONS='--tls-max-v1.2' node -e "fetch('https://api.cloudflare.com/client/v4/').then(r=>console.log(r.status))"
+```
+
+`ifconfig | grep -B1 'mtu 1380'` shows the VPN/TUN interface when one is up.
+
+**Workaround:**
+
+```bash
+NODE_OPTIONS='--tls-max-v1.2' pnpm deploy:cf
+```
+
+Disabling the VPN or switching networks also fixes it. Local-only: Cloudflare Workers
+Builds (CI) is not affected.
