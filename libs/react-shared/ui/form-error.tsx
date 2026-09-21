@@ -1,6 +1,6 @@
 import { Alert, AlertDescription } from "./alert"
 import { Button } from "./button"
-import { ExclamationTriangleIcon } from "@radix-ui/react-icons"
+import { TriangleAlertIcon } from "lucide-react"
 import { useSharedApp } from "../providers/app-context"
 
 interface FormErrorProps {
@@ -19,7 +19,7 @@ export function FormError({ message, code, onResendClick, userEmail }: FormError
 
   return (
     <Alert variant="destructive" className="mb-6">
-      <ExclamationTriangleIcon className="h-4 w-4" />
+      <TriangleAlertIcon className="size-4" />
       <AlertDescription>
         <span>{message} {code ? `- ${code}` : ''}</span>
         {showResendButton && (
