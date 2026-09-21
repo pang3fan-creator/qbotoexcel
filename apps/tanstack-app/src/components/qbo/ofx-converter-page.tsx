@@ -71,7 +71,7 @@ export function OfxConverterPage() {
         </div>
       </section>
 
-      <section className="border-b border-border">
+      <section className="border-b border-border bg-muted/40">
         <div className="container px-4 py-14 md:px-6 md:py-20">
           <Reveal className="mx-auto max-w-4xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.howTo.title}</h2>
@@ -98,31 +98,34 @@ export function OfxConverterPage() {
         </div>
       </section>
 
+      <section className="border-b border-border">
+        <div className="container px-4 py-14 md:px-6 md:py-20">
+          <Reveal className="mx-auto max-w-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.about.title}</h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{page.about.body}</p>
+          </Reveal>
+        </div>
+      </section>
+
       <section className="border-b border-border bg-muted/40">
         <div className="container px-4 py-14 md:px-6 md:py-20">
-          <Reveal className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.about.title}</h2>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{page.about.body}</p>
-            </div>
-            <div>
-              <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.useCases.title}</h2>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{page.useCases.intro}</p>
-              <ul className="mt-6 flex flex-col gap-3">
-                {page.useCases.items.map((item: string) => (
-                  <Item asChild key={item} size="sm" className="p-0">
-                    <li>
-                      <ItemMedia variant="icon">
-                        <Check />
-                      </ItemMedia>
-                      <ItemContent>
-                        <ItemTitle className="font-normal text-muted-foreground">{item}</ItemTitle>
-                      </ItemContent>
-                    </li>
-                  </Item>
-                ))}
-              </ul>
-            </div>
+          <Reveal className="mx-auto max-w-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.useCases.title}</h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{page.useCases.intro}</p>
+            <ul className="mt-6 flex flex-col gap-3">
+              {page.useCases.items.map((item: string) => (
+                <Item asChild key={item} size="sm" className="p-0">
+                  <li>
+                    <ItemMedia variant="icon">
+                      <Check />
+                    </ItemMedia>
+                    <ItemContent>
+                      <ItemTitle className="font-normal text-muted-foreground">{item}</ItemTitle>
+                    </ItemContent>
+                  </li>
+                </Item>
+              ))}
+            </ul>
           </Reveal>
         </div>
       </section>
@@ -146,7 +149,7 @@ export function OfxConverterPage() {
         </div>
       </section>
 
-      <section className="border-b border-border">
+      <section className="border-b border-border bg-muted/40">
         <div className="container px-4 py-14 md:px-6 md:py-20">
           <Reveal className="mx-auto max-w-4xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.fieldGuide.title}</h2>
@@ -173,7 +176,7 @@ export function OfxConverterPage() {
         </div>
       </section>
 
-      <section className="border-b border-border bg-muted/40">
+      <section className="border-b border-border">
         <div className="container px-4 py-14 md:px-6 md:py-20">
           <Reveal className="mx-auto max-w-4xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.excelWorkflow.title}</h2>
@@ -199,11 +202,21 @@ export function OfxConverterPage() {
         <div className="container px-4 py-14 md:px-6 md:py-20">
           <Reveal className="mx-auto max-w-3xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.faq.title}</h2>
-            <Accordion type="single" collapsible className="mt-8 border border-border px-5">
-              {page.faq.items.map((item: FormatFaqItem) => (
-                <AccordionItem key={item.question} value={item.question}>
+            {/*
+              Every answer starts open, so the whole FAQ is readable without a click — and
+              the server renders all six as open, which is what puts the answers in the
+              HTML for crawlers. No `forceMount` is needed for that: the SSR state comes
+              from `defaultValue`, and Radix marks a collapsed panel with `hidden` itself.
+            */}
+            <Accordion
+              type="multiple"
+              defaultValue={page.faq.items.map((_: FormatFaqItem, index: number) => String(index))}
+              className="mt-8 border border-border px-5"
+            >
+              {page.faq.items.map((item: FormatFaqItem, index: number) => (
+                <AccordionItem key={index} value={String(index)}>
                   <AccordionTrigger>{item.question}</AccordionTrigger>
-                  <AccordionContent forceMount>
+                  <AccordionContent>
                     <p className="text-muted-foreground">
                       {item.answer}
                       {item.answerLink && (

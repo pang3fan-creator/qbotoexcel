@@ -148,24 +148,6 @@ html:not([data-js]) .entrance {
   border-radius: 9999px;
 }
 
-/*
- * Collapsed accordion panels.
- *
- * The FAQ passes `forceMount` so collapsed answers stay in the HTML for crawlers.
- * Radix's `forceMount` contract leaves the hiding to the consumer — its own `hidden`
- * attribute tracks presence, not open state, so a force-mounted closed panel renders
- * fully visible. Hiding it here, instead of patching `libs/react-shared/ui/accordion.tsx`,
- * keeps that registry file byte-for-byte upstream and leaves upgrades patch-free. Using
- * `display: none` rather than an animation means the collapsed state never depends on JS
- * having run.
- *
- * Public pages only. A plain accordion unmounts its closed content, so this matches
- * nothing there, and no admin accordion uses `forceMount`.
- */
-:root[data-surface="public"] [data-slot='accordion-content'][data-state='closed'] {
-  display: none;
-}
-
 @layer base {
   :root {
     --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;

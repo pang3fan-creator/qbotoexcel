@@ -71,6 +71,12 @@ Test scope (decide by change type, not by habit):
 
 Badge/footer and copy changes have no test coverage, so a full `pnpm test` run adds no signal for them.
 
+## Push and Deploy
+
+Committing and pushing need the user's explicit go-ahead every time.
+
+A push to `main` **is** the deploy — Cloudflare's Git integration picks up the commit and builds it. Do not verify the deployment afterwards: a failure is rare, shows up in the Cloudflare dashboard, and gets diagnosed then. Nothing about the push is worth watching or re-checking.
+
 ## Key References
 
 | Resource | Path |
