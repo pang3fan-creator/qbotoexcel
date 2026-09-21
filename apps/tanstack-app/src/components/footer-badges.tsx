@@ -25,6 +25,31 @@ export function FooterBadges() {
   // Newest badge first. Display dimensions assume a uniform 40px height (h-10).
   const badges: Badge[] = [
     {
+      href: 'https://www.seewhatnewai.com',
+      title: t.home.footer.seewhatnewaiName,
+      anchorClassName: 'inline-flex shrink-0 items-center gap-2 rounded-lg border border-[#E8E8E8] bg-white px-3 py-2',
+      content: (
+        <>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+            <path d="M2 12h20" />
+          </svg>
+          <span className="text-sm font-semibold">{t.home.footer.seewhatnewaiName}</span>
+        </>
+      ),
+    },
+    {
       href: 'https://www.saashub.com/qbotoexcel?utm_source=badge&utm_campaign=badge&utm_content=qbotoexcel&badge_variant=color&badge_kind=approved',
       src: 'https://cdn-b.saashub.com/img/badges/approved-color.png?v=1',
       alt: t.home.footer.approvedOnSaashub,

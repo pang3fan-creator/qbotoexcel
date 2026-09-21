@@ -84,3 +84,5 @@ seed-data.sql
 code_review/
 
 1-gitignore/
+
+.agents
