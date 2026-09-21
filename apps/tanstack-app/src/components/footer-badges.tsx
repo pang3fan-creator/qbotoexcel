@@ -25,6 +25,30 @@ export function FooterBadges() {
   // Newest badge first. Display dimensions assume a uniform 40px height (h-10).
   const badges: Badge[] = [
     {
+      href: 'https://ai-findr.com/',
+      title: t.home.footer.aiFindrName,
+      anchorClassName: 'inline-flex shrink-0 items-center gap-2 rounded-lg border border-[#E8E8E8] bg-white px-3 py-2',
+      content: (
+        <>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span className="text-sm font-semibold">{t.home.footer.aiFindrName}</span>
+        </>
+      ),
+    },
+    {
       href: 'https://www.seewhatnewai.com',
       title: t.home.footer.seewhatnewaiName,
       anchorClassName: 'inline-flex shrink-0 items-center gap-2 rounded-lg border border-[#E8E8E8] bg-white px-3 py-2',
