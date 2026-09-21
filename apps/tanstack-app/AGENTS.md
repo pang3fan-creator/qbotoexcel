@@ -89,6 +89,47 @@ function MyPage() {
 }
 ```
 
+### Page Entrance Motion (required)
+
+Every user-facing page animates on load the same way, so the whole site feels identical.
+Both primitives live in `@/components/reveal`:
+
+| Block | Component | Trigger |
+|-------|-----------|---------|
+| The page's **first, above-the-fold** block | `<PageEntrance>` | On mount |
+| Every **block below the fold** | `<Reveal>` | When it scrolls into view |
+
+Both animate identically (`opacity 0→1` + `translateY(16px)→0`, 0.5s), and both write
+their hidden state **inline** into the server HTML. That is deliberate: a class-based CSS
+animation only hides the block once its stylesheet has been applied, so on a slow or
+re-evaluated stylesheet the block paints visible first and then snaps back to hidden —
+do not swap these for CSS keyframes.
+
+Wrap the **inner content** of a `<section>`, not the `<section>` itself: most sections
+carry a background (`bg-muted/40`, `border-b`), and animating the outer element would
+fade the colour band in with it.
+
+```tsx
+<section className="border-b border-border">
+  <div className="container px-4 py-14 md:px-6 md:py-20">
+    <Reveal className="mx-auto max-w-4xl">
+      <h2>{t.myPage.section.title}</h2>
+    </Reveal>
+  </div>
+</section>
+```
+
+```tsx
+<PageEntrance className="mx-auto max-w-5xl text-center">…</PageEntrance>
+```
+
+Any other element that hides itself with framer-motion should carry the `entrance` class
+too, so the no-script fallback in `src/styles.css` covers it. That fallback normally stays
+inert: the head script in `__root.tsx` sets `data-js` before hydration and drops it again if
+React never mounts, so a bundle that fails to run degrades to a static page, not a blank one.
+
+`/admin` is internal tooling (`noindex, nofollow`) and deliberately opts out of this.
+
 ### API Route
 
 ```tsx

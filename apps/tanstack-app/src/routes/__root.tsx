@@ -17,6 +17,21 @@ import { ThemeScript } from '@libs/react-shared/components/theme-script'
 import { Toaster } from '@libs/react-shared/ui/sonner'
 import '../styles.css'
 
+/**
+ * Ceiling on how long the entrance wrappers may stay hidden if the app never hydrates.
+ *
+ * Not a promise of "instant" — it is the point at which we stop waiting for a bundle
+ * that is probably never coming. A healthy load hydrates in ~0.2s locally, and only a
+ * connection slow enough to make the wait worse than the missing animation will reach
+ * this value, so in practice it fires only on genuine failure.
+ *
+ * Deliberately not shorter: once the mark is dropped it is never restored, because
+ * re-adding it after hydration would snap already-visible content back to `opacity:0`
+ * and flash. So a false positive costs the entrance animations for the rest of the
+ * session, not just for one page load.
+ */
+const HYDRATION_FALLBACK_MS = 5000
+
 export const Route = createRootRoute({
   loader: () => getPublicFeatureFlags(),
   head: () => {
@@ -68,11 +83,22 @@ function useReferralCapture() {
 
 function RootComponent() {
   useReferralCapture()
+  useMarkHydrated()
   return (
     <RootDocument>
       <Outlet />
     </RootDocument>
   )
+}
+
+/**
+ * Releases the head script's fallback timer: once React has mounted, the entrance
+ * animations are alive and must keep owning their hidden state.
+ */
+function useMarkHydrated() {
+  useEffect(() => {
+    document.documentElement.dataset.hydrated = '1'
+  }, [])
 }
 
 function useHtmlLang(): string {
@@ -91,6 +117,28 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
       <head>
         <HeadContent />
         <ThemeScript />
+        {/*
+          Marks the document as scripted, before React hydrates, so the CSS fallback
+          for the entrance animations knows to stay out of the way.
+
+          The timer is the safety net for the opposite failure: if the JS bundle never
+          runs (stale chunk, CSP, parse error), hydration never marks the document and
+          the entrance wrappers would keep their server-rendered `opacity:0` forever.
+          Dropping the mark hands the page back to the plain-CSS fallback — the load
+          loses its animations, but it shows its content.
+
+          Deliberately not a <noscript>: browsers parse that element's contents as
+          plain text, so a nested <style> never matches what React expects to hydrate.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.dataset.js='1';" +
+              `setTimeout(function(){if(!document.documentElement.dataset.hydrated)` +
+              `delete document.documentElement.dataset.js},${HYDRATION_FALLBACK_MS})`,
+          }}
+          suppressHydrationWarning={true}
+        />
       </head>
       <body className="antialiased">
         <ThemeProvider>

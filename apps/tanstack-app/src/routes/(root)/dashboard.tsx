@@ -8,6 +8,7 @@ import { DashboardTabs } from '@/components/dashboard/dashboard-tabs'
 import { Loader2 } from 'lucide-react'
 import { requireAuth } from '@/lib/auth-guard'
 import { useReferralClaim } from '@libs/react-shared/hooks/use-referral-claim'
+import { PageEntrance } from '@/components/reveal'
 
 export const Route = createFileRoute('/(root)/dashboard')({
   beforeLoad: async () => {
@@ -117,7 +118,7 @@ function DashboardPage() {
 
   return (
     <div className="container py-8">
-      <div className="mx-auto max-w-4xl space-y-6">
+      <PageEntrance className="mx-auto max-w-4xl space-y-6">
         <div className="text-center">
           <h1 className="text-3xl font-bold tracking-tight">{t.dashboard.title}</h1>
           <p className="text-muted-foreground mt-2">{t.dashboard.description}</p>
@@ -135,7 +136,7 @@ function DashboardPage() {
           getRoleDisplayName={getRoleDisplayName}
           getRoleBadgeVariant={getRoleBadgeVariant}
         />
-      </div>
+      </PageEntrance>
     </div>
   )
 }

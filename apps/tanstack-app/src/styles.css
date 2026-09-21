@@ -66,6 +66,30 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/*
+ * Reduced motion: framer-motion writes the entrance offset as an inline transform, so
+ * dropping the movement while keeping the fade needs `!important` here. Done in CSS
+ * rather than with <MotionConfig reducedMotion="user"> in __root.tsx because that
+ * would pull framer-motion into the shared root chunk, i.e. onto every page —
+ * including the admin ones that animate nothing.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .entrance {
+    transform: none !important;
+  }
+}
+
+/*
+ * The entrance wrappers render their hidden state as an inline style, so without a
+ * working script they would stay invisible. The head script in __root.tsx keeps
+ * `data-js` set while the app is alive and drops it when hydration never happens, so
+ * this rule covers both a disabled script and a bundle that failed to run.
+ */
+html:not([data-js]) .entrance {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
 @layer base {
   :root {
     --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;

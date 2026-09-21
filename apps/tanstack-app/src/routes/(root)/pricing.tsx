@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { getTranslations, safeBaseUrl, seoHead } from '@/lib/seo'
 import { breadcrumbJsonLd, breadcrumbTrail, PAGE_PATHS } from '@/lib/breadcrumbs'
 import { PageBreadcrumb } from '@/components/page-breadcrumb'
+import { PageEntrance, Reveal } from '@/components/reveal'
 import { useTranslation } from '@/hooks/use-translation'
 import { Check, ArrowRight } from 'lucide-react'
 import { Button } from '@libs/react-shared/ui/button'
@@ -100,7 +101,7 @@ function PricingPage() {
       {/* Header — left aligned, plain type */}
       <section className="border-b border-border">
         <div className="container px-4 py-12 md:px-6 md:py-16">
-          <div className="mx-auto max-w-2xl text-center">
+          <PageEntrance className="mx-auto max-w-2xl text-center">
             <div className="mb-8">
               <PageBreadcrumb trail={trail} className="justify-center" />
             </div>
@@ -110,24 +111,24 @@ function PricingPage() {
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
               {t.pricing.hero.subtitle}
             </p>
-          </div>
+          </PageEntrance>
         </div>
       </section>
 
       {/* Plans */}
       <section className="border-b border-border">
         <div className="container px-4 py-16 md:px-6 md:py-24">
-          <div className="mx-auto grid max-w-3xl items-stretch gap-5 md:grid-cols-2">
+          <Reveal className="mx-auto grid max-w-3xl items-stretch gap-5 md:grid-cols-2">
             <PlanCard plan={free} recommended href="/#converter" />
             <PlanCard plan={pro} badge={t.pricing.pro.badge} href="mailto:hello@qbotoexcel.com?subject=QBO to Excel Pro waitlist" />
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* FAQ */}
       <section className="border-b border-border bg-muted/40">
         <div className="container px-4 py-14 md:px-6 md:py-20">
-          <div className="mx-auto max-w-3xl">
+          <Reveal className="mx-auto max-w-3xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.pricing.faq.title}</h2>
             <div className="mt-8 space-y-4">
               {t.pricing.faq.items.map((item: PricingFaqItem) => (
@@ -137,7 +138,7 @@ function PricingPage() {
                 </details>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>

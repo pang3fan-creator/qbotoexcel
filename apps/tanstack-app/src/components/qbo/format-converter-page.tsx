@@ -3,6 +3,7 @@ import { Check } from 'lucide-react'
 import { QboConverter, type QboOutputFocus } from '@/components/qbo/qbo-converter'
 import { PageBreadcrumb } from '@/components/page-breadcrumb'
 import { CtaSection } from '@/components/cta-section'
+import { PageEntrance, Reveal } from '@/components/reveal'
 import { PAGE_PATHS, breadcrumbTrail } from '@/lib/breadcrumbs'
 import { useTranslation } from '@/hooks/use-translation'
 
@@ -44,7 +45,7 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
     <div className="flex min-h-screen flex-col bg-background">
       <section className="border-b border-border">
         <div className="container px-4 py-12 md:px-6 md:py-16">
-          <div className="mx-auto max-w-5xl text-center">
+          <PageEntrance className="mx-auto max-w-5xl text-center">
             <div className="mb-8">
               <PageBreadcrumb trail={trail} className="justify-center" />
             </div>
@@ -57,13 +58,13 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
             <div className="mx-auto mt-8 max-w-3xl text-left">
               <QboConverter outputFocus={outputFocus} />
             </div>
-          </div>
+          </PageEntrance>
         </div>
       </section>
 
       <section className="border-b border-border">
         <div className="container px-4 py-14 md:px-6 md:py-20">
-          <div className="mx-auto max-w-4xl">
+          <Reveal className="mx-auto max-w-4xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.howTo.title}</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{page.howTo.intro}</p>
             <ol className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -75,13 +76,13 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
               ))}
             </ol>
             <p className="mt-6 text-muted-foreground">{page.howTo.closing}</p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="border-b border-border bg-muted/40">
         <div className="container px-4 py-14 md:px-6 md:py-20">
-          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16">
+          <Reveal className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
               <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.about.title}</h2>
               <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{page.about.body}</p>
@@ -98,13 +99,13 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
                 ))}
               </ul>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="border-b border-border">
         <div className="container px-4 py-14 md:px-6 md:py-20">
-          <div className="mx-auto max-w-4xl">
+          <Reveal className="mx-auto max-w-4xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.format.title}</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{page.format.body}</p>
             <div className="mt-8 grid gap-4 md:grid-cols-2">
@@ -115,7 +116,7 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -123,7 +124,7 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
         <>
           <section className="border-b border-border">
             <div className="container px-4 py-14 md:px-6 md:py-20">
-              <div className="mx-auto max-w-4xl">
+              <Reveal className="mx-auto max-w-4xl">
                 <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.formatPages.qboToCsv.troubleshooting.title}</h2>
                 <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.formatPages.qboToCsv.troubleshooting.intro}</p>
                 <div className="mt-8 grid gap-4 md:grid-cols-2">
@@ -134,12 +135,12 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
                     </div>
                   ))}
                 </div>
-              </div>
+              </Reveal>
             </div>
           </section>
           <section className="border-b border-border bg-muted/40">
             <div className="container px-4 py-14 md:px-6 md:py-20">
-              <div className="mx-auto max-w-4xl">
+              <Reveal className="mx-auto max-w-4xl">
                 <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.formatPages.qboToCsv.scenarios.title}</h2>
                 <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.formatPages.qboToCsv.scenarios.intro}</p>
                 <div className="mt-6 space-y-4">
@@ -147,7 +148,7 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
                     <p key={item} className="text-lg leading-relaxed text-muted-foreground">{item}</p>
                   ))}
                 </div>
-              </div>
+              </Reveal>
             </div>
           </section>
         </>
@@ -157,7 +158,7 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
         <>
           <section className="border-b border-border">
             <div className="container px-4 py-14 md:px-6 md:py-20">
-              <div className="mx-auto max-w-4xl">
+              <Reveal className="mx-auto max-w-4xl">
                 <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.formatPages.qboToXlsx.fieldGuide.title}</h2>
                 <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.formatPages.qboToXlsx.fieldGuide.intro}</p>
                 <div className="mt-8 overflow-hidden rounded-lg border border-border">
@@ -178,12 +179,12 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
                     </tbody>
                   </table>
                 </div>
-              </div>
+              </Reveal>
             </div>
           </section>
           <section className="border-b border-border bg-muted/40">
             <div className="container px-4 py-14 md:px-6 md:py-20">
-              <div className="mx-auto max-w-4xl">
+              <Reveal className="mx-auto max-w-4xl">
                 <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.formatPages.qboToXlsx.excelWorkflow.title}</h2>
                 <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.formatPages.qboToXlsx.excelWorkflow.intro}</p>
                 <ol className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -195,7 +196,7 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
                     </li>
                   ))}
                 </ol>
-              </div>
+              </Reveal>
             </div>
           </section>
         </>
@@ -203,7 +204,7 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
 
       <section className="border-b border-border bg-muted/40">
         <div className="container px-4 py-14 md:px-6 md:py-20">
-          <div className="mx-auto max-w-3xl">
+          <Reveal className="mx-auto max-w-3xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.faq.title}</h2>
             <div className="mt-8 space-y-4">
               {page.faq.items.map((item: FormatFaqItem) => (
@@ -213,13 +214,13 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
                 </details>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="border-b border-border">
         <div className="container px-4 py-10 md:px-6 md:py-14">
-          <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4">
+          <Reveal className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4">
             <p className="font-semibold text-foreground">{page.related.title}</p>
             <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
               <Link to="/" className="hover:text-foreground">{page.related.home}</Link>
@@ -231,7 +232,7 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
               )}
               <Link to="/ofx-to-excel" className="hover:text-foreground">{page.related.ofx}</Link>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 

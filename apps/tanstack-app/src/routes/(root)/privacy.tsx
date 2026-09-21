@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { getTranslations, safeBaseUrl, seoHead } from '@/lib/seo'
 import { breadcrumbJsonLd, breadcrumbTrail, PAGE_PATHS } from '@/lib/breadcrumbs'
 import { PageBreadcrumb } from '@/components/page-breadcrumb'
+import { PageEntrance } from '@/components/reveal'
 import { useTranslation } from '@/hooks/use-translation'
 
 export const Route = createFileRoute('/(root)/privacy')({
@@ -29,7 +30,7 @@ function PrivacyPage() {
   const trail = breadcrumbTrail(t, PAGE_PATHS.privacy)
 
   return (
-    <div className="container max-w-3xl px-4 py-16 md:px-6">
+    <PageEntrance className="container max-w-3xl px-4 py-16 md:px-6">
       <div className="mb-8">
         <PageBreadcrumb trail={trail} />
       </div>
@@ -43,6 +44,6 @@ function PrivacyPage() {
           </section>
         ))}
       </div>
-    </div>
+    </PageEntrance>
   )
 }

@@ -4,6 +4,7 @@ import { useTranslation } from '@/hooks/use-translation'
 import { Button } from '@libs/react-shared/ui/button'
 import { CheckCircle2, Loader2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { PageEntrance } from '@/components/reveal'
 
 export const Route = createFileRoute('/(root)/payment-success')({
   head: ({ params }) => seoHead('en', (t) => t.payment.metadata.success, {
@@ -87,7 +88,7 @@ function PaymentSuccessPage() {
   if (!isValid) return null
 
   return (
-    <div className="container max-w-2xl py-20">
+    <PageEntrance className="container max-w-2xl py-20">
       <div className="flex flex-col items-center space-y-6 text-center">
         <div className="rounded-full bg-green-100 p-3">
           <CheckCircle2 className="h-12 w-12 text-green-600" />
@@ -115,6 +116,6 @@ function PaymentSuccessPage() {
           </Button>
         </div>
       </div>
-    </div>
+    </PageEntrance>
   )
 }

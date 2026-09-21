@@ -9,7 +9,7 @@ import { config } from '@config'
 import { QboConverter } from '@/components/qbo/qbo-converter'
 import { BREADCRUMB_ROW_HEIGHT } from '@/components/page-breadcrumb'
 import { CtaSection } from '@/components/cta-section'
-import { fadeUp } from '@/lib/motion'
+import { PageEntrance, Reveal } from '@/components/reveal'
 
 // 优势卡片图标（8 张）
 const iconMap = [Lock, FileSpreadsheet, Database, Shield, Globe, Timer, EyeOff, FileDown]
@@ -85,12 +85,7 @@ function HomePage() {
             H1 on the pages that do.
           */}
           <div className={cn('mb-8', BREADCRUMB_ROW_HEIGHT)} aria-hidden="true" />
-          <motion.div
-            className="mx-auto max-w-5xl text-center"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+          <PageEntrance className="mx-auto max-w-5xl text-center">
             <h1 className="text-center text-3xl font-bold leading-[1.15] tracking-tight text-foreground md:text-4xl lg:text-5xl">
               {t.home.hero.title}
             </h1>
@@ -100,14 +95,14 @@ function HomePage() {
             <div className="mx-auto mt-8 max-w-3xl">
               <QboConverter />
             </div>
-          </motion.div>
+          </PageEntrance>
         </div>
       </section>
 
       {/* How to Convert QBO to Excel */}
       <section className="border-b border-border">
         <div className="container px-4 py-14 md:px-6 md:py-20">
-          <motion.div className="mx-auto max-w-5xl" {...fadeUp} transition={{ duration: 0.5 }}>
+          <Reveal className="mx-auto max-w-5xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.howTo.title}</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.howTo.intro}</p>
             <ol className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -121,7 +116,7 @@ function HomePage() {
               ))}
             </ol>
             <p className="mt-6 text-muted-foreground">{t.home.howTo.closing}</p>
-          </motion.div>
+          </Reveal>
         </div>
       </section>
 
@@ -129,12 +124,12 @@ function HomePage() {
       <section className="border-b border-border bg-muted/40">
         <div className="container px-4 py-14 md:px-6 md:py-20">
           <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16">
-            <motion.div {...fadeUp} transition={{ duration: 0.5 }}>
+            <Reveal>
               <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.whatIsQbo.title}</h2>
               <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.whatIsQbo.body}</p>
-            </motion.div>
+            </Reveal>
 
-            <motion.div {...fadeUp} transition={{ duration: 0.5 }}>
+            <Reveal>
               <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.dataFields.title}</h2>
               <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.dataFields.intro}</p>
               <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -149,7 +144,7 @@ function HomePage() {
                 ))}
               </ul>
               <p className="mt-6 text-muted-foreground">{t.home.dataFields.closing}</p>
-            </motion.div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -157,7 +152,7 @@ function HomePage() {
       {/* Should I convert */}
       <section className="border-b border-border">
         <div className="container px-4 py-14 md:px-6 md:py-20">
-          <motion.div className="mx-auto max-w-6xl" {...fadeUp} transition={{ duration: 0.5 }}>
+          <Reveal className="mx-auto max-w-6xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.shouldConvert.title}</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.shouldConvert.intro}</p>
             <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -184,14 +179,14 @@ function HomePage() {
                 </ul>
               </div>
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </section>
 
       {/* XLSX vs CSV */}
       <section className="border-b border-border bg-muted/40">
         <div className="container px-4 py-14 md:px-6 md:py-20">
-          <motion.div className="mx-auto max-w-6xl" {...fadeUp} transition={{ duration: 0.5 }}>
+          <Reveal className="mx-auto max-w-6xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.formatCompare.title}</h2>
             <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="border border-border p-6 md:p-8">
@@ -204,39 +199,39 @@ function HomePage() {
               </div>
             </div>
             <p className="mt-6 text-muted-foreground">{t.home.formatCompare.judgment}</p>
-          </motion.div>
+          </Reveal>
         </div>
       </section>
 
       {/* Related format pages */}
       <section className="border-b border-border">
         <div className="container px-4 py-10 md:px-6 md:py-14">
-          <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4">
+          <Reveal className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4">
             <p className="font-semibold text-foreground">{t.home.related.title}</p>
             <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
               <Link to="/qbo-to-csv" className="hover:text-foreground">{t.home.related.csv}</Link>
               <Link to="/qbo-to-xlsx" className="hover:text-foreground">{t.home.related.xlsx}</Link>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Features cards */}
       <section id="features" className="border-b border-border">
         <div className="container px-4 py-16 md:px-6 md:py-24">
-          <motion.div className="mb-10 max-w-2xl" {...fadeUp} transition={{ duration: 0.5 }}>
+          <Reveal className="mb-10 max-w-2xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.features.title}</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.features.subtitle}</p>
-          </motion.div>
+          </Reveal>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
             {t.home.features.items.map((feature: { title: string; description: string }, index: number) => {
               const Icon = iconMap[index % iconMap.length]
               return (
-                <motion.div key={feature.title} className="min-h-52 border border-border p-6 transition-colors hover:border-foreground/25 md:p-7" {...fadeUp} transition={{ duration: 0.4, delay: (index % 2) * 0.08 }}>
+                <Reveal key={feature.title} className="min-h-52 border border-border p-6 transition-colors hover:border-foreground/25 md:p-7" delay={(index % 2) * 0.08}>
                   <Icon className="size-6 text-chart-1" />
                   <h3 className="mt-5 text-lg font-semibold text-foreground">{feature.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
-                </motion.div>
+                </Reveal>
               )
             })}
           </div>
@@ -246,10 +241,10 @@ function HomePage() {
       {/* Application features — interactive */}
       <section className="border-b border-border bg-muted/40">
         <div className="container px-4 py-16 md:px-6 md:py-24">
-          <motion.div className="mb-10 max-w-2xl" {...fadeUp} transition={{ duration: 0.5 }}>
+          <Reveal className="mb-10 max-w-2xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.appFeatures.title}</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.appFeatures.subtitle}</p>
-          </motion.div>
+          </Reveal>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="flex flex-col lg:col-span-4">
               {t.home.appFeatures.items.map((feature: { title: string }, index: number) => (
@@ -260,7 +255,7 @@ function HomePage() {
               ))}
             </div>
             <div className="lg:col-span-8">
-              <motion.div key={activeFeature} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="min-h-[22rem] border border-border bg-background p-8 md:p-10">
+              <motion.div key={activeFeature} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="entrance min-h-[22rem] border border-border bg-background p-8 md:p-10">
                 <p className="font-mono text-sm text-chart-1">{String(activeFeature + 1).padStart(2, '0')} — {activeItem.subtitle}</p>
                 <h3 className="mt-3 text-2xl font-bold tracking-tight text-foreground">{activeItem.title}</h3>
                 <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">{activeItem.description}</p>
@@ -281,29 +276,31 @@ function HomePage() {
       {/* Roadmap */}
       <section className="border-b border-border">
         <div className="container px-4 py-12 md:px-6 md:py-16">
-          <motion.div className="mx-auto max-w-3xl" {...fadeUp} transition={{ duration: 0.5 }}>
+          <Reveal className="mx-auto max-w-3xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.roadmap.title}</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.roadmap.body}</p>
-          </motion.div>
+          </Reveal>
         </div>
       </section>
 
       {/* Tech chips */}
       <section className="border-b border-border bg-muted/40">
         <div className="container px-4 py-8 md:px-6 md:py-10">
-          <motion.h3 className="mb-5 text-center text-sm font-medium text-muted-foreground" {...fadeUp}>{t.home.techStack.title}</motion.h3>
-          <motion.div className="flex flex-wrap justify-center gap-2" {...fadeUp}>
-            {t.home.techStack.items.map((tech: string) => (
-              <span key={tech} className="border border-border px-3 py-1.5 font-mono text-sm text-foreground">{tech}</span>
-            ))}
-          </motion.div>
+          <Reveal>
+            <h3 className="mb-5 text-center text-sm font-medium text-muted-foreground">{t.home.techStack.title}</h3>
+            <div className="flex flex-wrap justify-center gap-2">
+              {t.home.techStack.items.map((tech: string) => (
+                <span key={tech} className="border border-border px-3 py-1.5 font-mono text-sm text-foreground">{tech}</span>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
       {/* FAQ */}
       <section className="border-b border-border">
         <div className="container px-4 py-12 md:px-6 md:py-16">
-          <motion.div className="mx-auto max-w-3xl" {...fadeUp} transition={{ duration: 0.5 }}>
+          <Reveal className="mx-auto max-w-3xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.faq.title}</h2>
             <div className="mt-8 space-y-4">
               {t.home.faq.items.map((item: { question: string; answer: string }) => (
@@ -313,12 +310,12 @@ function HomePage() {
                 </details>
               ))}
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </section>
 
       {/* Final CTA */}
-      <CtaSection {...t.home.cta} animated />
+      <CtaSection {...t.home.cta} />
     </div>
   )
 }
