@@ -106,7 +106,7 @@ export function QboConverter({
         <CardTitle>{c.uploadTitle}</CardTitle>
         <CardDescription>{c.uploadDescription}</CardDescription>
       </CardHeader>
-      <CardContent className="space-y-5">
+      <CardContent className="flex flex-col gap-5">
         <button
           type="button"
           className="flex min-h-48 w-full flex-col items-center justify-center rounded-lg border-2 border-dashed border-border p-6 text-center transition-colors hover:border-primary hover:bg-muted/30"
@@ -134,7 +134,7 @@ export function QboConverter({
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
 
         {transactions.length > 0 && (
-          <div className="space-y-3 rounded-md border bg-muted/20 p-4">
+          <div className="flex flex-col gap-3 rounded-md border bg-muted/20 p-4">
             <p className="text-sm font-medium">{c.success.replace('{count}', String(transactions.length))}</p>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {downloadFormats.map((format) => (
