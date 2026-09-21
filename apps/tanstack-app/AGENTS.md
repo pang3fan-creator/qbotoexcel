@@ -130,6 +130,22 @@ React never mounts, so a bundle that fails to run degrades to a static page, not
 
 `/admin` is internal tooling (`noindex, nofollow`) and deliberately opts out of this.
 
+### Square Corners (required)
+
+The public site is drawn with square corners; `/admin` keeps the rounded theme it ships
+with. Three rules in `src/styles.css` do it, all scoped to `:root[data-surface="public"]` —
+`__root.tsx` sets that attribute from the pathname, so `/admin` never matches.
+
+**Do not add a rounded element without deciding which side it is on.** The
+`[class*='rounded']` rule squares anything whose class list mentions `rounded`, which is
+the point — but it is silent. A new pill, badge or third-party widget comes out square
+and nothing warns you.
+
+Shapes that must stay round live in the same file as `[data-slot='…']` selectors:
+functional controls (switch track and thumb, radio dot, slider thumb, progress,
+scrollbar thumb), avatars, and the brand logo mark. **To keep one, give the element a
+`data-slot` and add it to that list** — the block is the only place exceptions live.
+
 ### API Route
 
 ```tsx

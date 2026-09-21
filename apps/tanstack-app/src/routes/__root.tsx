@@ -110,10 +110,23 @@ function useHtmlLang(): string {
   return 'en'
 }
 
+/**
+ * Which surface the page wears, for the radius rules in src/styles.css.
+ *
+ * `/admin` is internal tooling and keeps the shipped theme; every other route is the
+ * public site, which is drawn square. Derived from the pathname so it is already
+ * correct in the server HTML — nothing flips after hydration, so nothing flashes.
+ */
+function useSurface(): 'public' | 'admin' {
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  return pathname.startsWith('/admin') ? 'admin' : 'public'
+}
+
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   const lang = useHtmlLang()
+  const surface = useSurface()
   return (
-    <html lang={lang} suppressHydrationWarning>
+    <html lang={lang} data-surface={surface} suppressHydrationWarning>
       <head>
         <HeadContent />
         <ThemeScript />

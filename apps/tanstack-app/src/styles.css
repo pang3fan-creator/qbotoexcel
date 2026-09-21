@@ -90,6 +90,64 @@ html:not([data-js]) .entrance {
   transform: none !important;
 }
 
+/*
+ * Square corners on the public site.
+ *
+ * Three layers, because no single one reaches everything:
+ *
+ * 1. The radius scale. `rounded-sm/md/lg` resolve to `calc(var(--radius) …)`, so
+ *    zeroing the one variable behind them squares all of those at once — including
+ *    their responsive and arbitrary variants. `sm` and `md` end up as *negative*
+ *    lengths, which are invalid at computed-value time and therefore resolve to the
+ *    initial `0` — that is the intended outcome, not a lucky accident. They cannot be
+ *    zeroed directly because the `@theme` block is `inline`: the utilities bake the
+ *    `calc(…)` expression and only ever re-read `--radius`.
+ * 2. The utilities that do NOT read the scale: `rounded-xl` is
+ *    `calc(var(--radius) + 4px)` and never reaches 0, while the bare `rounded` and
+ *    `rounded-full` are hardcoded in Tailwind. Matching on the class string also
+ *    catches variant forms, whose raw `md:rounded-xl` text stays in the attribute.
+ *    These rules are unlayered, and unlayered beats `@layer utilities` — no
+ *    `!important` needed. `:where()` holds this layer down to two classes of
+ *    specificity, so the exceptions below win on specificity rather than on the order
+ *    the two blocks happen to be written in.
+ * 3. The exceptions: shapes that carry meaning. A switch thumb has to be a dot in a
+ *    pill track, an avatar has to be a circle, and the logo mark is round by brand
+ *    (`config.app.logo.iconClassName` declares `rounded-full`).
+ *    Keeping something round? Give it a `data-slot` and list it here — this block is
+ *    the only place the exceptions live. See "Square Corners" in
+ *    apps/tanstack-app/AGENTS.md.
+ *
+ * `/admin` carries `data-surface="admin"` and matches none of this, so third-party
+ * tooling keeps the rounded theme it ships with.
+ */
+:root[data-surface="public"] {
+  --radius: 0px;
+}
+
+:root[data-surface="public"] :where([class*='rounded']) {
+  border-radius: 0;
+}
+
+:root[data-surface="public"] [data-slot='logo'],
+:root[data-surface="public"] [data-slot='switch'],
+:root[data-surface="public"] [data-slot='switch-thumb'],
+:root[data-surface="public"] [data-slot='radio-group-item'],
+:root[data-surface="public"] [data-slot='radio-group-indicator'],
+:root[data-surface="public"] [data-slot='slider-track'],
+:root[data-surface="public"] [data-slot='slider-range'],
+:root[data-surface="public"] [data-slot='slider-thumb'],
+:root[data-surface="public"] [data-slot='progress'],
+:root[data-surface="public"] [data-slot='progress-indicator'],
+:root[data-surface="public"] [data-slot='file-upload-progress'],
+:root[data-surface="public"] [data-slot='scroll-area-thumb'],
+:root[data-surface="public"] [data-slot='avatar'],
+:root[data-surface="public"] [data-slot='avatar-image'],
+:root[data-surface="public"] [data-slot='avatar-fallback'],
+:root[data-surface="public"] [data-slot='avatar-badge'],
+:root[data-surface="public"] [data-slot='avatar-group-count'] {
+  border-radius: 9999px;
+}
+
 @layer base {
   :root {
     --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;

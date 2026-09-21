@@ -43,7 +43,7 @@ export function Logo({
 
   if (variant === 'full' && logoConfig.fullLogoUrl) {
     return (
-      <div className={`flex items-center ${currentSize.fullLogoHeight} ${logoConfig.iconClassName} ${className}`}>
+      <div data-slot="logo" className={`flex items-center ${currentSize.fullLogoHeight} ${logoConfig.iconClassName} ${className}`}>
         <img 
           src={logoConfig.fullLogoUrl} 
           alt={config.app.name}
@@ -56,7 +56,7 @@ export function Logo({
   }
 
   const IconComponent = () => (
-    <div className={`${currentSize.container} flex items-center justify-center ${logoConfig.iconClassName} ${iconClassName}`}>
+    <div data-slot="logo" className={`${currentSize.container} flex items-center justify-center ${logoConfig.iconClassName} ${iconClassName}`}>
       <img 
         src={logoConfig.iconUrl} 
         alt={config.app.name}
