@@ -10,7 +10,7 @@ import {
   useRouterState,
 } from '@tanstack/react-router'
 import { config } from '@config'
-import { safeBaseUrl } from '@/lib/seo'
+import { APP_BASE_URL_META, safeBaseUrl } from '@/lib/seo'
 import { getPublicFeatureFlags } from '@/lib/feature-flags'
 import { locales } from '@libs/i18n'
 import { ThemeProvider } from '@libs/react-shared/hooks/use-theme'
@@ -46,6 +46,9 @@ export const Route = createRootRoute({
       meta: [
         { charSet: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        // The channel `safeBaseUrl()` reads on the client so it can rebuild the same
+        // absolute URLs the server emitted. See the note on that function.
+        ...(base ? [{ name: APP_BASE_URL_META, content: base }] : []),
         { title: config.app.name },
         { property: 'og:site_name', content: config.app.name },
         { property: 'og:locale', content: config.app.i18n.ogLocale },

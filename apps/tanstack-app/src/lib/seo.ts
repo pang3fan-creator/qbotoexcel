@@ -31,16 +31,34 @@ export function getTranslations(lang: string): Translations {
 }
 
 /**
- * Safely read the app base URL. `config.app.baseUrl` is a getter that reads
- * `process.env.APP_BASE_URL` and throws when it is missing. On the client
- * hydration path `process.env` is unavailable, so accessing the getter would
- * crash rendering; return an empty string there so URL resolution falls back to
- * relative paths. On the server keep reading the getter so a missing
- * `APP_BASE_URL` still fails fast as a configuration error.
+ * The meta tag the server writes the base URL into, for the client to read back.
+ *
+ * Exported so `__root.tsx` cannot drift from the selector in `safeBaseUrl`: renaming
+ * one side alone would leave the client reading nothing and silently regress.
+ */
+export const APP_BASE_URL_META = 'app-base-url'
+
+/**
+ * The canonical origin, resolved identically on the server and the client.
+ *
+ * The server reads `config.app.baseUrl` (the `APP_BASE_URL` Worker var). The client
+ * cannot: that getter reads `process.env`, which is absent there — in a production
+ * bundle that throws a ReferenceError, and where a shim exists it can silently return
+ * the development default instead. So the server writes the value into
+ * `<meta name="app-base-url">` (see `__root.tsx`) and the client reads it back.
+ *
+ * That round trip is what keeps every absolute URL in the head byte-identical across
+ * hydration. Without it the client resolves relative paths, the values no longer match
+ * the server's, and TanStack appends a second `canonical` / `og:url` / `og:image`
+ * instead of replacing the server's — and leaves the previous page's canonical behind
+ * after a client-side navigation.
  */
 export function safeBaseUrl(): string {
-  if (typeof window !== 'undefined') return ''
-  return config.app.baseUrl
+  if (typeof window === 'undefined') return config.app.baseUrl
+  const injected = document.querySelector(`meta[name="${APP_BASE_URL_META}"]`)?.getAttribute('content')
+  // Falling back to the live origin rather than '' keeps the fallback absolute, and lets
+  // the head re-emit the meta, so a lost channel recovers instead of staying lost.
+  return injected ?? window.location.origin
 }
 
 /**
