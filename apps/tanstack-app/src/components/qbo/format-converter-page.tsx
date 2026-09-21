@@ -217,8 +217,12 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
             <p className="font-semibold text-foreground">{page.related.title}</p>
             <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
               <Link to="/" className="hover:text-foreground">{page.related.home}</Link>
-              <Link to="/qbo-to-csv" className="hover:text-foreground">{page.related.csv}</Link>
-              <Link to="/qbo-to-xlsx" className="hover:text-foreground">{page.related.xlsx}</Link>
+              {!isCsv && (
+                <Link to="/qbo-to-csv" className="hover:text-foreground">{page.related.csv}</Link>
+              )}
+              {!isXlsx && (
+                <Link to="/qbo-to-xlsx" className="hover:text-foreground">{page.related.xlsx}</Link>
+              )}
             </div>
           </div>
         </div>
