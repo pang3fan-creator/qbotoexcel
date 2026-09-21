@@ -58,22 +58,28 @@ export function NumberedCards({ items, columns = 3, compact = false }: {
 }
 
 /** A checklist. `columns={2}` lays the items out in a two-column grid. */
-export function IconList({ items, icon: Icon = Check, columns = 1, className }: {
+export function IconList({ items, icon: Icon = Check, columns = 1, className, emphasis = false }: {
   items: string[]
   icon?: LucideIcon
   columns?: 1 | 2
   className?: string
+  /**
+   * Keep the icon in the accent colour and the label at full contrast, instead of the
+   * muted boxed-icon treatment. Use it where the list itself is the selling point — the
+   * pricing cards — rather than supporting detail.
+   */
+  emphasis?: boolean
 }) {
   return (
     <ul className={cn(columns === 2 ? 'grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2' : 'flex flex-col gap-3', className)}>
       {items.map((item) => (
         <Item asChild key={item} size="sm" className="p-0">
           <li>
-            <ItemMedia variant="icon">
+            <ItemMedia variant={emphasis ? 'default' : 'icon'} className={cn(emphasis && 'text-chart-1')}>
               <Icon />
             </ItemMedia>
             <ItemContent>
-              <ItemTitle className="font-normal text-muted-foreground">{item}</ItemTitle>
+              <ItemTitle className={cn('font-normal', !emphasis && 'text-muted-foreground')}>{item}</ItemTitle>
             </ItemContent>
           </li>
         </Item>

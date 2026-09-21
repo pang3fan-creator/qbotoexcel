@@ -14,7 +14,7 @@ import { BREADCRUMB_ROW_HEIGHT } from '@/components/page-breadcrumb'
 import { CtaSection } from '@/components/cta-section'
 import { PageEntrance, Reveal } from '@/components/reveal'
 import { ProseLink } from '@/components/prose-link'
-import { FaqAccordion, IconList, NumberedCards, Section } from '@/components/qbo/content-blocks'
+import { FaqAccordion, IconList, NumberedCards, Section } from '@/components/content-blocks'
 
 // 优势卡片图标（8 张）
 const iconMap = [Lock, FileSpreadsheet, Database, Shield, Globe, Timer, EyeOff, FileDown]

@@ -1,17 +1,16 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { getTranslations, safeBaseUrl, seoHead } from '@/lib/seo'
 import { breadcrumbJsonLd, breadcrumbTrail, PAGE_PATHS } from '@/lib/breadcrumbs'
+import { faqPageNode, organizationNode } from '@/lib/json-ld'
 import { PageBreadcrumb } from '@/components/page-breadcrumb'
 import { PageEntrance, Reveal } from '@/components/reveal'
+import { FaqAccordion, IconList, Section } from '@/components/content-blocks'
 import { useTranslation } from '@/hooks/use-translation'
-import { Check, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import { Badge } from '@libs/react-shared/ui/badge'
 import { Button } from '@libs/react-shared/ui/button'
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@libs/react-shared/ui/card'
 import { cn } from '@libs/ui/utils/cn'
-
-interface PricingFaqItem {
-  question: string
-  answer: string
-}
 
 interface PlanFeatureBlock {
   name: string
@@ -24,10 +23,17 @@ interface PlanFeatureBlock {
 
 function buildJsonLd() {
   const t = getTranslations('en')
+  const siteUrl = safeBaseUrl()
   const trail = breadcrumbTrail(t, '/pricing') ?? []
   return {
     '@context': 'https://schema.org',
-    '@graph': trail.length ? [breadcrumbJsonLd(trail, safeBaseUrl())] : [],
+    // No SoftwareApplication here — pricing is not the app. The Organization carries the
+    // same `@id` as on every other page, so the entity is shared rather than duplicated.
+    '@graph': [
+      organizationNode(siteUrl),
+      faqPageNode(t.pricing.faq.items),
+      ...(trail.length ? [breadcrumbJsonLd(trail, siteUrl)] : []),
+    ],
   }
 }
 
@@ -42,51 +48,49 @@ export const Route = createFileRoute('/(root)/pricing')({
 })
 
 function PlanCard({ plan, href, recommended, badge, disabled }: { plan: PlanFeatureBlock; href?: string; recommended?: boolean; badge?: string; disabled?: boolean }) {
-  const { t } = useTranslation()
   return (
-    <div className={cn(
-      'relative flex flex-col border bg-background p-7 transition-colors',
-      recommended ? 'border-2 border-chart-1' : 'border-border hover:border-foreground/25'
-    )}>
+    <Card className={cn('relative flex flex-col', recommended ? 'border-2 border-chart-1' : 'hover:border-foreground/25')}>
       {badge && (
-        <span className="absolute -top-px right-6 bg-chart-1 px-2.5 py-1 text-xs font-medium text-white">
+        <Badge className="absolute -top-px right-6 bg-chart-1 px-2.5 py-1 text-xs font-medium text-white">
           {badge}
-        </span>
+        </Badge>
       )}
-      <div className="min-h-14">
-        <h2 className="text-lg font-semibold text-foreground">{plan.name}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">{plan.tagline}</p>
-      </div>
-      <div className="mt-5 border-y border-border py-5 flex items-baseline gap-2">
-        <span className="font-mono text-4xl font-semibold text-foreground tabular-nums">{plan.price}</span>
-      </div>
-      <ul className="mt-6 flex-1 space-y-3">
-        {plan.features.map((feature) => (
-          <li key={feature} className="flex items-start gap-2.5">
-            <Check className="mt-0.5 size-4 shrink-0 text-chart-1" />
-            <span className="text-sm leading-6 text-foreground">{feature}</span>
-          </li>
-        ))}
-      </ul>
-      <Button
-        size="lg"
-        variant={recommended ? 'default' : 'outline'}
-        disabled={disabled}
-        className="mt-8 w-full"
-        asChild={!disabled}
-      >
-        {disabled ? (
-          <span className="flex items-center justify-center gap-2">
-            <span>{plan.cta}</span>
-          </span>
-        ) : (
-          <a href={href} className="flex items-center justify-center gap-2">
-            <span>{plan.cta}</span>
-            <ArrowRight className="size-4" />
-          </a>
-        )}
-      </Button>
-    </div>
+      <CardHeader className="min-h-14">
+        {/*
+          `CardTitle` renders a div, so the plan name would otherwise drop out of the
+          heading tree entirely. `role`/`aria-level` put it back for screen readers
+          without changing the markup or the look.
+        */}
+        <CardTitle className="text-lg" role="heading" aria-level={3}>{plan.name}</CardTitle>
+        <CardDescription>{plan.tagline}</CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-1 flex-col">
+        <div className="flex items-baseline gap-2 border-y border-border py-5">
+          <span className="font-mono text-4xl font-semibold tabular-nums text-foreground">{plan.price}</span>
+        </div>
+        <IconList className="mt-6 flex-1" emphasis items={plan.features} />
+      </CardContent>
+      <CardFooter>
+        <Button
+          size="lg"
+          variant={recommended ? 'default' : 'outline'}
+          disabled={disabled}
+          className="w-full"
+          asChild={!disabled}
+        >
+          {disabled ? (
+            <span className="flex items-center justify-center gap-2">
+              <span>{plan.cta}</span>
+            </span>
+          ) : (
+            <a href={href} className="flex items-center justify-center gap-2">
+              <span>{plan.cta}</span>
+              <ArrowRight className="size-4" />
+            </a>
+          )}
+        </Button>
+      </CardFooter>
+    </Card>
   )
 }
 
@@ -98,7 +102,8 @@ function PricingPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header — left aligned, plain type */}
+      {/* The hero stays hand-written: it is wider than a content section, and its padding
+          is what positions the H1 to match every other page. */}
       <section className="border-b border-border">
         <div className="container px-4 py-12 md:px-6 md:py-16">
           <PageEntrance className="mx-auto max-w-2xl text-center">
@@ -115,32 +120,27 @@ function PricingPage() {
         </div>
       </section>
 
-      {/* Plans */}
-      <section className="border-b border-border">
-        <div className="container px-4 py-16 md:px-6 md:py-24">
-          <Reveal className="mx-auto grid max-w-3xl items-stretch gap-5 md:grid-cols-2">
+      <Section tint="muted">
+        <Reveal>
+          {/*
+            The plan names are card titles now, so the section needs its own heading to
+            stay at one H2 per section. It is visually hidden — the two cards carry the
+            meaning on screen.
+          */}
+          <h2 className="sr-only">{t.pricing.title}</h2>
+          <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2">
             <PlanCard plan={free} recommended href="/#converter" />
             <PlanCard plan={pro} badge={t.pricing.pro.badge} href="mailto:hello@qbotoexcel.com?subject=QBO to Excel Pro waitlist" />
-          </Reveal>
-        </div>
-      </section>
+          </div>
+        </Reveal>
+      </Section>
 
-      {/* FAQ */}
-      <section className="border-b border-border bg-muted/40">
-        <div className="container px-4 py-14 md:px-6 md:py-20">
-          <Reveal className="mx-auto max-w-3xl">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.pricing.faq.title}</h2>
-            <div className="mt-8 space-y-4">
-              {t.pricing.faq.items.map((item: PricingFaqItem) => (
-                <details key={item.question} className="rounded-lg border border-border p-4">
-                  <summary className="cursor-pointer font-semibold text-foreground">{item.question}</summary>
-                  <p className="mt-2 text-muted-foreground">{item.answer}</p>
-                </details>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <Section>
+        <Reveal>
+          <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.pricing.faq.title}</h2>
+          <FaqAccordion items={t.pricing.faq.items} />
+        </Reveal>
+      </Section>
     </div>
   )
 }
