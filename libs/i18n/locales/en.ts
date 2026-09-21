@@ -943,18 +943,18 @@ export const en: Locale = {
   pricing: {
     metadata: {
       title: "QBO to Excel – Free & Pro Pricing",
-      description: "QBO to Excel is free for everyday use — convert a single QBO file to XLSX or CSV in your browser with no account. Pro adds batch and OFX support later.",
+      description: "QBO to Excel is free — convert a single QBO or OFX file to XLSX or CSV in your browser with no account and nothing uploaded. Pro adds batch conversion later.",
     },
     hero: {
       title: "QBO to Excel — Free for Everyday Use",
-      subtitle: "Convert a single QBO file to XLSX or CSV right in your browser. No account, no upload, no per-file cost."
+      subtitle: "Convert a single QBO or OFX file to XLSX or CSV right in your browser. No account, no upload, no per-file cost."
     },
     free: {
       name: "Free",
       tagline: "Available now",
       price: "$0",
       features: [
-        "Convert a single .qbo file to XLSX or CSV",
+        "Convert a single .qbo or .ofx file to XLSX or CSV",
         "Runs entirely in your browser — nothing uploaded",
         "No account or sign-up required",
         "Unlimited single-file conversions"
@@ -966,8 +966,7 @@ export const en: Locale = {
       badge: "Coming soon",
       price: "$10/mo (planned)",
       features: [
-        "Batch conversion — multiple .qbo files at once",
-        "OFX / QFX file support",
+        "Batch conversion — multiple files at once",
         "Early access to new features",
         "Priority support"
       ],
@@ -976,8 +975,8 @@ export const en: Locale = {
     faq: {
       title: "Pricing questions",
       items: [
-        { question: "Is QBO to Excel free?", answer: "Yes. Converting a single QBO file to XLSX or CSV is free in your browser, with no account and no file limit." },
-        { question: "What does Pro add?", answer: "Pro will add batch conversion for multiple files, OFX/QFX support, and higher daily quotas once it launches." },
+        { question: "Is QBO to Excel free?", answer: "Yes. Converting a single QBO or OFX file to XLSX or CSV is free in your browser, with no account and no file limit." },
+        { question: "What does Pro add?", answer: "Pro will add batch conversion for multiple files and higher daily quotas once it launches." },
         { question: "Why does it run locally?", answer: "QBO files are processed in your browser, so your transaction data never leaves your device." },
         { question: "When is Pro available?", answer: "Pro is still in progress. You can keep using the free converter today, and we'll announce Pro when it's ready." }
       ]
@@ -1452,8 +1451,6 @@ export const en: Locale = {
       description: "Convert QuickBooks QBO to Excel free in your browser. This converter turns bank transactions into XLSX or CSV — processed locally, nothing uploaded.",
     },
     converter: {
-      title: "QBO to Excel Converter",
-      description: "Convert QuickBooks QBO files to Excel or CSV directly in your browser.",
       uploadTitle: "Upload your QBO file",
       uploadDescription: "Drop a QBO file here or choose one from your device.",
       dropzone: "Drag and drop your .qbo file here, or click to browse",
@@ -1568,14 +1565,14 @@ export const en: Locale = {
         {
           title: "Privacy and boundaries",
           subtitle: "Local and single-file",
-          description: "Everything runs in your browser. This release handles one QBO file at a time and does not upload your data.",
+          description: "Everything runs in your browser. This release handles one file at a time and does not upload your data.",
           highlights: ["Local only", "Single file", "No server upload"]
         }
       ]
     },
     roadmap: {
       title: "What's coming next",
-      body: "The current version converts one QBO file at a time. Coming next: batch workflows for multiple files, support for related financial formats such as OFX and QFX, and a paid Pro plan for higher-volume use. These are on the roadmap, not features in the current version. For now, the simplest way to get a QBO to Excel file is the single-file converter."
+      body: "The current version converts one QBO or OFX file at a time. Coming next: batch workflows for multiple files and a paid Pro plan for higher-volume use. These are on the roadmap, not features in the current version. For now, the simplest way to get a QBO to Excel file is the single-file converter."
     },
     techStack: {
       title: "Formats and features",
@@ -1591,8 +1588,8 @@ export const en: Locale = {
         { question: "Is my financial data safe?", answer: "Yes. Your QBO file is processed locally and is not uploaded to our server." },
         { question: "What fields are in the output?", answer: "Date, transaction type, amount, name, memo, transaction ID, and account." },
         { question: "Is it free?", answer: "Yes, it is free to use. On a single QBO file, there is no charge." },
-        { question: "Can I convert multiple QBO files?", answer: "The current version converts one QBO file at a time." },
-        { question: "Does it work with OFX or QFX files?", answer: "This version handles QBO files." },
+        { question: "Can I convert multiple QBO files?", answer: "The current version converts one file at a time." },
+        { question: "Does it work with OFX files?", answer: "Yes. OFX statements convert the same way — open the free OFX to Excel converter to turn one into a spreadsheet." },
         { question: "What is the difference between XLSX and CSV?", answer: "XLSX opens neatly in Excel; CSV is a plain-text table that imports into many other tools." }
       ]
     },
@@ -1709,7 +1706,7 @@ export const en: Locale = {
           { question: "Should I choose CSV or XLSX?", answer: "Choose CSV for a simple import or data handoff. Choose XLSX when you want to continue working in an Excel workbook." }
         ]
       },
-      related: { title: "Related QBO converters", home: "QBO to Excel", csv: "QBO to CSV", xlsx: "QBO to XLSX" },
+      related: { title: "Related converters", home: "QBO to Excel", csv: "QBO to CSV", xlsx: "QBO to XLSX", ofx: "OFX to Excel" },
       cta: { title: "Convert your QBO file to CSV", subtitle: "Free to use, processed locally, and ready for the next tool in your workflow.", button: "Convert QBO to CSV now" }
     },
     qboToXlsx: {
@@ -1780,8 +1777,32 @@ export const en: Locale = {
           { question: "Does the workbook come with formatting or a finished report?", answer: "No. The export creates one plain Transactions worksheet with values only. You add the filters, formulas, and summaries you need in Excel afterward." }
         ]
       },
-      related: { title: "Related QBO converters", home: "QBO to Excel", csv: "QBO to CSV", xlsx: "QBO to XLSX" },
+      related: { title: "Related converters", home: "QBO to Excel", csv: "QBO to CSV", xlsx: "QBO to XLSX", ofx: "OFX to Excel" },
       cta: { title: "Convert your QBO file to XLSX", subtitle: "Open the workbook in Excel and continue with your own sorting, formulas, and summaries.", button: "Convert QBO to XLSX now" }
+    },
+    ofxToExcel: {
+      metadata: {
+        title: "OFX to Excel Converter – XLSX & CSV Export",
+        description: "Convert an OFX bank statement to an Excel workbook in your browser. Every OFX to Excel conversion turns transactions into rows — no upload, no account, free.",
+      },
+      hero: {
+        title: "OFX to Excel Converter",
+        subtitle: "Turn an OFX bank statement file into an Excel workbook right in your browser.",
+      },
+      converter: {
+        uploadTitle: "Upload your OFX file",
+        uploadDescription: "Drop an OFX file here or choose one from your device.",
+        dropzone: "Drag and drop your .ofx file here, or click to browse",
+        fileHint: "Your file is processed locally and never uploaded.",
+        convert: "Convert OFX file",
+        converting: "Converting...",
+        downloadExcel: "Download Excel",
+        downloadCsv: "Download CSV",
+        removeFile: "Remove file",
+        privacy: "Your financial data stays in your browser.",
+        success: "Converted {count} transactions successfully.",
+        errors: { invalidFile: "Please choose a valid OFX file.", noTransactions: "No transactions were found in this OFX file." }
+      }
     }
   },
   legal: {

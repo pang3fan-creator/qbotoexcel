@@ -223,6 +223,7 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
               {!isXlsx && (
                 <Link to="/qbo-to-xlsx" className="hover:text-foreground">{page.related.xlsx}</Link>
               )}
+              <Link to="/ofx-to-excel" className="hover:text-foreground">{page.related.ofx}</Link>
             </div>
           </div>
         </div>

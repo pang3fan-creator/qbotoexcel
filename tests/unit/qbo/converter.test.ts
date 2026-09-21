@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseQbo, toCsv, toXlsx } from '../../../apps/tanstack-app/src/lib/qbo/converter'
+import { parseQbo, decodeStatementBuffer, parseStatementFile, toCsv, toXlsx } from '../../../apps/tanstack-app/src/lib/qbo/converter'
 
 const sample = `<OFX><BANKACCTFROM><ACCTID>123</ACCTID></BANKACCTFROM><STMTTRN><TRNTYPE>DEBIT</TRNTYPE><DTPOSTED>20260102</DTPOSTED><TRNAMT>-12.50</TRNAMT><FITID>A1</FITID><NAME>Coffee</NAME><MEMO>Morning</MEMO></STMTTRN></OFX>`
 const sgmlSample = `OFXHEADER:100\nDATA:OFXSGML\n<OFX><BANKACCTFROM><ACCTID>123\n</BANKACCTFROM><STMTTRN><TRNTYPE>DEBIT\n<DTPOSTED>20260102120000[0:GMT]\n<TRNAMT>\"1,234.56\"\n<FITID>A2\n<NAME>Market\n<MEMO>Groceries\n<STMTTRN><TRNTYPE>CREDIT\n<DTPOSTED>20260103\n<TRNAMT>25.00\n<FITID>A3\n<NAME>Refund\n</BANKTRANLIST></OFX>`
@@ -30,5 +30,52 @@ describe('QBO converter', () => {
     const transactions = parseQbo(sample)
     expect(toCsv(transactions).size).toBeGreaterThan(0)
     expect(toXlsx(transactions).size).toBeGreaterThan(0)
+  })
+})
+
+describe('OFX support', () => {
+  const ofxXml = `<?xml version="1.0" encoding="UTF-8"?><OFX><BANKACCTFROM><ACCTID>456</ACCTID></BANKACCTFROM><STMTTRN><TRNTYPE>DEBIT</TRNTYPE><DTPOSTED>20260201</DTPOSTED><TRNAMT>-9.99</TRNAMT><FITID>OFX1</FITID><NAME>Bookstore</NAME></STMTTRN></OFX>`
+  const ofxSgml = 'OFXHEADER:100\nDATA:OFXSGML\nVERSION:102\nSECURITY:NONE\nENCODING:USASCII\nCHARSET:1252\nCOMPRESSION:NONE\nOLDFILEUID:NONE\nNEWFILEUID:NONE\n\n<OFX><BANKACCTFROM><ACCTID>789\n</BANKACCTFROM><STMTTRN><TRNTYPE>DEBIT\n<DTPOSTED>20260202120000[0:GMT]\n<TRNAMT>-15.00\n<FITID>OFX2\n<NAME>Cafe Central\n<MEMO>Lunch\n</BANKTRANLIST></OFX>'
+
+  function windows1252Buffer(text: string): ArrayBuffer {
+    return Uint8Array.from([...text].map((char) => char.charCodeAt(0) & 0xff)).buffer as ArrayBuffer
+  }
+
+  it('parses OFX 2.x XML statements', () => {
+    expect(parseStatementFile(ofxXml)).toEqual([
+      { date: '2026-02-01', type: 'DEBIT', amount: -9.99, name: 'Bookstore', memo: '', transactionId: 'OFX1', account: '456' },
+    ])
+  })
+
+  it('parses OFX 1.x SGML statements with an OFX header', () => {
+    const parsed = parseStatementFile(ofxSgml)
+    expect(parsed).toHaveLength(1)
+    expect(parsed[0]).toMatchObject({ date: '2026-02-02', type: 'DEBIT', amount: -15, name: 'Cafe Central', transactionId: 'OFX2', account: '789' })
+  })
+
+  it('decodes a file declared as Windows-1252 in the SGML header', () => {
+    const source = 'OFXHEADER:100\nENCODING:USASCII\nCHARSET:1252\n\n<OFX><STMTTRN><NAME>Caf\u00e9</NAME><TRNAMT>-1.00\n<FITID>W1\n</BANKTRANLIST></OFX>'
+    const decoded = decodeStatementBuffer(windows1252Buffer(source))
+    expect(decoded).toContain('Caf\u00e9')
+    expect(parseStatementFile(decoded)[0]?.name).toBe('Caf\u00e9')
+  })
+
+  it('honours the XML declaration encoding', () => {
+    const source = '<?xml version="1.0" encoding="windows-1252"?><OFX><STMTTRN><NAME>Caf\u00e9</NAME></STMTTRN></OFX>'
+    expect(decodeStatementBuffer(windows1252Buffer(source))).toContain('Caf\u00e9')
+  })
+
+  it('falls back to UTF-8 when nothing is declared', () => {
+    const bytes = new TextEncoder().encode('<OFX><STMTTRN><NAME>Caf\u00e9</NAME></STMTTRN></OFX>')
+    expect(decodeStatementBuffer(bytes.buffer as ArrayBuffer)).toContain('Caf\u00e9')
+  })
+
+  it('falls back to Windows-1252 when the bytes are not valid UTF-8', () => {
+    const source = '<OFX><STMTTRN><NAME>Caf\u00e9</NAME></STMTTRN></OFX>'
+    expect(decodeStatementBuffer(windows1252Buffer(source))).toContain('Caf\u00e9')
+  })
+
+  it('keeps parseQbo as an alias of parseStatementFile', () => {
+    expect(parseQbo(sample)).toEqual(parseStatementFile(sample))
   })
 })

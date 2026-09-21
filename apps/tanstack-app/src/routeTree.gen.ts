@@ -23,6 +23,7 @@ import { Route as authSigninRouteImport } from './routes/(auth)/signin'
 import { Route as authSignupRouteImport } from './routes/(auth)/signup'
 import { Route as rootIndexRouteImport } from './routes/(root)/index'
 import { Route as rootDashboardRouteImport } from './routes/(root)/dashboard'
+import { Route as rootOfxToExcelRouteImport } from './routes/(root)/ofx-to-excel'
 import { Route as rootPaymentCancelRouteImport } from './routes/(root)/payment-cancel'
 import { Route as rootPaymentSuccessRouteImport } from './routes/(root)/payment-success'
 import { Route as rootPricingRouteImport } from './routes/(root)/pricing'
@@ -159,6 +160,11 @@ const rootIndexRoute = rootIndexRouteImport.update({
 const rootDashboardRoute = rootDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootOfxToExcelRoute = rootOfxToExcelRouteImport.update({
+  id: '/ofx-to-excel',
+  path: '/ofx-to-excel',
   getParentRoute: () => rootRouteRoute,
 } as any)
 const rootPaymentCancelRoute = rootPaymentCancelRouteImport.update({
@@ -526,6 +532,7 @@ export interface FileRoutesByFullPath {
   '/signin': typeof authSigninRoute
   '/signup': typeof authSignupRoute
   '/dashboard': typeof rootDashboardRoute
+  '/ofx-to-excel': typeof rootOfxToExcelRoute
   '/payment-cancel': typeof rootPaymentCancelRoute
   '/payment-success': typeof rootPaymentSuccessRoute
   '/pricing': typeof rootPricingRoute
@@ -607,6 +614,7 @@ export interface FileRoutesByTo {
   '/signin': typeof authSigninRoute
   '/signup': typeof authSignupRoute
   '/dashboard': typeof rootDashboardRoute
+  '/ofx-to-excel': typeof rootOfxToExcelRoute
   '/payment-cancel': typeof rootPaymentCancelRoute
   '/payment-success': typeof rootPaymentSuccessRoute
   '/pricing': typeof rootPricingRoute
@@ -693,6 +701,7 @@ export interface FileRoutesById {
   '/(auth)/signin': typeof authSigninRoute
   '/(auth)/signup': typeof authSignupRoute
   '/(root)/dashboard': typeof rootDashboardRoute
+  '/(root)/ofx-to-excel': typeof rootOfxToExcelRoute
   '/(root)/payment-cancel': typeof rootPaymentCancelRoute
   '/(root)/payment-success': typeof rootPaymentSuccessRoute
   '/(root)/pricing': typeof rootPricingRoute
@@ -778,6 +787,7 @@ export interface FileRouteTypes {
     | '/signin'
     | '/signup'
     | '/dashboard'
+    | '/ofx-to-excel'
     | '/payment-cancel'
     | '/payment-success'
     | '/pricing'
@@ -859,6 +869,7 @@ export interface FileRouteTypes {
     | '/signin'
     | '/signup'
     | '/dashboard'
+    | '/ofx-to-excel'
     | '/payment-cancel'
     | '/payment-success'
     | '/pricing'
@@ -944,6 +955,7 @@ export interface FileRouteTypes {
     | '/(auth)/signin'
     | '/(auth)/signup'
     | '/(root)/dashboard'
+    | '/(root)/ofx-to-excel'
     | '/(root)/payment-cancel'
     | '/(root)/payment-success'
     | '/(root)/pricing'
@@ -1174,6 +1186,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof rootDashboardRouteImport
+      parentRoute: typeof rootRouteRoute
+    }
+    '/(root)/ofx-to-excel': {
+      id: '/(root)/ofx-to-excel'
+      path: '/ofx-to-excel'
+      fullPath: '/ofx-to-excel'
+      preLoaderRoute: typeof rootOfxToExcelRouteImport
       parentRoute: typeof rootRouteRoute
     }
     '/(root)/payment-cancel': {
@@ -1682,6 +1701,7 @@ const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
 
 interface rootRouteRouteChildren {
   rootDashboardRoute: typeof rootDashboardRoute
+  rootOfxToExcelRoute: typeof rootOfxToExcelRoute
   rootPaymentCancelRoute: typeof rootPaymentCancelRoute
   rootPaymentSuccessRoute: typeof rootPaymentSuccessRoute
   rootPricingRoute: typeof rootPricingRoute
@@ -1694,6 +1714,7 @@ interface rootRouteRouteChildren {
 
 const rootRouteRouteChildren: rootRouteRouteChildren = {
   rootDashboardRoute: rootDashboardRoute,
+  rootOfxToExcelRoute: rootOfxToExcelRoute,
   rootPaymentCancelRoute: rootPaymentCancelRoute,
   rootPaymentSuccessRoute: rootPaymentSuccessRoute,
   rootPricingRoute: rootPricingRoute,

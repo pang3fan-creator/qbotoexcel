@@ -3,7 +3,7 @@ import { Download, FileSpreadsheet, UploadCloud, X } from 'lucide-react'
 import { Button } from '@libs/react-shared/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@libs/react-shared/ui/card'
 import { useTranslation } from '@/hooks/use-translation'
-import { parseQbo, toCsv, toXlsx, type QboTransaction } from '@/lib/qbo/converter'
+import { decodeStatementBuffer, parseStatementFile, toCsv, toXlsx, type QboTransaction } from '@/lib/qbo/converter'
 
 function downloadBlob(blob: Blob, fileName: string) {
   const url = URL.createObjectURL(blob)
@@ -18,12 +18,42 @@ function downloadBlob(blob: Blob, fileName: string) {
 
 export type QboOutputFocus = 'xlsx' | 'csv' | 'both'
 
-interface QboConverterProps {
-  outputFocus?: QboOutputFocus
+const DEFAULT_EXTENSIONS = ['.qbo']
+
+/** Copy the converter needs. `t.home.converter` and page-level blocks both satisfy it. */
+export interface ConverterCopy {
+  uploadTitle: string
+  uploadDescription: string
+  dropzone: string
+  fileHint: string
+  convert: string
+  converting: string
+  downloadExcel: string
+  downloadCsv: string
+  removeFile: string
+  privacy: string
+  success: string
+  errors: { invalidFile: string; noTransactions: string }
 }
 
-export function QboConverter({ outputFocus = 'both' }: QboConverterProps) {
+interface QboConverterProps {
+  outputFocus?: QboOutputFocus
+  /** `accept` attribute for the file input. */
+  accept?: string
+  /** Accepted file extensions, used for validation and the download file name. */
+  extensions?: string[]
+  /** Converter copy. Defaults to the shared home page strings. */
+  copy?: ConverterCopy
+}
+
+export function QboConverter({
+  outputFocus = 'both',
+  accept = '.qbo',
+  extensions = DEFAULT_EXTENSIONS,
+  copy,
+}: QboConverterProps) {
   const { t } = useTranslation()
+  const c = copy ?? t.home.converter
   const inputRef = useRef<HTMLInputElement>(null)
   const [file, setFile] = useState<File | null>(null)
   const [transactions, setTransactions] = useState<QboTransaction[]>([])
@@ -34,31 +64,38 @@ export function QboConverter({ outputFocus = 'both' }: QboConverterProps) {
     setError('')
     setTransactions([])
     if (!nextFile) return
-    if (!nextFile.name.toLowerCase().endsWith('.qbo')) {
+    const name = nextFile.name.toLowerCase()
+    if (!extensions.some((ext) => name.endsWith(ext.toLowerCase()))) {
       setFile(null)
-      setError(t.home.converter.errors.invalidFile)
+      setError(c.errors.invalidFile)
       return
     }
     setFile(nextFile)
-  }, [t])
+  }, [c, extensions])
 
   const convert = async () => {
     if (!file) return
     setIsConverting(true)
     setError('')
     try {
-      const result = parseQbo(await file.text())
-      if (!result.length) throw new Error(t.home.converter.errors.noTransactions)
+      const result = parseStatementFile(decodeStatementBuffer(await file.arrayBuffer()))
+      if (!result.length) throw new Error(c.errors.noTransactions)
       setTransactions(result)
     } catch (conversionError) {
-      setError(conversionError instanceof Error ? conversionError.message : t.home.converter.errors.invalidFile)
+      setError(conversionError instanceof Error ? conversionError.message : c.errors.invalidFile)
       setTransactions([])
     } finally {
       setIsConverting(false)
     }
   }
 
-  const baseName = file?.name.replace(/\.qbo$/i, '') || 'transactions'
+  const baseName = (() => {
+    const rawName = file?.name ?? ''
+    const lowerName = rawName.toLowerCase()
+    const extension = extensions.find((ext) => lowerName.endsWith(ext.toLowerCase()))
+    const stem = extension ? rawName.slice(0, rawName.length - extension.length) : rawName
+    return stem || 'transactions'
+  })()
   const downloadFormats: Array<'xlsx' | 'csv'> = outputFocus === 'csv'
     ? ['csv', 'xlsx']
     : ['xlsx', 'csv']
@@ -66,8 +103,8 @@ export function QboConverter({ outputFocus = 'both' }: QboConverterProps) {
   return (
     <Card id="converter" className="shadow-sm">
       <CardHeader>
-        <CardTitle>{t.home.converter.uploadTitle}</CardTitle>
-        <CardDescription>{t.home.converter.uploadDescription}</CardDescription>
+        <CardTitle>{c.uploadTitle}</CardTitle>
+        <CardDescription>{c.uploadDescription}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-5">
         <button
@@ -78,27 +115,27 @@ export function QboConverter({ outputFocus = 'both' }: QboConverterProps) {
           onDrop={(event) => { event.preventDefault(); selectFile(event.dataTransfer.files[0]) }}
         >
           <UploadCloud className="mb-3 size-10 text-muted-foreground" />
-          <span className="font-medium">{t.home.converter.dropzone}</span>
-          <span className="mt-1 text-sm text-muted-foreground">{t.home.converter.fileHint}</span>
-          <input ref={inputRef} type="file" accept=".qbo" className="hidden" onChange={(event) => selectFile(event.target.files?.[0])} />
+          <span className="font-medium">{c.dropzone}</span>
+          <span className="mt-1 text-sm text-muted-foreground">{c.fileHint}</span>
+          <input ref={inputRef} type="file" accept={accept} className="hidden" onChange={(event) => selectFile(event.target.files?.[0])} />
         </button>
 
         {file && (
           <div className="flex items-center justify-between rounded-md border p-3 text-sm">
             <span className="flex min-w-0 items-center gap-2"><FileSpreadsheet className="size-4 shrink-0" /><span className="truncate">{file.name}</span></span>
-            <Button variant="ghost" size="icon" aria-label={t.home.converter.removeFile} onClick={() => { setFile(null); setTransactions([]); setError('') }}><X className="size-4" /></Button>
+            <Button variant="ghost" size="icon" aria-label={c.removeFile} onClick={() => { setFile(null); setTransactions([]); setError('') }}><X className="size-4" /></Button>
           </div>
         )}
 
         <Button className="w-full" size="lg" disabled={!file || isConverting} onClick={() => void convert()}>
-          {isConverting ? t.home.converter.converting : t.home.converter.convert}
+          {isConverting ? c.converting : c.convert}
         </Button>
 
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
 
         {transactions.length > 0 && (
           <div className="space-y-3 rounded-md border bg-muted/20 p-4">
-            <p className="text-sm font-medium">{t.home.converter.success.replace('{count}', String(transactions.length))}</p>
+            <p className="text-sm font-medium">{c.success.replace('{count}', String(transactions.length))}</p>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {downloadFormats.map((format) => (
                 <Button
@@ -110,14 +147,14 @@ export function QboConverter({ outputFocus = 'both' }: QboConverterProps) {
                   )}
                 >
                   <Download className="mr-2 size-4" />
-                  {format === 'xlsx' ? t.home.converter.downloadExcel : t.home.converter.downloadCsv}
+                  {format === 'xlsx' ? c.downloadExcel : c.downloadCsv}
                 </Button>
               ))}
             </div>
           </div>
         )}
 
-        <p className="text-center text-xs text-muted-foreground">{t.home.converter.privacy}</p>
+        <p className="text-center text-xs text-muted-foreground">{c.privacy}</p>
       </CardContent>
     </Card>
   )

@@ -50,7 +50,51 @@ function normalizeDate(value: string): string {
   return `${digits.slice(0, 4)}-${digits.slice(4, 6)}-${digits.slice(6, 8)}`
 }
 
-export function parseQbo(source: unknown): QboTransaction[] {
+/**
+ * Decode an OFX/QBO statement file. OFX 1.x is usually SGML whose ASCII header
+ * declares ENCODING/CHARSET (e.g. `CHARSET:1252` = Windows-1252); OFX 2.x is
+ * XML with an encoding in the declaration. Falls back to UTF-8, then
+ * Windows-1252, so a file never fails to decode.
+ *
+ * Known limitation: OFX 1.x `ENCODING:UNICODE` (UTF-16) files are not handled
+ * and would be read as single-byte text. A non-standard `CHARSET:UNICODE` is
+ * left unmapped on purpose so it falls through to the sniffing fallback.
+ */
+export function decodeStatementBuffer(buffer: ArrayBuffer): string {
+  // Sniff the header with a never-throwing single-byte decode.
+  const head = new TextDecoder('windows-1252').decode(buffer.slice(0, 4096))
+  const xml = head.match(/<\?xml[^>]*encoding=["']([^"']+)["']/i)?.[1]
+  const sgml = head.match(/^\s*CHARSET\s*:\s*(\S+)/im)?.[1]
+  const declared = charsetLabel(xml ?? sgml)
+
+  if (declared) {
+    try {
+      return new TextDecoder(declared, { fatal: false }).decode(buffer)
+    } catch {
+      // Unknown label — fall through to sniffing.
+    }
+  }
+
+  // No usable declaration: accept UTF-8 when valid, else assume Windows-1252.
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(buffer)
+  } catch {
+    return new TextDecoder('windows-1252', { fatal: false }).decode(buffer)
+  }
+}
+
+function charsetLabel(raw: string | undefined): string | undefined {
+  if (!raw) return undefined
+  const value = raw.trim().toLowerCase()
+  if (!value || value === 'none') return undefined
+  if (value === '1252' || value === 'cp1252' || value === 'windows-1252') return 'windows-1252'
+  if (value === 'utf-8' || value === 'utf8') return 'utf-8'
+  if (value === 'usascii' || value === 'ascii') return 'windows-1252'
+  return value
+}
+
+/** Parse an OFX-family statement file (QBO, QFX or OFX) into transactions. */
+export function parseStatementFile(source: unknown): QboTransaction[] {
   if (typeof source !== 'string') return []
   const blocks = extractTransactionBlocks(source)
   const account = decodeEntities(field(source, 'ACCTID'))
@@ -64,6 +108,9 @@ export function parseQbo(source: unknown): QboTransaction[] {
     account,
   }))
 }
+
+/** Alias of {@link parseStatementFile}, kept for existing call sites. */
+export const parseQbo = parseStatementFile
 
 const headers: Array<keyof QboTransaction> = ['date', 'type', 'amount', 'name', 'memo', 'transactionId', 'account']
 
