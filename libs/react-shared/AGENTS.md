@@ -6,13 +6,31 @@ Shared React component and hooks library consumed by TanStack Start (`apps/tanst
 
 ## shadcn/ui Rules (required)
 
-**All front-end UI work in this monorepo is shadcn-first.** Do not hand-roll a
-primitive that the registry already ships.
+**All front-end UI work in this monorepo is shadcn-first.** The registry component is
+already written, already styled, and already speaks the design language — use it. Never
+reinvent a wheel the registry ships.
 
 - **Search before writing.** Run `pnpm dlx shadcn@latest search @shadcn -q "<thing>"`
-  before building any UI. If a component exists, add it. Never hand-write buttons,
-  dialogs, sheets, cards, badges, separators, skeletons, spinners, empty states,
-  alerts (callouts) or toasts.
+  before building any UI. If a component exists, add it. This covers **page composition,
+  not just primitives**: a content page reaches for `Card` instead of a bordered `div`,
+  `Table` instead of a raw `<table>`, `Accordion` instead of `<details>`, `Item` /
+  `ItemGroup` instead of a hand-styled `<ul>`, and `Empty`, `Badge`, `Separator`, `Alert`,
+  `Skeleton`, `Spinner` wherever they fit. Never hand-write buttons, dialogs, sheets,
+  cards, badges, separators, skeletons, spinners, empty states, alerts (callouts) or
+  toasts.
+- **Retrofit, don't grandfather.** Hand-rolled markup that predates this rule is not
+  exempt — if the registry already ships what it reinvents, rebuilding it is in scope.
+  `/ofx-to-excel` was rebuilt this way (`Card`, `Table`, `Accordion`, `Item`, `Badge`)
+  and is the reference for the other content pages.
+- **Know what is actually shadcn.** `libs/react-shared/ui/` holds official registry files
+  *and* local components side by side. Confirm a file came from the registry before
+  citing it as shadcn — `steps.tsx` looks like the official Steps but is a local progress
+  stepper with a required `currentStep` prop. Known local files: `steps`, `logo`,
+  `file-upload`, `form-error`, `social-button`, `country-select`, `turnstile`.
+- **Know the boundary.** shadcn ships no layout primitives. `<section>`, container and
+  heading/paragraph markup stay hand-written, as do semantic `<ol>` / `<ul>` / `<li>`
+  wrappers around `Card` / `Item` (which render `div`s). A page is never 100% shadcn, and
+  that is expected.
 - **Official registry only.** Use `@shadcn`. Third-party registries (`@magicui`,
   `@tailark`, `owner/repo`, …) require explicit approval. The existing
   `components/magicui/*` files are **frozen** — do not modify or remove them.
@@ -21,7 +39,9 @@ primitive that the registry already ships.
 - **Upgrade, don't drift.** To update a component use
   `pnpm dlx shadcn@latest add <c> --diff <file>` and merge — never paste upstream
   code by hand. Local customizations (e.g. i18n `label` props, custom `toastOptions`)
-  must be re-applied and kept explicit in the diff.
+  must be re-applied and kept explicit in the diff. Prefer a site-level rule in
+  `apps/tanstack-app/src/styles.css` (scoped by `data-surface`) over patching a registry
+  file — that keeps upgrades patch-free.
 - **Styling:** semantic tokens only (`bg-primary`, `text-muted-foreground`, …), never
   raw colors; `size-*` not `w-* h-*`; `gap-*` not `space-y-*`; `cn()` for conditionals;
   no manual `dark:` color overrides.

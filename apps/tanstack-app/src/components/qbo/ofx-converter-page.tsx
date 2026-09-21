@@ -1,4 +1,9 @@
 import { Check } from 'lucide-react'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@libs/react-shared/ui/accordion'
+import { Badge } from '@libs/react-shared/ui/badge'
+import { Card, CardDescription, CardHeader, CardTitle } from '@libs/react-shared/ui/card'
+import { Item, ItemContent, ItemMedia, ItemTitle } from '@libs/react-shared/ui/item'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@libs/react-shared/ui/table'
 import { QboConverter } from '@/components/qbo/qbo-converter'
 import { PageBreadcrumb } from '@/components/page-breadcrumb'
 import { CtaSection } from '@/components/cta-section'
@@ -78,9 +83,13 @@ export function OfxConverterPage() {
             </p>
             <ol className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
               {page.howTo.steps.map((step: string, index: number) => (
-                <li key={step} className="border border-border p-5">
-                  <span className="flex size-8 items-center justify-center rounded-full bg-chart-1 font-mono text-sm font-semibold text-background">{index + 1}</span>
-                  <span className="mt-4 block text-sm leading-relaxed text-foreground">{step}</span>
+                <li key={step}>
+                  <Card className="h-full">
+                    <CardHeader>
+                      <Badge variant="secondary" className="size-8 p-0 font-mono">{index + 1}</Badge>
+                      <CardTitle className="text-sm leading-relaxed">{step}</CardTitle>
+                    </CardHeader>
+                  </Card>
                 </li>
               ))}
             </ol>
@@ -99,12 +108,18 @@ export function OfxConverterPage() {
             <div>
               <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.useCases.title}</h2>
               <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{page.useCases.intro}</p>
-              <ul className="mt-6 space-y-3">
+              <ul className="mt-6 flex flex-col gap-3">
                 {page.useCases.items.map((item: string) => (
-                  <li key={item} className="flex items-start gap-2.5 text-muted-foreground">
-                    <Check className="mt-0.5 size-4 shrink-0 text-chart-1" />
-                    <span>{item}</span>
-                  </li>
+                  <Item asChild key={item} size="sm" className="p-0">
+                    <li>
+                      <ItemMedia variant="icon">
+                        <Check />
+                      </ItemMedia>
+                      <ItemContent>
+                        <ItemTitle className="font-normal text-muted-foreground">{item}</ItemTitle>
+                      </ItemContent>
+                    </li>
+                  </Item>
                 ))}
               </ul>
             </div>
@@ -119,10 +134,12 @@ export function OfxConverterPage() {
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{page.format.body}</p>
             <div className="mt-8 grid gap-4 md:grid-cols-2">
               {page.format.points.map((point: FormatPoint) => (
-                <div key={point.title} className="border border-border p-6">
-                  <h3 className="text-lg font-semibold text-foreground">{point.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{point.body}</p>
-                </div>
+                <Card key={point.title} className="h-full">
+                  <CardHeader>
+                    <CardTitle>{point.title}</CardTitle>
+                    <CardDescription className="leading-relaxed">{point.body}</CardDescription>
+                  </CardHeader>
+                </Card>
               ))}
             </div>
           </Reveal>
@@ -134,23 +151,23 @@ export function OfxConverterPage() {
           <Reveal className="mx-auto max-w-4xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.fieldGuide.title}</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{page.fieldGuide.intro}</p>
-            <div className="mt-8 overflow-hidden rounded-lg border border-border">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-muted/40">
-                  <tr>
-                    <th className="px-4 py-3 font-semibold text-foreground">{page.fieldGuide.columnLabel}</th>
-                    <th className="px-4 py-3 font-semibold text-foreground">{page.fieldGuide.valueLabel}</th>
-                  </tr>
-                </thead>
-                <tbody>
+            <div className="mt-8 border border-border">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="px-4 py-3">{page.fieldGuide.columnLabel}</TableHead>
+                    <TableHead className="px-4 py-3">{page.fieldGuide.valueLabel}</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
                   {page.fieldGuide.rows.map((row: FieldGuideRow) => (
-                    <tr key={row.field} className="border-t border-border">
-                      <td className="px-4 py-3 font-medium text-foreground">{row.field}</td>
-                      <td className="px-4 py-3 text-muted-foreground">{row.description}</td>
-                    </tr>
+                    <TableRow key={row.field}>
+                      <TableCell className="px-4 py-3 font-medium text-foreground">{row.field}</TableCell>
+                      <TableCell className="px-4 py-3 whitespace-normal text-muted-foreground">{row.description}</TableCell>
+                    </TableRow>
                   ))}
-                </tbody>
-              </table>
+                </TableBody>
+              </Table>
             </div>
           </Reveal>
         </div>
@@ -163,10 +180,14 @@ export function OfxConverterPage() {
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{page.excelWorkflow.intro}</p>
             <ol className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
               {page.excelWorkflow.steps.map((step: WorkflowStep, index: number) => (
-                <li key={step.title} className="border border-border p-5">
-                  <span className="flex size-8 items-center justify-center rounded-full bg-chart-1 font-mono text-sm font-semibold text-background">{index + 1}</span>
-                  <span className="mt-4 block text-sm font-semibold text-foreground">{step.title}</span>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+                <li key={step.title}>
+                  <Card className="h-full">
+                    <CardHeader>
+                      <Badge variant="secondary" className="size-8 p-0 font-mono">{index + 1}</Badge>
+                      <CardTitle>{step.title}</CardTitle>
+                      <CardDescription className="leading-relaxed">{step.body}</CardDescription>
+                    </CardHeader>
+                  </Card>
                 </li>
               ))}
             </ol>
@@ -178,22 +199,24 @@ export function OfxConverterPage() {
         <div className="container px-4 py-14 md:px-6 md:py-20">
           <Reveal className="mx-auto max-w-3xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.faq.title}</h2>
-            <div className="mt-8 space-y-4">
+            <Accordion type="single" collapsible className="mt-8 border border-border px-5">
               {page.faq.items.map((item: FormatFaqItem) => (
-                <details key={item.question} className="rounded-lg border border-border p-4">
-                  <summary className="cursor-pointer font-semibold text-foreground">{item.question}</summary>
-                  <p className="mt-2 text-muted-foreground">
-                    {item.answer}
-                    {item.answerLink && (
-                      <>
-                        <ProseLink to={item.answerLink.to}>{item.answerLink.text}</ProseLink>
-                        {item.answerLink.tail}
-                      </>
-                    )}
-                  </p>
-                </details>
+                <AccordionItem key={item.question} value={item.question}>
+                  <AccordionTrigger>{item.question}</AccordionTrigger>
+                  <AccordionContent forceMount>
+                    <p className="text-muted-foreground">
+                      {item.answer}
+                      {item.answerLink && (
+                        <>
+                          <ProseLink to={item.answerLink.to}>{item.answerLink.text}</ProseLink>
+                          {item.answerLink.tail}
+                        </>
+                      )}
+                    </p>
+                  </AccordionContent>
+                </AccordionItem>
               ))}
-            </div>
+            </Accordion>
           </Reveal>
         </div>
       </section>
