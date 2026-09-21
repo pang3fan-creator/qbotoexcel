@@ -200,7 +200,7 @@ export function OfxConverterPage() {
 
       <section className="border-b border-border bg-muted/40">
         <div className="container px-4 py-14 md:px-6 md:py-20">
-          <Reveal className="mx-auto max-w-3xl">
+          <Reveal className="mx-auto max-w-4xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.faq.title}</h2>
             {/*
               Every answer starts open, so the whole FAQ is readable without a click — and

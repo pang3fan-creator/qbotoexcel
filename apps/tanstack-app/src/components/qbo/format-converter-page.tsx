@@ -1,4 +1,9 @@
 import { Check } from 'lucide-react'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@libs/react-shared/ui/accordion'
+import { Badge } from '@libs/react-shared/ui/badge'
+import { Card, CardDescription, CardHeader, CardTitle } from '@libs/react-shared/ui/card'
+import { Item, ItemContent, ItemMedia, ItemTitle } from '@libs/react-shared/ui/item'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@libs/react-shared/ui/table'
 import { QboConverter, type QboOutputFocus } from '@/components/qbo/qbo-converter'
 import { PageBreadcrumb } from '@/components/page-breadcrumb'
 import { CtaSection } from '@/components/cta-section'
@@ -62,7 +67,7 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
         </div>
       </section>
 
-      <section className="border-b border-border">
+      <section className="border-b border-border bg-muted/40">
         <div className="container px-4 py-14 md:px-6 md:py-20">
           <Reveal className="mx-auto max-w-4xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.howTo.title}</h2>
@@ -78,9 +83,13 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
             </p>
             <ol className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
               {page.howTo.steps.map((step: string, index: number) => (
-                <li key={step} className="border border-border p-5">
-                  <span className="flex size-8 items-center justify-center rounded-full bg-chart-1 font-mono text-sm font-semibold text-background">{index + 1}</span>
-                  <span className="mt-4 block text-sm leading-relaxed text-foreground">{step}</span>
+                <li key={step}>
+                  <Card className="h-full">
+                    <CardHeader>
+                      <Badge variant="secondary" className="size-8 p-0 font-mono">{index + 1}</Badge>
+                      <CardTitle className="text-sm leading-relaxed">{step}</CardTitle>
+                    </CardHeader>
+                  </Card>
                 </li>
               ))}
             </ol>
@@ -89,34 +98,43 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
         </div>
       </section>
 
+      <section className="border-b border-border">
+        <div className="container px-4 py-14 md:px-6 md:py-20">
+          <Reveal className="mx-auto max-w-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.about.title}</h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+              {page.about.body}{' '}
+              {page.about.bodyLink && (
+                <>
+                  {page.about.bodyLink.lead}
+                  <ProseLink to={page.about.bodyLink.to}>{page.about.bodyLink.text}</ProseLink>
+                  {page.about.bodyLink.tail}
+                </>
+              )}
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
       <section className="border-b border-border bg-muted/40">
         <div className="container px-4 py-14 md:px-6 md:py-20">
-          <Reveal className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.about.title}</h2>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-                {page.about.body}{' '}
-                {page.about.bodyLink && (
-                  <>
-                    {page.about.bodyLink.lead}
-                    <ProseLink to={page.about.bodyLink.to}>{page.about.bodyLink.text}</ProseLink>
-                    {page.about.bodyLink.tail}
-                  </>
-                )}
-              </p>
-            </div>
-            <div>
-              <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.useCases.title}</h2>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{page.useCases.intro}</p>
-              <ul className="mt-6 space-y-3">
-                {page.useCases.items.map((item: string) => (
-                  <li key={item} className="flex items-start gap-2.5 text-muted-foreground">
-                    <Check className="mt-0.5 size-4 shrink-0 text-chart-1" />
-                    <span>{item}</span>
+          <Reveal className="mx-auto max-w-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.useCases.title}</h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{page.useCases.intro}</p>
+            <ul className="mt-6 flex flex-col gap-3">
+              {page.useCases.items.map((item: string) => (
+                <Item asChild key={item} size="sm" className="p-0">
+                  <li>
+                    <ItemMedia variant="icon">
+                      <Check />
+                    </ItemMedia>
+                    <ItemContent>
+                      <ItemTitle className="font-normal text-muted-foreground">{item}</ItemTitle>
+                    </ItemContent>
                   </li>
-                ))}
-              </ul>
-            </div>
+                </Item>
+              ))}
+            </ul>
           </Reveal>
         </div>
       </section>
@@ -137,40 +155,50 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
             </p>
             <div className="mt-8 grid gap-4 md:grid-cols-2">
               {page.format.points.map((point: FormatPoint) => (
-                <div key={point.title} className="border border-border p-6">
-                  <h3 className="text-lg font-semibold text-foreground">{point.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{point.body}</p>
-                </div>
+                <Card key={point.title} className="h-full">
+                  <CardHeader>
+                    <CardTitle>{point.title}</CardTitle>
+                    <CardDescription className="leading-relaxed">{point.body}</CardDescription>
+                  </CardHeader>
+                </Card>
               ))}
             </div>
           </Reveal>
         </div>
       </section>
 
+      {/*
+        CSV and XLSX each contribute exactly two sections here, which is what keeps the
+        tint alternation (hero untinted, then alternating, CTA on primary) landing on the
+        same rhythm for both pages. Adding or removing a section in one branch alone would
+        flip every tint below it on that page only.
+      */}
       {isCsv && (
         <>
-          <section className="border-b border-border">
+          <section className="border-b border-border bg-muted/40">
             <div className="container px-4 py-14 md:px-6 md:py-20">
               <Reveal className="mx-auto max-w-4xl">
                 <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.formatPages.qboToCsv.troubleshooting.title}</h2>
                 <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.formatPages.qboToCsv.troubleshooting.intro}</p>
                 <div className="mt-8 grid gap-4 md:grid-cols-2">
                   {t.formatPages.qboToCsv.troubleshooting.items.map((point: FormatPoint) => (
-                    <div key={point.title} className="border border-border p-6">
-                      <h3 className="text-lg font-semibold text-foreground">{point.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{point.body}</p>
-                    </div>
+                    <Card key={point.title} className="h-full">
+                      <CardHeader>
+                        <CardTitle>{point.title}</CardTitle>
+                        <CardDescription className="leading-relaxed">{point.body}</CardDescription>
+                      </CardHeader>
+                    </Card>
                   ))}
                 </div>
               </Reveal>
             </div>
           </section>
-          <section className="border-b border-border bg-muted/40">
+          <section className="border-b border-border">
             <div className="container px-4 py-14 md:px-6 md:py-20">
               <Reveal className="mx-auto max-w-4xl">
                 <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.formatPages.qboToCsv.scenarios.title}</h2>
                 <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.formatPages.qboToCsv.scenarios.intro}</p>
-                <div className="mt-6 space-y-4">
+                <div className="mt-6 flex flex-col gap-4">
                   {t.formatPages.qboToCsv.scenarios.items.map((item: string) => (
                     <p key={item} className="text-lg leading-relaxed text-muted-foreground">{item}</p>
                   ))}
@@ -183,43 +211,47 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
 
       {isXlsx && (
         <>
-          <section className="border-b border-border">
+          <section className="border-b border-border bg-muted/40">
             <div className="container px-4 py-14 md:px-6 md:py-20">
               <Reveal className="mx-auto max-w-4xl">
                 <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.formatPages.qboToXlsx.fieldGuide.title}</h2>
                 <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.formatPages.qboToXlsx.fieldGuide.intro}</p>
-                <div className="mt-8 overflow-hidden rounded-lg border border-border">
-                  <table className="w-full text-left text-sm">
-                    <thead className="bg-muted/40">
-                      <tr>
-                        <th className="px-4 py-3 font-semibold text-foreground">{t.formatPages.qboToXlsx.fieldGuide.columnLabel}</th>
-                        <th className="px-4 py-3 font-semibold text-foreground">{t.formatPages.qboToXlsx.fieldGuide.valueLabel}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
+                <div className="mt-8 border border-border">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead className="px-4 py-3">{t.formatPages.qboToXlsx.fieldGuide.columnLabel}</TableHead>
+                        <TableHead className="px-4 py-3">{t.formatPages.qboToXlsx.fieldGuide.valueLabel}</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
                       {t.formatPages.qboToXlsx.fieldGuide.rows.map((row: FieldGuideRow) => (
-                        <tr key={row.field} className="border-t border-border">
-                          <td className="px-4 py-3 font-medium text-foreground">{row.field}</td>
-                          <td className="px-4 py-3 text-muted-foreground">{row.description}</td>
-                        </tr>
+                        <TableRow key={row.field}>
+                          <TableCell className="px-4 py-3 font-medium text-foreground">{row.field}</TableCell>
+                          <TableCell className="px-4 py-3 whitespace-normal text-muted-foreground">{row.description}</TableCell>
+                        </TableRow>
                       ))}
-                    </tbody>
-                  </table>
+                    </TableBody>
+                  </Table>
                 </div>
               </Reveal>
             </div>
           </section>
-          <section className="border-b border-border bg-muted/40">
+          <section className="border-b border-border">
             <div className="container px-4 py-14 md:px-6 md:py-20">
               <Reveal className="mx-auto max-w-4xl">
                 <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.formatPages.qboToXlsx.excelWorkflow.title}</h2>
                 <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.formatPages.qboToXlsx.excelWorkflow.intro}</p>
                 <ol className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
                   {t.formatPages.qboToXlsx.excelWorkflow.steps.map((step: WorkflowStep, index: number) => (
-                    <li key={step.title} className="border border-border p-5">
-                      <span className="flex size-8 items-center justify-center rounded-full bg-chart-1 font-mono text-sm font-semibold text-background">{index + 1}</span>
-                      <span className="mt-4 block text-sm font-semibold text-foreground">{step.title}</span>
-                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+                    <li key={step.title}>
+                      <Card className="h-full">
+                        <CardHeader>
+                          <Badge variant="secondary" className="size-8 p-0 font-mono">{index + 1}</Badge>
+                          <CardTitle>{step.title}</CardTitle>
+                          <CardDescription className="leading-relaxed">{step.body}</CardDescription>
+                        </CardHeader>
+                      </Card>
                     </li>
                   ))}
                 </ol>
@@ -231,16 +263,28 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
 
       <section className="border-b border-border bg-muted/40">
         <div className="container px-4 py-14 md:px-6 md:py-20">
-          <Reveal className="mx-auto max-w-3xl">
+          <Reveal className="mx-auto max-w-4xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.faq.title}</h2>
-            <div className="mt-8 space-y-4">
-              {page.faq.items.map((item: FormatFaqItem) => (
-                <details key={item.question} className="rounded-lg border border-border p-4">
-                  <summary className="cursor-pointer font-semibold text-foreground">{item.question}</summary>
-                  <p className="mt-2 text-muted-foreground">{item.answer}</p>
-                </details>
+            {/*
+              Every answer starts open, so the whole FAQ is readable without a click — and
+              the server renders them all as open, which is what puts the answers in the
+              HTML for crawlers. No `forceMount` is needed for that: the SSR state comes
+              from `defaultValue`, and Radix marks a collapsed panel with `hidden` itself.
+            */}
+            <Accordion
+              type="multiple"
+              defaultValue={page.faq.items.map((_: FormatFaqItem, index: number) => String(index))}
+              className="mt-8 border border-border px-5"
+            >
+              {page.faq.items.map((item: FormatFaqItem, index: number) => (
+                <AccordionItem key={index} value={String(index)}>
+                  <AccordionTrigger>{item.question}</AccordionTrigger>
+                  <AccordionContent>
+                    <p className="text-muted-foreground">{item.answer}</p>
+                  </AccordionContent>
+                </AccordionItem>
               ))}
-            </div>
+            </Accordion>
           </Reveal>
         </div>
       </section>

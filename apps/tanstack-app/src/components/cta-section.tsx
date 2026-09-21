@@ -20,7 +20,7 @@ export function CtaSection({ title, subtitle, button }: CtaSectionProps) {
   return (
     <section className="bg-primary text-primary-foreground">
       <div className="container px-4 py-14 md:px-6 md:py-18">
-        <Reveal className="mx-auto max-w-3xl">
+        <Reveal className="mx-auto max-w-4xl">
           <h2 className="text-balance text-3xl font-bold tracking-tight md:text-4xl">{title}</h2>
           <p className="mt-4 text-lg leading-relaxed text-primary-foreground/75">{subtitle}</p>
           <div className="mt-8">
