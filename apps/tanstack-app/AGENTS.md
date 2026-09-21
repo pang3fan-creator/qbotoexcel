@@ -35,6 +35,7 @@ pnpm typecheck
 - Server API routes in `src/routes/api/` using `createAPIFileRoute`
 - Server functions via `createServerFn` for type-safe RPC
 - Shared UI from `@libs/react-shared/ui/*`
+- **shadcn-first UI** — every primitive comes from the official shadcn registry. Add from this directory: `pnpm dlx shadcn@latest add <component>`. See `libs/react-shared/AGENTS.md` → "shadcn/ui Rules".
 - App-specific components in `src/components/`
 - Single `useTranslation` hook in `src/hooks/use-translation.ts`
 

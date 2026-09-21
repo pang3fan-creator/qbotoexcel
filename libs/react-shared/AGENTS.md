@@ -4,6 +4,43 @@
 
 Shared React component and hooks library consumed by TanStack Start (`apps/tanstack-app`). This is **plain source code** referenced via the `@libs/react-shared` path alias — no workspace package, no separate build step. Vite compiles it directly.
 
+## shadcn/ui Rules (required)
+
+**All front-end UI work in this monorepo is shadcn-first.** Do not hand-roll a
+primitive that the registry already ships.
+
+- **Search before writing.** Run `pnpm dlx shadcn@latest search @shadcn -q "<thing>"`
+  before building any UI. If a component exists, add it. Never hand-write buttons,
+  dialogs, sheets, cards, badges, separators, skeletons, spinners, empty states,
+  alerts (callouts) or toasts.
+- **Official registry only.** Use `@shadcn`. Third-party registries (`@magicui`,
+  `@tailark`, `owner/repo`, …) require explicit approval. The existing
+  `components/magicui/*` files are **frozen** — do not modify or remove them.
+- **Run the CLI from the app.** `cd apps/tanstack-app && pnpm dlx shadcn@latest add <component>`.
+  Files land in `libs/react-shared/ui/`; import them as `@libs/react-shared/ui/<kebab-name>`.
+- **Upgrade, don't drift.** To update a component use
+  `pnpm dlx shadcn@latest add <c> --diff <file>` and merge — never paste upstream
+  code by hand. Local customizations (e.g. i18n `label` props, custom `toastOptions`)
+  must be re-applied and kept explicit in the diff.
+- **Styling:** semantic tokens only (`bg-primary`, `text-muted-foreground`, …), never
+  raw colors; `size-*` not `w-* h-*`; `gap-*` not `space-y-*`; `cn()` for conditionals;
+  no manual `dark:` color overrides.
+- **Icons:** `lucide-react` only. Pass icon components as objects, not string keys.
+  Components size their own icons (e.g. `Button` uses `has-[>svg]` / `[&_svg]:size-4`),
+  so do not add `size-*` classes to icons placed inside a component.
+- **Forms:** compose `FieldGroup` + `Field` (+ `FieldLabel`, `FieldDescription`,
+  `FieldError`); never a `div` + `space-y-*` grid.
+- **Overlays:** `Dialog`, `Sheet` and `Drawer` always include their `*Title`
+  (use `className="sr-only"` when visually hidden).
+- **Known deferrals:** `chart` is intentionally NOT installed — the registry version
+  requires recharts v3 while `apps/tanstack-app`'s admin dashboard still runs recharts v2.
+  Upgrade the library and adopt `chart` together, as one task.
+- **i18n:** your own components must take user-facing copy via props — never hardcode it.
+  Registry components ship English `sr-only` / `aria-label` defaults (e.g. `"Loading"`,
+  `"More"`, `"Previous slide"`); these are accepted while the app is single-locale (`en`).
+  When a second locale is added, pass localized props where the component exposes them,
+  otherwise patch that component as an explicit local customization.
+
 ## Setup Commands
 
 ```bash
@@ -16,8 +53,10 @@ Shared React component and hooks library consumed by TanStack Start (`apps/tanst
 ## Code Style
 
 - All components are React 19 compatible, written in TypeScript + JSX
-- Follow shadcn/ui conventions for UI primitives
-- Use `cn()` from `@libs/ui` for class merging
+- **shadcn-first** for every UI primitive — see [shadcn/ui Rules](#shadcnui-rules-required)
+- Use `cn()` for class merging — registry components import it from the `cn` package;
+everything else imports `@libs/ui/utils/cn`, which re-exports the same implementation
+- Primitives come from the unified `radix-ui` package (not per-primitive `@radix-ui/react-*`)
 - Components must be **framework-agnostic** — no `next/link`, `next/image`, `next/navigation`, `next/dynamic`
 - Router-dependent behavior uses the `SharedAppProvider` context, not direct router imports
 - File naming: kebab-case for files, PascalCase for components
@@ -91,10 +130,10 @@ import { SharedAppProvider } from '@libs/react-shared'
 
 ### Add a New UI Component
 
-1. Create `libs/react-shared/ui/my-component.tsx`
-2. Follow the shadcn/ui pattern: export named component, use `cn()` for styling
-3. If the component needs Radix primitives, ensure both apps declare the `@radix-ui/*` dep in their `package.json`
-4. Import from consuming apps as `@libs/react-shared/ui/my-component`
+1. Search the official registry first — `pnpm dlx shadcn@latest search @shadcn -q "<thing>"`.
+2. If it exists: `cd apps/tanstack-app && pnpm dlx shadcn@latest add <component>`. The CLI writes to `libs/react-shared/ui/` and installs any npm deps into the app.
+3. Only if nothing in the registry fits: create `libs/react-shared/ui/my-component.tsx` following the [shadcn/ui Rules](#shadcnui-rules-required).
+4. Import from consuming apps as `@libs/react-shared/ui/my-component`.
 
 ### Add a New Hook
 
@@ -127,9 +166,9 @@ pnpm --filter @qbotoexcel/tanstack-app build
 - Verify path aliases are configured in `tsconfig.json` of both apps: `"@libs/*": ["../../libs/*"]`
 - Ensure the file path is correct (kebab-case)
 
-### Missing Radix Dependency
+### Missing Primitive Dependency
 
-- Each app must list the Radix package in its own `package.json`. Add it to both apps when introducing a new Radix primitive.
+- Radix primitives come from the unified **`radix-ui`** package, declared in the app's `package.json`. `shadcn add` installs it automatically — do not reintroduce per-primitive `@radix-ui/react-*` packages.
 
 ### Component Uses Next.js API
 

@@ -18,7 +18,8 @@ Feature-delivery checklist for this Cloudflare Workers-only project.
 2. API routes are thin adapters — core logic lives in `libs/*`.
 3. All code must be Cloudflare Workers compatible (no `fs`, `path`, `child_process`).
 4. Credit-consuming features must have charge + refund paths.
-5. Finish with typecheck + build verification.
+5. No hand-rolled UI — search the official shadcn registry first (`libs/react-shared/AGENTS.md`).
+6. Finish with typecheck + build verification.
 
 ## New Feature Checklist
 
@@ -75,6 +76,7 @@ Badge/footer and copy changes have no test coverage, so a full `pnpm test` run a
 | Resource | Path |
 |----------|------|
 | App structure | `apps/tanstack-app/AGENTS.md` |
+| shadcn/ui component rules | `libs/react-shared/AGENTS.md` |
 | CF pitfalls | `apps/tanstack-app/CF-NOTES.md` |
 | i18n | `libs/i18n/AGENTS.md` |
 | AI providers | `libs/ai/AGENTS.md` |
