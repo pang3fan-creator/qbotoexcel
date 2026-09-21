@@ -1,18 +1,18 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, Check, Database, EyeOff, FileSpreadsheet, Globe, Lock, Shield, Timer, FileDown } from 'lucide-react'
-import { Button } from '@libs/react-shared/ui/button'
+import { Check, Database, EyeOff, FileSpreadsheet, Globe, Lock, Shield, Timer, FileDown } from 'lucide-react'
 import { cn } from '@libs/ui/utils/cn'
 import { useTranslation } from '@/hooks/use-translation'
 import { getTranslations, safeBaseUrl, seoHead } from '@/lib/seo'
 import { config } from '@config'
 import { QboConverter } from '@/components/qbo/qbo-converter'
+import { BREADCRUMB_ROW_HEIGHT } from '@/components/page-breadcrumb'
+import { CtaSection } from '@/components/cta-section'
+import { fadeUp } from '@/lib/motion'
 
 // 优势卡片图标（8 张）
 const iconMap = [Lock, FileSpreadsheet, Database, Shield, Globe, Timer, EyeOff, FileDown]
-
-const fadeUp = { initial: { opacity: 0, y: 16 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true } } as const
 
 function buildJsonLd(lang: string) {
   const t = getTranslations(lang).home
@@ -79,6 +79,12 @@ function HomePage() {
       {/* Hero: H1 + subtitle + converter tool */}
       <section className="border-b border-border">
         <div className="container px-4 py-12 md:px-6 md:py-16">
+          {/*
+            Every other public page renders a breadcrumb here. The homepage is the
+            root and has none, so this spacer keeps its H1 at the same height as the
+            H1 on the pages that do.
+          */}
+          <div className={cn('mb-8', BREADCRUMB_ROW_HEIGHT)} aria-hidden="true" />
           <motion.div
             className="mx-auto max-w-5xl text-center"
             initial={{ opacity: 0, y: 16 }}
@@ -312,19 +318,7 @@ function HomePage() {
       </section>
 
       {/* Final CTA */}
-      <section className="bg-primary text-primary-foreground">
-        <div className="container px-4 py-16 md:px-6 md:py-20">
-          <motion.div className="max-w-2xl" {...fadeUp} transition={{ duration: 0.5 }}>
-            <h2 className="text-balance text-3xl font-bold tracking-tight md:text-4xl">{t.home.cta.title}</h2>
-            <p className="mt-4 text-lg leading-relaxed text-primary-foreground/75">{t.home.cta.subtitle}</p>
-            <div className="mt-8">
-              <Button size="lg" variant="secondary" asChild>
-                <a href="#converter">{t.home.cta.button}<ArrowRight className="ml-1 size-4" /></a>
-              </Button>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <CtaSection {...t.home.cta} animated />
     </div>
   )
 }

@@ -9,7 +9,7 @@
  */
 
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@libs/react-shared/ui/button";
 import { Logo } from "@libs/react-shared/ui/logo";
 import { authClientReact } from "@libs/auth/authClient";
@@ -23,7 +23,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@libs/react-shared/ui/dropdown-menu";
-import { Check, Globe } from "lucide-react";
+import { Check, ChevronDownIcon, Globe } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@libs/react-shared/ui/avatar";
 import { type SupportedLocale, locales } from "@libs/i18n";
 import { useTranslation } from "@/hooks/use-translation";
@@ -33,8 +33,16 @@ interface HeaderProps {
   className?: string;
 }
 
+/** Shared shell for the two desktop dropdown panels. */
+const navPanelClass = "absolute left-0 top-full z-50 pt-2";
+/** Hidden state: revealed by hover (mouse only — `hover:` is gated behind `@media(hover:hover)`) or focus. */
+const navPanelClosedClass = `${navPanelClass} invisible opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100`;
+/** Pinned-open state, used on touch devices where neither hover nor focus fires. */
+const navPanelOpenClass = `${navPanelClass} visible opacity-100`;
+
 export default function Header({ className }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [openNavGroup, setOpenNavGroup] = useState<string | null>(null);
   const navigate = useNavigate();
   const { t, locale: currentLocale } = useTranslation();
   
@@ -43,6 +51,33 @@ export default function Header({ className }: HeaderProps) {
     isPending
   } = authClientReact.useSession();
   const user = session?.user;
+
+  // Closes a pinned-open dropdown on any outside click or Escape.
+  //
+  // The panels open three ways: hover (pure CSS), :focus-within (keyboard), and the
+  // click toggle on the triggers. The toggle is what makes them reachable on a touch
+  // device at >=1024px — an iPad in landscape cannot hover, and a tapped <button>
+  // never receives :focus-within. `onMouseLeave` on the nav clears the same state,
+  // so a stray click on a mouse device cannot leave the panel stuck open.
+  useEffect(() => {
+    if (!openNavGroup) return;
+    const close = (event: MouseEvent) => {
+      // Ignore clicks that land on a trigger — that button toggles its own group, and
+      // this listener runs *after* React's because TanStack Start hydrates at
+      // `document`, so closing here would undo the toggle the user just made.
+      if (event.target instanceof Element && event.target.closest("[data-nav-trigger]")) return;
+      setOpenNavGroup(null);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenNavGroup(null);
+    };
+    document.addEventListener("click", close);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("click", close);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [openNavGroup]);
 
   const handleSignOut = async () => {
     await authClientReact.signOut();
@@ -67,24 +102,83 @@ export default function Header({ className }: HeaderProps) {
             </Link>
           </div>
 
-          {/* Primary navigation */}
-          <nav className="hidden md:flex items-center gap-6">
-            <Link to="/" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-              {t.header.navigation.home}
-            </Link>
-            <Link to="/qbo-to-csv" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-              {t.header.navigation.csv}
-            </Link>
-            <Link to="/qbo-to-xlsx" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-              {t.header.navigation.xlsx}
-            </Link>
+          {/*
+            Primary navigation. Hover is pure CSS; the click toggle on the triggers
+            is a touch fallback (see the effect in the component body).
+
+            Both dropdown panels are emitted in the server HTML and merely hidden
+            until hover / focus / click reveals them. A JS-mounted menu (Radix
+            NavigationMenu, dropdown-menu, …) is absent from the HTML until the user
+            interacts, which is strictly worse for any consumer that never interacts.
+
+            Caveat: the hidden panels still use `visibility`, which a search engine
+            may discount. The footer carries an always-visible copy of every
+            converter link, so it — not this nav — is the reliable crawl path.
+          */}
+          <nav className="hidden lg:flex items-center gap-6" onMouseLeave={() => setOpenNavGroup(null)}>
+            <div className="group relative">
+              <button
+                type="button"
+                aria-haspopup="true"
+                aria-expanded={openNavGroup === "qbo"}
+                data-nav-trigger="true"
+                onClick={() => setOpenNavGroup(openNavGroup === "qbo" ? null : "qbo")}
+                className="inline-flex items-center gap-1 rounded-sm text-sm font-medium text-muted-foreground transition-colors group-hover:text-foreground group-focus-within:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+              >
+                {t.header.navigation.qboGroup}
+                <ChevronDownIcon className={`size-3 transition-transform group-hover:rotate-180 group-focus-within:rotate-180 ${openNavGroup === "qbo" ? "rotate-180" : ""}`} aria-hidden="true" />
+              </button>
+              <div className={openNavGroup === "qbo" ? navPanelOpenClass : navPanelClosedClass}>
+                <ul className="grid w-56 gap-1 rounded-md border border-border bg-popover p-2 text-sm text-popover-foreground shadow">
+                  <li>
+                    <Link to="/" className="block rounded-sm px-2 py-1.5 transition-colors hover:bg-accent hover:text-accent-foreground">
+                      {t.header.navigation.qboToExcel}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/qbo-to-csv" className="block rounded-sm px-2 py-1.5 transition-colors hover:bg-accent hover:text-accent-foreground">
+                      {t.header.navigation.csv}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/qbo-to-xlsx" className="block rounded-sm px-2 py-1.5 transition-colors hover:bg-accent hover:text-accent-foreground">
+                      {t.header.navigation.xlsx}
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="group relative">
+              <button
+                type="button"
+                aria-haspopup="true"
+                aria-expanded={openNavGroup === "ofx"}
+                data-nav-trigger="true"
+                onClick={() => setOpenNavGroup(openNavGroup === "ofx" ? null : "ofx")}
+                className="inline-flex items-center gap-1 rounded-sm text-sm font-medium text-muted-foreground transition-colors group-hover:text-foreground group-focus-within:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+              >
+                {t.header.navigation.ofxGroup}
+                <ChevronDownIcon className={`size-3 transition-transform group-hover:rotate-180 group-focus-within:rotate-180 ${openNavGroup === "ofx" ? "rotate-180" : ""}`} aria-hidden="true" />
+              </button>
+              <div className={openNavGroup === "ofx" ? navPanelOpenClass : navPanelClosedClass}>
+                <ul className="grid w-56 gap-1 rounded-md border border-border bg-popover p-2 text-sm text-popover-foreground shadow">
+                  <li>
+                    <Link to="/ofx-to-excel" className="block rounded-sm px-2 py-1.5 transition-colors hover:bg-accent hover:text-accent-foreground">
+                      {t.header.navigation.ofx}
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
             <Link to="/pricing" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
               {t.header.navigation.pricing}
             </Link>
           </nav>
 
           {/* User menu or Auth buttons */}
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="hidden lg:flex items-center space-x-4">
             {/* Dark Mode Toggle */}
             <ThemeToggle />
 
@@ -187,7 +281,7 @@ export default function Header({ className }: HeaderProps) {
           </div>
 
           {/* Mobile menu button */}
-          <div className="flex md:hidden">
+          <div className="flex lg:hidden">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="inline-flex items-center justify-center p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted focus:outline-none transition-colors"
@@ -209,13 +303,16 @@ export default function Header({ className }: HeaderProps) {
 
       {/* Mobile menu */}
       {isMenuOpen && (
-        <div className="md:hidden bg-background border-t border-border">
+        <div className="lg:hidden bg-background border-t border-border">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
             {/* Primary navigation */}
             <div className="px-3 py-2">
-              <Link to="/" className="block py-2 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.home}</Link>
-              <Link to="/qbo-to-csv" className="block py-2 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.csv}</Link>
-              <Link to="/qbo-to-xlsx" className="block py-2 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.xlsx}</Link>
+              <p className="px-1 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.header.navigation.qboGroup}</p>
+              <Link to="/" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qboToExcel}</Link>
+              <Link to="/qbo-to-csv" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.csv}</Link>
+              <Link to="/qbo-to-xlsx" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.xlsx}</Link>
+              <p className="px-1 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.header.navigation.ofxGroup}</p>
+              <Link to="/ofx-to-excel" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.ofx}</Link>
               <Link to="/pricing" className="block py-2 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.pricing}</Link>
             </div>
             {/* Mobile Theme and Language Controls */}

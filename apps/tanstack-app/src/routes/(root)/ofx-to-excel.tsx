@@ -1,11 +1,14 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { config } from '@config'
 import { getTranslations, safeBaseUrl, seoHead } from '@/lib/seo'
+import { breadcrumbJsonLd, breadcrumbTrail } from '@/lib/breadcrumbs'
 import { OfxConverterPage } from '@/components/qbo/ofx-converter-page'
 
 function buildJsonLd() {
-  const page = getTranslations('en').formatPages.ofxToExcel
+  const t = getTranslations('en')
+  const page = t.formatPages.ofxToExcel
   const siteUrl = safeBaseUrl()
+  const trail = breadcrumbTrail(t, '/ofx-to-excel') ?? []
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -28,6 +31,7 @@ function buildJsonLd() {
           acceptedAnswer: { '@type': 'Answer', text: item.answer },
         })),
       },
+      ...(trail.length ? [breadcrumbJsonLd(trail, siteUrl)] : []),
     ],
   }
 }

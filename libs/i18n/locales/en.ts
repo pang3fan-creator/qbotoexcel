@@ -946,7 +946,7 @@ export const en: Locale = {
       description: "QBO to Excel is free — convert a single QBO or OFX file to XLSX or CSV in your browser with no account and nothing uploaded. Pro adds batch conversion later.",
     },
     hero: {
-      title: "QBO to Excel — Free for Everyday Use",
+      title: "Free for Everyday Use",
       subtitle: "Convert a single QBO or OFX file to XLSX or CSV right in your browser. No account, no upload, no per-file cost."
     },
     free: {
@@ -1607,6 +1607,12 @@ export const en: Locale = {
       copyright: "© {year} QBOtoExcel. All rights reserved.",
       description: "QBOtoExcel",
       navTitle: "Legal",
+      qboTitle: "QBO",
+      ofxTitle: "OFX",
+      qboToExcel: "QBO to Excel",
+      qboToCsv: "QBO to CSV",
+      qboToXlsx: "QBO to XLSX",
+      ofxToExcel: "OFX to Excel",
       privacy: "Privacy Policy",
       terms: "Terms of Service",
       about: "About",
@@ -2268,11 +2274,23 @@ export const en: Locale = {
     malaysia: "Malaysia",
     thailand: "Thailand"
   },
+  breadcrumbs: {
+    home: "Home",
+    qboToCsv: "QBO to CSV",
+    qboToXlsx: "QBO to XLSX",
+    ofxToExcel: "OFX to Excel",
+    pricing: "Pricing",
+    privacy: "Privacy Policy",
+    terms: "Terms of Service"
+  },
   header: {
     navigation: {
-      home: "Home",
+      qboGroup: "QBO",
+      ofxGroup: "OFX",
+      qboToExcel: "QBO to Excel",
       csv: "QBO to CSV",
       xlsx: "QBO to XLSX",
+      ofx: "OFX to Excel",
       ai: "AI Demo",
       premiumFeatures: "Premium Features",
       pricing: "Pricing",

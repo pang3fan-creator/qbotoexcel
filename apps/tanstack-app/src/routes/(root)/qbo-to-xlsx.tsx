@@ -1,11 +1,14 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { config } from '@config'
 import { getTranslations, safeBaseUrl, seoHead } from '@/lib/seo'
+import { breadcrumbJsonLd, breadcrumbTrail } from '@/lib/breadcrumbs'
 import { FormatConverterPage } from '@/components/qbo/format-converter-page'
 
 function buildJsonLd() {
-  const page = getTranslations('en').formatPages.qboToXlsx
+  const t = getTranslations('en')
+  const page = t.formatPages.qboToXlsx
   const siteUrl = safeBaseUrl()
+  const trail = breadcrumbTrail(t, '/qbo-to-xlsx') ?? []
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -28,6 +31,7 @@ function buildJsonLd() {
           acceptedAnswer: { '@type': 'Answer', text: item.answer },
         })),
       },
+      ...(trail.length ? [breadcrumbJsonLd(trail, siteUrl)] : []),
     ],
   }
 }

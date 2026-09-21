@@ -1,22 +1,38 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { seoHead } from '@/lib/seo'
+import { getTranslations, safeBaseUrl, seoHead } from '@/lib/seo'
+import { breadcrumbJsonLd, breadcrumbTrail, PAGE_PATHS } from '@/lib/breadcrumbs'
+import { PageBreadcrumb } from '@/components/page-breadcrumb'
 import { useTranslation } from '@/hooks/use-translation'
 
 export const Route = createFileRoute('/(root)/privacy')({
   head: () => seoHead('en', (t) => t.legal.privacy.metadata, {
     canonicalUrl: '/privacy',
     robots: 'index, follow',
+    jsonLd: buildJsonLd(),
     social: { url: '/privacy', type: 'website' },
   }),
   component: PrivacyPage,
 })
 
+function buildJsonLd() {
+  const t = getTranslations('en')
+  const trail = breadcrumbTrail(t, '/privacy') ?? []
+  return {
+    '@context': 'https://schema.org',
+    '@graph': trail.length ? [breadcrumbJsonLd(trail, safeBaseUrl())] : [],
+  }
+}
+
 function PrivacyPage() {
   const { t } = useTranslation()
   const privacy = t.legal.privacy
+  const trail = breadcrumbTrail(t, PAGE_PATHS.privacy)
 
   return (
     <div className="container max-w-3xl px-4 py-16 md:px-6">
+      <div className="mb-8">
+        <PageBreadcrumb trail={trail} />
+      </div>
       <h1 className="text-3xl font-bold tracking-tight text-foreground">{privacy.title}</h1>
       <p className="mt-3 text-sm text-muted-foreground">{privacy.updated}</p>
       <div className="mt-10 space-y-8">

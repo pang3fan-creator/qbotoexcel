@@ -1,7 +1,9 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowRight, Check } from 'lucide-react'
-import { Button } from '@libs/react-shared/ui/button'
+import { Check } from 'lucide-react'
 import { QboConverter, type QboOutputFocus } from '@/components/qbo/qbo-converter'
+import { PageBreadcrumb } from '@/components/page-breadcrumb'
+import { CtaSection } from '@/components/cta-section'
+import { PAGE_PATHS, breadcrumbTrail } from '@/lib/breadcrumbs'
 import { useTranslation } from '@/hooks/use-translation'
 
 export type QboFormatPage = 'qboToCsv' | 'qboToXlsx'
@@ -36,12 +38,16 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
   const page = t.formatPages[format]
   const isCsv = format === 'qboToCsv'
   const isXlsx = format === 'qboToXlsx'
+  const trail = breadcrumbTrail(t, PAGE_PATHS[format])
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <section className="border-b border-border">
         <div className="container px-4 py-12 md:px-6 md:py-16">
           <div className="mx-auto max-w-5xl text-center">
+            <div className="mb-8">
+              <PageBreadcrumb trail={trail} className="justify-center" />
+            </div>
             <h1 className="text-3xl font-bold leading-[1.15] tracking-tight text-foreground md:text-4xl lg:text-5xl">
               {page.hero.title}
             </h1>
@@ -229,19 +235,7 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
         </div>
       </section>
 
-      <section className="bg-primary text-primary-foreground">
-        <div className="container px-4 py-14 md:px-6 md:py-18">
-          <div className="mx-auto max-w-3xl">
-            <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{page.cta.title}</h2>
-            <p className="mt-4 text-lg leading-relaxed text-primary-foreground/75">{page.cta.subtitle}</p>
-            <div className="mt-8">
-              <Button size="lg" variant="secondary" asChild>
-                <a href="#converter">{page.cta.button}<ArrowRight className="ml-1 size-4" /></a>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CtaSection {...page.cta} />
     </div>
   )
 }

@@ -1,5 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { seoHead } from '@/lib/seo'
+import { getTranslations, safeBaseUrl, seoHead } from '@/lib/seo'
+import { breadcrumbJsonLd, breadcrumbTrail, PAGE_PATHS } from '@/lib/breadcrumbs'
+import { PageBreadcrumb } from '@/components/page-breadcrumb'
 import { useTranslation } from '@/hooks/use-translation'
 import { Check, ArrowRight } from 'lucide-react'
 import { Button } from '@libs/react-shared/ui/button'
@@ -19,10 +21,20 @@ interface PlanFeatureBlock {
   disabled?: boolean
 }
 
+function buildJsonLd() {
+  const t = getTranslations('en')
+  const trail = breadcrumbTrail(t, '/pricing') ?? []
+  return {
+    '@context': 'https://schema.org',
+    '@graph': trail.length ? [breadcrumbJsonLd(trail, safeBaseUrl())] : [],
+  }
+}
+
 export const Route = createFileRoute('/(root)/pricing')({
   head: () => seoHead('en', (t) => t.pricing.metadata, {
     canonicalUrl: '/pricing',
     robots: 'index, follow',
+    jsonLd: buildJsonLd(),
     social: { url: '/pricing', type: 'website' },
   }),
   component: PricingPage,
@@ -81,13 +93,17 @@ function PricingPage() {
   const { t } = useTranslation()
   const free = t.pricing.free
   const pro = t.pricing.pro
+  const trail = breadcrumbTrail(t, PAGE_PATHS.pricing)
 
   return (
     <div className="min-h-screen bg-background">
       {/* Header — left aligned, plain type */}
       <section className="border-b border-border">
-        <div className="container px-4 py-20 md:px-6 md:py-28">
+        <div className="container px-4 py-12 md:px-6 md:py-16">
           <div className="mx-auto max-w-2xl text-center">
+            <div className="mb-8">
+              <PageBreadcrumb trail={trail} className="justify-center" />
+            </div>
             <h1 className="text-balance text-center text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:text-5xl">
               {t.pricing.hero.title}
             </h1>
