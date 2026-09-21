@@ -5,11 +5,26 @@ export const Route = createFileRoute('/sitemap.xml')({
   server: {
     handlers: {
       GET: () => {
-        const paths = ['/', '/qbo-to-csv', '/qbo-to-xlsx', '/ofx-to-excel', '/pricing', '/privacy', '/terms']
+        // `lastmod` is hand-maintained: bump a page's date when its content actually
+        // changes. Stamping "today" on every build teaches crawlers to ignore the hint.
+        // The legal pages stay at their own date — only their chrome (a breadcrumb) has
+        // moved since, and that is not worth a recrawl.
+        const entries: Array<{ path: string; lastmod: string }> = [
+          { path: '/', lastmod: '2026-09-21' },
+          { path: '/qbo-to-csv', lastmod: '2026-09-21' },
+          { path: '/qbo-to-xlsx', lastmod: '2026-09-21' },
+          { path: '/ofx-to-excel', lastmod: '2026-09-21' },
+          { path: '/pricing', lastmod: '2026-09-21' },
+          { path: '/privacy', lastmod: '2026-09-09' },
+          { path: '/terms', lastmod: '2026-09-09' },
+        ]
         const body = [
           '<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-          ...paths.map((p) => `  <url>\n    <loc>${new URL(p, config.app.baseUrl).href}</loc>\n  </url>`),
+          ...entries.map(
+            ({ path, lastmod }) =>
+              `  <url>\n    <loc>${new URL(path, config.app.baseUrl).href}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`,
+          ),
           '</urlset>',
           '',
         ].join('\n')

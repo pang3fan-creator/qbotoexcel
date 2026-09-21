@@ -30,7 +30,7 @@ function PaymentCancelPage() {
 
         <div className="flex flex-col gap-4 pt-6 sm:flex-row">
           <Button variant="outline" asChild>
-            <a href="/support">
+            <a href="mailto:hello@qbotoexcel.com">
               {t.payment.result.cancel.actions.contactSupport}
             </a>
           </Button>

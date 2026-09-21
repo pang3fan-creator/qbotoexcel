@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import { useEffect, type ReactNode } from 'react'
 import {
+  Link,
   Outlet,
   createRootRoute,
   HeadContent,
@@ -15,6 +16,10 @@ import { locales } from '@libs/i18n'
 import { ThemeProvider } from '@libs/react-shared/hooks/use-theme'
 import { ThemeScript } from '@libs/react-shared/components/theme-script'
 import { Toaster } from '@libs/react-shared/ui/sonner'
+import { Button } from '@libs/react-shared/ui/button'
+import { useTranslation } from '@/hooks/use-translation'
+import { PublicChrome } from '@/components/public-chrome'
+import { PageEntrance } from '@/components/reveal'
 import '../styles.css'
 
 /**
@@ -54,6 +59,7 @@ export const Route = createRootRoute({
     }
   },
   component: RootComponent,
+  notFoundComponent: NotFoundPage,
 })
 
 export function useAffiliateEnabled() {
@@ -88,6 +94,45 @@ function RootComponent() {
     <RootDocument>
       <Outlet />
     </RootDocument>
+  )
+}
+
+/**
+ * The 404 for every path that matches no route.
+ *
+ * `/$lang/$` throws `notFound()` for anything that is not a legacy locale prefix, and
+ * the router hands the boundary to the root route. That matters twice over: the page
+ * renders inside `RootDocument`, so the `<html>` shell and the theme survive, and it
+ * renders *outside* `(root)`, which is why it frames itself with `PublicChrome`.
+ * The router also sets the HTTP status to 404, so no `noindex` is needed.
+ *
+ * One shared page on purpose: a typo under `/admin` or `/signin` gets this same public
+ * 404 rather than a region-specific one.
+ */
+function NotFoundPage() {
+  const { t } = useTranslation()
+  return (
+    <div className="flex min-h-screen flex-col bg-background">
+      <PublicChrome>
+        <PageEntrance className="container max-w-2xl py-20 text-center">
+          <p className="font-mono text-sm text-muted-foreground">404</p>
+          <h1 className="mt-3 text-balance text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+            {t.notFound.title}
+          </h1>
+          <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            {t.notFound.description}
+          </p>
+          <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+            <Button asChild>
+              <Link to="/">{t.notFound.homeCta}</Link>
+            </Button>
+            <Button variant="outline" asChild>
+              <Link to="/" hash="converter">{t.notFound.convertCta}</Link>
+            </Button>
+          </div>
+        </PageEntrance>
+      </PublicChrome>
+    </div>
   )
 }
 

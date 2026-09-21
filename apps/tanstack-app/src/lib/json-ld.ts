@@ -17,7 +17,13 @@ export function organizationNode(siteUrl: string) {
     '@id': `${siteUrl}/#organization`,
     name: config.app.name,
     url: siteUrl,
-    logo: { '@type': 'ImageObject', url: `${siteUrl}/logo.svg` },
+    // A raster logo: Google's logo guidance ignores SVG, so point at the 512px PNG icon.
+    logo: { '@type': 'ImageObject', url: `${siteUrl}/android-chrome-512x512.png` },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: 'hello@qbotoexcel.com',
+    },
   }
 }
 

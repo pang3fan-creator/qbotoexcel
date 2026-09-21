@@ -22,6 +22,12 @@ export const en: Locale = {
       toggle: "Toggle Theme"
     }
   },
+  notFound: {
+    title: "Page not found",
+    description: "That page does not exist, or it has moved. Head back home, or convert a QBO or OFX file instead.",
+    homeCta: "Back to home",
+    convertCta: "Convert a QBO file"
+  },
   navigation: {
     home: "Home",
     dashboard: "Dashboard",
@@ -946,7 +952,7 @@ export const en: Locale = {
       description: "QBO to Excel is free — convert a single QBO or OFX file to XLSX or CSV in your browser with no account and nothing uploaded. Pro adds batch conversion later.",
     },
     hero: {
-      title: "Free for Everyday Use",
+      title: "Free & Pro Pricing",
       subtitle: "Convert a single QBO or OFX file to XLSX or CSV right in your browser. No account, no upload, no per-file cost."
     },
     free: {

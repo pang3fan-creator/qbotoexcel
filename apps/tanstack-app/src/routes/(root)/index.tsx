@@ -26,7 +26,7 @@ function buildJsonLd(lang: string) {
     path: '',
     title: t.hero.title,
     datePublished: '2026-09-01',
-    dateModified: '2026-09-09',
+    dateModified: '2026-09-21',
     faqItems: t.faq.items,
   })
 }
