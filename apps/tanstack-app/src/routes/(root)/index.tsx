@@ -1,7 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { Check, Database, EyeOff, FileSpreadsheet, Globe, Lock, Shield, Timer, FileDown } from 'lucide-react'
+import { Check, Database, EyeOff, FileSpreadsheet, Globe, Lock, Minus, Shield, Timer, FileDown } from 'lucide-react'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@libs/react-shared/ui/accordion'
+import { Badge } from '@libs/react-shared/ui/badge'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@libs/react-shared/ui/card'
+import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '@libs/react-shared/ui/item'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@libs/react-shared/ui/tabs'
 import { cn } from '@libs/ui/utils/cn'
 import { useTranslation } from '@/hooks/use-translation'
 import { getTranslations, safeBaseUrl, seoHead } from '@/lib/seo'
@@ -72,8 +75,6 @@ export const Route = createFileRoute('/(root)/')({
 
 function HomePage() {
   const { t } = useTranslation()
-  const [activeFeature, setActiveFeature] = useState(0)
-  const activeItem = t.home.appFeatures.items[activeFeature]
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -101,18 +102,20 @@ function HomePage() {
       </section>
 
       {/* How to Convert QBO to Excel */}
-      <section className="border-b border-border">
+      <section className="border-b border-border bg-muted/40">
         <div className="container px-4 py-14 md:px-6 md:py-20">
-          <Reveal className="mx-auto max-w-5xl">
+          <Reveal className="mx-auto max-w-4xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.howTo.title}</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.howTo.intro}</p>
             <ol className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
               {t.home.howTo.steps.map((step: string, index: number) => (
-                <li key={step} className="border border-border p-5">
-                  <span className="flex size-8 items-center justify-center rounded-full bg-chart-1 font-mono text-sm font-semibold text-background">
-                    {index + 1}
-                  </span>
-                  <span className="mt-4 block text-sm leading-relaxed text-foreground">{step}</span>
+                <li key={step}>
+                  <Card className="h-full">
+                    <CardHeader>
+                      <Badge variant="secondary" className="size-8 p-0 font-mono">{index + 1}</Badge>
+                      <CardTitle className="text-sm leading-relaxed">{step}</CardTitle>
+                    </CardHeader>
+                  </Card>
                 </li>
               ))}
             </ol>
@@ -121,69 +124,96 @@ function HomePage() {
         </div>
       </section>
 
-      {/* What is a QBO file + What data is extracted */}
+      {/* What is a QBO file */}
+      <section className="border-b border-border">
+        <div className="container px-4 py-14 md:px-6 md:py-20">
+          <Reveal className="mx-auto max-w-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.whatIsQbo.title}</h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+              {t.home.whatIsQbo.body}{' '}
+              {t.home.whatIsQbo.bodyLink.lead}
+              <ProseLink to={t.home.whatIsQbo.bodyLink.to}>{t.home.whatIsQbo.bodyLink.text}</ProseLink>
+              {t.home.whatIsQbo.bodyLink.tail}
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* What data is extracted */}
       <section className="border-b border-border bg-muted/40">
         <div className="container px-4 py-14 md:px-6 md:py-20">
-          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16">
-            <Reveal>
-              <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.whatIsQbo.title}</h2>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-                {t.home.whatIsQbo.body}{' '}
-                {t.home.whatIsQbo.bodyLink.lead}
-                <ProseLink to={t.home.whatIsQbo.bodyLink.to}>{t.home.whatIsQbo.bodyLink.text}</ProseLink>
-                {t.home.whatIsQbo.bodyLink.tail}
-              </p>
-            </Reveal>
-
-            <Reveal>
-              <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.dataFields.title}</h2>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.dataFields.intro}</p>
-              <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {t.home.dataFields.fields.map((field: { name: string; desc: string }) => (
-                  <li key={field.name} className="flex items-start gap-2.5 rounded-md border border-border p-3">
-                    <Check className="mt-0.5 size-4 shrink-0 text-chart-1" />
-                    <span className="text-sm text-foreground">
-                      <span className="font-semibold">{field.name}</span>
-                      <span className="text-muted-foreground"> — {field.desc}</span>
-                    </span>
+          <Reveal className="mx-auto max-w-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.dataFields.title}</h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.dataFields.intro}</p>
+            <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {t.home.dataFields.fields.map((field: { name: string; desc: string }) => (
+                <Item asChild key={field.name} variant="outline" size="sm">
+                  <li>
+                    <ItemMedia variant="icon">
+                      <Check />
+                    </ItemMedia>
+                    <ItemContent>
+                      <ItemTitle>{field.name}</ItemTitle>
+                      <ItemDescription className="line-clamp-none">{field.desc}</ItemDescription>
+                    </ItemContent>
                   </li>
-                ))}
-              </ul>
-              <p className="mt-6 text-muted-foreground">{t.home.dataFields.closing}</p>
-            </Reveal>
-          </div>
+                </Item>
+              ))}
+            </ul>
+            <p className="mt-6 text-muted-foreground">{t.home.dataFields.closing}</p>
+          </Reveal>
         </div>
       </section>
 
       {/* Should I convert */}
       <section className="border-b border-border">
         <div className="container px-4 py-14 md:px-6 md:py-20">
-          <Reveal className="mx-auto max-w-6xl">
+          <Reveal className="mx-auto max-w-4xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.shouldConvert.title}</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.shouldConvert.intro}</p>
             <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div className="border border-border p-6">
-                <h3 className="text-lg font-semibold text-foreground">{t.home.shouldConvert.whenTitle}</h3>
-                <ul className="mt-4 space-y-2.5">
-                  {t.home.shouldConvert.whenItems.map((item: string) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 size-4 shrink-0 text-chart-1" />
-                      <span className="text-muted-foreground">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="border border-border p-6">
-                <h3 className="text-lg font-semibold text-foreground">{t.home.shouldConvert.notTitle}</h3>
-                <ul className="mt-4 space-y-2.5">
-                  {t.home.shouldConvert.notItems.map((item: string) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <span className="mt-0.5 size-4 shrink-0 rounded-full border border-border" />
-                      <span className="text-muted-foreground">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <Card className="h-full">
+                <CardHeader>
+                  <CardTitle>{t.home.shouldConvert.whenTitle}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="flex flex-col gap-3">
+                    {t.home.shouldConvert.whenItems.map((item: string) => (
+                      <Item asChild key={item} size="sm" className="p-0">
+                        <li>
+                          <ItemMedia variant="icon">
+                            <Check />
+                          </ItemMedia>
+                          <ItemContent>
+                            <ItemTitle className="font-normal text-muted-foreground">{item}</ItemTitle>
+                          </ItemContent>
+                        </li>
+                      </Item>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+              <Card className="h-full">
+                <CardHeader>
+                  <CardTitle>{t.home.shouldConvert.notTitle}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="flex flex-col gap-3">
+                    {t.home.shouldConvert.notItems.map((item: string) => (
+                      <Item asChild key={item} size="sm" className="p-0">
+                        <li>
+                          <ItemMedia variant="icon">
+                            <Minus />
+                          </ItemMedia>
+                          <ItemContent>
+                            <ItemTitle className="font-normal text-muted-foreground">{item}</ItemTitle>
+                          </ItemContent>
+                        </li>
+                      </Item>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
             </div>
           </Reveal>
         </div>
@@ -192,27 +222,31 @@ function HomePage() {
       {/* XLSX vs CSV */}
       <section className="border-b border-border bg-muted/40">
         <div className="container px-4 py-14 md:px-6 md:py-20">
-          <Reveal className="mx-auto max-w-6xl">
+          <Reveal className="mx-auto max-w-4xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.formatCompare.title}</h2>
             <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div className="border border-border p-6 md:p-8">
-                <h3 className="text-lg font-semibold text-foreground">{t.home.formatCompare.xlsxTitle}</h3>
-                <p className="mt-2 text-muted-foreground">
-                  {t.home.formatCompare.xlsx}{' '}
-                  {t.home.formatCompare.xlsxLink.lead}
-                  <ProseLink to={t.home.formatCompare.xlsxLink.to}>{t.home.formatCompare.xlsxLink.text}</ProseLink>
-                  {t.home.formatCompare.xlsxLink.tail}
-                </p>
-              </div>
-              <div className="border border-border p-6 md:p-8">
-                <h3 className="text-lg font-semibold text-foreground">{t.home.formatCompare.csvTitle}</h3>
-                <p className="mt-2 text-muted-foreground">
-                  {t.home.formatCompare.csv}{' '}
-                  {t.home.formatCompare.csvLink.lead}
-                  <ProseLink to={t.home.formatCompare.csvLink.to}>{t.home.formatCompare.csvLink.text}</ProseLink>
-                  {t.home.formatCompare.csvLink.tail}
-                </p>
-              </div>
+              <Card className="h-full">
+                <CardHeader>
+                  <CardTitle>{t.home.formatCompare.xlsxTitle}</CardTitle>
+                  <CardDescription className="leading-relaxed">
+                    {t.home.formatCompare.xlsx}{' '}
+                    {t.home.formatCompare.xlsxLink.lead}
+                    <ProseLink to={t.home.formatCompare.xlsxLink.to}>{t.home.formatCompare.xlsxLink.text}</ProseLink>
+                    {t.home.formatCompare.xlsxLink.tail}
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+              <Card className="h-full">
+                <CardHeader>
+                  <CardTitle>{t.home.formatCompare.csvTitle}</CardTitle>
+                  <CardDescription className="leading-relaxed">
+                    {t.home.formatCompare.csv}{' '}
+                    {t.home.formatCompare.csvLink.lead}
+                    <ProseLink to={t.home.formatCompare.csvLink.to}>{t.home.formatCompare.csvLink.text}</ProseLink>
+                    {t.home.formatCompare.csvLink.tail}
+                  </CardDescription>
+                </CardHeader>
+              </Card>
             </div>
             <p className="mt-6 text-muted-foreground">{t.home.formatCompare.judgment}</p>
           </Reveal>
@@ -222,21 +256,27 @@ function HomePage() {
       {/* Features cards */}
       <section id="features" className="border-b border-border">
         <div className="container px-4 py-16 md:px-6 md:py-24">
-          <Reveal className="mb-10 max-w-2xl">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.features.title}</h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.features.subtitle}</p>
-          </Reveal>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {t.home.features.items.map((feature: { title: string; description: string }, index: number) => {
-              const Icon = iconMap[index % iconMap.length]
-              return (
-                <Reveal key={feature.title} className="min-h-52 border border-border p-6 transition-colors hover:border-foreground/25 md:p-7" delay={(index % 2) * 0.08}>
-                  <Icon className="size-6 text-chart-1" />
-                  <h3 className="mt-5 text-lg font-semibold text-foreground">{feature.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
-                </Reveal>
-              )
-            })}
+          <div className="mx-auto max-w-4xl">
+            <Reveal className="mb-10">
+              <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.features.title}</h2>
+              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.features.subtitle}</p>
+            </Reveal>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {t.home.features.items.map((feature: { title: string; description: string }, index: number) => {
+                const Icon = iconMap[index % iconMap.length]
+                return (
+                  <Reveal key={feature.title} className="h-full" delay={(index % 2) * 0.08}>
+                    <Card className="h-full">
+                      <CardHeader>
+                        <Icon className="size-6 text-chart-1" />
+                        <CardTitle className="leading-relaxed">{feature.title}</CardTitle>
+                        <CardDescription className="leading-relaxed">{feature.description}</CardDescription>
+                      </CardHeader>
+                    </Card>
+                  </Reveal>
+                )
+              })}
+            </div>
           </div>
         </div>
       </section>
@@ -244,56 +284,80 @@ function HomePage() {
       {/* Application features — interactive */}
       <section className="border-b border-border bg-muted/40">
         <div className="container px-4 py-16 md:px-6 md:py-24">
-          <Reveal className="mb-10 max-w-2xl">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.appFeatures.title}</h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.appFeatures.subtitle}</p>
-          </Reveal>
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="flex flex-col lg:col-span-4">
-              {t.home.appFeatures.items.map((feature: { title: string }, index: number) => (
-                <button key={feature.title} aria-pressed={activeFeature === index} onClick={() => setActiveFeature(index)} className={cn('border-l-2 py-5 pl-5 pr-3 text-left transition-colors', activeFeature === index ? 'border-chart-1 bg-background' : 'border-border hover:border-foreground/25')}>
-                  <span className={cn('font-mono text-xs', activeFeature === index ? 'text-chart-1' : 'text-muted-foreground')}>{String(index + 1).padStart(2, '0')}</span>
-                  <span className={cn('mt-1 block font-semibold', activeFeature === index ? 'text-foreground' : 'text-muted-foreground')}>{feature.title}</span>
-                </button>
+          <div className="mx-auto max-w-4xl">
+            <Reveal className="mb-10">
+              <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.appFeatures.title}</h2>
+              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.appFeatures.subtitle}</p>
+            </Reveal>
+            {/*
+              Every panel is mounted so all four descriptions and highlight lists stay in
+              the SSR HTML.
+
+              `data-[state=inactive]:hidden` is what hides the inactive panels. With
+              `forceMount`, Radix does not hide them itself — it emits `hidden` in the
+              server output and then drops the attribute on hydration. Removing that class
+              stacks all four cards visibly.
+
+              `data-[state=active]:block` beats the `hidden` attribute in the server
+              output, which would otherwise leave the panel area blank until hydration.
+            */}
+            <Tabs defaultValue="0" orientation="vertical" className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+              <TabsList className="w-full items-stretch lg:col-span-4">
+                {t.home.appFeatures.items.map((feature: { title: string }, index: number) => (
+                  <TabsTrigger key={feature.title} value={String(index)} className="flex-col items-start py-5 pl-5 text-left">
+                    <span className="font-mono text-xs">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="mt-1 block font-semibold">{feature.title}</span>
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+              {t.home.appFeatures.items.map((feature: { title: string; subtitle: string; description: string; highlights: string[] }, index: number) => (
+                <TabsContent key={feature.title} value={String(index)} forceMount className="min-h-[22rem] lg:col-span-8 data-[state=active]:block data-[state=inactive]:hidden">
+                  <Card className="h-full">
+                    <CardHeader>
+                      <p className="font-mono text-sm text-chart-1">{String(index + 1).padStart(2, '0')} — {feature.subtitle}</p>
+                      <CardTitle className="text-2xl leading-relaxed">{feature.title}</CardTitle>
+                      <CardDescription className="leading-relaxed">{feature.description}</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
+                        {feature.highlights.map((highlight: string) => (
+                          <Item asChild key={highlight} size="sm" className="p-0">
+                            <li>
+                              <ItemMedia variant="icon">
+                                <Check />
+                              </ItemMedia>
+                              <ItemContent>
+                                <ItemTitle className="font-normal">{highlight}</ItemTitle>
+                              </ItemContent>
+                            </li>
+                          </Item>
+                        ))}
+                      </ul>
+                    </CardContent>
+                  </Card>
+                </TabsContent>
               ))}
-            </div>
-            <div className="lg:col-span-8">
-              <motion.div key={activeFeature} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="entrance min-h-[22rem] border border-border bg-background p-8 md:p-10">
-                <p className="font-mono text-sm text-chart-1">{String(activeFeature + 1).padStart(2, '0')} — {activeItem.subtitle}</p>
-                <h3 className="mt-3 text-2xl font-bold tracking-tight text-foreground">{activeItem.title}</h3>
-                <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">{activeItem.description}</p>
-                <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
-                  {activeItem.highlights.map((highlight: string) => (
-                    <li key={highlight} className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 size-4 shrink-0 text-chart-1" />
-                      <span className="text-sm text-foreground">{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            </div>
+            </Tabs>
           </div>
         </div>
       </section>
 
-      {/* Roadmap */}
+      {/* Roadmap + formats and features */}
       <section className="border-b border-border">
         <div className="container px-4 py-12 md:px-6 md:py-16">
-          <Reveal className="mx-auto max-w-3xl">
+          <Reveal className="mx-auto max-w-4xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.roadmap.title}</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.roadmap.body}</p>
           </Reveal>
-        </div>
-      </section>
-
-      {/* Tech chips */}
-      <section className="border-b border-border bg-muted/40">
-        <div className="container px-4 py-8 md:px-6 md:py-10">
-          <Reveal>
-            <h3 className="mb-5 text-center text-sm font-medium text-muted-foreground">{t.home.techStack.title}</h3>
-            <div className="flex flex-wrap justify-center gap-2">
+          {/*
+            The chip strip used to be its own section, with a tint and a border, and its
+            label was an H3 sitting under no H2. It reads as the tail of this section.
+          */}
+          <Reveal className="mx-auto mt-10 max-w-4xl">
+            <p className="mb-5 text-sm font-medium text-muted-foreground">{t.home.techStack.title}</p>
+            <div className="flex flex-wrap gap-2">
               {t.home.techStack.items.map((tech: string) => (
-                <span key={tech} className="border border-border px-3 py-1.5 font-mono text-sm text-foreground">{tech}</span>
+                <Badge key={tech} variant="outline" className="px-3 py-1.5 font-mono text-sm">{tech}</Badge>
               ))}
             </div>
           </Reveal>
@@ -301,18 +365,30 @@ function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section className="border-b border-border">
+      <section className="border-b border-border bg-muted/40">
         <div className="container px-4 py-12 md:px-6 md:py-16">
-          <Reveal className="mx-auto max-w-3xl">
+          <Reveal className="mx-auto max-w-4xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.faq.title}</h2>
-            <div className="mt-8 space-y-4">
-              {t.home.faq.items.map((item: { question: string; answer: string }) => (
-                <details key={item.question} className="rounded-lg border border-border p-4">
-                  <summary className="cursor-pointer font-semibold text-foreground">{item.question}</summary>
-                  <p className="mt-2 text-muted-foreground">{item.answer}</p>
-                </details>
+            {/*
+              Every answer starts open, so the whole FAQ is readable without a click — and
+              the server renders them all as open, which is what puts the answers in the
+              HTML for crawlers. No `forceMount` is needed for that: the SSR state comes
+              from `defaultValue`, and Radix marks a collapsed panel with `hidden` itself.
+            */}
+            <Accordion
+              type="multiple"
+              defaultValue={t.home.faq.items.map((_: { question: string }, index: number) => String(index))}
+              className="mt-8 border border-border px-5"
+            >
+              {t.home.faq.items.map((item: { question: string; answer: string }, index: number) => (
+                <AccordionItem key={index} value={String(index)}>
+                  <AccordionTrigger>{item.question}</AccordionTrigger>
+                  <AccordionContent>
+                    <p className="text-muted-foreground">{item.answer}</p>
+                  </AccordionContent>
+                </AccordionItem>
               ))}
-            </div>
+            </Accordion>
           </Reveal>
         </div>
       </section>
