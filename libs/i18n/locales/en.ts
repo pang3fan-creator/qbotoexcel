@@ -1614,6 +1614,7 @@ export const en: Locale = {
       terms: "Terms of Service",
       about: "About",
       contact: "Contact",
+      poweredByStartupFast: "Powered by Startup Fast",
       aiFindrName: "AI Findr Tools Directory",
       seewhatnewaiName: "seewhatnewai",
       approvedOnSaashub: "Approved on SaaSHub",
