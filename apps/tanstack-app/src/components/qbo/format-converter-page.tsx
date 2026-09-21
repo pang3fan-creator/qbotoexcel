@@ -1,9 +1,9 @@
-import { Link } from '@tanstack/react-router'
 import { Check } from 'lucide-react'
 import { QboConverter, type QboOutputFocus } from '@/components/qbo/qbo-converter'
 import { PageBreadcrumb } from '@/components/page-breadcrumb'
 import { CtaSection } from '@/components/cta-section'
 import { PageEntrance, Reveal } from '@/components/reveal'
+import { ProseLink } from '@/components/prose-link'
 import { PAGE_PATHS, breadcrumbTrail } from '@/lib/breadcrumbs'
 import { useTranslation } from '@/hooks/use-translation'
 
@@ -66,7 +66,16 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
         <div className="container px-4 py-14 md:px-6 md:py-20">
           <Reveal className="mx-auto max-w-4xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.howTo.title}</h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{page.howTo.intro}</p>
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+              {page.howTo.intro}{' '}
+              {page.howTo.introLink && (
+                <>
+                  {page.howTo.introLink.lead}
+                  <ProseLink to={page.howTo.introLink.to}>{page.howTo.introLink.text}</ProseLink>
+                  {page.howTo.introLink.tail}
+                </>
+              )}
+            </p>
             <ol className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
               {page.howTo.steps.map((step: string, index: number) => (
                 <li key={step} className="border border-border p-5">
@@ -85,7 +94,16 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
           <Reveal className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
               <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.about.title}</h2>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{page.about.body}</p>
+              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+                {page.about.body}{' '}
+                {page.about.bodyLink && (
+                  <>
+                    {page.about.bodyLink.lead}
+                    <ProseLink to={page.about.bodyLink.to}>{page.about.bodyLink.text}</ProseLink>
+                    {page.about.bodyLink.tail}
+                  </>
+                )}
+              </p>
             </div>
             <div>
               <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.useCases.title}</h2>
@@ -107,7 +125,16 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
         <div className="container px-4 py-14 md:px-6 md:py-20">
           <Reveal className="mx-auto max-w-4xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.format.title}</h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{page.format.body}</p>
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+              {page.format.body}{' '}
+              {page.format.bodyLink && (
+                <>
+                  {page.format.bodyLink.lead}
+                  <ProseLink to={page.format.bodyLink.to}>{page.format.bodyLink.text}</ProseLink>
+                  {page.format.bodyLink.tail}
+                </>
+              )}
+            </p>
             <div className="mt-8 grid gap-4 md:grid-cols-2">
               {page.format.points.map((point: FormatPoint) => (
                 <div key={point.title} className="border border-border p-6">
@@ -213,24 +240,6 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
                   <p className="mt-2 text-muted-foreground">{item.answer}</p>
                 </details>
               ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="border-b border-border">
-        <div className="container px-4 py-10 md:px-6 md:py-14">
-          <Reveal className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4">
-            <p className="font-semibold text-foreground">{page.related.title}</p>
-            <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-              <Link to="/" className="hover:text-foreground">{page.related.home}</Link>
-              {!isCsv && (
-                <Link to="/qbo-to-csv" className="hover:text-foreground">{page.related.csv}</Link>
-              )}
-              {!isXlsx && (
-                <Link to="/qbo-to-xlsx" className="hover:text-foreground">{page.related.xlsx}</Link>
-              )}
-              <Link to="/ofx-to-excel" className="hover:text-foreground">{page.related.ofx}</Link>
             </div>
           </Reveal>
         </div>

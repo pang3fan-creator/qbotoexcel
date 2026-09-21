@@ -1,9 +1,9 @@
-import { Link } from '@tanstack/react-router'
 import { Check } from 'lucide-react'
 import { QboConverter } from '@/components/qbo/qbo-converter'
 import { PageBreadcrumb } from '@/components/page-breadcrumb'
 import { CtaSection } from '@/components/cta-section'
 import { PageEntrance, Reveal } from '@/components/reveal'
+import { ProseLink } from '@/components/prose-link'
 import { PAGE_PATHS, breadcrumbTrail } from '@/lib/breadcrumbs'
 import { useTranslation } from '@/hooks/use-translation'
 
@@ -15,6 +15,12 @@ interface FormatPoint {
 interface FormatFaqItem {
   question: string
   answer: string
+  /**
+   * Optional inline link that closes the answer. `answer` ends exactly where the link
+   * starts, so the sentence reads as one piece of prose rather than a link dump. The
+   * destination travels with the copy, same as every other body link on the site.
+   */
+  answerLink?: { text: string; tail?: string; to: string }
 }
 
 interface FieldGuideRow {
@@ -64,7 +70,12 @@ export function OfxConverterPage() {
         <div className="container px-4 py-14 md:px-6 md:py-20">
           <Reveal className="mx-auto max-w-4xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.howTo.title}</h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{page.howTo.intro}</p>
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+              {page.howTo.intro}{' '}
+              {page.howTo.introLink.lead}
+              <ProseLink to={page.howTo.introLink.to}>{page.howTo.introLink.text}</ProseLink>
+              {page.howTo.introLink.tail}
+            </p>
             <ol className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
               {page.howTo.steps.map((step: string, index: number) => (
                 <li key={step} className="border border-border p-5">
@@ -171,22 +182,17 @@ export function OfxConverterPage() {
               {page.faq.items.map((item: FormatFaqItem) => (
                 <details key={item.question} className="rounded-lg border border-border p-4">
                   <summary className="cursor-pointer font-semibold text-foreground">{item.question}</summary>
-                  <p className="mt-2 text-muted-foreground">{item.answer}</p>
+                  <p className="mt-2 text-muted-foreground">
+                    {item.answer}
+                    {item.answerLink && (
+                      <>
+                        <ProseLink to={item.answerLink.to}>{item.answerLink.text}</ProseLink>
+                        {item.answerLink.tail}
+                      </>
+                    )}
+                  </p>
                 </details>
               ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="border-b border-border">
-        <div className="container px-4 py-10 md:px-6 md:py-14">
-          <Reveal className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4">
-            <p className="font-semibold text-foreground">{page.related.title}</p>
-            <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-              <Link to="/" className="hover:text-foreground">{page.related.home}</Link>
-              <Link to="/qbo-to-csv" className="hover:text-foreground">{page.related.csv}</Link>
-              <Link to="/qbo-to-xlsx" className="hover:text-foreground">{page.related.xlsx}</Link>
             </div>
           </Reveal>
         </div>

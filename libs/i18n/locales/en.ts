@@ -1480,7 +1480,8 @@ export const en: Locale = {
     },
     whatIsQbo: {
       title: "What Is a QBO File?",
-      body: "A QBO file is a bank transaction file used by QuickBooks to import or exchange account activity. It is a transaction stream, not a full ledger backup, so it holds the individual deposits and withdrawals that hit a bank account rather than your whole company's books. If you have exported bank activity from QuickBooks, you have seen a .qbo file. The catch is that QuickBooks does not make it easy to sort those transactions in a plain spreadsheet, which is exactly why you usually want to convert QBO to Excel."
+      body: "A QBO file is a bank transaction file used by QuickBooks to import or exchange account activity. It is a transaction stream, not a full ledger backup, so it holds the individual deposits and withdrawals that hit a bank account rather than your whole company's books. If you have exported bank activity from QuickBooks, you have seen a .qbo file. The catch is that QuickBooks does not make it easy to sort those transactions in a plain spreadsheet, which is exactly why you usually want to convert QBO to Excel.",
+      bodyLink: { lead: "If the file you have is an .ofx statement from a bank rather than a .qbo from QuickBooks, ", text: "OFX to Excel", tail: " converts that instead.", to: "/ofx-to-excel" }
     },
     dataFields: {
       title: "What Data Does the Converter Extract?",
@@ -1522,8 +1523,10 @@ export const en: Locale = {
       title: "XLSX vs CSV: Which Output Should I Download?",
       xlsxTitle: "XLSX",
       xlsx: "XLSX is the easiest choice for opening transaction data in Excel, filtering rows, and sorting records. The file comes as a single sheet, so you can add your own formulas and summaries after the conversion. That makes it a good fit when you want to build a monthly report or a cash-flow view on top of the exported rows.",
+      xlsxLink: { lead: "For more on the workbook output, see ", text: "QBO to XLSX", tail: ".", to: "/qbo-to-xlsx" },
       csvTitle: "CSV",
       csv: "CSV is a lightweight plain-text format that works well with spreadsheets, databases, scripts, and accounting tools. It keeps the data simple, so it is easy to import into a tool that expects a clean two-dimensional table rather than a formatted workbook.",
+      csvLink: { lead: "For more on the plain-text output, see ", text: "QBO to CSV", tail: ".", to: "/qbo-to-csv" },
       judgment: "After the conversion you can download either format. Whether you convert QBO to Excel for a quick check or to hand off to accounting, pick the format that fits the next step. Use XLSX when you are going to keep working in Excel, and CSV when you need to import the data into another tool or a database."
     },
     features: {
@@ -1598,11 +1601,6 @@ export const en: Locale = {
       subtitle: "Free to use, processed locally, with no QuickBooks installation required.",
       button: "Convert QBO to Excel now"
     },
-    related: {
-      title: "Explore the QBO format converters",
-      csv: "QBO to CSV",
-      xlsx: "QBO to XLSX"
-    },
     footer: {
       copyright: "© {year} QBOtoExcel. All rights reserved.",
       description: "QBOtoExcel",
@@ -1661,12 +1659,14 @@ export const en: Locale = {
       howTo: {
         title: "How to Convert QBO to CSV",
         intro: "Use the converter when you need transaction values in a simple format that another spreadsheet, database, script, or accounting tool can import.",
+        introLink: null,
         steps: ["Choose your .qbo file", "Run the conversion in your browser", "Download the CSV file"],
         closing: "The CSV contains one row per transaction and the fields read from the source file. You can open it in a spreadsheet, import it into a database, or pass it to another tool that works with comma-separated values."
       },
       about: {
         title: "What Is a QBO to CSV Conversion?",
-        body: "QBO is a bank transaction format used by QuickBooks, while CSV is a plain-text table understood by many applications. Converting QBO to CSV gives you a portable copy of the transaction rows without wrapping them in a proprietary accounting workflow. This is useful when the next step is an import, a script, a data check, or a spreadsheet that does not need workbook formatting. The converter reads the QBO file locally, extracts the transaction records it can parse, and prepares a CSV download in your browser."
+        body: "QBO is a bank transaction format used by QuickBooks, while CSV is a plain-text table understood by many applications. Converting QBO to CSV gives you a portable copy of the transaction rows without wrapping them in a proprietary accounting workflow. This is useful when the next step is an import, a script, a data check, or a spreadsheet that does not need workbook formatting. The converter reads the QBO file locally, extracts the transaction records it can parse, and prepares a CSV download in your browser.",
+        bodyLink: { lead: "If your statement arrives as an .ofx rather than a .qbo, ", text: "OFX to Excel", tail: " handles that format.", to: "/ofx-to-excel" },
       },
       useCases: {
         title: "When CSV Is the Right Output",
@@ -1675,7 +1675,8 @@ export const en: Locale = {
       },
       format: {
         title: "What the CSV Contains",
-        body: "Each parsed transaction becomes a row. The exported table includes the date, transaction type, amount, name, memo, transaction ID, and account when those values are present in the QBO record. CSV is intentionally simple: it does not create formulas, multiple worksheets, or presentation formatting. That makes it a good handoff format, but you may want XLSX instead if your next step is a formatted Excel workbook.",
+        body: "Each parsed transaction becomes a row. The exported table includes the date, transaction type, amount, name, memo, transaction ID, and account when those values are present in the QBO record. CSV is intentionally simple: it does not create formulas, multiple worksheets, or presentation formatting. That makes it a good handoff format",
+        bodyLink: { lead: "— use ", text: "QBO to XLSX", tail: " when your next step is a formatted Excel workbook.", to: "/qbo-to-xlsx" },
         points: [
           { title: "Plain-text table", body: "CSV stores rows and values in a format that many spreadsheets, databases, and scripts can read." },
           { title: "One transaction per row", body: "The converter maps each parsed QBO transaction to a row so you can filter or transform the data elsewhere." },
@@ -1712,7 +1713,6 @@ export const en: Locale = {
           { question: "Should I choose CSV or XLSX?", answer: "Choose CSV for a simple import or data handoff. Choose XLSX when you want to continue working in an Excel workbook." }
         ]
       },
-      related: { title: "Related converters", home: "QBO to Excel", csv: "QBO to CSV", xlsx: "QBO to XLSX", ofx: "OFX to Excel" },
       cta: { title: "Convert your QBO file to CSV", subtitle: "Free to use, processed locally, and ready for the next tool in your workflow.", button: "Convert QBO to CSV now" }
     },
     qboToXlsx: {
@@ -1724,12 +1724,14 @@ export const en: Locale = {
       howTo: {
         title: "How to Convert QBO to XLSX",
         intro: "Choose XLSX when you want to continue working with your transaction data in Microsoft Excel or another workbook application.",
+        introLink: { lead: "Prefer a plain-text table? ", text: "QBO to CSV", tail: " converts the same file to CSV.", to: "/qbo-to-csv" },
         steps: ["Choose your .qbo file", "Run the conversion in your browser", "Download the XLSX workbook"],
         closing: "The generated workbook gives each parsed transaction its own row. Open it in Excel to sort, filter, add formulas, or build the summary that fits your records."
       },
       about: {
         title: "What Is a QBO to XLSX Conversion?",
-        body: "QBO is a QuickBooks bank transaction format, while XLSX is the modern workbook format used by Excel. Converting QBO to XLSX gives you a familiar spreadsheet file for reviewing and organizing transaction data outside the original accounting workflow. The converter reads the QBO contents in your browser, maps the transaction fields into a worksheet, and prepares the workbook for download."
+        body: "QBO is a QuickBooks bank transaction format, while XLSX is the modern workbook format used by Excel. Converting QBO to XLSX gives you a familiar spreadsheet file for reviewing and organizing transaction data outside the original accounting workflow. The converter reads the QBO contents in your browser, maps the transaction fields into a worksheet, and prepares the workbook for download.",
+        bodyLink: { lead: "If your statement arrives as an .ofx rather than a .qbo, ", text: "OFX to Excel", tail: " handles that format.", to: "/ofx-to-excel" }
       },
       useCases: {
         title: "When XLSX Is the Right Output",
@@ -1739,6 +1741,7 @@ export const en: Locale = {
       format: {
         title: "What the XLSX Contains",
         body: "The current XLSX export contains one worksheet named Transactions. Each parsed transaction is represented as a row with the date, transaction type, amount, name, memo, transaction ID, and account when available. The converter does not create formulas, multiple sheets, or a finished accounting report. It gives you a clean starting workbook, and you can add the formulas, formatting, and summaries that match your own process after downloading it.",
+        bodyLink: null,
         points: [
           { title: "Excel-compatible workbook", body: "The XLSX file opens in Excel and other applications that support the modern workbook format." },
           { title: "Single Transactions sheet", body: "The current export uses one worksheet so the transaction rows remain easy to inspect and filter." },
@@ -1783,7 +1786,6 @@ export const en: Locale = {
           { question: "Does the workbook come with formatting or a finished report?", answer: "No. The export creates one plain Transactions worksheet with values only. You add the filters, formulas, and summaries you need in Excel afterward." }
         ]
       },
-      related: { title: "Related converters", home: "QBO to Excel", csv: "QBO to CSV", xlsx: "QBO to XLSX", ofx: "OFX to Excel" },
       cta: { title: "Convert your QBO file to XLSX", subtitle: "Open the workbook in Excel and continue with your own sorting, formulas, and summaries.", button: "Convert QBO to XLSX now" }
     },
     ofxToExcel: {
@@ -1812,6 +1814,7 @@ export const en: Locale = {
       howTo: {
         title: "How to Convert OFX to Excel",
         intro: "Your bank hands you an .ofx file, not a spreadsheet. Excel will not open it cleanly, and retyping a statement is not an option. This converter reads the file in your browser and gives you a workbook back.",
+        introLink: { lead: "If the file came from QuickBooks as a .qbo rather than from your bank as an .ofx, ", text: "QBO to Excel", tail: " is the converter you need.", to: "/" },
         steps: ["Choose your .ofx file, or drag it onto the drop area", "Let the browser parse the statement — nothing is uploaded", "Download the XLSX workbook and open it in Excel"],
         closing: "The output is one worksheet named Transactions, with a row for every statement line. There is no sign-up and no upload step: the file stays on your machine, and you can close the tab when you are finished."
       },
@@ -1867,10 +1870,13 @@ export const en: Locale = {
           { question: "Is this OFX to Excel converter free?", answer: "Yes. No account, no payment, and no per-file charge. Convert as many statements as you like." },
           { question: "Is my bank statement uploaded anywhere?", answer: "No. The file is parsed in your browser and never sent to a server. Close the tab and the statement is gone from memory." },
           { question: "What do I get in the spreadsheet?", answer: "One OFX to Excel run produces a single Transactions sheet: date, type, amount, name, memo, transaction ID, and account." },
-          { question: "I have a .qbo file instead. Can I use this?", answer: "No — this page reads .ofx only. A QuickBooks .qbo file needs the QBO to XLSX converter instead." }
+          {
+            question: "I have a .qbo file instead. Can I use this?",
+            answer: "No — this page reads .ofx only. A QuickBooks .qbo file needs the ",
+            answerLink: { text: "QBO to XLSX", tail: " converter instead.", to: "/qbo-to-xlsx" }
+          }
         ]
       },
-      related: { title: "Related converters", home: "QBO to Excel", csv: "QBO to CSV", xlsx: "QBO to XLSX" },
       cta: { title: "Convert your OFX file to Excel", subtitle: "Free, local, and finished in a few seconds.", button: "Convert my OFX file" }
     }
   },

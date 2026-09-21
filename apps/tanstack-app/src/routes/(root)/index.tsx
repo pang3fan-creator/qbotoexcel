@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Check, Database, EyeOff, FileSpreadsheet, Globe, Lock, Shield, Timer, FileDown } from 'lucide-react'
@@ -10,6 +10,7 @@ import { QboConverter } from '@/components/qbo/qbo-converter'
 import { BREADCRUMB_ROW_HEIGHT } from '@/components/page-breadcrumb'
 import { CtaSection } from '@/components/cta-section'
 import { PageEntrance, Reveal } from '@/components/reveal'
+import { ProseLink } from '@/components/prose-link'
 
 // 优势卡片图标（8 张）
 const iconMap = [Lock, FileSpreadsheet, Database, Shield, Globe, Timer, EyeOff, FileDown]
@@ -126,7 +127,12 @@ function HomePage() {
           <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16">
             <Reveal>
               <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.whatIsQbo.title}</h2>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.home.whatIsQbo.body}</p>
+              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+                {t.home.whatIsQbo.body}{' '}
+                {t.home.whatIsQbo.bodyLink.lead}
+                <ProseLink to={t.home.whatIsQbo.bodyLink.to}>{t.home.whatIsQbo.bodyLink.text}</ProseLink>
+                {t.home.whatIsQbo.bodyLink.tail}
+              </p>
             </Reveal>
 
             <Reveal>
@@ -191,27 +197,24 @@ function HomePage() {
             <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="border border-border p-6 md:p-8">
                 <h3 className="text-lg font-semibold text-foreground">{t.home.formatCompare.xlsxTitle}</h3>
-                <p className="mt-2 text-muted-foreground">{t.home.formatCompare.xlsx}</p>
+                <p className="mt-2 text-muted-foreground">
+                  {t.home.formatCompare.xlsx}{' '}
+                  {t.home.formatCompare.xlsxLink.lead}
+                  <ProseLink to={t.home.formatCompare.xlsxLink.to}>{t.home.formatCompare.xlsxLink.text}</ProseLink>
+                  {t.home.formatCompare.xlsxLink.tail}
+                </p>
               </div>
               <div className="border border-border p-6 md:p-8">
                 <h3 className="text-lg font-semibold text-foreground">{t.home.formatCompare.csvTitle}</h3>
-                <p className="mt-2 text-muted-foreground">{t.home.formatCompare.csv}</p>
+                <p className="mt-2 text-muted-foreground">
+                  {t.home.formatCompare.csv}{' '}
+                  {t.home.formatCompare.csvLink.lead}
+                  <ProseLink to={t.home.formatCompare.csvLink.to}>{t.home.formatCompare.csvLink.text}</ProseLink>
+                  {t.home.formatCompare.csvLink.tail}
+                </p>
               </div>
             </div>
             <p className="mt-6 text-muted-foreground">{t.home.formatCompare.judgment}</p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Related format pages */}
-      <section className="border-b border-border">
-        <div className="container px-4 py-10 md:px-6 md:py-14">
-          <Reveal className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4">
-            <p className="font-semibold text-foreground">{t.home.related.title}</p>
-            <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-              <Link to="/qbo-to-csv" className="hover:text-foreground">{t.home.related.csv}</Link>
-              <Link to="/qbo-to-xlsx" className="hover:text-foreground">{t.home.related.xlsx}</Link>
-            </div>
           </Reveal>
         </div>
       </section>
