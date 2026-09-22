@@ -83,6 +83,6 @@ seed-data.sql
 # Local review artifacts
 code_review/
 
-1-gitignore/
+gitignore/
 
 .agents
