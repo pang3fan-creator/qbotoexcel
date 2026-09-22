@@ -131,14 +131,6 @@ export function FooterBadges() {
       height: 40,
     },
     {
-      href: 'https://nextlaunch.io/projects/qbotoexcel',
-      src: 'https://nextlaunch.io/images/badges/nextlaunch-badge-light.svg',
-      alt: t.home.footer.featuredOnNextLaunch,
-      rel: 'noopener noreferrer nofollow',
-      width: 159,
-      height: 40,
-    },
-    {
       href: 'https://tinyhunt.dev/projects/qbotoexcel?utm_source=badge',
       src: 'https://r2.direasy-multi-tenant.focusapps.app/uploads/616d0b1a-3979-4b8c-94d1-b4f1fedd3ead/1783232956807/nynif7cioz/featured-on-light.svg',
       alt: t.home.footer.featuredOnTinyHunt,

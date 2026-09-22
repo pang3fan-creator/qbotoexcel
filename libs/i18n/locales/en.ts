@@ -1628,7 +1628,6 @@ export const en: Locale = {
       approvedOnSaashub: "Approved on SaaSHub",
       aiImageDescriberName: "AI Image Describer",
       featuredOnNewTool: "Featured on NewTool.site",
-      featuredOnNextLaunch: "Featured on Next Launch",
       featuredOnTinyHunt: "Featured on TinyHunt",
       aiToolGoName: "AiToolGo",
       featuredOnAltern: "Featured on Altern",
