@@ -21,6 +21,7 @@
     "db:seed": "node libs/database/scripts.js seed",
     "db:studio": "node libs/database/scripts.js studio",
     "test": "vitest run",
+    "indexnow": "node scripts/indexnow.mjs",
     "test:api": "vitest run --config vitest.api.config.ts",
     "test:watch": "vitest",
     "email:compile": "tsx libs/email/templates/compile.ts",
