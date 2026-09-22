@@ -25,6 +25,14 @@ export function FooterBadges() {
   // Newest badge first. Display dimensions assume a uniform 40px height (h-10).
   const badges: Badge[] = [
     {
+      href: 'https://nextlaunch.io/projects/qbotoexcel',
+      src: 'https://nextlaunch.io/images/badges/top1-light.svg',
+      alt: t.home.footer.nextLaunchTop1Winner,
+      rel: 'noopener noreferrer nofollow',
+      width: 177,
+      height: 40,
+    },
+    {
       href: 'https://startupfa.st',
       src: 'https://startupfa.st/images/badges/powered-by-light.svg',
       alt: t.home.footer.poweredByStartupFast,
@@ -278,7 +286,7 @@ export function FooterBadges() {
         <div className="mx-auto flex w-max items-center gap-4">
           {badges.map((badge) => (
             <a
-              key={badge.href}
+              key={'src' in badge ? badge.src : badge.href}
               href={badge.href}
               title={badge.title}
               target="_blank"
