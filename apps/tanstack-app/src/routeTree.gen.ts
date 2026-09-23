@@ -23,6 +23,7 @@ import { Route as authResetPasswordRouteImport } from './routes/(auth)/reset-pas
 import { Route as authSigninRouteImport } from './routes/(auth)/signin'
 import { Route as authSignupRouteImport } from './routes/(auth)/signup'
 import { Route as rootIndexRouteImport } from './routes/(root)/index'
+import { Route as rootAboutRouteImport } from './routes/(root)/about'
 import { Route as rootDashboardRouteImport } from './routes/(root)/dashboard'
 import { Route as rootOfxToExcelRouteImport } from './routes/(root)/ofx-to-excel'
 import { Route as rootPaymentCancelRouteImport } from './routes/(root)/payment-cancel'
@@ -161,6 +162,11 @@ const authSignupRoute = authSignupRouteImport.update({
 const rootIndexRoute = rootIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootAboutRoute = rootAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteRoute,
 } as any)
 const rootDashboardRoute = rootDashboardRouteImport.update({
@@ -538,6 +544,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof authResetPasswordRoute
   '/signin': typeof authSigninRoute
   '/signup': typeof authSignupRoute
+  '/about': typeof rootAboutRoute
   '/dashboard': typeof rootDashboardRoute
   '/ofx-to-excel': typeof rootOfxToExcelRoute
   '/payment-cancel': typeof rootPaymentCancelRoute
@@ -621,6 +628,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof authResetPasswordRoute
   '/signin': typeof authSigninRoute
   '/signup': typeof authSignupRoute
+  '/about': typeof rootAboutRoute
   '/dashboard': typeof rootDashboardRoute
   '/ofx-to-excel': typeof rootOfxToExcelRoute
   '/payment-cancel': typeof rootPaymentCancelRoute
@@ -709,6 +717,7 @@ export interface FileRoutesById {
   '/(auth)/reset-password': typeof authResetPasswordRoute
   '/(auth)/signin': typeof authSigninRoute
   '/(auth)/signup': typeof authSignupRoute
+  '/(root)/about': typeof rootAboutRoute
   '/(root)/dashboard': typeof rootDashboardRoute
   '/(root)/ofx-to-excel': typeof rootOfxToExcelRoute
   '/(root)/payment-cancel': typeof rootPaymentCancelRoute
@@ -796,6 +805,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/signin'
     | '/signup'
+    | '/about'
     | '/dashboard'
     | '/ofx-to-excel'
     | '/payment-cancel'
@@ -879,6 +889,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/signin'
     | '/signup'
+    | '/about'
     | '/dashboard'
     | '/ofx-to-excel'
     | '/payment-cancel'
@@ -966,6 +977,7 @@ export interface FileRouteTypes {
     | '/(auth)/reset-password'
     | '/(auth)/signin'
     | '/(auth)/signup'
+    | '/(root)/about'
     | '/(root)/dashboard'
     | '/(root)/ofx-to-excel'
     | '/(root)/payment-cancel'
@@ -1199,6 +1211,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof rootIndexRouteImport
+      parentRoute: typeof rootRouteRoute
+    }
+    '/(root)/about': {
+      id: '/(root)/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof rootAboutRouteImport
       parentRoute: typeof rootRouteRoute
     }
     '/(root)/dashboard': {
@@ -1720,6 +1739,7 @@ const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
 )
 
 interface rootRouteRouteChildren {
+  rootAboutRoute: typeof rootAboutRoute
   rootDashboardRoute: typeof rootDashboardRoute
   rootOfxToExcelRoute: typeof rootOfxToExcelRoute
   rootPaymentCancelRoute: typeof rootPaymentCancelRoute
@@ -1733,6 +1753,7 @@ interface rootRouteRouteChildren {
 }
 
 const rootRouteRouteChildren: rootRouteRouteChildren = {
+  rootAboutRoute: rootAboutRoute,
   rootDashboardRoute: rootDashboardRoute,
   rootOfxToExcelRoute: rootOfxToExcelRoute,
   rootPaymentCancelRoute: rootPaymentCancelRoute,

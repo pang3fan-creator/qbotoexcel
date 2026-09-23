@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { getTranslations, safeBaseUrl, seoHead } from '@/lib/seo'
 import { breadcrumbJsonLd, breadcrumbTrail, PAGE_PATHS } from '@/lib/breadcrumbs'
+import { organizationNode } from '@/lib/json-ld'
 import { PageBreadcrumb } from '@/components/page-breadcrumb'
 import { PageEntrance } from '@/components/reveal'
 import { useTranslation } from '@/hooks/use-translation'
@@ -17,10 +18,16 @@ export const Route = createFileRoute('/(root)/privacy')({
 
 function buildJsonLd() {
   const t = getTranslations('en')
+  const siteUrl = safeBaseUrl()
   const trail = breadcrumbTrail(t, '/privacy') ?? []
   return {
     '@context': 'https://schema.org',
-    '@graph': trail.length ? [breadcrumbJsonLd(trail, safeBaseUrl())] : [],
+    // Every public page emits the same Organization node with the same `@id`, so the
+    // entity and its `sameAs` links are corroborated no matter which page is crawled.
+    '@graph': [
+      organizationNode(siteUrl),
+      ...(trail.length ? [breadcrumbJsonLd(trail, siteUrl)] : []),
+    ],
   }
 }
 
@@ -30,7 +37,7 @@ function PrivacyPage() {
   const trail = breadcrumbTrail(t, PAGE_PATHS.privacy)
 
   return (
-    <PageEntrance className="container max-w-3xl px-4 py-16 md:px-6">
+    <PageEntrance className="container max-w-3xl px-4 py-12 md:px-6 md:py-16">
       <div className="mb-8">
         <PageBreadcrumb trail={trail} />
       </div>

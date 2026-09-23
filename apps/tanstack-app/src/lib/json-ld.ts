@@ -24,6 +24,19 @@ export function organizationNode(siteUrl: string) {
       contactType: 'customer support',
       email: 'hello@qbotoexcel.com',
     },
+    // Public listings that identify this exact product, taken from the footer badge
+    // strip. Each is the product's own page on that directory — not the directory's
+    // homepage, which would identify nothing. All were confirmed reachable.
+    sameAs: [
+      'https://www.saashub.com/qbotoexcel',
+      'https://altern.ai/ai/qbo-to-excel-converter',
+      'https://nextlaunch.io/projects/qbotoexcel',
+      'https://newtool.site/item/qbotoexcel',
+      'https://tinyhunt.dev/projects/qbotoexcel',
+      'https://launched.tools/tools/qbotoexcel',
+      'https://aiagentsdirectory.com/agent/qbotoexcel',
+      'https://toolhunter.ai/ai-tool/qbo-to-excel',
+    ],
   }
 }
 
@@ -42,6 +55,9 @@ export function softwareApplicationNode({ siteUrl, path, title, datePublished, d
     url: `${siteUrl}${path}`,
     datePublished,
     dateModified,
+    // The organization authored the app. `author` and `publisher` resolve to the same
+    // `@id`, which is deliberate: nothing here attributes the app to a named person.
+    author: { '@id': `${siteUrl}/#organization` },
     publisher: { '@id': `${siteUrl}/#organization` },
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   }

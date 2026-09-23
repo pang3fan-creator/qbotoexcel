@@ -15,6 +15,7 @@ export const Route = createFileRoute('/sitemap.xml')({
           { path: '/qbo-to-xlsx', lastmod: '2026-09-21' },
           { path: '/ofx-to-excel', lastmod: '2026-09-21' },
           { path: '/pricing', lastmod: '2026-09-21' },
+          { path: '/about', lastmod: '2026-09-23' },
           { path: '/privacy', lastmod: '2026-09-09' },
           { path: '/terms', lastmod: '2026-09-09' },
         ]

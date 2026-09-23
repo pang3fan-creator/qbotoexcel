@@ -982,7 +982,7 @@ export const en: Locale = {
       title: "Pricing questions",
       items: [
         { question: "Is QBO to Excel free?", answer: "Yes. Converting a single QBO or OFX file to XLSX or CSV is free in your browser, with no account and no file limit." },
-        { question: "What does Pro add?", answer: "Pro will add batch conversion for multiple files and higher daily quotas once it launches." },
+        { question: "What does Pro add?", answer: "Pro will add batch conversion for multiple files, early access to new features and priority support once it launches." },
         { question: "Why does it run locally?", answer: "QBO files are processed in your browser, so your transaction data never leaves your device." },
         { question: "When is Pro available?", answer: "Pro is still in progress. You can keep using the free converter today, and we'll announce Pro when it's ready." }
       ]
@@ -1491,7 +1491,7 @@ export const en: Locale = {
     },
     dataFields: {
       title: "What Data Does the Converter Extract?",
-      intro: "The XLSX and CSV output include the fields you need to reconcile and analyze transactions. Each transaction becomes a row, so you can filter by date, total up an account, or match entries against a bank statement. Not every conversion job needs every column, but these cover the common cases. The columns are:",
+      intro: "The XLSX and CSV output include the fields you need to reconcile and analyze transactions. Each transaction becomes a row, so you can filter by date, total up an account, or match entries against a bank statement. Not every conversion job needs every column, but these cover the common cases. The fields are:",
       fields: [
         { name: "Date", desc: "when the transaction posted." },
         { name: "Transaction Type", desc: "the kind of entry, like a debit or a payment." },
@@ -1610,7 +1610,7 @@ export const en: Locale = {
     footer: {
       copyright: "© {year} QBOtoExcel. All rights reserved.",
       description: "QBOtoExcel",
-      navTitle: "Legal",
+      navTitle: "Company",
       qboTitle: "QBO",
       ofxTitle: "OFX",
       qboToExcel: "QBO to Excel",
@@ -2286,12 +2286,32 @@ export const en: Locale = {
     malaysia: "Malaysia",
     thailand: "Thailand"
   },
+  about: {
+    metadata: {
+      title: "About the Free QBO to Excel Converter",
+      description: "QBOtoExcel is a free browser-based converter that turns QuickBooks QBO files and bank OFX statements into Excel XLSX or CSV, with no upload and no account.",
+    },
+    title: "About QBOtoExcel",
+    intro: "QBOtoExcel turns QuickBooks QBO files and bank OFX statements into spreadsheets you can actually work with — sorted, filtered and totalled. It runs entirely in your browser.",
+    sections: [
+      { heading: "What QBOtoExcel does", body: "It converts a QuickBooks QBO file or a bank OFX statement into an Excel workbook (XLSX) or a plain CSV table. Each transaction becomes one row, carrying the date, type, amount, name, memo, transaction ID and account, so the activity can be sorted, filtered or handed to an accountant without a QuickBooks installation." },
+      { heading: "Why it exists", body: "A QBO file is a transaction stream, not a full ledger backup: it holds the deposits and withdrawals that hit an account, but QuickBooks does not make it easy to sort those entries in a plain spreadsheet. QBOtoExcel exists to close that gap." },
+      { heading: "How it works", body: "The conversion runs entirely in your browser. Your file is read locally with JavaScript, so its contents are never transmitted to a server and there is no upload step to trust. The XLSX or CSV you download is produced from data that never left your device." },
+      { heading: "What it costs", body: "Converting a single file is free, with no account, no per-file fee and no limit. A Pro plan is planned for batch conversion, early access to new features and priority support; it is not available yet." },
+    ],
+    contact: {
+      heading: "Contact",
+      body: "Questions, bug reports and data-handling questions are all welcome.",
+      cta: "Contact Support",
+    },
+  },
   breadcrumbs: {
     home: "Home",
     qboToCsv: "QBO to CSV",
     qboToXlsx: "QBO to XLSX",
     ofxToExcel: "OFX to Excel",
     pricing: "Pricing",
+    about: "About",
     privacy: "Privacy Policy",
     terms: "Terms of Service"
   },

@@ -66,6 +66,16 @@ export function SiteFooter({ showBadges = false }: { showBadges?: boolean }) {
             <p className={columnTitleClass}>{t.home.footer.navTitle}</p>
             <ul className={columnListClass}>
               <li>
+                <Link to="/about" className={linkClass}>
+                  {t.home.footer.about}
+                </Link>
+              </li>
+              <li>
+                <a href="mailto:hello@qbotoexcel.com" className={linkClass}>
+                  {t.home.footer.contact}
+                </a>
+              </li>
+              <li>
                 <Link to="/privacy" className={linkClass}>
                   {t.home.footer.privacy}
                 </Link>
@@ -74,11 +84,6 @@ export function SiteFooter({ showBadges = false }: { showBadges?: boolean }) {
                 <Link to="/terms" className={linkClass}>
                   {t.home.footer.terms}
                 </Link>
-              </li>
-              <li>
-                <a href="mailto:hello@qbotoexcel.com" className={linkClass}>
-                  {t.home.footer.contact}
-                </a>
               </li>
             </ul>
           </div>
