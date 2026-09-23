@@ -5,7 +5,6 @@ interface BadgeBase {
   href: string
   title?: string
   rel?: string
-  anchorClassName?: string
 }
 
 /** An image badge hotlinked from the directory, or an inline-markup badge. */
@@ -16,13 +15,38 @@ type Badge = BadgeBase &
   )
 
 /**
+ * The chip every badge sits in. The strip collects 23 badges designed by 23 different
+ * sites; without a shared frame they read as 23 unrelated decorations. One box, one
+ * height and one border is what turns them into a strip.
+ */
+const BADGE_CHIP =
+  'inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#E8E8E8] bg-white px-3'
+
+/**
+ * Desaturated at rest, the badge's own colours on hover.
+ *
+ * The filter has to sit on each anchor rather than on the row: a filter on a parent
+ * applies to the rendered subtree, so a child could never undo it on hover.
+ *
+ * Hover also answers the one caveat of restyling badges at all — some directories ask
+ * that theirs be shown exactly as supplied, and hovering restores it as supplied.
+ */
+const BADGE_TONE = 'grayscale opacity-75 transition duration-200 hover:grayscale-0 hover:opacity-100'
+
+/**
  * Directory badge strip. Homepage-only: the (root) layout renders it through
  * SiteFooter only on `/`. Every outbound link is nofollow.
+ *
+ * Capped at `max-w-3xl` rather than filling the footer: the strip is a credibility
+ * signal, not a feature, and a narrower window shows four badges instead of nine on a
+ * wide screen. The rest stay reachable by scrolling, and mobile is unaffected because
+ * its viewport is already narrower than the cap.
  */
 export function FooterBadges() {
   const { t } = useTranslation()
 
-  // Newest badge first. Display dimensions assume a uniform 40px height (h-10).
+  // Newest badge first. Display dimensions are the artwork's own; every badge renders at
+  // the same height inside the chip, so the declared numbers only keep the aspect ratio.
   const badges: Badge[] = [
     {
       href: 'https://nextlaunch.io/projects/qbotoexcel',
@@ -43,7 +67,6 @@ export function FooterBadges() {
     {
       href: 'https://ai-findr.com/',
       title: t.home.footer.aiFindrName,
-      anchorClassName: 'inline-flex shrink-0 items-center gap-2 rounded-lg border border-[#E8E8E8] bg-white px-3 py-2',
       content: (
         <>
           <svg
@@ -67,7 +90,6 @@ export function FooterBadges() {
     {
       href: 'https://www.seewhatnewai.com',
       title: t.home.footer.seewhatnewaiName,
-      anchorClassName: 'inline-flex shrink-0 items-center gap-2 rounded-lg border border-[#E8E8E8] bg-white px-3 py-2',
       content: (
         <>
           <svg
@@ -100,7 +122,6 @@ export function FooterBadges() {
     {
       href: 'https://describepicture.cc/',
       title: t.home.footer.aiImageDescriberName,
-      anchorClassName: 'inline-flex shrink-0 items-center gap-2 rounded-lg border border-[#E8E8E8] bg-white px-3 py-2',
       content: (
         <>
           <svg
@@ -141,7 +162,6 @@ export function FooterBadges() {
     {
       href: 'https://www.aitoolgo.com',
       title: t.home.footer.aiToolGoName,
-      anchorClassName: 'inline-flex shrink-0 items-center rounded-lg border border-[#E8E8E8] bg-white px-3 py-2',
       content: <span className="text-sm font-semibold">{t.home.footer.aiToolGoName}</span>,
     },
     {
@@ -153,7 +173,6 @@ export function FooterBadges() {
     },
     {
       href: 'https://bowora.com/?via=07g9xedp',
-      anchorClassName: 'inline-flex shrink-0 items-center gap-2 rounded-lg border border-[#E8E8E8] bg-white px-3 py-2',
       content: (
         <>
           <svg width="22" height="22" viewBox="0 0 150 150" fill="none" aria-hidden="true">
@@ -171,7 +190,6 @@ export function FooterBadges() {
     },
     {
       href: 'https://launched.tools/tools/qbotoexcel',
-      anchorClassName: 'inline-flex shrink-0 items-center gap-2 rounded-[10px] border border-[#D4D7C9] bg-white px-3 py-2',
       content: (
         <>
           <span className="flex size-[22px] items-center justify-center rounded-md bg-[#C6F94E]">
@@ -274,7 +292,7 @@ export function FooterBadges() {
 
   return (
     <div className="container px-4 md:px-6 mt-8">
-      <div className="overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border">
+      <div className="mx-auto max-w-3xl overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border">
         <div className="mx-auto flex w-max items-center gap-4">
           {badges.map((badge) => (
             <a
@@ -283,7 +301,7 @@ export function FooterBadges() {
               title={badge.title}
               target="_blank"
               rel={badge.rel ?? 'noopener nofollow'}
-              className={badge.anchorClassName ?? 'shrink-0'}
+              className={`${BADGE_CHIP} ${BADGE_TONE}`}
             >
               {'src' in badge ? (
                 <img
@@ -292,7 +310,7 @@ export function FooterBadges() {
                   width={badge.width}
                   height={badge.height}
                   loading="lazy"
-                  className={`h-10 w-auto${badge.className ? ` ${badge.className}` : ''}`}
+                  className={`h-7 w-auto${badge.className ? ` ${badge.className}` : ''}`}
                 />
               ) : (
                 badge.content
