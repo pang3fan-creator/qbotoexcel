@@ -1,171 +1,214 @@
-# QBOtoExcel Tracking Plan
+# QBOtoExcel 分析埋点方案（Tracking Plan）
 
-> Owned by the `analytics` skill. Read this before adding an event; update it in the same
-> commit as any change to `apps/tanstack-app/src/lib/analytics-events.ts`.
+> 由 `analytics` skill 维护。要加事件先读这里；改 `apps/tanstack-app/src/lib/analytics-events.ts` 时，**必须在同一个提交里更新本文件**。
+>
+> 最后更新：2026-09-23
 
-## Overview
+---
 
-| | |
+## 一、现状速览
+
+| 项 | 值 |
 | --- | --- |
-| Tools | Google Analytics 4 (gtag.js, no GTM), Microsoft Clarity (session replay) |
-| Measurement ID | `GA_MEASUREMENT_ID` Worker var (empty = analytics fully off) |
-| Clarity project ID | `CLARITY_PROJECT_ID` Worker var (empty = replay off) |
-| Code | `src/lib/analytics-events.ts` (names + properties), `src/components/analytics.tsx` (loading), `src/lib/consent.ts` (consent), `src/components/consent-banner.tsx` (banner) |
-| Consent | Strict, region-scoped. See below. |
-| Last updated | 2026-09-23 |
+| GA4 测量 ID | `G-QJXJXG90MS` → 存在 `apps/tanstack-app/wrangler.jsonc` 的 `GA_MEASUREMENT_ID` |
+| Clarity 项目 ID | `ymrh376vpd` → 存在 `CLARITY_PROJECT_ID` |
+| 数据流网址 | `https://qbotoexcel.com/` |
+| 上线状态 | ✅ **已在生产采集**（2026-09-23 实测：GA4 实时报告出现真实访客与 page_view；Clarity 有录像） |
+| 同意模式 | 严格 + 分区（见第八节） |
+| 工具 | GA4（直接用 gtag.js，**不用 GTM**）+ Microsoft Clarity（会话回放） |
 
-Nothing is injected during SSR and nothing loads off the production host: the ids are
-Worker vars the browser cannot read, and the tags are created after hydration from the
-configuration the root loader hands over. Local runs and preview deployments therefore
-stay silent without a GA4 filter.
+**两个 ID 留空即全站关闭**：那时不注入任何第三方脚本、不显示横幅、不上报任何事件。本地与预览部署天然静默（只认生产域名）✓
 
-## Decisions this data has to serve
+### 代码位置
 
-1. Which pages bring people who actually convert a file (not just land and leave)?
-2. Where does the converter funnel break — a file that never parses, or a parse that
-   produces nothing?
-3. Which statement formats and output formats people actually use (QBO vs OFX, XLSX vs CSV).
-4. Do the closing CTAs earn clicks on each page?
+| 文件 | 作用 |
+| --- | --- |
+| `src/lib/analytics-events.ts` | 事件名与属性白名单、`track()`、格式/行数分档工具 |
+| `src/components/analytics.tsx` | 客户端注入脚本、发送 page_view、各道门禁 |
+| `src/lib/consent.ts` | 受管地区判定、同意 cookie（纯函数，有单测） |
+| `src/components/consent-banner.tsx` | 同意横幅 |
+| `src/lib/analytics-scope.ts` | `/admin`、`/dashboard` 的排除规则（纯函数，有单测） |
+| `src/lib/feature-flags.ts` | 服务端把 ID / 国家 / 同意状态交给客户端 |
+| `tests/unit/analytics/` | 上述纯逻辑的单测（3 个文件） |
 
-Anything that does not inform one of those is not tracked.
+---
 
-## Events
+## 二、待办清单
 
-| Event Name | Description | Properties | Trigger |
+### A. 建议尽快做（会影响数据可用性）
+
+- [ ] **① 把 `file_converted` 标记为转化**
+  路径：GA4 → **管理 → 转化 → 新建转化事件** → 名称**精确**填 `file_converted`
+  说明：现在建也行（会显示"未验证"），等真实转换发生就会自动生效。这是本方案的**主转化**。
+
+- [ ] **② 注册 5 个自定义维度**（事件范围）
+  路径：GA4 → **管理 → 自定义定义 → 创建自定义维度** → 范围选**事件** → 参数名逐个填：
+  `source_format`、`output_format`、`row_band`、`reason`、`cta_location`
+  ⚠️ **越早越好**：GA4 只从注册那一刻起才在报表里展现这些参数（事件本身已经在收了，但注册前的数据在报表里查不到）。
+
+- [ ] **③ 验证一次"受管地区"的完整流程**（需要一个欧洲出口）
+  从 EEA / 英国 / 加拿大的网络（VPN 即可）打开站点，确认：**先弹横幅**、未同意前**没有任何上报**、点"同意"后 GA 与 Clarity 才开始工作。
+  注：非受管地区已经由真实访客验证过了（台湾/新加坡访客被正常记录 ✓）。
+
+### B. 可选 / 已决定不做
+
+- [~] **Google 信号（Google Signals）** —— 可选。我们的标签已把广告信号全部置为 denied，不开它不影响正确性；找不到入口就跳过。
+- [x] ~~内部流量过滤~~ —— 不需要：我们已按主机名排除了本地与预览流量，只剩"你自己访问生产"这一件事，不值得再建过滤器。
+- [x] ~~在页脚加"Cookie 设置"入口~~ —— 已决定不加（撤回同意靠清 cookie）。
+- [x] ~~接入 Cloudflare Web Analytics / GTM~~ —— 已决定不做（避免多套并行、避免把配置挪到网页 UI 里）。
+
+### C. 已完成的设置（留档）
+
+- [x] 建 GA4 属性 + Web 数据流，数据流网址 `https://qbotoexcel.com/`
+- [x] 两个 ID 填入 `wrangler.jsonc` 并部署
+- [x] **关闭**增强衡量里的「基于浏览器历史记录事件的页面更改」（否则每次站内跳转双计）
+- [x] 数据保留期改为 **14 个月**
+- [x] Clarity 建项目并验证回放可正常录制
+
+### D. 非分析类、但相关的一件
+
+- [ ] `.agents/product-marketing.md`（给 marketing 系 skill 读的产品上下文）目前被 `.gitignore:88` 忽略整个 `.agents/`，**只存在于本机**。要不要给这一个文件开版本化例外，由你决定。
+
+---
+
+## 三、这套数据要回答的四个问题
+
+1. **哪些页面带来的是"真的会转换文件"的人**（而不只是落地就走）？
+2. **转换漏斗在哪断**：选了文件却解析失败，还是解析成功但一行都没有？
+3. 访客实际用哪种**源格式**（QBO / OFX / QFX）与**输出格式**（XLSX / CSV）？
+4. 各页面的**结尾 CTA** 有没有人点？
+
+**不服务这四个问题的事件，一律不加。**
+
+---
+
+## 四、事件
+
+| 事件名 | 含义 | 属性 | 触发时机 |
 | --- | --- | --- | --- |
-| `page_view` | Page seen, including client-side navigations | `page_location`, `page_title` | Mount, and every route change except `/admin` |
-| `file_converted` | A statement was parsed and a file was produced | `source_format`, `output_format`, `row_band` | Successful conversion |
-| `conversion_failed` | A conversion attempt did not produce rows | `reason` | Decode error, empty result, or an unexpected failure |
-| `cta_clicked` | The closing call-to-action was clicked | `cta_location` | Click on the shared `CtaSection` button |
+| `page_view` | 页面浏览（含站内跳转） | `page_location`、`page_title` | 挂载时 + 每次路由变化（**排除 `/admin`**） |
+| `file_converted` | 解析成功并产出了文件 | `source_format`、`output_format`、`row_band` | 转换成功 |
+| `conversion_failed` | 转换没有产出任何行 | `reason` | 解码失败 / 结果为空 / 其它异常 |
+| `cta_clicked` | 点了结尾的行动号召按钮 | `cta_location` | 共享 `CtaSection` 按钮被点击 |
 
-Property values:
+### 属性取值
 
-| Property | Values |
+| 属性 | 取值 |
 | --- | --- |
-| `source_format` | `qbo`, `ofx`, `qfx` |
-| `output_format` | `xlsx`, `csv`, `both` |
-| `row_band` | `1-10`, `11-100`, `101-1000`, `1000+` |
-| `reason` | `decode_error`, `empty_result`, `unknown` |
-| `cta_location` | the pathname the CTA was clicked on |
+| `source_format` | `qbo`、`ofx`、`qfx` |
+| `output_format` | `xlsx`、`csv`、`both` |
+| `row_band` | `1-10`、`11-100`、`101-1000`、`1000+` |
+| `reason` | `decode_error`、`empty_result`、`unknown` |
+| `cta_location` | 点击发生时的路径名 |
 
-Automatic GA4 enhanced-measurement events are left on and deliberately not duplicated
-by hand: `scroll`, `outbound_click`, `file_download`. **Turn off "Page changes based on
-browser history events"** in the GA4 data stream, or client-side navigations will be
-counted twice.
+### 自动采集的事件（不要重复造）
 
-## Custom dimensions
+GA4 的**增强衡量**已经自带：`scroll`（滚动）、`outbound_click`（出站点击）、`file_download`（文件下载）。我们刻意**不**重复实现它们。
 
-Register these in GA4 Admin → Data display → Custom definitions (event scope) or they
-cannot be used in reports:
+⚠️ **但必须关掉「基于浏览器历史记录事件的页面更改」**：`page_view` 由我们代码手动发送（`send_page_view: false`），那个开关开着会让每次站内跳转被算两次。
 
-| Name | Scope | Parameter |
+---
+
+## 五、自定义维度（需在 GA4 后台注册后才可用）
+
+路径：GA4 → 管理 → 自定义定义 → 创建自定义维度 → 范围选**事件**。
+
+| 名称 | 范围 | 参数名 |
 | --- | --- | --- |
-| Source format | Event | `source_format` |
-| Output format | Event | `output_format` |
-| Row band | Event | `row_band` |
-| Failure reason | Event | `reason` |
-| CTA location | Event | `cta_location` |
+| 源格式 | 事件 | `source_format` |
+| 输出格式 | 事件 | `output_format` |
+| 行数区间 | 事件 | `row_band` |
+| 失败原因 | 事件 | `reason` |
+| CTA 位置 | 事件 | `cta_location` |
 
-## Conversions
+未注册的参数，采集到了也**在报表里查不到**。
 
-| Conversion | Event | Counting |
+---
+
+## 六、转化
+
+| 转化 | 事件 | 计数方式 |
 | --- | --- | --- |
-| File converted | `file_converted` | Every event |
+| 文件转换完成 | `file_converted` | 每次事件都计（Every event） |
 
-Mark it in GA4 Admin → Events. No conversion value is set: nothing is sold on the
-public converter yet.
+在 GA4 → 管理 → 转化 里标记。**目前不设转化价值**：公开转换器上还没有任何收费行为。
 
-## Privacy
+---
 
-- **No PII, ever.** The only keys that reach the data layer are the ones in the table
-  above; `track()` forwards nothing else, so even a mis-typed call cannot leak a file
-  name, an exact row count or an account id. A unit test asserts this.
-- `row_band` exists so reports can separate a small statement from a large one without
-  the exact count leaving the browser.
-- Clarity records sessions, so the converters carry `data-clarity-mask="true"`: the
-  file name a visitor picked is never captured. Clarity is not loaded on `/admin` or
-  `/dashboard`, and a session that navigates into either is asked to stop.
-- Ad signals (`ad_storage`, `ad_user_data`, `ad_personalization`) stay denied — this
-  site runs no advertising.
+## 七、隐私（硬规则）
 
-## Consent
+- **绝不发送 PII**。能进 dataLayer 的键只有上一节列出的那些；`track()` 会**只转发该事件声明过的键**，所以即使有人写错类型、把文件名传进去，也进不了上报（有单测专门守这一条）。
+- `row_band` 存在的原因就是：报表能区分"小账单/大账单"，但**精确行数不出浏览器**。
+- Clarity 是会话录制，所以转换器带 `data-clarity-mask="true"`：**用户选的文件名永远不会被录到**。Clarity 在 `/admin` 与 `/dashboard` **不加载**；从公开页走进这两条路径时会请它停止录制。
+- 所有广告信号（`ad_storage`、`ad_user_data`、`ad_personalization`）**恒为 denied** —— 本站不投广告。
 
-- Managed regions: the EEA (EU 27 + Iceland, Liechtenstein, Norway), the United Kingdom
-  and Canada. Everywhere else is measured without a banner.
-- Strict mode: in a managed region **nothing loads until the visitor accepts** (no
-  cookieless pings). Declining loads nothing at all.
-- The choice lives in the `analytics_consent` cookie for 180 days. There is no
-  in-page way to change it; clearing cookies is the withdrawal path (owner decision).
-- The banner links to the privacy policy, which names both providers, the cookie and
-  the 180-day lifetime.
-- The banner is rendered in the server HTML — the root loader resolves the country and
-  reads the stored choice — so it never flashes in after hydration.
-- `requiresConsent()` treats a missing or non-country value (`''`, `T1` for Tor, `XX`
-  for an ungeolocatable client) as managed.
+---
 
-## UTM conventions
+## 八、同意（Consent）
 
-Lowercase, underscored, always set on anything we publish:
+- **受管地区**：EEA（EU 27 + 冰岛/列支敦士登/挪威）、英国、加拿大。其它地区不弹横幅、直接采集。
+- **严格模式**：受管地区在访客点"同意"之前**什么都不加载**（不使用 GA 的"无 cookie ping"）。点"拒绝"则完全不加载。
+- 选择存在 `analytics_consent` cookie 里，有效期 **180 天**。站内**没有**修改入口（撤回＝清 cookie，这是明确取舍）。
+- 横幅在**服务端 HTML 里就已渲染**（根 loader 解析国家 + 读 cookie），所以**不会闪烁**，也没有水合不一致。
+- `requiresConsent()` 对"读不出来的值"按严格侧处理：空值、非国家码（如 Tor 的 `T1`）、以及 Cloudflare 无法定位时返回的 **`XX`**；名单之外的两字母码（如 `US`）则不受管。
+- ⚠️ **解读注意**：受管地区只有点了"同意"的人才会出现在 GA 里 → **不要用 GA 的访客数推断 EEA 的真实流量**，它会系统性偏低。
 
-| Parameter | Convention | Example |
+---
+
+## 九、UTM 规范
+
+一律小写、下划线，凡是我们对外发布的链接都带上：
+
+| 参数 | 约定 | 例 |
 | --- | --- | --- |
-| `utm_source` | the site or platform | `producthunt`, `newsletter`, `saashub` |
-| `utm_medium` | the channel type | `listing`, `email`, `social` |
-| `utm_campaign` | the push, `yyyy-mm-topic` | `2026-10-launch` |
-| `utm_content` | the asset when several point to one page | `hero_cta`, `footer_link` |
+| `utm_source` | 站点/平台 | `producthunt`、`newsletter`、`saashub` |
+| `utm_medium` | 渠道类型 | `listing`、`email`、`social` |
+| `utm_campaign` | 那次推广，`yyyy-mm-主题` | `2026-10-launch` |
+| `utm_content` | 同一页多个素材时区分 | `hero_cta`、`footer_link` |
 
-Never tag internal links, and never mix a `?ref=` referral with a UTM on the same URL.
+**绝不给站内链接打 UTM**；同一个 URL 也不要既有 `?ref=` 又有 UTM。
 
-## Admin setup checklist (outside this repo)
+---
 
-Everything here happens in the two vendor dashboards. The code side is already done: it
-reads `GA_MEASUREMENT_ID` and `CLARITY_PROJECT_ID`, and with either empty it injects
-nothing at all, so an unfilled id is a supported state rather than a half-finished one.
+## 十、Google / Microsoft 后台设置清单
+
+这些都在两家后台，**不在本仓库**。代码侧已经完成：读 `GA_MEASUREMENT_ID` 与 `CLARITY_PROJECT_ID`，任一为空就什么都不注入，所以"ID 留空"是一个受支持的正常状态。
 
 ### GA4
 
-| Step | Where | Why |
+| 步骤 | 位置 | 为什么 |
 | --- | --- | --- |
-| Create the property, then a **Web** data stream for `https://qbotoexcel.com` | Admin | the stream's **Measurement ID** (`G-…`) is what goes in the Worker var — not the numeric Property ID or Stream ID |
-| Choose the reporting **time zone** deliberately | property creation | it cannot be changed afterwards |
-| Turn **off** "Page changes based on browser history events" | Admin → Data streams → Enhanced measurement | `page_view` is sent by `components/analytics.tsx`; leaving this on counts every client-side navigation twice |
-| Set **data retention** to 14 months | Admin → Data collection | the default is 2 months |
-| Turn **Google Signals** off | Admin → Data collection | the tags deny every ad signal, so there is nothing to model |
-| Create the conversion `file_converted` | Admin → Conversions | it can be created before the event ever fires |
-| Register the five event-scoped custom dimensions | Admin → Custom definitions | see the table above; an unregistered parameter cannot be reported on |
-| Do **not** enable GTM | — | gtag.js is deliberate |
+| 建属性 + 为 `https://qbotoexcel.com` 建 **Web 数据流** | 管理 | 数据流的**测量 ID**（`G-…`）才是要填进 Worker var 的那个 —— **不是**数字的"属性 ID"或"数据流 ID" |
+| 慎重选择**时区** | 建属性时 | **建完无法更改** |
+| **关闭**「基于浏览器历史记录事件的页面更改」 | 管理 → 数据流 → 增强型衡量功能 | `page_view` 由我们手动发送，开着会双计 |
+| 数据保留期设 **14 个月** | 管理 → 数据收集和修改 → 数据保留 | 默认只有 2 个月 |
+| **关闭 Google 信号** | 管理 → 数据收集和修改 → 数据收集 | 标签已把所有广告信号置 denied |
+| 建转化 `file_converted` | 管理 → 转化 | 见第二节 A-① |
+| 注册 5 个自定义维度 | 管理 → 自定义定义 | 见第五节 |
+| **不要**启用 GTM | —— | 用 gtag.js 是刻意的 |
 
 ### Microsoft Clarity
 
-| Step | Where | Why |
+| 步骤 | 位置 | 为什么 |
 | --- | --- | --- |
-| Create the project for `https://qbotoexcel.com` | Settings | the **Project ID** is what goes in the Worker var — not the account id |
-| Check the masking level | Settings | the converter is already masked with `data-clarity-mask`; a stricter level is available if wanted |
-| Optionally link the GA4 property | Settings | makes replay and reports navigable from one another |
+| 为 `https://qbotoexcel.com` 建项目 | 设置 | **项目 ID**（不是账户 ID）才是要填的那个 |
+| 看一眼遮罩档位 | 设置 | 转换器已经用 `data-clarity-mask` 遮住了，**默认档位就够**；想更保守可切最严档（代价：回放里所有文字都被遮掉） |
+| 可选：关联 GA4 属性 | 设置 | 让回放和报表能互相跳转 |
 
-Neither dashboard needs consent configuration: in a managed region the tags are never
-loaded before an explicit accept, so there is nothing to gate there.
+两个后台都**不需要**配同意：受管地区不点同意，我们根本不加载标签，没有可 gate 的东西。
 
-### First verification, once the ids are deployed
+### 上线后第一次验证（现状：大部分已验）
 
-1. Watch **GA4 → Reports → Realtime**. Standard reports take 24–48 hours to populate,
-   which is expected rather than a fault. The GA Debugger browser extension shows events
-   as they fire, without any code change.
-2. Navigate between two pages: one `page_view` each, no duplicates.
-3. Convert a file: one `file_converted`.
-4. Visit from outside the managed regions: **no banner**. A banner there means the
-   country never arrived from `request.cf` and every visitor is being treated as managed —
-   confirm the platform passes `cf` through to `getRequest()` before changing anything
-   else.
-5. From a managed region: the banner appears and **nothing** is collected before
-   accepting.
+1. ✅ **已验**：GA4 → 报表 → **实时** 出现真实访客与 page_view（台湾、新加坡）。标准报表要 24–48 小时才加工完，**别慌**。想看实时事件可用 Chrome 扩展 "Google Analytics Debugger"（不需要改代码）。
+2. ✅ **已验**：站内跳转每次只算一次 page_view（实测：首屏 1 条 + 跳转 1 条）。
+3. ⏳ **待验**：真实转换一次 → `file_converted`（需要在生产上真的转一个文件）。
+4. ✅ **已验**：非受管地区访问**不弹横幅**（台湾/新加坡访客被正常记录）。若**弹了**横幅，说明国家码没透传、所有人都被当成受管 —— 那时再查平台是否把 `cf` 传给了 `getRequest()`。
+5. ⏳ **待验**：受管地区（见第二节 A-③）。
 
-The owner's own production visits are counted — only local and preview hosts are
-skipped. Defining internal traffic by IP in GA4 and adding an exclusion filter is the
-fix if that becomes noise.
+> 你自己的生产访问**会被计入**（我们只排除了本地与预览）。如果嫌吵，可在 GA4 里按 IP 定义"内部流量"并加一条数据过滤器 —— 可选。
 
-## Phase 2 (planned, not implemented)
+---
 
-Account and revenue events, once the Pro plan is live: `sign_up`, `login`,
-`purchase_completed`, `subscription_cancelled`, and attribution reconciliation across
-GA4 and the payment provider. Add them here first, then implement.
+## 十一、第二阶段（计划中，未实现）
+
+等 Pro 计划真正上线后再做：账号与收入侧事件 —— `sign_up`、`login`、`purchase_completed`、`subscription_cancelled`，以及 GA4 与支付渠道之间的对账。**先写进本文件，再动手实现。**
