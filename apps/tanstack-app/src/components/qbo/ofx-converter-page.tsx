@@ -3,7 +3,7 @@ import { PageBreadcrumb } from '@/components/page-breadcrumb'
 import { CtaSection } from '@/components/cta-section'
 import { PageEntrance, Reveal } from '@/components/reveal'
 import { ProseLink } from '@/components/prose-link'
-import { FaqAccordion, FieldTable, IconList, NumberedCards, OutputSpecs, PointCards, Section } from '@/components/content-blocks'
+import { CitedSource, FaqAccordion, FieldTable, IconList, NumberedCards, OutputSpecs, PointCards, Section } from '@/components/content-blocks'
 import { PAGE_PATHS, breadcrumbTrail } from '@/lib/breadcrumbs'
 import { useTranslation } from '@/hooks/use-translation'
 
@@ -60,6 +60,7 @@ export function OfxConverterPage() {
         <Reveal>
           <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{page.about.title}</h2>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{page.about.body}</p>
+          <CitedSource {...page.about.citation} />
         </Reveal>
       </Section>
 

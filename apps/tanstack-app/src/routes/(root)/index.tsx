@@ -14,7 +14,7 @@ import { BREADCRUMB_ROW_HEIGHT } from '@/components/page-breadcrumb'
 import { CtaSection } from '@/components/cta-section'
 import { PageEntrance, Reveal } from '@/components/reveal'
 import { ProseLink } from '@/components/prose-link'
-import { FaqAccordion, IconList, NumberedCards, OutputSpecs, Section } from '@/components/content-blocks'
+import { CitedSource, FaqAccordion, IconList, NumberedCards, OutputSpecs, Section } from '@/components/content-blocks'
 
 // 优势卡片图标（8 张）
 const iconMap = [Lock, FileSpreadsheet, Database, Shield, Globe, Timer, EyeOff, FileDown]
@@ -93,6 +93,7 @@ function HomePage() {
             <ProseLink to={t.home.whatIsQbo.bodyLink.to}>{t.home.whatIsQbo.bodyLink.text}</ProseLink>
             {t.home.whatIsQbo.bodyLink.tail}
           </p>
+          <CitedSource {...t.home.whatIsQbo.citation} />
         </Reveal>
       </Section>
 

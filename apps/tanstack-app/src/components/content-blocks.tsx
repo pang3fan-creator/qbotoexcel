@@ -136,6 +136,35 @@ export function FieldTable({ columnLabel, valueLabel, rows }: {
 }
 
 /**
+ * An attributed source note: prose that wraps one outbound link, rendered as the tail of
+ * the section or table whose claim it supports.
+ *
+ * The link is deliberately followed rather than `nofollow`-ed — it is an editorial
+ * citation to the source of a claim, not a paid placement or a directory badge.
+ */
+export function CitedSource({ lead, text, tail, href }: {
+  lead: string
+  text: string
+  tail: string
+  href: string
+}) {
+  return (
+    <p className="mt-4 text-sm text-muted-foreground">
+      {lead}
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener"
+        className="underline underline-offset-4 transition-colors hover:text-foreground"
+      >
+        {text}
+      </a>
+      {tail}
+    </p>
+  )
+}
+
+/**
  * The output figures the tool pages share, rendered as the tail of the section that
  * describes the output rather than as a section of its own.
  *
@@ -156,19 +185,7 @@ export function OutputSpecs({ title, intro, columnLabel, valueLabel, rows, sourc
       <h3 className="mt-12 text-xl font-semibold text-foreground">{title}</h3>
       <p className="mt-3 leading-relaxed text-muted-foreground">{intro}</p>
       <FieldTable columnLabel={columnLabel} valueLabel={valueLabel} rows={rows} />
-      <p className="mt-4 text-sm text-muted-foreground">
-        {source.lead}
-        {/* An editorial citation to the source itself, so it is followed rather than nofollowed. */}
-        <a
-          href={source.href}
-          target="_blank"
-          rel="noopener"
-          className="underline underline-offset-4 transition-colors hover:text-foreground"
-        >
-          {source.text}
-        </a>
-        {source.tail}
-      </p>
+      <CitedSource {...source} />
     </>
   )
 }

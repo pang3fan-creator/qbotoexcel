@@ -3,7 +3,7 @@ import { PageBreadcrumb } from '@/components/page-breadcrumb'
 import { CtaSection } from '@/components/cta-section'
 import { PageEntrance, Reveal } from '@/components/reveal'
 import { ProseLink } from '@/components/prose-link'
-import { FaqAccordion, FieldTable, IconList, NumberedCards, OutputSpecs, PointCards, Section } from '@/components/content-blocks'
+import { CitedSource, FaqAccordion, FieldTable, IconList, NumberedCards, OutputSpecs, PointCards, Section } from '@/components/content-blocks'
 import { PAGE_PATHS, breadcrumbTrail } from '@/lib/breadcrumbs'
 import { useTranslation } from '@/hooks/use-translation'
 
@@ -100,6 +100,9 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
             )}
           </p>
           <PointCards points={page.format.points} />
+          {/* The xlsx-only citation for the container format. It lives inside this shared
+              section so both branches still contribute the same number of sections. */}
+          {isXlsx && <CitedSource {...t.formatPages.qboToXlsx.citation} />}
           <OutputSpecs {...t.outputSpecs} />
         </Reveal>
       </Section>
@@ -117,6 +120,7 @@ export function FormatConverterPage({ format, outputFocus }: FormatPageProps) {
               <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.formatPages.qboToCsv.troubleshooting.title}</h2>
               <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.formatPages.qboToCsv.troubleshooting.intro}</p>
               <PointCards points={t.formatPages.qboToCsv.troubleshooting.items} />
+              <CitedSource {...t.formatPages.qboToCsv.troubleshooting.citation} />
             </Reveal>
           </Section>
           <Section>

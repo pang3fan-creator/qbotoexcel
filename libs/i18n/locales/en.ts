@@ -1487,7 +1487,13 @@ export const en: Locale = {
     whatIsQbo: {
       title: "What Is a QBO File?",
       body: "A QBO file is a bank transaction file used by QuickBooks to import or exchange account activity. It is a transaction stream, not a full ledger backup, so it holds the individual deposits and withdrawals that hit a bank account rather than your whole company's books. If you have exported bank activity from QuickBooks, you have seen a .qbo file. The catch is that QuickBooks does not make it easy to sort those transactions in a plain spreadsheet, which is exactly why you usually want to convert QBO to Excel.",
-      bodyLink: { lead: "If the file you have is an .ofx statement from a bank rather than a .qbo from QuickBooks, ", text: "OFX to Excel", tail: " converts that instead.", to: "/ofx-to-excel" }
+      bodyLink: { lead: "If the file you have is an .ofx statement from a bank rather than a .qbo from QuickBooks, ", text: "OFX to Excel", tail: " converts that instead.", to: "/ofx-to-excel" },
+      citation: {
+        lead: "OFX itself is maintained by the ",
+        text: "Financial Data Exchange",
+        tail: ", whose OFX Work Group reports that \"more than 7,000 banks and brokerages use OFX\".",
+        href: "https://financialdataexchange.org/about-fdx/ofx-work-group/",
+      }
     },
     dataFields: {
       title: "What Data Does the Converter Extract?",
@@ -1697,7 +1703,13 @@ export const en: Locale = {
           { title: "Check the delimiter when you import", body: "This export separates columns with a comma. If every transaction lands in one cell, your spreadsheet is splitting on a different character. When you import, pick comma as the delimiter and the rows line up." },
           { title: "Why accented names and symbols matter", body: "The file begins with a UTF-8 byte-order mark, which is what tells Excel to read accented names and currency symbols correctly. If you see odd characters instead of a name, the file was opened with the wrong encoding rather than saved with bad data." },
           { title: "Open it explicitly instead of double-clicking", body: "In some regions a double-click opens the file in a locale-aware editor that assumes a semicolon separator. Open the CSV inside your spreadsheet and set the import options yourself, choosing comma and text format for the ID and account columns so no value loses its formatting." }
-        ]
+        ],
+        citation: {
+          lead: "The record format our export follows is the one RFC 4180 documents: \"Each record is located on a separate line, delimited by a line break (CRLF).\" See ",
+          text: "RFC 4180",
+          tail: " (IETF, October 2005).",
+          href: "https://www.rfc-editor.org/rfc/rfc4180.html",
+        }
       },
       scenarios: {
         title: "Ways to Put the CSV to Work",
@@ -1754,6 +1766,12 @@ export const en: Locale = {
           { title: "Fields from the QBO record", body: "The worksheet can include date, type, amount, name, memo, transaction ID, and account." },
           { title: "Local processing", body: "The file is parsed in your browser and its QBO contents are not uploaded to our server." }
         ]
+      },
+      citation: {
+        lead: "The .xlsx container itself is Office Open XML, the format published as ",
+        text: "ECMA-376",
+        tail: ".",
+        href: "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
       },
       fieldGuide: {
         title: "What Each Column in the Workbook Means",
@@ -1826,7 +1844,13 @@ export const en: Locale = {
       },
       about: {
         title: "What Is an OFX File?",
-        body: "OFX stands for Open Financial Exchange. Banks, credit unions, and brokerages use it to export statements, and it is the format behind the .ofx files you download from online banking. Most version 1.x files are SGML rather than XML: tags go unclosed and header values go unquoted, which is why tools that expect XML refuse to open them. Version 2.x is proper XML. This converter reads both. An OFX to Excel conversion is then mostly a flattening job — the statement is a nested list of transactions, and the spreadsheet is that same list laid out in rows."
+        body: "OFX stands for Open Financial Exchange. Banks, credit unions, and brokerages use it to export statements, and it is the format behind the .ofx files you download from online banking. Most version 1.x files are SGML rather than XML: tags go unclosed and header values go unquoted, which is why tools that expect XML refuse to open them. Version 2.x is proper XML. This converter reads both. An OFX to Excel conversion is then mostly a flattening job — the statement is a nested list of transactions, and the spreadsheet is that same list laid out in rows.",
+        citation: {
+          lead: "The Financial Data Exchange, whose OFX Work Group maintains the standard, describes that history the same way: \"OFX has evolved through the years from OFX 1.0, which used an SGML syntax, to the current OFX 2.2, which uses XML.\" The same page reports that \"more than 7,000 banks and brokerages use OFX\". See ",
+          text: "the OFX Work Group",
+          tail: ".",
+          href: "https://financialdataexchange.org/about-fdx/ofx-work-group/",
+        }
       },
       useCases: {
         title: "What an Exported Statement Lets You Do",
@@ -2318,7 +2342,7 @@ export const en: Locale = {
       { field: "Excel's worksheet ceiling", description: "1,048,576 rows by 16,384 columns" },
     ],
     source: {
-      lead: "The Excel figure is Microsoft's own published worksheet limit — see ",
+      lead: "Microsoft lists \"Total number of rows and columns on a worksheet\" as 1,048,576 rows by 16,384 columns — see ",
       text: "Excel specifications and limits",
       tail: ".",
       href: "https://support.microsoft.com/en-us/excel/excel-specifications-and-limits",
