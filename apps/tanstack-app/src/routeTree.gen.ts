@@ -13,6 +13,7 @@ import { Route as LangRouteImport } from './routes/$lang'
 import { Route as authRouteRouteImport } from './routes/(auth)/route'
 import { Route as rootRouteRouteImport } from './routes/(root)/route'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as LangIndexRouteImport } from './routes/$lang/index'
@@ -110,6 +111,11 @@ const rootRouteRoute = rootRouteRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
@@ -524,6 +530,7 @@ const ApiAdminUsersUpdateIndexRoute =
 export interface FileRoutesByFullPath {
   '/$lang': typeof LangRouteWithChildren
   '/admin': typeof AdminRouteWithChildren
+  '/llms.txt': typeof LlmsDottxtRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/$lang/$': typeof LangSplatRoute
@@ -606,6 +613,7 @@ export interface FileRoutesByFullPath {
   '/api/admin/users/update/': typeof ApiAdminUsersUpdateIndexRoute
 }
 export interface FileRoutesByTo {
+  '/llms.txt': typeof LlmsDottxtRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/$lang/$': typeof LangSplatRoute
@@ -693,6 +701,7 @@ export interface FileRoutesById {
   '/(root)': typeof rootRouteRouteWithChildren
   '/$lang': typeof LangRouteWithChildren
   '/admin': typeof AdminRouteWithChildren
+  '/llms.txt': typeof LlmsDottxtRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/$lang/$': typeof LangSplatRoute
@@ -779,6 +788,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/$lang'
     | '/admin'
+    | '/llms.txt'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/$lang/$'
@@ -861,6 +871,7 @@ export interface FileRouteTypes {
     | '/api/admin/users/update/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/llms.txt'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/$lang/$'
@@ -947,6 +958,7 @@ export interface FileRouteTypes {
     | '/(root)'
     | '/$lang'
     | '/admin'
+    | '/llms.txt'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/$lang/$'
@@ -1034,6 +1046,7 @@ export interface RootRouteChildren {
   rootRouteRoute: typeof rootRouteRouteWithChildren
   LangRoute: typeof LangRouteWithChildren
   AdminRoute: typeof AdminRouteWithChildren
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiChatRoute: typeof ApiChatRoute
@@ -1116,6 +1129,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/robots.txt': {
@@ -1778,6 +1798,7 @@ const rootRouteChildren: RootRouteChildren = {
   rootRouteRoute: rootRouteRouteWithChildren,
   LangRoute: LangRouteWithChildren,
   AdminRoute: AdminRouteWithChildren,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiChatRoute: ApiChatRoute,

@@ -1,0 +1,67 @@
+import { config } from '@config'
+import { createFileRoute } from '@tanstack/react-router'
+import { getTranslations } from '@/lib/seo'
+
+/**
+ * The `/llms.txt` file: a curated, Markdown overview of the site for AI agents
+ * (see llmstxt.org). Served like `robots.txt` and `sitemap.xml` — same handler
+ * shape, same cache headers, URLs derived from `config.app.baseUrl` so the host
+ * is never hardcoded. The body is assembled line by line to match the array-join
+ * style of those two sibling routes.
+ *
+ * Prices and availability are read from the same translations the pricing page
+ * uses, so a plan change cannot leave this file telling agents something stale.
+ * The plan data in `config/payment.ts` is unrelated template leftover — never
+ * source anything here from it.
+ */
+export const Route = createFileRoute('/llms.txt')({
+  server: {
+    handlers: {
+      GET: () => {
+        const pageUrl = (path: string) => new URL(path, config.app.baseUrl).href
+        const { app } = config
+        const { pricing } = getTranslations(app.i18n.defaultLocale)
+
+        const body = [
+          `# ${app.name}`,
+          '',
+          `> ${app.name} converts QuickBooks \`.qbo\` and bank \`.ofx\` transaction files into Excel (XLSX) or CSV, entirely in the browser — no upload, no account, and no cost for single-file conversions.`,
+          '',
+          `${app.name} is a free, browser-based file converter. Files are parsed locally with JavaScript, so transaction data never leaves the user's device and nothing is uploaded to a server. There is no sign-up, no per-file fee, and no limit on single-file conversions.`,
+          '',
+          'Each converted transaction becomes one row, with the fields `date`, `type`, `amount`, `name`, `memo`, `transactionId` and `account` (labelled Date, Transaction Type, Amount, Name, Memo, Transaction ID and Account in the app).',
+          '',
+          'A `.qbo` file is a bank transaction file used by QuickBooks; an `.ofx` file is the equivalent bank statement format. Both are transaction streams, not full ledger backups.',
+          '',
+          '## Converters',
+          '',
+          `- [QBO to Excel converter](${pageUrl('/')}): Convert a QuickBooks \`.qbo\` file to XLSX or CSV in the browser.`,
+          `- [QBO to CSV](${pageUrl('/qbo-to-csv')}): Output a plain CSV transaction table from a \`.qbo\` file.`,
+          `- [QBO to XLSX](${pageUrl('/qbo-to-xlsx')}): Output an Excel-compatible \`.xlsx\` workbook from a \`.qbo\` file.`,
+          `- [OFX to Excel](${pageUrl('/ofx-to-excel')}): Convert a bank \`.ofx\` statement to XLSX or CSV.`,
+          '',
+          '## Pricing',
+          '',
+          `- [Pricing](${pageUrl('/pricing')}): ${pricing.free.name} — ${pricing.free.price}, ${pricing.free.tagline.toLowerCase()}. ${pricing.pro.name} — ${pricing.pro.price}, ${pricing.pro.badge.toLowerCase()} (batch conversion, priority support, early access).`,
+          '',
+          '## Legal',
+          '',
+          `- [Privacy policy](${pageUrl('/privacy')}): Files are processed locally in the browser and are never uploaded.`,
+          `- [Terms of service](${pageUrl('/terms')}): Terms governing use of the converter.`,
+          '',
+          '## Optional',
+          '',
+          '- [Contact](mailto:hello@qbotoexcel.com): Support email.',
+          '',
+        ].join('\n')
+
+        return new Response(body, {
+          headers: {
+            'Cache-Control': 'public, max-age=3600, s-maxage=86400',
+            'Content-Type': 'text/markdown; charset=utf-8',
+          },
+        })
+      },
+    },
+  },
+})
