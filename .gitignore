@@ -83,6 +83,8 @@ seed-data.sql
 # Local review artifacts
 code_review/
 
+# Local-only agent folder, except the product context every marketing skill reads.
 gitignore/
 
-.agents
+.agents/*
+!.agents/product-marketing.md
