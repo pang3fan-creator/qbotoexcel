@@ -116,6 +116,54 @@ Lowercase, underscored, always set on anything we publish:
 
 Never tag internal links, and never mix a `?ref=` referral with a UTM on the same URL.
 
+## Admin setup checklist (outside this repo)
+
+Everything here happens in the two vendor dashboards. The code side is already done: it
+reads `GA_MEASUREMENT_ID` and `CLARITY_PROJECT_ID`, and with either empty it injects
+nothing at all, so an unfilled id is a supported state rather than a half-finished one.
+
+### GA4
+
+| Step | Where | Why |
+| --- | --- | --- |
+| Create the property, then a **Web** data stream for `https://qbotoexcel.com` | Admin | the stream's **Measurement ID** (`G-…`) is what goes in the Worker var — not the numeric Property ID or Stream ID |
+| Choose the reporting **time zone** deliberately | property creation | it cannot be changed afterwards |
+| Turn **off** "Page changes based on browser history events" | Admin → Data streams → Enhanced measurement | `page_view` is sent by `components/analytics.tsx`; leaving this on counts every client-side navigation twice |
+| Set **data retention** to 14 months | Admin → Data collection | the default is 2 months |
+| Turn **Google Signals** off | Admin → Data collection | the tags deny every ad signal, so there is nothing to model |
+| Create the conversion `file_converted` | Admin → Conversions | it can be created before the event ever fires |
+| Register the five event-scoped custom dimensions | Admin → Custom definitions | see the table above; an unregistered parameter cannot be reported on |
+| Do **not** enable GTM | — | gtag.js is deliberate |
+
+### Microsoft Clarity
+
+| Step | Where | Why |
+| --- | --- | --- |
+| Create the project for `https://qbotoexcel.com` | Settings | the **Project ID** is what goes in the Worker var — not the account id |
+| Check the masking level | Settings | the converter is already masked with `data-clarity-mask`; a stricter level is available if wanted |
+| Optionally link the GA4 property | Settings | makes replay and reports navigable from one another |
+
+Neither dashboard needs consent configuration: in a managed region the tags are never
+loaded before an explicit accept, so there is nothing to gate there.
+
+### First verification, once the ids are deployed
+
+1. Watch **GA4 → Reports → Realtime**. Standard reports take 24–48 hours to populate,
+   which is expected rather than a fault. The GA Debugger browser extension shows events
+   as they fire, without any code change.
+2. Navigate between two pages: one `page_view` each, no duplicates.
+3. Convert a file: one `file_converted`.
+4. Visit from outside the managed regions: **no banner**. A banner there means the
+   country never arrived from `request.cf` and every visitor is being treated as managed —
+   confirm the platform passes `cf` through to `getRequest()` before changing anything
+   else.
+5. From a managed region: the banner appears and **nothing** is collected before
+   accepting.
+
+The owner's own production visits are counted — only local and preview hosts are
+skipped. Defining internal traffic by IP in GA4 and adding an exclusion filter is the
+fix if that becomes noise.
+
 ## Phase 2 (planned, not implemented)
 
 Account and revenue events, once the Pro plan is live: `sign_up`, `login`,
