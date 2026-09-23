@@ -42,8 +42,8 @@ Feature-delivery checklist for this Cloudflare Workers-only project.
 
 ### 4) i18n
 
-- [ ] Keys in `libs/i18n/locales/en.ts` first
-- [ ] Mirror in `libs/i18n/locales/zh-CN.ts`
+- [ ] Keys in `libs/i18n/locales/en.ts` first — it is the only locale shipped (`locales` in `libs/i18n/index.ts`)
+- [ ] Mirror a key into every other locale that exists, in the same commit
 
 ### 5) Credits (if applicable)
 
