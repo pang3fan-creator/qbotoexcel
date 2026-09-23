@@ -1,6 +1,8 @@
 import { ArrowRight } from 'lucide-react'
+import { useRouterState } from '@tanstack/react-router'
 import { Button } from '@libs/react-shared/ui/button'
 import { Reveal } from '@/components/reveal'
+import { track } from '@/lib/analytics-events'
 
 interface CtaSectionProps {
   title: string
@@ -17,6 +19,7 @@ interface CtaSectionProps {
  * the id the converter card renders on every page that has one.
  */
 export function CtaSection({ title, subtitle, button }: CtaSectionProps) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
   return (
     <section className="bg-primary text-primary-foreground">
       <div className="container px-4 py-14 md:px-6 md:py-20">
@@ -25,7 +28,10 @@ export function CtaSection({ title, subtitle, button }: CtaSectionProps) {
           <p className="mt-4 text-lg leading-relaxed text-primary-foreground/75">{subtitle}</p>
           <div className="mt-8">
             <Button size="lg" variant="secondary" asChild>
-              <a href="#converter">
+              <a
+                href="#converter"
+                onClick={() => track('cta_clicked', { cta_location: pathname })}
+              >
                 {button}
                 <ArrowRight className="ml-1 size-4" />
               </a>

@@ -6,7 +6,7 @@
  * - Other configurations are imported from config/ folder
  */
 
-import { requireEnvForService } from './config/utils';
+import { getEnv, requireEnvForService } from './config/utils';
 import { authConfig } from './config/auth';
 import { paymentConfig } from './config/payment';
 import { creditsConfig } from './config/credits';
@@ -71,6 +71,34 @@ export const config = {
      */
     get baseUrl() {
       return requireEnvForService('APP_BASE_URL', 'Application', 'http://localhost:7001');
+    },
+
+    /**
+     * Analytics.
+     *
+     * Both ids are optional. With neither set, nothing is injected anywhere — local
+     * development and preview deployments stay free of third-party scripts, and
+     * production is switched on by filling the Worker vars, with no code change and no
+     * release of the application itself.
+     */
+    analytics: {
+      /** GA4 measurement id, e.g. G-XXXXXXXXXX. */
+      get gaId() {
+        return getEnv('GA_MEASUREMENT_ID') ?? '';
+      },
+
+      /** Microsoft Clarity project id. */
+      get clarityId() {
+        return getEnv('CLARITY_PROJECT_ID') ?? '';
+      },
+
+      /**
+       * Development escape hatch: forces the country used for the consent decision, so
+       * both branches are reachable locally, where Cloudflare's `cf` object is absent.
+       */
+      get forceCountry() {
+        return getEnv('ANALYTICS_FORCE_COUNTRY') ?? '';
+      },
     },
 
     /**

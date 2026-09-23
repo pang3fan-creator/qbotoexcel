@@ -22,7 +22,9 @@
 		"VITE_AFFILIATE_ENABLED": "true",
 		"AFFILIATE_FIXED_COMMISSION_AMOUNT": "50",
 		"AI_GATEWAY_ID": "tinyship",
-		"PRICING_MODE": "static"
+		"PRICING_MODE": "static",
+		"GA_MEASUREMENT_ID": "",
+		"CLARITY_PROJECT_ID": ""
 	},
 	"r2_buckets": [
 		{

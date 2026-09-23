@@ -4,6 +4,7 @@ import { Button } from '@libs/react-shared/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@libs/react-shared/ui/card'
 import { useTranslation } from '@/hooks/use-translation'
 import { decodeStatementBuffer, parseStatementFile, toCsv, toXlsx, type QboTransaction } from '@/lib/qbo/converter'
+import { rowBand, sourceFormatFromFileName, track } from '@/lib/analytics-events'
 
 function downloadBlob(blob: Blob, fileName: string) {
   const url = URL.createObjectURL(blob)
@@ -78,12 +79,33 @@ export function QboConverter({
     setIsConverting(true)
     setError('')
     try {
-      const result = parseStatementFile(decodeStatementBuffer(await file.arrayBuffer()))
-      if (!result.length) throw new Error(c.errors.noTransactions)
+      let text: string
+      try {
+        text = decodeStatementBuffer(await file.arrayBuffer())
+      } catch (decodeError) {
+        setError(decodeError instanceof Error ? decodeError.message : c.errors.invalidFile)
+        setTransactions([])
+        track('conversion_failed', { reason: 'decode_error' })
+        return
+      }
+      const result = parseStatementFile(text)
+      if (!result.length) {
+        setError(c.errors.noTransactions)
+        setTransactions([])
+        track('conversion_failed', { reason: 'empty_result' })
+        return
+      }
       setTransactions(result)
+      // Coarse on purpose: the exact row count and the file name stay in the browser.
+      track('file_converted', {
+        source_format: sourceFormatFromFileName(file.name),
+        output_format: outputFocus,
+        row_band: rowBand(result.length),
+      })
     } catch (conversionError) {
       setError(conversionError instanceof Error ? conversionError.message : c.errors.invalidFile)
       setTransactions([])
+      track('conversion_failed', { reason: 'unknown' })
     } finally {
       setIsConverting(false)
     }
@@ -101,7 +123,7 @@ export function QboConverter({
     : ['xlsx', 'csv']
 
   return (
-    <Card id="converter" className="shadow-sm">
+    <Card id="converter" data-clarity-mask="true" className="shadow-sm">
       <CardHeader>
         <CardTitle>{c.uploadTitle}</CardTitle>
         <CardDescription>{c.uploadDescription}</CardDescription>

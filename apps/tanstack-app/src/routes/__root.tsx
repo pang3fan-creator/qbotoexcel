@@ -12,6 +12,7 @@ import {
 import { config } from '@config'
 import { APP_BASE_URL_META, safeBaseUrl } from '@/lib/seo'
 import { getPublicFeatureFlags } from '@/lib/feature-flags'
+import { useSurface } from '@/lib/surface'
 import { locales } from '@libs/i18n'
 import { ThemeProvider } from '@libs/react-shared/hooks/use-theme'
 import { ThemeScript } from '@libs/react-shared/components/theme-script'
@@ -20,6 +21,8 @@ import { Button } from '@libs/react-shared/ui/button'
 import { useTranslation } from '@/hooks/use-translation'
 import { PublicChrome } from '@/components/public-chrome'
 import { PageEntrance } from '@/components/reveal'
+import { AnalyticsScripts } from '@/components/analytics'
+import { ConsentBanner } from '@/components/consent-banner'
 import '../styles.css'
 
 /**
@@ -158,18 +161,6 @@ function useHtmlLang(): string {
   return 'en'
 }
 
-/**
- * Which surface the page wears, for the radius rules in src/styles.css.
- *
- * `/admin` is internal tooling and keeps the shipped theme; every other route is the
- * public site, which is drawn square. Derived from the pathname so it is already
- * correct in the server HTML — nothing flips after hydration, so nothing flashes.
- */
-function useSurface(): 'public' | 'admin' {
-  const pathname = useRouterState({ select: (s) => s.location.pathname })
-  return pathname.startsWith('/admin') ? 'admin' : 'public'
-}
-
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   const lang = useHtmlLang()
   const surface = useSurface()
@@ -204,6 +195,8 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
       <body className="antialiased">
         <ThemeProvider>
           {children}
+          <AnalyticsScripts />
+          <ConsentBanner />
           <Toaster />
         </ThemeProvider>
         <Scripts />

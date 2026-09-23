@@ -112,6 +112,18 @@ AFFILIATE_ENABLED=true
 # R2_PUBLIC_URL=https://your-r2-custom-domain.example
 
 # --------------------------------------------------------------------------
+# Analytics (optional)
+# --------------------------------------------------------------------------
+# Both ids are optional. With neither set, no analytics script is injected anywhere
+# and the consent banner never appears — which is what keeps local development and
+# preview deployments clean. Fill them in to switch analytics on.
+# GA_MEASUREMENT_ID=G-XXXXXXXXXX
+# CLARITY_PROJECT_ID=xxxxxxxxxx
+# Forces the country used for the consent decision, so both branches of the banner
+# are reachable locally (Cloudflare's `cf` object is absent in dev).
+# ANALYTICS_FORCE_COUNTRY=DE
+
+# --------------------------------------------------------------------------
 # Cloudflare credentials (required for Cloudflare Email Sending)
 # --------------------------------------------------------------------------
 CLOUDFLARE_ACCOUNT_ID=
