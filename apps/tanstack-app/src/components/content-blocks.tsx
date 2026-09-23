@@ -135,6 +135,44 @@ export function FieldTable({ columnLabel, valueLabel, rows }: {
   )
 }
 
+/**
+ * The output figures the tool pages share, rendered as the tail of the section that
+ * describes the output rather than as a section of its own.
+ *
+ * That placement is deliberate: every page alternates its section tints, so inserting a
+ * new `<Section>` would flip the tint of every section below it. An H3 under the
+ * existing H2 keeps one heading level per section and changes no tint.
+ */
+export function OutputSpecs({ title, intro, columnLabel, valueLabel, rows, source }: {
+  title: string
+  intro: string
+  columnLabel: string
+  valueLabel: string
+  rows: Array<{ field: string; description: string }>
+  source: { lead: string; text: string; tail: string; href: string }
+}) {
+  return (
+    <>
+      <h3 className="mt-12 text-xl font-semibold text-foreground">{title}</h3>
+      <p className="mt-3 leading-relaxed text-muted-foreground">{intro}</p>
+      <FieldTable columnLabel={columnLabel} valueLabel={valueLabel} rows={rows} />
+      <p className="mt-4 text-sm text-muted-foreground">
+        {source.lead}
+        {/* An editorial citation to the source itself, so it is followed rather than nofollowed. */}
+        <a
+          href={source.href}
+          target="_blank"
+          rel="noopener"
+          className="underline underline-offset-4 transition-colors hover:text-foreground"
+        >
+          {source.text}
+        </a>
+        {source.tail}
+      </p>
+    </>
+  )
+}
+
 /** The FAQ, with every answer open. */
 export function FaqAccordion({ items, className }: {
   items: Array<{ question: string; answer: string; answerLink?: { text: string; tail?: string; to: string } }>

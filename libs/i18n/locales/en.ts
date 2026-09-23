@@ -2305,6 +2305,25 @@ export const en: Locale = {
       cta: "Contact Support",
     },
   },
+  outputSpecs: {
+    title: "Output Specs",
+    intro: "What this conversion involves, in numbers.",
+    columnLabel: "Specification",
+    valueLabel: "Value",
+    rows: [
+      { field: "Fields per transaction row", description: "7" },
+      { field: "Output formats", description: "2 — an XLSX workbook or a plain CSV table" },
+      { field: "Statement tags read", description: "9 OFX tags — DTPOSTED, TRNTYPE, TRNAMT, NAME, PAYEE, MEMO, FITID, CHECKNUM, ACCTID" },
+      { field: "Bytes of your file uploaded", description: "0 — the conversion runs entirely in your browser" },
+      { field: "Excel's worksheet ceiling", description: "1,048,576 rows by 16,384 columns" },
+    ],
+    source: {
+      lead: "The Excel figure is Microsoft's own published worksheet limit — see ",
+      text: "Excel specifications and limits",
+      tail: ".",
+      href: "https://support.microsoft.com/en-us/excel/excel-specifications-and-limits",
+    },
+  },
   breadcrumbs: {
     home: "Home",
     qboToCsv: "QBO to CSV",

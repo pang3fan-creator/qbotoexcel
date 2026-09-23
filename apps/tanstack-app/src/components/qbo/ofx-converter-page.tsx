@@ -3,7 +3,7 @@ import { PageBreadcrumb } from '@/components/page-breadcrumb'
 import { CtaSection } from '@/components/cta-section'
 import { PageEntrance, Reveal } from '@/components/reveal'
 import { ProseLink } from '@/components/prose-link'
-import { FaqAccordion, FieldTable, IconList, NumberedCards, PointCards, Section } from '@/components/content-blocks'
+import { FaqAccordion, FieldTable, IconList, NumberedCards, OutputSpecs, PointCards, Section } from '@/components/content-blocks'
 import { PAGE_PATHS, breadcrumbTrail } from '@/lib/breadcrumbs'
 import { useTranslation } from '@/hooks/use-translation'
 
@@ -88,6 +88,7 @@ export function OfxConverterPage() {
             valueLabel={page.fieldGuide.valueLabel}
             rows={page.fieldGuide.rows}
           />
+          <OutputSpecs {...t.outputSpecs} />
         </Reveal>
       </Section>
 
