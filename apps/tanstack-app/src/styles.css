@@ -10,12 +10,23 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * `font-display: optional`, not `swap`, and that is on purpose.
+ *
+ * Geist and the system fallback do not have the same metrics, so a swap is a visible
+ * reflow: measured on a dev-server refresh, the header wordmark changed width from
+ * 146px to 151px and back, and a single font swap moved 627 elements. `optional` never
+ * swaps mid-flight — the font is used when it is already there (preloaded, and cached
+ * immutably after the first visit) and otherwise the fallback stays for that page view.
+ * The cost is a first-visit typography difference; the gain is that a refresh cannot
+ * jitter.
+ */
 @font-face {
   font-family: "Geist";
   src: url("../../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 @font-face {
@@ -23,7 +34,7 @@
   src: url("../../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 @theme inline {
@@ -67,23 +78,78 @@
 }
 
 /*
- * Reduced motion: framer-motion writes the entrance offset as an inline transform, so
- * dropping the movement while keeping the fade needs `!important` here. Done in CSS
- * rather than with <MotionConfig reducedMotion="user"> in __root.tsx because that
- * would pull framer-motion into the shared root chunk, i.e. onto every page —
- * including the admin ones that animate nothing.
+ * `.entrance-hero` marks a page's first block, and it must not animate.
+ *
+ * It must not animate, and that is measured rather than stylistic. Every way of holding
+ * this block back costs something visible:
+ *   - an inline `opacity: 0` (what the framer-motion entrance rendered) delays the paint
+ *     until the bundle has hydrated, which is 3.6s of LCP on a throttled phone;
+ *   - a CSS fade up from `opacity: 0` is worse than it looks: the block stops being an
+ *     LCP candidate at all, so the reported paint becomes some small piece of the header
+ *     instead of the hero;
+ *   - a slide with no fade is fully visible while it moves, and a refresh that shoves the
+ *     headline 16px upwards reads as jitter.
+ *
+ * So the first block is painted, in place, with the first frame. Do not add an animation,
+ * a transition or a hidden state for this class.
+ */
+
+/*
+ * The first block's class name stays as the marker for that contract — the tests assert
+ * it. It matches no declaration of its own: the only rule that names it is the
+ * reduced-motion guard below, which turns animation *off* rather than on.
+ */
+
+/*
+ * Below the fold: revealed once, when the block scrolls into view. These may fade,
+ * because nothing down here can be the largest contentful paint.
+ *
+ * The hidden state itself is rendered inline by the component, not declared here — see
+ * the note in reveal.tsx. This rule only describes the transition.
+ */
+.entrance {
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
+}
+
+.entrance.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/*
+ * A block that was already on screen when the page loaded. It is shown without the
+ * transition: animating something the visitor is already looking at is what makes a
+ * refresh feel like it moved. Scroll reveals still animate.
+ */
+.entrance.is-instant {
+  transition: none;
+}
+
+/*
+ * Reduced motion: no movement, no fade, and the content is simply there from the first
+ * paint — including the first block, which otherwise animates. `!important` because the
+ * below-the-fold blocks carry their hidden state inline; without it a visitor who asked
+ * for reduced motion would still be shown content that animates in.
  */
 @media (prefers-reduced-motion: reduce) {
+  .entrance-hero,
   .entrance {
+    animation: none;
+    transition: none;
+    opacity: 1 !important;
     transform: none !important;
   }
 }
 
 /*
- * The entrance wrappers render their hidden state as an inline style, so without a
- * working script they would stay invisible. The head script in __root.tsx keeps
- * `data-js` set while the app is alive and drops it when hydration never happens, so
- * this rule covers both a disabled script and a bundle that failed to run.
+ * Without a working script the below-the-fold blocks would keep their hidden state
+ * forever. The head script in __root.tsx keeps `data-js` set while the app is alive and
+ * drops it when hydration never happens, so this rule covers both a disabled script and
+ * a bundle that failed to run. The first block no longer needs it: it is never hidden.
+ *
+ * `!important` for the same reason as above: the hidden state is an inline style.
  */
 html:not([data-js]) .entrance {
   opacity: 1 !important;
