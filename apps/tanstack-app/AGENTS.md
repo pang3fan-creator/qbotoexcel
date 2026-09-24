@@ -62,7 +62,7 @@ apps/tanstack-app/
 │   │   └── use-translation.ts     # i18n hook using TanStack Router params
 │   ├── router.tsx                 # Router creation
 │   └── routeTree.gen.ts           # Auto-generated route tree
-├── public/                        # Static assets (favicon, manifest, logo)
+├── public/                        # Static assets (favicon, manifest, logo, _headers)
 ├── vite.config.ts                 # Vite + Cloudflare plugin (always CF mode)
 ├── tsconfig.json                  # TypeScript config with path aliases
 ├── wrangler.jsonc                 # Cloudflare Workers config (D1, R2, Hyperdrive)
@@ -91,23 +91,26 @@ function MyPage() {
 
 ### Page Entrance Motion (required)
 
-Every user-facing page animates on load the same way, so the whole site feels identical.
-Both primitives live in `@/components/reveal`:
+Every block below the fold animates the same way, so the whole site feels identical. One primitive does it, in `@/components/reveal`:
 
-| Block | Component | Trigger |
-|-------|-----------|---------|
-| The page's **first, above-the-fold** block | `<PageEntrance>` | On mount |
-| Every **block below the fold** | `<Reveal>` | When it scrolls into view |
+| Block | Component | Behaviour |
+|-------|-----------|-----------------|
+| The page's **first, above-the-fold** block | `<PageEntrance>` | **No animation at all.** Painted, in place, with the first frame |
+| Every **block below the fold** | `<Reveal>` | Fades up **once**, when it scrolls into view |
 
-Both animate identically (`opacity 0→1` + `translateY(16px)→0`, 0.5s), and both write
-their hidden state **inline** into the server HTML. That is deliberate: a class-based CSS
-animation only hides the block once its stylesheet has been applied, so on a slow or
-re-evaluated stylesheet the block paints visible first and then snaps back to hidden —
-do not swap these for CSS keyframes.
+**The first block must never animate.** The LCP element lives inside it (on these pages, the hero subtitle), and every way of holding it back costs something measured:
 
-Wrap the **inner content** of a `<section>`, not the `<section>` itself: most sections
-carry a background (`bg-muted/40`, `border-b`), and animating the outer element would
-fade the colour band in with it.
+- an inline `opacity: 0` holds the paint until the bundle has hydrated — 3.6s of LCP on a throttled phone;
+- a CSS fade up from `opacity: 0` is worse than it looks: the block stops being an LCP candidate *at all*, so the reported paint becomes some small piece of the header;
+- a slide with no fade is fully visible while it moves, and a refresh that shoves the headline 16px upwards reads as a jitter.
+
+So `<PageEntrance>` renders nothing but the class marker `entrance-hero`, and that class carries no declaration of its own. A test asserts it stays that way. The only rule that names it is the reduced-motion guard, which turns the animation *off* rather than on.
+
+**Below-the-fold hidden states go inline, never in a class.** `Reveal` renders `style="opacity:0;transform:translateY(16px)"` into the server HTML. A class-based hidden state only applies once the stylesheet has been parsed, and in dev Vite injects the stylesheet from JS: the block paints, then snaps to hidden, then animates in. Inline styles cannot be late. This is why `styles.css` uses `!important` for its reduced-motion and no-script fallbacks — an inline style outranks a plain rule.
+
+The blocks that were **already on screen** at load are revealed without the transition (`is-instant`): animating something the visitor is already looking at is what makes a refresh look like it moved. Scroll reveals still animate. The check measures the block's *final* position, subtracting the 16px the hidden state pushes it down by — otherwise blocks sitting within 16px of the fold are classified the wrong way.
+
+Wrap the **inner content** of a `<section>`, not the `<section>` itself: most sections carry a background (`bg-muted/40`, `border-b`), and animating the outer element would fade the colour band in with it.
 
 ```tsx
 <section className="border-b border-border">
@@ -123,28 +126,74 @@ fade the colour band in with it.
 <PageEntrance className="mx-auto max-w-5xl text-center">…</PageEntrance>
 ```
 
-Any other element that hides itself with framer-motion should carry the `entrance` class
-too, so the no-script fallback in `src/styles.css` covers it. That fallback normally stays
-inert: the head script in `__root.tsx` sets `data-js` before hydration and drops it again if
-React never mounts, so a bundle that fails to run degrades to a static page, not a blank one.
+The no-script fallback in `src/styles.css` covers the below-the-fold blocks. It normally stays inert: the head script in `__root.tsx` sets `data-js` before hydration and drops it again if React never mounts, so a bundle that fails to run degrades to a static page, not a blank one. The first block no longer depends on it, because it is never hidden.
 
 `/admin` is internal tooling (`noindex, nofollow`) and deliberately opts out of this.
 
+### Refresh Stability (required)
+
+**A refresh must be still: after the first paint, nothing on the page may move, resize, change opacity, or change font metrics.** Four separate regressions produced exactly that symptom, so the rules below are not stylistic preferences — each one was measured.
+
+1. **No mid-flight font swap.** `@font-face` must use `font-display: optional`. Geist and the system fallback do not share metrics, and a single swap reflowed **627 elements**, with the header wordmark changing width from 146px to 151px and back. Dev does not cache fonts, so with `swap` that happened on *every* refresh. `optional` never swaps mid-flight: the font is used when it is already there (preloaded, and cached immutably in production) and otherwise the fallback stays for that page view. The cost is that a very cold first visit may show the system font; that is the accepted trade, because a 627-element reflow is worse than one visit in a fallback face.
+2. **If that trade ever becomes unacceptable**, the measured alternative is to keep `font-display: swap` and add a metric-matched fallback face, so the swap is invisible instead of impossible. Measured on macOS against `local("Arial")` — `size-adjust` **105.37%** at weight 400, **107.27%** at 500, and **101.03%** for 600–700 using `src: local("Arial Bold")`; with `ascent-override` **106%** and `descent-override` **34%** for the 400 face. Divide those overrides by the size-adjust factor: the browser applies `size-adjust` to them as well. Not in use, and per-platform guesswork by nature.
+3. **Nothing above the fold may change width when async state resolves.** The header's session slot is a placeholder until `useSession()` returns, so its row needs a `min-w` floor: without it the row grew 199px → 368px and shoved the nav **85px** sideways on every page load for every signed-out visitor. The placeholder is also static rather than `animate-pulse`.
+4. **The signed-in row has to fit inside that same floor**, or it reintroduces the shift from the other direction: 368 − 36 (theme toggle) − 99 (language selector) − 2×16 (gaps) leaves 201px for the session slot, and a 34px bordered avatar + 8px gap + a `max-w-[9rem]` name is 186px. Longer names truncate instead of moving the nav.
+5. **The first block never animates** and **hidden states are inline** — see "Page Entrance Motion" above.
+
+#### How to verify (do this after touching first-paint styling)
+
+Record every element's position, size and opacity each frame and report the frames where anything differs. The threshold is the **first paint**, not FCP — a change between the two is still visible to a visitor, and filtering on FCP is how this was missed once.
+
+```js
+// install before any page script runs (agent-browser: --init-script)
+const snap = () => [...document.querySelectorAll('body *')].map((el) => {
+  const r = el.getBoundingClientRect()
+  return [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height),
+    Math.round(parseFloat(getComputedStyle(el).opacity) * 100) / 100]
+})
+```
+
+Compare consecutive frames; a non-empty difference set after `first-paint` is a failure. Also assert the page actually rendered (e.g. the `h1` has text) — a Vite error overlay is perfectly still, so a broken build passes this check silently.
+
+### Dev-server flash on refresh (known, dev-only, not ours)
+
+Refreshing `pnpm dev` flashes: the page paints correctly, briefly loses its styles, then re-lays-out. On a warm browser the settled result can look permanently smaller than the first frame. **It is not this repository's code, and it cannot happen in production.**
+
+Cause: the development build of TanStack Router's `HeadContent` (`@tanstack/react-router/dist/esm/HeadContent.dev.js`, selected by that package's `"development"` export condition) deletes the server-rendered stylesheet link as soon as hydration finishes:
+
+```js
+// Development version: filters out dev styles link after hydration
+React.useEffect(() => {
+  if (hydrated) document.querySelectorAll(`link[${DEV_STYLES_ATTR}]`).forEach((el) => el.remove())
+}, [hydrated])
+```
+
+That link is render-blocking and is what styles the first paint — the one the SSR HTML carries as `/@tanstack-start/styles.css?routes=…`. Removing it opens a window with no app CSS until Vite's JS-injected styles take over, and the reflow in that window is the flash.
+
+Verified: `grep -r data-tanstack-router-dev-styles dist/` finds nothing in either the client or the server build, so the production bundle never removes anything. A `font-display`, `scrollbar-gutter` or animation change cannot affect it, which is why every attempt to fix it in this repository failed.
+
+**Judge visual changes on `pnpm preview:cf` (built output, production-identical) or on the deployed site.** `pnpm dev` itself is patched to be flash-free: `pnpm.patchedDependencies` points at `patches/@tanstack__react-router@1.170.18.patch`, which drops that effect and makes the development build render head tags exactly like the production build does. Bumping the router re-checks that patch — pnpm warns when the patched version no longer matches, and the patch only touches `dist/esm/HeadContent.dev.js`.
+
+Verified before and after, on a warm browser profile (the case where hydration lands after the first paint):
+
+| | dev stylesheet link | CSS rules | H1 after the first paint |
+|---|---|---|---|
+| unpatched | `REMOVED` at 163ms | 683 → **449** | unchanged on this page, 234 rules gone |
+| patched | `present(applied)` throughout | 683 → 683 | unchanged |
+
+Three traps that cost a long session here, worth avoiding next time:
+
+- **Frame-diff on the first paint, not FCP.** A stylesheet swap lands *before* FCP, so filtering on FCP hides exactly the frames a visitor sees.
+- **Track elements by identity, not by index.** Streaming SSR inserts nodes, which shifts every later index and reports phantom multi-thousand-pixel moves.
+- **Assert the page rendered** — see above; a still error overlay looks like success.
+
 ### Square Corners (required)
 
-The public site is drawn with square corners; `/admin` keeps the rounded theme it ships
-with. Three rules in `src/styles.css` do it, all scoped to `:root[data-surface="public"]` —
-`__root.tsx` sets that attribute from the pathname, so `/admin` never matches.
+The public site is drawn with square corners; `/admin` keeps the rounded theme it ships with. Three rules in `src/styles.css` do it, all scoped to `:root[data-surface="public"]` — `__root.tsx` sets that attribute from the pathname, so `/admin` never matches.
 
-**Do not add a rounded element without deciding which side it is on.** The
-`[class*='rounded']` rule squares anything whose class list mentions `rounded`, which is
-the point — but it is silent. A new pill, badge or third-party widget comes out square
-and nothing warns you.
+**Do not add a rounded element without deciding which side it is on.** The `[class*='rounded']` rule squares anything whose class list mentions `rounded`, which is the point — but it is silent. A new pill, badge or third-party widget comes out square and nothing warns you.
 
-Shapes that must stay round live in the same file as `[data-slot='…']` selectors:
-functional controls (switch track and thumb, radio dot, slider thumb, progress,
-scrollbar thumb), avatars, and the brand logo mark. **To keep one, give the element a
-`data-slot` and add it to that list** — the block is the only place exceptions live.
+Shapes that must stay round live in the same file as `[data-slot='…']` selectors: functional controls (switch track and thumb, radio dot, slider thumb, progress, scrollbar thumb), avatars, and the brand logo mark. **To keep one, give the element a `data-slot` and add it to that list** — the block is the only place exceptions live.
 
 ### API Route
 
@@ -159,6 +208,14 @@ export const APIRoute = createAPIFileRoute('/api/my-endpoint')({
   },
 })
 ```
+
+## Static Assets and Caching
+
+`public/_headers` sets `Cache-Control: public, max-age=31536000, immutable` for `/assets/*`, because Vite puts a content hash in every filename there. Cloudflare otherwise serves static assets as `max-age=0, must-revalidate`, which revalidates the whole build output on every page view.
+
+Deliberately not applied to `logo.svg`, the favicons or `og-image.png`: those are not content-addressed, so `immutable` would be a lie about them and a shorter `max-age` buys little.
+
+Fonts are preloaded from `src/lib/fonts.ts` through `components/font-preload.tsx`. The `crossOrigin` attribute is required — fonts are fetched in CORS mode, and a preload without it does not match the real request, so the browser downloads the font twice. A test pins it.
 
 ## Cloudflare Workers Notes
 
@@ -179,5 +236,6 @@ pnpm build
 
 # Local Workers preview
 pnpm preview:cf
-
 ```
+
+Vitest does not read the app's `tsconfig` path aliases, so `vitest.config.ts` carries its own — including `@`, so a test can import app modules exactly the way the app imports them. Ambient types for Vite-specific imports (`?url`, `import.meta.env`) come from `src/vite-env.d.ts`, not from a `/// <reference>` inside a route file.
