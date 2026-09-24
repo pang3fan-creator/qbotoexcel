@@ -8,11 +8,30 @@ export interface QboTransaction {
   account: string
 }
 
+/**
+ * The two shapes a tag can appear in, compiled once per tag.
+ *
+ * `field()` runs seven times per transaction, so building these regexes on every call was
+ * measurable on large statements.
+ */
+const tagPatterns = new Map<string, { closed: RegExp; sgml: RegExp }>()
+
+function patternsFor(tag: string) {
+  const cached = tagPatterns.get(tag)
+  if (cached) return cached
+  const compiled = {
+    closed: new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`, 'i'),
+    sgml: new RegExp(`<${tag}\\b[^>]*>\\s*([^<\\r\\n]*)`, 'i'),
+  }
+  tagPatterns.set(tag, compiled)
+  return compiled
+}
+
 const field = (source: string, tag: string) => {
-  const closed = source.match(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`, 'i'))
-  if (closed?.[1]) return closed[1].replace(/<[^>]+>/g, '').trim()
-  const sgml = source.match(new RegExp(`<${tag}\\b[^>]*>\\s*([^<\\r\\n]*)`, 'i'))
-  return sgml?.[1]?.trim() ?? ''
+  const { closed, sgml } = patternsFor(tag)
+  const closedMatch = source.match(closed)
+  if (closedMatch?.[1]) return closedMatch[1].replace(/<[^>]+>/g, '').trim()
+  return source.match(sgml)?.[1]?.trim() ?? ''
 }
 
 const decodeEntities = (value: string) => value
@@ -23,19 +42,37 @@ const decodeEntities = (value: string) => value
   .replace(/&#39;|&apos;/gi, "'")
   .replace(/&#(\d+);/g, (_, code: string) => String.fromCodePoint(Number(code)))
 
+/**
+ * Split a statement into one string per `<STMTTRN>` record.
+ *
+ * Deliberately a single pass. The straightforward version — for every transaction, search
+ * the rest of the source for its closing tag — is quadratic, and a 50k-row statement spent
+ * ten seconds in it inside the browser tab. Every index here only ever moves forward, so
+ * the cost stays linear in the size of the file.
+ */
 function extractTransactionBlocks(source: string): string[] {
-  const starts = [...source.matchAll(/<STMTTRN\b[^>]*>/gi)]
-  return starts.flatMap((start, index) => {
-    const startIndex = start.index ?? 0
-    const contentStart = startIndex + start[0].length
-    const nextStart = starts[index + 1]?.index ?? -1
-    const closeMatch = source.slice(contentStart).match(/<\/STMTTRN>/i)
-    const closeIndex = closeMatch && closeMatch.index !== undefined ? contentStart + closeMatch.index : -1
-    const end = closeIndex >= 0 && (nextStart < 0 || closeIndex < nextStart)
-      ? closeIndex + closeMatch![0].length
-      : nextStart >= 0 ? nextStart : source.length
-    return [source.slice(startIndex, end)]
-  })
+  const openPattern = /<STMTTRN\b[^>]*>/gi
+  const closePattern = /<\/STMTTRN>/gi
+  const starts: number[] = []
+  for (let match = openPattern.exec(source); match; match = openPattern.exec(source)) {
+    starts.push(match.index)
+  }
+  if (!starts.length) return []
+
+  const blocks: string[] = []
+  let close = closePattern.exec(source)
+  for (let index = 0; index < starts.length; index++) {
+    const start = starts[index]
+    const nextStart = starts[index + 1] ?? -1
+    while (close && close.index < start) close = closePattern.exec(source)
+    if (close && (nextStart < 0 || close.index < nextStart)) {
+      blocks.push(source.slice(start, close.index + close[0].length))
+      close = closePattern.exec(source)
+    } else {
+      blocks.push(source.slice(start, nextStart < 0 ? source.length : nextStart))
+    }
+  }
+  return blocks
 }
 
 function parseAmount(value: string): number | string {
