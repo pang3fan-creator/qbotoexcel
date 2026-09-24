@@ -178,7 +178,21 @@ export default function Header({ className }: HeaderProps) {
           </nav>
 
           {/* User menu or Auth buttons */}
-          <div className="hidden lg:flex items-center space-x-4">
+          {/*
+            `min-w` is load-bearing, not cosmetic. The session-dependent part of this row is
+            a 32px placeholder until `useSession()` resolves and an avatar or a pair of
+            buttons after, so without a floor the row resized from 199px to 368px shortly
+            after load and shoved the nav 85px sideways — on every page, for every
+            signed-out visitor, with `layout-shift` reporting exactly that. 368px is the
+            measured width of the signed-out row.
+
+            The signed-in row is kept inside it by arithmetic rather than by luck: 368 − 36
+            (theme toggle) − 99 (language) − 2×16 (gaps) leaves 201px for the session slot,
+            and the signed-in slot is 34 (a bordered avatar) + 8 (its own gap) + the name —
+            so the name is capped at 144px (9rem), for 186px total and 15px of slack. A
+            longer name truncates instead of moving the nav.
+          */}
+          <div className="hidden lg:flex min-w-[368px] items-center space-x-4">
             {/* Dark Mode Toggle */}
             <ThemeToggle />
 
@@ -205,8 +219,9 @@ export default function Header({ className }: HeaderProps) {
               </DropdownMenuContent>
             </DropdownMenu>
 
+            {/* Static, not `animate-pulse`: with the row's width fixed above, a pulsing element was the last thing still moving on a cold load. */}
             {isPending ? (
-              <div className="h-8 w-8 rounded-full bg-muted animate-pulse"></div>
+              <div className="h-8 w-8 rounded-full bg-muted"></div>
             ) : user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -220,7 +235,7 @@ export default function Header({ className }: HeaderProps) {
                         {user.name?.charAt(0) || user.email?.charAt(0) || "U"}
                       </AvatarFallback>
                     </Avatar>
-                    <span className="text-sm font-medium text-foreground">{user.name || user.email}</span>
+                    <span className="max-w-[9rem] truncate text-sm font-medium text-foreground">{user.name || user.email}</span>
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-56" align="end">
