@@ -125,12 +125,39 @@ describe('accounts', () => {
     // side's. Scanning every one of them labelled the rows after a transfer with the
     // counterparty's account, which is a wrong value in an exported column — and a
     // regression against the previous implementation, which took the file's first id.
+    //
+    // The fixture is deliberately synthetic: the spec keeps `BANKACCTTO` in a transfer
+    // message set, not inside a transaction, and a compliant transfer always carries the
+    // sending side's `ACCTFROM` too — which is why a real file was never likely to hit this.
+    // What is pinned here is the mechanism, and it does not depend on placement.
     const withTransfer = `${HEADER}<OFX><BANKACCTFROM><ACCTID>ACC-MINE</ACCTID></BANKACCTFROM><BANKTRANLIST>\n` +
       '<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20260901<TRNAMT>-1<NAME>Before the transfer\n' +
       '<STMTTRN><TRNTYPE>XFER<DTPOSTED>20260902<TRNAMT>-2<BANKACCTTO><ACCTID>ACC-THEIRS</ACCTID></BANKACCTTO><NAME>The transfer\n' +
       '<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20260903<TRNAMT>-3<NAME>After the transfer\n' +
       '</BANKTRANLIST></OFX>'
     expect(parseStatementFile(withTransfer).map((row) => row.account)).toEqual(['ACC-MINE', 'ACC-MINE', 'ACC-MINE'])
+  })
+
+  it('does not fall back to a transfer target when the statement has no account id', () => {
+    // Same guard on the fallback path: a `*ACCTFROM` with no `ACCTID` used to leave the
+    // file's single account id pointing at whatever `ACCTID` came next, transfer targets
+    // included. Neither row has an account to report, so both report none.
+    const withoutAccountId = `${HEADER}<OFX><BANKACCTFROM><BANKID>021000021</BANKID></BANKACCTFROM><BANKTRANLIST>\n` +
+      '<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20260901<TRNAMT>-1<NAME>One\n' +
+      '<STMTTRN><TRNTYPE>XFER<DTPOSTED>20260902<TRNAMT>-2<BANKACCTTO><ACCTID>LEAK</ACCTID></BANKACCTTO><NAME>Two\n' +
+      '</BANKTRANLIST></OFX>'
+    expect(parseStatementFile(withoutAccountId).map((row) => row.account)).toEqual(['', ''])
+  })
+
+  it('tracks loan and bill-pay statement aggregates, not just bank and card ones', () => {
+    const loans = `${HEADER}<OFX>` +
+      '<LOANMSGSRSV1><LOANSTMTTRNRS><LOANSTMTRS><LOANACCTFROM><ACCTID>LOAN-1</ACCTID></LOANACCTFROM><LOANTRANLIST>\n' +
+      '<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20260901<TRNAMT>-1<NAME>Loan payment one\n' +
+      '</LOANTRANLIST></LOANSTMTRS></LOANSTMTTRNRS></LOANMSGSRSV1>' +
+      '<LOANMSGSRSV1><LOANSTMTTRNRS><LOANSTMTRS><LOANACCTFROM><ACCTID>LOAN-2</ACCTID></LOANACCTFROM><LOANTRANLIST>\n' +
+      '<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20260902<TRNAMT>-2<NAME>Loan payment two\n' +
+      '</LOANTRANLIST></LOANSTMTRS></LOANSTMTTRNRS></LOANMSGSRSV1></OFX>'
+    expect(parseStatementFile(loans).map((row) => row.account)).toEqual(['LOAN-1', 'LOAN-2'])
   })
 
   it('still reports the single account of a file with no statement wrapper', () => {

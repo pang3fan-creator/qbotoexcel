@@ -100,31 +100,45 @@ function extractTransactionBlocks(source: string): StatementBlock[] {
    * the one place a statement names its own account. The expectation is dropped at the
    * aggregate's own close tag, and at any `*ACCTTO`, so an aggregate without an `ACCTID`
    * cannot leak the next one into the wrong rows.
+   *
+   * The fallback for files without any `*ACCTFROM` — the single account id such a file does
+   * have, which is what this converter always reported — is held to the same standard: an id
+   * that sits in a transfer target is never used for it either. The prefixes stay open
+   * (`*ACCTFROM` covers `LOANACCTFROM` and `BPACCTFROM`, not just bank, card and investment)
+   * so a loan or bill-pay statement is tracked the same way.
    */
   const accountPattern =
-    /<(?:BANK|CC|INV)ACCTFROM\b[^>]*>|<\/(?:BANK|CC|INV)ACCTFROM>|<(?:BANK|CC|INV)ACCTTO\b[^>]*>|<ACCTID\b[^>]*>\s*([^<\r\n]*)/gi
+    /<(?:[A-Z]*)ACCTFROM\b[^>]*>|<\/(?:[A-Z]*)ACCTFROM>|<(?:[A-Z]*)ACCTTO\b[^>]*>|<ACCTID\b[^>]*>\s*([^<\r\n]*)/gi
   const accounts: Array<{ index: number; account: string }> = []
   let firstAccountId = ''
   let wantsAccount = false
+  let sawTransferAccount = false
   for (let match = accountPattern.exec(source); match; match = accountPattern.exec(source)) {
     const marker = match[0].toLowerCase()
     if (marker.startsWith('<acctid')) {
       const account = decodeEntities(match[1].trim())
-      if (!firstAccountId) firstAccountId = account
+      if (!firstAccountId && !sawTransferAccount) firstAccountId = account
       if (wantsAccount) {
         accounts.push({ index: match.index, account })
         wantsAccount = false
       }
       continue
     }
-    // Only an opening `*ACCTFROM` starts the expectation; its close tag and every `*ACCTTO` stop it.
-    wantsAccount = marker.includes('acctfrom') && !marker.startsWith('</')
+    if (marker.includes('acctfrom')) {
+      // Opening starts the expectation and clears any transfer seen earlier in the file;
+      // the close tag only stops it.
+      wantsAccount = !marker.startsWith('</')
+      if (wantsAccount) sawTransferAccount = false
+      continue
+    }
+    // A transfer target: it ends any expectation, and its account id is not the statement's.
+    wantsAccount = false
+    sawTransferAccount = true
   }
 
   // A file that carries no `*ACCTFROM` at all — a bare transaction list, say — keeps
   // reporting the single account id it does have, which is what this converter always did.
   const onlyAccount = accounts[0]?.account ?? firstAccountId
-
   const blocks: StatementBlock[] = []
   let close = closePattern.exec(source)
   let accountCursor = 0
