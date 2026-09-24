@@ -49,14 +49,6 @@ export function FooterBadges() {
   // the same height inside the chip, so the declared numbers only keep the aspect ratio.
   const badges: Badge[] = [
     {
-      href: 'https://fazier.com/launches/qbotoexcel.com',
-      src: 'https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light',
-      alt: t.home.footer.launchedOnFazier,
-      rel: 'noopener noreferrer nofollow',
-      width: 94,
-      height: 40,
-    },
-    {
       href: 'https://nextlaunch.io/projects/qbotoexcel',
       src: 'https://nextlaunch.io/images/badges/top1-light.svg',
       alt: t.home.footer.nextLaunchTop1Winner,
