@@ -4,7 +4,7 @@ import {
   isInvestmentStatement,
   parseStatementFile,
 } from '../../../apps/tanstack-app/src/lib/qbo/converter'
-import { OFX_EXTENSIONS, QBO_EXTENSIONS } from '../../../apps/tanstack-app/src/lib/qbo/extensions'
+import { OFX_EXTENSIONS, QBO_EXTENSIONS, acceptAttribute } from '../../../apps/tanstack-app/src/lib/qbo/extensions'
 
 /**
  * Guard rails for the shapes real bank exports arrive in — the ones the baseline suite in
@@ -60,7 +60,16 @@ describe('amounts', () => {
     expect(amountOf('1.234,56')).toBe(1234.56)
     expect(amountOf('-1.234,56')).toBe(-1234.56)
     expect(amountOf('1.234.567')).toBe(1234567)
+    // The integer part is often left ungrouped in European exports, so the rule keys off the
+    // comma alone: one or two digits after it can never be a thousands group.
+    expect(amountOf('1234,56')).toBe(1234.56)
+    expect(amountOf('1234,5')).toBe(1234.5)
     expect(amountOf('12,50')).toBe(12.5)
+  })
+
+  it('leaves a three-digit comma group to the American rule', () => {
+    expect(amountOf('12,500')).toBe(12500)
+    expect(amountOf('1,234,567')).toBe(1234567)
   })
 
   it('hands back text rather than guessing', () => {
@@ -88,6 +97,14 @@ describe('entities', () => {
   it('drops an out-of-range reference instead of throwing', () => {
     expect(nameOf('Broken &#x110000; reference')).toBe('Broken  reference')
   })
+
+  it('leaves a doubled reference literal', () => {
+    // `&amp;lt;` is a file saying "the text &lt;", so decoding &amp; first would invent a
+    // character the file deliberately quoted.
+    expect(nameOf('A&amp;lt;B')).toBe('A&lt;B')
+    expect(nameOf('A&amp;#39;B')).toBe('A&#39;B')
+    expect(nameOf('A&amp;amp;B')).toBe('A&amp;B')
+  })
 })
 
 describe('accounts', () => {
@@ -101,6 +118,19 @@ describe('accounts', () => {
 
   it('labels each row with its own statement account', () => {
     expect(parseStatementFile(twoStatements).map((row) => row.account)).toEqual(['AAA-111', 'BBB-222'])
+  })
+
+  it('ignores an account id that belongs to a transfer target', () => {
+    // `ACCTID` is not unique to a statement's own account: a transfer carries the other
+    // side's. Scanning every one of them labelled the rows after a transfer with the
+    // counterparty's account, which is a wrong value in an exported column — and a
+    // regression against the previous implementation, which took the file's first id.
+    const withTransfer = `${HEADER}<OFX><BANKACCTFROM><ACCTID>ACC-MINE</ACCTID></BANKACCTFROM><BANKTRANLIST>\n` +
+      '<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20260901<TRNAMT>-1<NAME>Before the transfer\n' +
+      '<STMTTRN><TRNTYPE>XFER<DTPOSTED>20260902<TRNAMT>-2<BANKACCTTO><ACCTID>ACC-THEIRS</ACCTID></BANKACCTTO><NAME>The transfer\n' +
+      '<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20260903<TRNAMT>-3<NAME>After the transfer\n' +
+      '</BANKTRANLIST></OFX>'
+    expect(parseStatementFile(withTransfer).map((row) => row.account)).toEqual(['ACC-MINE', 'ACC-MINE', 'ACC-MINE'])
   })
 
   it('still reports the single account of a file with no statement wrapper', () => {
@@ -181,5 +211,10 @@ describe('accepted extensions', () => {
 
   it('keeps the QBO pages to QBO files', () => {
     expect(QBO_EXTENSIONS).toEqual(['.qbo'])
+  })
+
+  it('derives the input accept attribute from the same list the validation uses', () => {
+    expect(acceptAttribute(OFX_EXTENSIONS)).toBe('.ofx,.qfx')
+    expect(acceptAttribute(QBO_EXTENSIONS)).toBe('.qbo')
   })
 })

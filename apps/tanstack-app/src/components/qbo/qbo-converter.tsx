@@ -41,9 +41,7 @@ export interface ConverterCopy {
 
 interface QboConverterProps {
   outputFocus?: QboOutputFocus
-  /** `accept` attribute for the file input. */
-  accept?: string
-  /** Accepted file extensions, used for validation and the download file name. */
+  /** Accepted file extensions: they drive the input's `accept`, the validation and the download name. */
   extensions?: string[]
   /** Converter copy. Defaults to the shared home page strings. */
   copy?: ConverterCopy
@@ -51,7 +49,6 @@ interface QboConverterProps {
 
 export function QboConverter({
   outputFocus = 'both',
-  accept = acceptAttribute(QBO_EXTENSIONS),
   extensions = DEFAULT_EXTENSIONS,
   copy,
 }: QboConverterProps) {
@@ -148,7 +145,7 @@ export function QboConverter({
           <UploadCloud className="mb-3 size-10 text-muted-foreground" />
           <span className="font-medium">{c.dropzone}</span>
           <span className="mt-1 text-sm text-muted-foreground">{c.fileHint}</span>
-          <input ref={inputRef} type="file" accept={accept} className="hidden" onChange={(event) => selectFile(event.target.files?.[0])} />
+          <input ref={inputRef} type="file" accept={acceptAttribute(extensions)} className="hidden" onChange={(event) => selectFile(event.target.files?.[0])} />
         </button>
 
         {file && (

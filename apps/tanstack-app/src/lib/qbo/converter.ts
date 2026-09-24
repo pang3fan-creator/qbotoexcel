@@ -40,12 +40,15 @@ const field = (source: string, tag: string) => {
  * Only the handful that appears in statement text: the predefined XML five, `&nbsp;`,
  * decimal references and hex references. Anything else is left alone rather than guessed at,
  * and an out-of-range reference is dropped instead of throwing on a malformed file.
+ *
+ * `&amp;` is decoded last so a doubled reference stays literal: `&amp;lt;` means the text
+ * `&lt;`, not `<`. Decoding it first turned each of those into the character the file was
+ * deliberately quoting.
  */
 const codePoint = (value: number) =>
   Number.isFinite(value) && value >= 0 && value <= 0x10ffff ? String.fromCodePoint(value) : ''
 
 const decodeEntities = (value: string) => value
-  .replace(/&amp;/gi, '&')
   .replace(/&lt;/gi, '<')
   .replace(/&gt;/gi, '>')
   .replace(/&quot;/gi, '"')
@@ -53,6 +56,7 @@ const decodeEntities = (value: string) => value
   .replace(/&nbsp;/gi, ' ')
   .replace(/&#x([0-9a-f]+);/gi, (_, hex: string) => codePoint(Number.parseInt(hex, 16)))
   .replace(/&#(\d+);/g, (_, code: string) => codePoint(Number(code)))
+  .replace(/&amp;/gi, '&')
 
 interface StatementBlock {
   text: string
@@ -70,12 +74,12 @@ interface StatementBlock {
  *
  * The account is tracked because one file can hold several `<STMTRS>` blocks: a bank that
  * exports every account at once would otherwise label every row with the first account
- * number in the file.
+ * number in the file. It is only ever taken from inside a `*ACCTFROM` aggregate, because
+ * `ACCTID` also appears in transfer targets — see the note on the scan below.
  */
 function extractTransactionBlocks(source: string): StatementBlock[] {
   const openPattern = /<STMTTRN\b[^>]*>/gi
   const closePattern = /<\/STMTTRN>/gi
-  const accountPattern = /<ACCTID\b[^>]*>\s*([^<\r\n]*)/gi
 
   const starts: number[] = []
   for (let match = openPattern.exec(source); match; match = openPattern.exec(source)) {
@@ -83,13 +87,43 @@ function extractTransactionBlocks(source: string): StatementBlock[] {
   }
   if (!starts.length) return []
 
+  /*
+   * Statement accounts only.
+   *
+   * `ACCTID` is not unique to a statement's own account: transfer and payment aggregates
+   * carry one too (`BANKACCTTO`, `CCACCTTO`, …). Scanning every `ACCTID` therefore let a
+   * transfer target's account become the account of every row after it — a silent wrong
+   * value in an exported column, and a regression against the previous implementation,
+   * which took the file's first `ACCTID`.
+   *
+   * An account is now accepted only as the first `ACCTID` inside a `*ACCTFROM` aggregate,
+   * the one place a statement names its own account. The expectation is dropped at the
+   * aggregate's own close tag, and at any `*ACCTTO`, so an aggregate without an `ACCTID`
+   * cannot leak the next one into the wrong rows.
+   */
+  const accountPattern =
+    /<(?:BANK|CC|INV)ACCTFROM\b[^>]*>|<\/(?:BANK|CC|INV)ACCTFROM>|<(?:BANK|CC|INV)ACCTTO\b[^>]*>|<ACCTID\b[^>]*>\s*([^<\r\n]*)/gi
   const accounts: Array<{ index: number; account: string }> = []
+  let firstAccountId = ''
+  let wantsAccount = false
   for (let match = accountPattern.exec(source); match; match = accountPattern.exec(source)) {
-    accounts.push({ index: match.index, account: decodeEntities(match[1].trim()) })
+    const marker = match[0].toLowerCase()
+    if (marker.startsWith('<acctid')) {
+      const account = decodeEntities(match[1].trim())
+      if (!firstAccountId) firstAccountId = account
+      if (wantsAccount) {
+        accounts.push({ index: match.index, account })
+        wantsAccount = false
+      }
+      continue
+    }
+    // Only an opening `*ACCTFROM` starts the expectation; its close tag and every `*ACCTTO` stop it.
+    wantsAccount = marker.includes('acctfrom') && !marker.startsWith('</')
   }
-  // A file whose account number sits after its transactions — or that carries no statement
-  // wrapper at all — keeps reporting the one account it has, as it always did.
-  const onlyAccount = accounts[0]?.account ?? ''
+
+  // A file that carries no `*ACCTFROM` at all — a bare transaction list, say — keeps
+  // reporting the single account id it does have, which is what this converter always did.
+  const onlyAccount = accounts[0]?.account ?? firstAccountId
 
   const blocks: StatementBlock[] = []
   let close = closePattern.exec(source)
@@ -134,9 +168,10 @@ function extractTransactionBlocks(source: string): StatementBlock[] {
 const PLAIN_AMOUNT = /^[+-]?(\d+(\.\d+)?|\.\d+)$/
 const US_AMOUNT = /^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/
 // Two European shapes: dotted thousands plus a comma decimal, or a comma followed by one
-// or two digits — which cannot be a thousands group, so it is unambiguous. `12,500` is left
-// alone, because in European notation it could mean either 12500 or 12.5.
-const EU_AMOUNT = /^[+-]?(\d{1,3}(\.\d{3})+(,\d+)?|\d{1,3},\d{1,2})$/
+// or two digits — which cannot be a thousands group, so it is unambiguous, whether or not
+// the integer part is grouped (`12,50` and `1234,56` are both read). A comma followed by
+// three digits is left to the American rule above, `12,500` becoming 12500.
+const EU_AMOUNT = /^[+-]?(\d{1,3}(\.\d{3})+(,\d+)?|\d+,\d{1,2})$/
 
 function parseAmount(value: string): number | string {
   const raw = value.trim().replace(/^['"]+|['"]+$/g, '').trim()

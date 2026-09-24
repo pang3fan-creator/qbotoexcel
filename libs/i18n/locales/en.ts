@@ -2349,7 +2349,7 @@ export const en: Locale = {
       { field: "Output formats", description: "2 — an XLSX workbook or a plain CSV table" },
       { field: "Statement tags read", description: "9 OFX tags — DTPOSTED, TRNTYPE, TRNAMT, NAME, PAYEE, MEMO, FITID, CHECKNUM, ACCTID" },
       { field: "Bytes of your file uploaded", description: "0 — the conversion runs entirely in your browser" },
-      { field: "Practical statement size", description: "Tens of thousands of transactions — the workbook is assembled in your browser's memory, so very large files take longer" },
+      { field: "Practical statement size", description: "Tens of thousands of transactions — the output is assembled in your browser's memory, so very large files take longer" },
       { field: "Excel's worksheet ceiling", description: "1,048,576 rows by 16,384 columns — a limit of Excel itself, not of this converter" },
     ],
     source: {
