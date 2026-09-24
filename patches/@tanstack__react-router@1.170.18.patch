@@ -1,0 +1,55 @@
+diff --git a/dist/esm/HeadContent.dev.js b/dist/esm/HeadContent.dev.js
+index 6f6d9497340550115e85db3c42b1d5f975cdb81e..1aa6449acf1fc401477ed470bd65250d3a955275 100644
+--- a/dist/esm/HeadContent.dev.js
++++ b/dist/esm/HeadContent.dev.js
+@@ -1,30 +1,28 @@
+ "use client";
+-import { useHydrated } from "./ClientOnly.js";
+ import { useRouter } from "./useRouter.js";
+ import { Asset } from "./Asset.js";
+ import { useTags } from "./headContentUtils.js";
+-import { DEV_STYLES_ATTR } from "@tanstack/router-core";
+-import * as React$1 from "react";
+ import { createElement } from "react";
+ import { Fragment, jsx } from "react/jsx-runtime";
+ //#region src/HeadContent.dev.tsx
+ /**
+-* Render route-managed head tags (title, meta, links, styles, head scripts).
+-* Place inside the document head of your app shell.
+-*
+-* Development version: filters out dev styles link after hydration and
+-* includes a fallback cleanup effect for hydration mismatch cases.
+-*
+-* @link https://tanstack.com/router/latest/docs/framework/react/guide/document-head-management
+-*/
++ * Render route-managed head tags (title, meta, links, styles, head scripts).
++ * Place inside the document head of your app shell.
++ *
++ * PATCHED LOCALLY. Upstream's development build deletes the server-rendered dev
++ * stylesheet link as soon as hydration finishes, assuming Vite's JS-injected CSS has
++ * already taken over. It has not always: that link is render-blocking and is what styles
++ * the first paint, so removing it drops ~234 rules mid-page and the resulting reflow is a
++ * visible flash on every refresh — clearest on a warm cache, where hydration lands after
++ * the first paint. This makes the development build behave exactly like the production
++ * build, which never removes it.
++ *
++ * See apps/tanstack-app/AGENTS.md -> "Dev-server flash on refresh".
++ */
+ function HeadContent(props) {
+ 	const tags = useTags(props.assetCrossOrigin);
+ 	const nonce = useRouter().options.ssr?.nonce;
+-	const hydrated = useHydrated();
+-	React$1.useEffect(() => {
+-		if (hydrated) document.querySelectorAll(`link[${DEV_STYLES_ATTR}]`).forEach((el) => el.remove());
+-	}, [hydrated]);
+-	return /* @__PURE__ */ jsx(Fragment, { children: (hydrated ? tags.filter((tag) => tag.tag !== "link" || tag.attrs?.[DEV_STYLES_ATTR] !== true) : tags).map((tag) => /* @__PURE__ */ createElement(Asset, {
++	return /* @__PURE__ */ jsx(Fragment, { children: tags.map((tag) => /* @__PURE__ */ createElement(Asset, {
+ 		...tag,
+ 		key: `tsr-meta-${JSON.stringify(tag)}`,
+ 		nonce
+@@ -32,5 +30,3 @@ function HeadContent(props) {
+ }
+ //#endregion
+ export { HeadContent };
+-
+-//# sourceMappingURL=HeadContent.dev.js.map
