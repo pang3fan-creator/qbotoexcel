@@ -4,6 +4,7 @@ import {
   isInvestmentStatement,
   parseStatementFile,
 } from '../../../apps/tanstack-app/src/lib/qbo/converter'
+import { OFX_EXTENSIONS, QBO_EXTENSIONS } from '../../../apps/tanstack-app/src/lib/qbo/extensions'
 
 /**
  * Guard rails for the shapes real bank exports arrive in — the ones the baseline suite in
@@ -170,5 +171,15 @@ describe('investment statements', () => {
   it('does not flag a bank statement', () => {
     expect(isInvestmentStatement(statement('<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20260901<TRNAMT>-1<NAME>X'))).toBe(false)
     expect(isInvestmentStatement(null)).toBe(false)
+  })
+})
+
+describe('accepted extensions', () => {
+  it('takes QFX on the OFX page, because it is the same format', () => {
+    expect(OFX_EXTENSIONS).toEqual(['.ofx', '.qfx'])
+  })
+
+  it('keeps the QBO pages to QBO files', () => {
+    expect(QBO_EXTENSIONS).toEqual(['.qbo'])
   })
 })

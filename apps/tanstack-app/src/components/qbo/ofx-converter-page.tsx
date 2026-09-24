@@ -5,9 +5,10 @@ import { PageEntrance, Reveal } from '@/components/reveal'
 import { ProseLink } from '@/components/prose-link'
 import { CitedSource, FaqAccordion, FieldTable, IconList, NumberedCards, OutputSpecs, PointCards, Section } from '@/components/content-blocks'
 import { PAGE_PATHS, breadcrumbTrail } from '@/lib/breadcrumbs'
+import { OFX_EXTENSIONS, acceptAttribute } from '@/lib/qbo/extensions'
 import { useTranslation } from '@/hooks/use-translation'
 
-const OFX_EXTENSIONS = ['.ofx']
+const OFX_ACCEPT = acceptAttribute(OFX_EXTENSIONS)
 
 export function OfxConverterPage() {
   const { t } = useTranslation()
@@ -33,7 +34,7 @@ export function OfxConverterPage() {
             <div className="mx-auto mt-8 max-w-3xl text-left">
               <QboConverter
                 outputFocus="xlsx"
-                accept=".ofx"
+                accept={OFX_ACCEPT}
                 extensions={OFX_EXTENSIONS}
                 copy={page.converter}
               />

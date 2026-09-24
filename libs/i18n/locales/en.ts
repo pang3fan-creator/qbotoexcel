@@ -1468,7 +1468,12 @@ export const en: Locale = {
       removeFile: "Remove file",
       privacy: "Your financial data stays in your browser.",
       success: "Converted {count} transactions successfully.",
-      errors: { invalidFile: "Please choose a valid QBO file.", noTransactions: "No transactions were found in this QBO file." }
+      investmentNotice: "This is an investment statement, so only its cash transactions are included.",
+      errors: {
+        invalidFile: "Please choose a valid QBO file.",
+        noTransactions: "No transactions were found in this QBO file.",
+        noTransactionsInvestment: "No transactions were found. This looks like an investment statement — only its cash transactions can be converted, and this file has none."
+      }
     },
     hero: {
       title: "QBO to Excel Converter",
@@ -1822,9 +1827,9 @@ export const en: Locale = {
         subtitle: "Convert OFX to Excel in your browser and get a spreadsheet you can sort, filter, and total up.",
       },
       converter: {
-        uploadTitle: "Upload your OFX file",
-        uploadDescription: "Drop an OFX file here or choose one from your device.",
-        dropzone: "Drag and drop your .ofx file here, or click to browse",
+        uploadTitle: "Upload your OFX or QFX file",
+        uploadDescription: "Drop an OFX or QFX file here or choose one from your device.",
+        dropzone: "Drag and drop your .ofx or .qfx file here, or click to browse",
         fileHint: "Your file is processed locally and never uploaded.",
         convert: "Convert OFX file",
         converting: "Converting...",
@@ -1833,13 +1838,18 @@ export const en: Locale = {
         removeFile: "Remove file",
         privacy: "Your financial data stays in your browser.",
         success: "Converted {count} transactions successfully.",
-        errors: { invalidFile: "Please choose a valid OFX file.", noTransactions: "No transactions were found in this OFX file." }
+        investmentNotice: "This is an investment statement, so only its cash transactions are included.",
+        errors: {
+          invalidFile: "Please choose a valid OFX or QFX file.",
+          noTransactions: "No transactions were found in this OFX or QFX file.",
+          noTransactionsInvestment: "No transactions were found. This looks like an investment statement — only its cash transactions can be converted, and this file has none."
+        }
       },
       howTo: {
         title: "How to Convert OFX to Excel",
         intro: "Your bank hands you an .ofx file, not a spreadsheet. Excel will not open it cleanly, and retyping a statement is not an option. This converter reads the file in your browser and gives you a workbook back.",
         introLink: { lead: "If the file came from QuickBooks as a .qbo rather than from your bank as an .ofx, ", text: "QBO to Excel", tail: " is the converter you need.", to: "/" },
-        steps: ["Choose your .ofx file, or drag it onto the drop area", "Let the browser parse the statement — nothing is uploaded", "Download the XLSX workbook and open it in Excel"],
+        steps: ["Choose your .ofx or .qfx file, or drag it onto the drop area", "Let the browser parse the statement — nothing is uploaded", "Download the XLSX workbook and open it in Excel"],
         closing: "The output is one worksheet named Transactions, with a row for every statement line. There is no sign-up and no upload step: the file stays on your machine, and you can close the tab when you are finished."
       },
       about: {
@@ -1902,7 +1912,7 @@ export const en: Locale = {
           { question: "What do I get in the spreadsheet?", answer: "One OFX to Excel run produces a single Transactions sheet: date, type, amount, name, memo, transaction ID, and account." },
           {
             question: "I have a .qbo file instead. Can I use this?",
-            answer: "No — this page reads .ofx only. A QuickBooks .qbo file needs the ",
+            answer: "No — this page reads .ofx and .qfx files. A QuickBooks .qbo file needs the ",
             answerLink: { text: "QBO to XLSX", tail: " converter instead.", to: "/qbo-to-xlsx" }
           }
         ]
@@ -2339,7 +2349,8 @@ export const en: Locale = {
       { field: "Output formats", description: "2 — an XLSX workbook or a plain CSV table" },
       { field: "Statement tags read", description: "9 OFX tags — DTPOSTED, TRNTYPE, TRNAMT, NAME, PAYEE, MEMO, FITID, CHECKNUM, ACCTID" },
       { field: "Bytes of your file uploaded", description: "0 — the conversion runs entirely in your browser" },
-      { field: "Excel's worksheet ceiling", description: "1,048,576 rows by 16,384 columns" },
+      { field: "Practical statement size", description: "Tens of thousands of transactions — the workbook is assembled in your browser's memory, so very large files take longer" },
+      { field: "Excel's worksheet ceiling", description: "1,048,576 rows by 16,384 columns — a limit of Excel itself, not of this converter" },
     ],
     source: {
       lead: "Microsoft lists \"Total number of rows and columns on a worksheet\" as 1,048,576 rows by 16,384 columns — see ",

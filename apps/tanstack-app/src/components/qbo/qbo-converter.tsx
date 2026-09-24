@@ -3,7 +3,8 @@ import { Download, FileSpreadsheet, UploadCloud, X } from 'lucide-react'
 import { Button } from '@libs/react-shared/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@libs/react-shared/ui/card'
 import { useTranslation } from '@/hooks/use-translation'
-import { decodeStatementBuffer, parseStatementFile, toCsv, toXlsx, type QboTransaction } from '@/lib/qbo/converter'
+import { decodeStatementBuffer, isInvestmentStatement, parseStatementFile, toCsv, toXlsx, type QboTransaction } from '@/lib/qbo/converter'
+import { QBO_EXTENSIONS, acceptAttribute } from '@/lib/qbo/extensions'
 import { rowBand, sourceFormatFromFileName, track } from '@/lib/analytics-events'
 
 function downloadBlob(blob: Blob, fileName: string) {
@@ -19,7 +20,7 @@ function downloadBlob(blob: Blob, fileName: string) {
 
 export type QboOutputFocus = 'xlsx' | 'csv' | 'both'
 
-const DEFAULT_EXTENSIONS = ['.qbo']
+const DEFAULT_EXTENSIONS = QBO_EXTENSIONS
 
 /** Copy the converter needs. `t.home.converter` and page-level blocks both satisfy it. */
 export interface ConverterCopy {
@@ -34,7 +35,8 @@ export interface ConverterCopy {
   removeFile: string
   privacy: string
   success: string
-  errors: { invalidFile: string; noTransactions: string }
+  investmentNotice: string
+  errors: { invalidFile: string; noTransactions: string; noTransactionsInvestment: string }
 }
 
 interface QboConverterProps {
@@ -49,7 +51,7 @@ interface QboConverterProps {
 
 export function QboConverter({
   outputFocus = 'both',
-  accept = '.qbo',
+  accept = acceptAttribute(QBO_EXTENSIONS),
   extensions = DEFAULT_EXTENSIONS,
   copy,
 }: QboConverterProps) {
@@ -59,11 +61,13 @@ export function QboConverter({
   const [file, setFile] = useState<File | null>(null)
   const [transactions, setTransactions] = useState<QboTransaction[]>([])
   const [error, setError] = useState('')
+  const [investmentNote, setInvestmentNote] = useState(false)
   const [isConverting, setIsConverting] = useState(false)
 
   const selectFile = useCallback((nextFile: File | undefined) => {
     setError('')
     setTransactions([])
+    setInvestmentNote(false)
     if (!nextFile) return
     const name = nextFile.name.toLowerCase()
     if (!extensions.some((ext) => name.endsWith(ext.toLowerCase()))) {
@@ -89,13 +93,18 @@ export function QboConverter({
         return
       }
       const result = parseStatementFile(text)
+      // Brokerage statements keep their trades outside `<STMTTRN>`, so an empty result and a
+      // partial one both need explaining rather than leaving the user to guess why.
+      const investment = isInvestmentStatement(text)
       if (!result.length) {
-        setError(c.errors.noTransactions)
+        setError(investment ? c.errors.noTransactionsInvestment : c.errors.noTransactions)
         setTransactions([])
+        setInvestmentNote(false)
         track('conversion_failed', { reason: 'empty_result' })
         return
       }
       setTransactions(result)
+      setInvestmentNote(investment)
       // Coarse on purpose: the exact row count and the file name stay in the browser.
       track('file_converted', {
         source_format: sourceFormatFromFileName(file.name),
@@ -145,7 +154,7 @@ export function QboConverter({
         {file && (
           <div className="flex items-center justify-between rounded-md border p-3 text-sm">
             <span className="flex min-w-0 items-center gap-2"><FileSpreadsheet className="size-4 shrink-0" /><span className="truncate">{file.name}</span></span>
-            <Button variant="ghost" size="icon" aria-label={c.removeFile} onClick={() => { setFile(null); setTransactions([]); setError('') }}><X className="size-4" /></Button>
+            <Button variant="ghost" size="icon" aria-label={c.removeFile} onClick={() => { setFile(null); setTransactions([]); setError(''); setInvestmentNote(false) }}><X className="size-4" /></Button>
           </div>
         )}
 
@@ -158,6 +167,7 @@ export function QboConverter({
         {transactions.length > 0 && (
           <div className="flex flex-col gap-3 rounded-md border bg-muted/20 p-4">
             <p className="text-sm font-medium">{c.success.replace('{count}', String(transactions.length))}</p>
+            {investmentNote && <p className="text-xs text-muted-foreground">{c.investmentNotice}</p>}
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {downloadFormats.map((format) => (
                 <Button
