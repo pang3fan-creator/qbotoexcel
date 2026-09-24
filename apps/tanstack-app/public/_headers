@@ -1,0 +1,10 @@
+# Cloudflare serves static assets with `Cache-Control: public, max-age=0,
+# must-revalidate` unless told otherwise, which revalidates every build output on every
+# page view. Vite puts a content hash in every filename under /assets, so those URLs are
+# immutable by construction and can be cached for as long as the hash lives.
+#
+# Deliberately only /assets: logo.svg, the favicons and og-image.png are not
+# content-addressed, so `immutable` would be a lie about them and a shorter max-age buys
+# nothing worth the risk of a stale icon.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
