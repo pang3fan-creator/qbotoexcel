@@ -1632,6 +1632,7 @@ export const en: Locale = {
       terms: "Terms of Service",
       about: "About",
       contact: "Contact",
+      launchedOnFazier: "Launched on Fazier",
       nextLaunchTop1Winner: "Next Launch Top 1 Daily Winner",
       poweredByStartupFast: "Powered by Startup Fast",
       aiFindrName: "AI Findr Tools Directory",
