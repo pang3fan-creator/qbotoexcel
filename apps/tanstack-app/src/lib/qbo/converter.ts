@@ -34,51 +34,117 @@ const field = (source: string, tag: string) => {
   return source.match(sgml)?.[1]?.trim() ?? ''
 }
 
+/**
+ * Decode the entities an OFX file can carry.
+ *
+ * Only the handful that appears in statement text: the predefined XML five, `&nbsp;`,
+ * decimal references and hex references. Anything else is left alone rather than guessed at,
+ * and an out-of-range reference is dropped instead of throwing on a malformed file.
+ */
+const codePoint = (value: number) =>
+  Number.isFinite(value) && value >= 0 && value <= 0x10ffff ? String.fromCodePoint(value) : ''
+
 const decodeEntities = (value: string) => value
   .replace(/&amp;/gi, '&')
   .replace(/&lt;/gi, '<')
   .replace(/&gt;/gi, '>')
   .replace(/&quot;/gi, '"')
   .replace(/&#39;|&apos;/gi, "'")
-  .replace(/&#(\d+);/g, (_, code: string) => String.fromCodePoint(Number(code)))
+  .replace(/&nbsp;/gi, ' ')
+  .replace(/&#x([0-9a-f]+);/gi, (_, hex: string) => codePoint(Number.parseInt(hex, 16)))
+  .replace(/&#(\d+);/g, (_, code: string) => codePoint(Number(code)))
+
+interface StatementBlock {
+  text: string
+  account: string
+}
 
 /**
- * Split a statement into one string per `<STMTTRN>` record.
+ * Split a statement into one block per `<STMTTRN>` record, each carrying the account it
+ * belongs to.
  *
  * Deliberately a single pass. The straightforward version — for every transaction, search
  * the rest of the source for its closing tag — is quadratic, and a 50k-row statement spent
  * ten seconds in it inside the browser tab. Every index here only ever moves forward, so
  * the cost stays linear in the size of the file.
+ *
+ * The account is tracked because one file can hold several `<STMTRS>` blocks: a bank that
+ * exports every account at once would otherwise label every row with the first account
+ * number in the file.
  */
-function extractTransactionBlocks(source: string): string[] {
+function extractTransactionBlocks(source: string): StatementBlock[] {
   const openPattern = /<STMTTRN\b[^>]*>/gi
   const closePattern = /<\/STMTTRN>/gi
+  const accountPattern = /<ACCTID\b[^>]*>\s*([^<\r\n]*)/gi
+
   const starts: number[] = []
   for (let match = openPattern.exec(source); match; match = openPattern.exec(source)) {
     starts.push(match.index)
   }
   if (!starts.length) return []
 
-  const blocks: string[] = []
+  const accounts: Array<{ index: number; account: string }> = []
+  for (let match = accountPattern.exec(source); match; match = accountPattern.exec(source)) {
+    accounts.push({ index: match.index, account: decodeEntities(match[1].trim()) })
+  }
+  // A file whose account number sits after its transactions — or that carries no statement
+  // wrapper at all — keeps reporting the one account it has, as it always did.
+  const onlyAccount = accounts[0]?.account ?? ''
+
+  const blocks: StatementBlock[] = []
   let close = closePattern.exec(source)
+  let accountCursor = 0
+  let currentAccount = ''
+  let insideStatement = false
+
   for (let index = 0; index < starts.length; index++) {
     const start = starts[index]
     const nextStart = starts[index + 1] ?? -1
+
+    while (accountCursor < accounts.length && accounts[accountCursor].index < start) {
+      currentAccount = accounts[accountCursor].account
+      insideStatement = true
+      accountCursor++
+    }
+
     while (close && close.index < start) close = closePattern.exec(source)
+    let text: string
     if (close && (nextStart < 0 || close.index < nextStart)) {
-      blocks.push(source.slice(start, close.index + close[0].length))
+      text = source.slice(start, close.index + close[0].length)
       close = closePattern.exec(source)
     } else {
-      blocks.push(source.slice(start, nextStart < 0 ? source.length : nextStart))
+      text = source.slice(start, nextStart < 0 ? source.length : nextStart)
     }
+
+    blocks.push({ text, account: insideStatement ? currentAccount : onlyAccount })
   }
   return blocks
 }
 
+/**
+ * Read an amount the way the file wrote it.
+ *
+ * OFX says the decimal point is a dot, and American thousands separators are commas, but
+ * European exports do the opposite and are common enough to matter: `1.234,56` used to be
+ * read as `1.23456`, which is a wrong number rather than a missing one. So the shapes are
+ * separated explicitly — plain, then American, then European — and anything that does not
+ * match one of them is handed back as text. An empty amount stays empty; inventing a `0`
+ * would turn "we could not read this" into "this transaction was zero".
+ */
+const PLAIN_AMOUNT = /^[+-]?(\d+(\.\d+)?|\.\d+)$/
+const US_AMOUNT = /^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/
+// Two European shapes: dotted thousands plus a comma decimal, or a comma followed by one
+// or two digits — which cannot be a thousands group, so it is unambiguous. `12,500` is left
+// alone, because in European notation it could mean either 12500 or 12.5.
+const EU_AMOUNT = /^[+-]?(\d{1,3}(\.\d{3})+(,\d+)?|\d{1,3},\d{1,2})$/
+
 function parseAmount(value: string): number | string {
-  const normalized = value.trim().replace(/^['"]+|['"]+$/g, '').replace(/,/g, '')
-  const amount = Number(normalized)
-  return Number.isFinite(amount) ? amount : value.trim()
+  const raw = value.trim().replace(/^['"]+|['"]+$/g, '').trim()
+  if (!raw) return ''
+  if (PLAIN_AMOUNT.test(raw)) return Number(raw)
+  if (US_AMOUNT.test(raw)) return Number(raw.replace(/,/g, ''))
+  if (EU_AMOUNT.test(raw)) return Number(raw.replace(/\./g, '').replace(',', '.'))
+  return raw
 }
 
 function normalizeDate(value: string): string {
@@ -93,11 +159,14 @@ function normalizeDate(value: string): string {
  * XML with an encoding in the declaration. Falls back to UTF-8, then
  * Windows-1252, so a file never fails to decode.
  *
- * Known limitation: OFX 1.x `ENCODING:UNICODE` (UTF-16) files are not handled
- * and would be read as single-byte text. A non-standard `CHARSET:UNICODE` is
- * left unmapped on purpose so it falls through to the sniffing fallback.
+ * UTF-16 is decided from the bytes rather than from the declaration. OFX 1.x names it
+ * `ENCODING:UNICODE`, and the header itself is then UTF-16 too — read as single bytes it
+ * looks like `C\0H\0A\0R\0S\0E\0T`, so the label is unreadable until the bytes are.
  */
 export function decodeStatementBuffer(buffer: ArrayBuffer): string {
+  const utf16 = utf16Label(buffer)
+  if (utf16) return new TextDecoder(utf16, { fatal: false }).decode(buffer)
+
   // Sniff the header with a never-throwing single-byte decode.
   const head = new TextDecoder('windows-1252').decode(buffer.slice(0, 4096))
   const xml = head.match(/<\?xml[^>]*encoding=["']([^"']+)["']/i)?.[1]
@@ -120,6 +189,26 @@ export function decodeStatementBuffer(buffer: ArrayBuffer): string {
   }
 }
 
+/**
+ * Which UTF-16 flavour the bytes are in, if any.
+ *
+ * The spec's name for UTF-16 is `ENCODING:UNICODE`, so the bytes have to answer this: the
+ * header is encoded the same way as the rest of the file. A byte-order mark wins; without
+ * one the signature gives the endianness, because it is ASCII with a NUL between letters.
+ */
+function utf16Label(buffer: ArrayBuffer): 'utf-16le' | 'utf-16be' | undefined {
+  const bytes = new Uint8Array(buffer)
+  if (bytes.length >= 2) {
+    if (bytes[0] === 0xff && bytes[1] === 0xfe) return 'utf-16le'
+    if (bytes[0] === 0xfe && bytes[1] === 0xff) return 'utf-16be'
+  }
+  if (bytes.length >= 4) {
+    if (bytes[0] === 0x4f && bytes[1] === 0x00 && bytes[2] === 0x46 && bytes[3] === 0x00) return 'utf-16le'
+    if (bytes[0] === 0x00 && bytes[1] === 0x4f && bytes[2] === 0x00 && bytes[3] === 0x46) return 'utf-16be'
+  }
+  return undefined
+}
+
 function charsetLabel(raw: string | undefined): string | undefined {
   if (!raw) return undefined
   const value = raw.trim().toLowerCase()
@@ -127,23 +216,43 @@ function charsetLabel(raw: string | undefined): string | undefined {
   if (value === '1252' || value === 'cp1252' || value === 'windows-1252') return 'windows-1252'
   if (value === 'utf-8' || value === 'utf8') return 'utf-8'
   if (value === 'usascii' || value === 'ascii') return 'windows-1252'
+  // UTF-16 endianness is never taken from the label: the byte check above is authoritative.
+  if (value === 'utf-16' || value === 'utf16' || value === 'unicode') return undefined
   return value
 }
 
-/** Parse an OFX-family statement file (QBO, QFX or OFX) into transactions. */
+/**
+ * Parse an OFX-family statement file (QBO, QFX or OFX) into transactions.
+ *
+ * Missing fields degrade rather than fail: an unreadable amount keeps its text, a missing
+ * date or type is left empty, and a transaction whose tags are all absent still produces a
+ * row. Nothing here throws on a malformed file.
+ */
 export function parseStatementFile(source: unknown): QboTransaction[] {
   if (typeof source !== 'string') return []
-  const blocks = extractTransactionBlocks(source)
-  const account = decodeEntities(field(source, 'ACCTID'))
-  return blocks.map((block) => ({
-    date: normalizeDate(decodeEntities(field(block, 'DTPOSTED'))),
-    type: decodeEntities(field(block, 'TRNTYPE')),
-    amount: parseAmount(decodeEntities(field(block, 'TRNAMT'))),
-    name: decodeEntities(field(block, 'NAME') || field(block, 'PAYEE')),
-    memo: decodeEntities(field(block, 'MEMO')),
-    transactionId: decodeEntities(field(block, 'FITID') || field(block, 'CHECKNUM')),
-    account,
+  return extractTransactionBlocks(source).map((block) => ({
+    date: normalizeDate(decodeEntities(field(block.text, 'DTPOSTED'))),
+    type: decodeEntities(field(block.text, 'TRNTYPE')),
+    amount: parseAmount(decodeEntities(field(block.text, 'TRNAMT'))),
+    name: decodeEntities(field(block.text, 'NAME') || field(block.text, 'PAYEE')),
+    memo: decodeEntities(field(block.text, 'MEMO')),
+    transactionId: decodeEntities(field(block.text, 'FITID') || field(block.text, 'CHECKNUM')),
+    account: block.account,
   }))
+}
+
+const INVESTMENT_MARKERS = /<INVSTMTRS\b|<INVTRANLIST\b|<INVACCTFROM\b|<BUYMF\b|<SELLMF\b|<BUYSTOCK\b|<SELLSTOCK\b|<INVBANKTRAN\b/i
+
+/**
+ * Whether this is a brokerage statement.
+ *
+ * Worth knowing because an investment statement keeps its trades in their own aggregates
+ * (`BUYMF`, `SELLSTOCK`, …) rather than in `<STMTTRN>`, so a pure one converts to nothing
+ * and a mixed one converts to only its cash transactions. The caller uses this to say so
+ * instead of leaving the user with an unexplained empty result.
+ */
+export function isInvestmentStatement(source: unknown): boolean {
+  return typeof source === 'string' && INVESTMENT_MARKERS.test(source)
 }
 
 /** Alias of {@link parseStatementFile}, kept for existing call sites. */

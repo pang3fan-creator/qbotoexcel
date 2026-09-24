@@ -1,14 +1,28 @@
 import { describe, expect, it } from 'vitest'
-import { parseStatementFile } from '../../../apps/tanstack-app/src/lib/qbo/converter'
+import {
+  decodeStatementBuffer,
+  isInvestmentStatement,
+  parseStatementFile,
+} from '../../../apps/tanstack-app/src/lib/qbo/converter'
 
 /**
  * Guard rails for the shapes real bank exports arrive in — the ones the baseline suite in
  * `converter.test.ts` does not cover.
  */
 
+const HEADER = 'OFXHEADER:100\nDATA:OFXSGML\nVERSION:102\nENCODING:USASCII\nCHARSET:1252\n\n'
+
 function statement(transactions: string, account = '<BANKACCTFROM><ACCTID>ACC1</ACCTID></BANKACCTFROM>') {
-  return `OFXHEADER:100\nDATA:OFXSGML\nVERSION:102\nENCODING:USASCII\nCHARSET:1252\n\n<OFX>${account}<BANKTRANLIST>\n${transactions}\n</BANKTRANLIST></OFX>`
+  return `${HEADER}<OFX>${account}<BANKTRANLIST>\n${transactions}\n</BANKTRANLIST></OFX>`
 }
+
+const amountOf = (value: string) =>
+  parseStatementFile(statement(`<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20260901<TRNAMT>${value}<FITID>A1<NAME>X`))[0]
+    ?.amount
+
+const nameOf = (value: string) =>
+  parseStatementFile(statement(`<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20260901<TRNAMT>-1<FITID>A1<NAME>${value}`))[0]
+    ?.name
 
 describe('large statements', () => {
   it('parses a 50k-row statement without the old quadratic scan', () => {
@@ -26,5 +40,135 @@ describe('large statements', () => {
     // Ten seconds before the single-pass rewrite; the ceiling is generous on purpose so a
     // slow CI machine cannot make this flaky.
     expect(elapsed).toBeLessThan(3000)
+  })
+})
+
+describe('amounts', () => {
+  it('reads the shapes that were already numbers', () => {
+    expect(amountOf('-42.75')).toBe(-42.75)
+    expect(amountOf('25')).toBe(25)
+    expect(amountOf('0.00')).toBe(0)
+    expect(amountOf('.5')).toBe(0.5)
+    expect(amountOf('"1,234.56"')).toBe(1234.56)
+    expect(amountOf('1,234')).toBe(1234)
+    // A lone dot is the decimal point OFX specifies, so this stays as it was.
+    expect(amountOf('1.234')).toBe(1.234)
+  })
+
+  it('reads European thousands separators instead of silently misscaling them', () => {
+    expect(amountOf('1.234,56')).toBe(1234.56)
+    expect(amountOf('-1.234,56')).toBe(-1234.56)
+    expect(amountOf('1.234.567')).toBe(1234567)
+    expect(amountOf('12,50')).toBe(12.5)
+  })
+
+  it('hands back text rather than guessing', () => {
+    expect(amountOf('€-12,50')).toBe('€-12,50')
+    expect(amountOf('- 1 234,56')).toBe('- 1 234,56')
+    expect(amountOf('N/A')).toBe('N/A')
+  })
+
+  it('leaves a missing amount empty instead of inventing a zero', () => {
+    expect(amountOf('')).toBe('')
+    expect(parseStatementFile(statement('<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20260901<FITID>A1<NAME>X'))[0]?.amount)
+      .toBe('')
+  })
+})
+
+describe('entities', () => {
+  it('decodes hex and named references', () => {
+    expect(nameOf('AT&#x26;T')).toBe('AT&T')
+    expect(nameOf('AT&#33;T')).toBe('AT!T')
+    expect(nameOf('Caf&nbsp;Noir')).toBe('Caf Noir')
+    expect(nameOf('Ben &amp; Jerry')).toBe('Ben & Jerry')
+    expect(nameOf('L&#39;Atelier')).toBe("L'Atelier")
+  })
+
+  it('drops an out-of-range reference instead of throwing', () => {
+    expect(nameOf('Broken &#x110000; reference')).toBe('Broken  reference')
+  })
+})
+
+describe('accounts', () => {
+  const twoStatements = `${HEADER}<OFX>` +
+    '<STMTRS><BANKACCTFROM><ACCTID>AAA-111</ACCTID></BANKACCTFROM><BANKTRANLIST>\n' +
+    '<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20260901<TRNAMT>-1<NAME>From A\n' +
+    '</BANKTRANLIST></STMTRS>' +
+    '<STMTRS><BANKACCTFROM><ACCTID>BBB-222</ACCTID></BANKACCTFROM><BANKTRANLIST>\n' +
+    '<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20260902<TRNAMT>-2<NAME>From B\n' +
+    '</BANKTRANLIST></STMTRS></OFX>'
+
+  it('labels each row with its own statement account', () => {
+    expect(parseStatementFile(twoStatements).map((row) => row.account)).toEqual(['AAA-111', 'BBB-222'])
+  })
+
+  it('still reports the single account of a file with no statement wrapper', () => {
+    const source = `${HEADER}<OFX><ACCTID>SOLO-9</ACCTID><STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20260901<TRNAMT>-1<NAME>X`
+    expect(parseStatementFile(source)[0]?.account).toBe('SOLO-9')
+  })
+
+  it('reports an account that appears after the transactions, and empty when there is none', () => {
+    const late = `${HEADER}<OFX><STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20260901<TRNAMT>-1<FITID>X1<NAME>X</STMTTRN><ACCTID>LATE-1</ACCTID></OFX>`
+    expect(parseStatementFile(late)[0]?.account).toBe('LATE-1')
+    expect(parseStatementFile(statement('<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20260901<TRNAMT>-1<NAME>X', ''))[0]?.account)
+      .toBe('')
+  })
+})
+
+describe('UTF-16 statements', () => {
+  const body = '<OFX><BANKACCTFROM><ACCTID>U16</ACCTID></BANKACCTFROM><BANKTRANLIST>\n' +
+    '<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20260901<TRNAMT>-1.00<FITID>U1<NAME>Café\n' +
+    '</BANKTRANLIST></OFX>'
+
+  function utf16Bytes(text: string, endianness: 'le' | 'be', mark: boolean): ArrayBuffer {
+    const bytes: number[] = []
+    if (mark) bytes.push(endianness === 'le' ? 0xff : 0xfe, endianness === 'le' ? 0xfe : 0xff)
+    for (const char of text) {
+      const unit = char.charCodeAt(0)
+      if (endianness === 'le') bytes.push(unit & 0xff, (unit >> 8) & 0xff)
+      else bytes.push((unit >> 8) & 0xff, unit & 0xff)
+    }
+    return new Uint8Array(bytes).buffer as ArrayBuffer
+  }
+
+  for (const endianness of ['le', 'be'] as const) {
+    it(`decodes UTF-16 ${endianness.toUpperCase()} with a byte-order mark`, () => {
+      const decoded = decodeStatementBuffer(utf16Bytes(`${HEADER}${body}`, endianness, true))
+      expect(decoded).toContain('Café')
+      expect(parseStatementFile(decoded)[0]).toMatchObject({ name: 'Café', account: 'U16', amount: -1 })
+    })
+
+    it(`decodes UTF-16 ${endianness.toUpperCase()} from the signature when there is no mark`, () => {
+      const decoded = decodeStatementBuffer(utf16Bytes(`${HEADER}${body}`, endianness, false))
+      expect(parseStatementFile(decoded)[0]?.name).toBe('Café')
+    })
+  }
+
+  it('leaves single-byte files alone', () => {
+    const bytes = new Uint8Array([...`${HEADER}${body}`].map((char) => char.charCodeAt(0)))
+    expect(parseStatementFile(decodeStatementBuffer(bytes.buffer as ArrayBuffer))[0]?.name).toBe('Café')
+  })
+})
+
+describe('investment statements', () => {
+  const trades =
+    '<INVTRANLIST><BUYMF><INVBUY><INVTRAN><FITID>B1</FITID><DTTRADE>20260901</DTTRADE></INVTRAN><TOTAL>-1050.00</TOTAL></INVBUY></BUYMF>' +
+    '<SELLSTOCK><INVSELL><INVTRAN><FITID>S1</FITID><DTTRADE>20260902</DTTRADE></INVTRAN><TOTAL>520.00</TOTAL></INVSELL></SELLSTOCK></INVTRANLIST>'
+  const investment = `${HEADER}<OFX><INVSTMTMSGSRSV1><INVSTMTRS><INVACCTFROM><ACCTID>INV-1</ACCTID></INVACCTFROM>${trades}</INVSTMTRS></INVSTMTMSGSRSV1></OFX>`
+
+  it('recognises a brokerage statement and finds no transactions in a pure one', () => {
+    expect(isInvestmentStatement(investment)).toBe(true)
+    expect(parseStatementFile(investment)).toEqual([])
+  })
+
+  it('still reports the cash transactions when a brokerage file has them', () => {
+    const mixed = investment.replace('</INVTRANLIST>', '<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20260903<TRNAMT>-12.00<NAME>Management Fee\n</INVTRANLIST>')
+    expect(parseStatementFile(mixed)).toHaveLength(1)
+    expect(isInvestmentStatement(mixed)).toBe(true)
+  })
+
+  it('does not flag a bank statement', () => {
+    expect(isInvestmentStatement(statement('<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20260901<TRNAMT>-1<NAME>X'))).toBe(false)
+    expect(isInvestmentStatement(null)).toBe(false)
   })
 })
