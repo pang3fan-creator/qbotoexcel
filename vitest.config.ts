@@ -13,6 +13,9 @@ export default defineConfig({
       '@config': resolve(__dirname, './config.ts'),
       '@libs': resolve(__dirname, './libs'),
       '@tests': resolve(__dirname, './tests'),
+      // The app's own specifier, so a test can import app modules the way the app
+      // imports them.
+      '@': resolve(__dirname, './apps/tanstack-app/src'),
     },
   },
 });

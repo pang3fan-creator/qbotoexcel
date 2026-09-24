@@ -11,6 +11,7 @@ import {
 } from '@tanstack/react-router'
 import { config } from '@config'
 import { APP_BASE_URL_META, safeBaseUrl } from '@/lib/seo'
+import { AboveTheFoldFontPreload } from '@/components/font-preload'
 import { getPublicFeatureFlags } from '@/lib/feature-flags'
 import { useSurface } from '@/lib/surface'
 import { locales } from '@libs/i18n'
@@ -26,7 +27,9 @@ import { ConsentBanner } from '@/components/consent-banner'
 import '../styles.css'
 
 /**
- * Ceiling on how long the entrance wrappers may stay hidden if the app never hydrates.
+ * Ceiling on how long the below-the-fold entrance wrappers may stay hidden if the app
+ * never hydrates. The first block is no longer part of this: it is painted with the
+ * first frame and never hidden.
  *
  * Not a promise of "instant" — it is the point at which we stop waiting for a bundle
  * that is probably never coming. A healthy load hydrates in ~0.2s locally, and only a
@@ -168,6 +171,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
     <html lang={lang} data-surface={surface} suppressHydrationWarning>
       <head>
         <HeadContent />
+        <AboveTheFoldFontPreload />
         <ThemeScript />
         {/*
           Marks the document as scripted, before React hydrates, so the CSS fallback
