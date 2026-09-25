@@ -17,8 +17,16 @@ These pages are intentionally stored outside `src/routes` so TanStack Router doe
 
 1. Move the required files back to their original paths under `src/routes/(root)`.
 2. Restore the corresponding desktop and mobile links in `src/components/global-header.tsx` and any desired links in `src/components/site-footer.tsx`.
-3. Restore active-code links to `/pricing` when restoring that page, including the subscription guard and credit-related actions.
-4. Run the app build to regenerate `src/routeTree.gen.ts`.
-5. Run `pnpm typecheck` and `pnpm build`, then verify the restored URLs in the browser.
+3. **Restore the translations those pages read.** Five top-level namespaces — `ai`, `upload`, `premiumFeatures`, `docs`, `blog` — were later dropped from `libs/i18n/locales/en.ts`, because the archived set was their only remaining consumer and shipping them cost every visitor ~13.5 KiB. They live in the previous revision of that file:
 
-Public and admin APIs, admin Blog/Pricing pages, shared components, configuration, translations, and dependencies were not archived.
+   ```bash
+   git log --oneline -- libs/i18n/locales/en.ts   # the commit before the removal has them
+   git show <sha>:libs/i18n/locales/en.ts
+   ```
+
+   Skip this and a restored page reads `undefined` inside `head()` and throws before it renders.
+4. Restore active-code links to `/pricing` when restoring that page, including the subscription guard and credit-related actions.
+5. Run the app build to regenerate `src/routeTree.gen.ts`.
+6. Run `pnpm typecheck` and `pnpm build`, then verify the restored URLs in the browser.
+
+Public and admin APIs, admin Blog/Pricing pages, shared components, configuration, and dependencies were not archived. Translations were not archived either, with the single exception in step 3.

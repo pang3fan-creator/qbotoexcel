@@ -9,24 +9,17 @@
  */
 
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@libs/react-shared/ui/button";
 import { Logo } from "@libs/react-shared/ui/logo";
 import { authClientReact } from "@libs/auth/authClient";
 import { config } from "@config";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@libs/react-shared/ui/dropdown-menu";
-import { Check, ChevronDownIcon, Globe } from "lucide-react";
+import { ChevronDownIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@libs/react-shared/ui/avatar";
-import { type SupportedLocale, locales } from "@libs/i18n";
+import { type SupportedLocale } from "@libs/i18n";
 import { useTranslation } from "@/hooks/use-translation";
+import { LanguageTrigger, MobileLanguageTrigger, UserTrigger } from "@/components/header-menu-triggers";
+import { createOnceLoader } from "@/lib/load-once";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 interface HeaderProps {
@@ -51,6 +44,101 @@ export default function Header({ className }: HeaderProps) {
     isPending
   } = authClientReact.useSession();
   const user = session?.user;
+
+  /*
+   * The header's Radix menus, fetched on demand.
+   *
+   * `@radix-ui/react-dropdown-menu` with its floating-ui and scroll-lock dependencies is
+   * the heaviest thing the header pulls in, and every request that lands before the largest
+   * contentful paint counts towards it. None of it draws on the first paint — a panel
+   * exists only after a click — so the module is fetched when a trigger is reached for, and
+   * every way of reaching one (pointerenter, focus, touchstart) arrives before the click
+   * that needs it. `header-menus.tsx` carries why it is its own module and what that cost.
+   *
+   * A signed-out visitor who never opens a menu never downloads it.
+   */
+  const [menus, setMenus] = useState<typeof import("@/components/header-menus") | null>(null);
+  const menusLoader = useRef<ReturnType<typeof createOnceLoader<typeof import("@/components/header-menus")>> | null>(null);
+  /*
+   * Which menu is open, held here rather than inside the menus.
+   *
+   * The placeholder button has no panel to open, so when it is the thing that was clicked
+   * the intent has to survive the fetch: it records the name here, and the real menu mounts
+   * already open. Without it a click that beats the module load is silently dropped.
+   */
+  const [openMenu, setOpenMenu] = useState<"language" | "user" | "mobileLanguage" | null>(null);
+  /*
+   * The trigger that held focus while the module was in flight.
+   *
+   * The swap below replaces one component tree with another, so React unmounts the focused
+   * button and the browser drops focus to <body>: a keyboard visitor who tabbed onto the
+   * control and then pressed Enter would be pressing into nothing. The name is remembered
+   * here and handed back to the identical control that replaces it.
+   */
+  const focusedTrigger = useRef<string | null>(null);
+  const loadMenus = useCallback(() => {
+    menusLoader.current ??= createOnceLoader(() => import("@/components/header-menus"));
+    menusLoader.current.start()?.then(setMenus).catch(() => {
+      // The loader releases its slot on failure, so a later intent tries again.
+    });
+  }, []);
+
+  /** Preload hooks. Every route to a menu passes through one of these before it activates. */
+  const menuIntent = (name: "language" | "user" | "mobileLanguage") => ({
+    name,
+    onPointerEnter: loadMenus,
+    onTouchStart: loadMenus,
+    onFocus: () => {
+      focusedTrigger.current = name;
+      loadMenus();
+    },
+  });
+  /** The same, plus the activation the placeholder has to interpret itself. */
+  const placeholderIntent = (name: "language" | "user" | "mobileLanguage") => ({
+    ...menuIntent(name),
+    onClick: () => {
+      setOpenMenu(name);
+      loadMenus();
+    },
+  });
+
+  // Signed in: the menu is fetched as soon as the session resolves, not on intent.
+  useEffect(() => {
+    if (user) loadMenus();
+  }, [user, loadMenus]);
+
+  // The swap dropped focus to <body>; put it back on the control that replaced it. Only
+  // when focus really was lost — never take it from wherever the visitor has moved on to.
+  useEffect(() => {
+    if (!menus) return;
+    const name = focusedTrigger.current;
+    if (!name) return;
+    focusedTrigger.current = null;
+    if (document.activeElement && document.activeElement !== document.body) return;
+    document.querySelector<HTMLElement>(`[data-menu-trigger="${name}"]`)?.focus();
+  }, [menus]);
+
+  // A pending open is only an intent. If the visitor moves on before the module arrives,
+  // drop it rather than popping a panel open under them — the mouse case is a click
+  // elsewhere, the keyboard case is Escape, and neither can reach the menu's own dismiss
+  // handling because the menu is exactly what is not there yet.
+  useEffect(() => {
+    if (!openMenu || menus) return;
+    const cancel = (event: Event) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest("[data-menu-trigger]")) return;
+      setOpenMenu(null);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenMenu(null);
+    };
+    document.addEventListener("pointerdown", cancel, true);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", cancel, true);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [openMenu, menus]);
 
   // Closes a pinned-open dropdown on any outside click or Escape.
   //
@@ -197,88 +285,37 @@ export default function Header({ className }: HeaderProps) {
             <ThemeToggle />
 
             {/* Language Selector */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" className="h-9 px-3">
-                  <Globe className="mr-2 h-4 w-4" />
-                  <span className="hidden sm:inline">
-                    {t.header.language.english}
-                  </span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                {locales.map((locale) => (
-                  <DropdownMenuItem
-                    key={locale}
-                    onClick={() => handleLanguageChange(locale)}
-                  >
-                    <span>{t.header.language.english}</span>
-                    {currentLocale === locale && <Check className="ml-auto h-4 w-4" />}
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+            {menus ? (
+              <menus.LanguageMenu
+                locale={currentLocale}
+                onSelect={handleLanguageChange}
+                label={t.header.language.english}
+                open={openMenu === "language"}
+                onOpenChange={(open) => setOpenMenu(open ? "language" : null)}
+                {...menuIntent("language")}
+              />
+            ) : (
+              <LanguageTrigger
+                label={t.header.language.english}
+                {...placeholderIntent("language")}
+              />
+            )}
 
             {/* Static, not `animate-pulse`: with the row's width fixed above, a pulsing element was the last thing still moving on a cold load. */}
             {isPending ? (
               <div className="h-8 w-8 rounded-full bg-muted"></div>
             ) : user ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button 
-                    type="button"
-                    className="flex items-center space-x-2 focus:outline-none"
-                  >
-                    <Avatar className="h-8 w-8 border border-border">
-                      <AvatarImage src={user.image || ""} alt={user.name || user.email || "User"} />
-                      <AvatarFallback className="bg-muted text-muted-foreground text-xs">
-                        {user.name?.charAt(0) || user.email?.charAt(0) || "U"}
-                      </AvatarFallback>
-                    </Avatar>
-                    <span className="max-w-[9rem] truncate text-sm font-medium text-foreground">{user.name || user.email}</span>
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-56" align="end">
-                  <DropdownMenuLabel>
-                    <div className="flex flex-col space-y-1">
-                      <p className="text-sm font-medium text-foreground">{user.name || "User"}</p>
-                      <p className="text-xs text-muted-foreground">{user.email}</p>
-                    </div>
-                  </DropdownMenuLabel>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuGroup>
-                    <DropdownMenuItem asChild>
-                      <a href={`/dashboard`} className="flex items-center">
-                        <svg className="mr-2 h-4 w-4 text-muted-foreground" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
-                          <circle cx="12" cy="12" r="3"></circle>
-                        </svg>
-                        {t.header.userMenu.personalSettings}
-                      </a>
-                    </DropdownMenuItem>
-                    {user.role === 'admin' && (
-                      <DropdownMenuItem asChild>
-                        <a href={`/admin`} className="flex items-center">
-                          <svg className="mr-2 h-4 w-4 text-muted-foreground" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M3 3v18h18V3H3zm16 16H5V5h14v14z"/>
-                            <path d="M8 8h8m-8 4h8m-8 4h5"/>
-                          </svg>
-                          {t.header.userMenu.adminPanel}
-                        </a>
-                      </DropdownMenuItem>
-                    )}
-                  </DropdownMenuGroup>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem className="text-destructive" onClick={handleSignOut}>
-                    <svg className="mr-2 h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                      <polyline points="16 17 21 12 16 7"></polyline>
-                      <line x1="21" y1="12" x2="9" y2="12"></line>
-                    </svg>
-                    {t.header.auth.signOut}
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              menus ? (
+                <menus.UserMenu
+                  user={user}
+                  onSignOut={handleSignOut}
+                  open={openMenu === "user"}
+                  onOpenChange={(open) => setOpenMenu(open ? "user" : null)}
+                  {...menuIntent("user")}
+                />
+              ) : (
+                <UserTrigger user={user} {...placeholderIntent("user")} />
+              )
             ) : (
               <>
                 <Link to="/signin" >
@@ -298,7 +335,10 @@ export default function Header({ className }: HeaderProps) {
           {/* Mobile menu button */}
           <div className="flex lg:hidden">
             <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              onClick={() => {
+                loadMenus();
+                setIsMenuOpen(!isMenuOpen);
+              }}
               className="inline-flex items-center justify-center p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted focus:outline-none transition-colors"
             >
               <span className="sr-only">Open main menu</span>
@@ -341,25 +381,21 @@ export default function Header({ className }: HeaderProps) {
               <div className="px-3 py-2">
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-medium text-foreground">{t.header.mobile.languageSelection}</span>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="sm">
-                        <Globe className="mr-2 h-4 w-4" />
-                        {t.header.language.english}
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      {locales.map((locale) => (
-                        <DropdownMenuItem
-                          key={locale}
-                          onClick={() => handleLanguageChange(locale)}
-                        >
-                          <span>{t.header.language.english}</span>
-                          {currentLocale === locale && <Check className="ml-auto h-4 w-4" />}
-                        </DropdownMenuItem>
-                      ))}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                  {menus ? (
+                    <menus.MobileLanguageMenu
+                      locale={currentLocale}
+                      onSelect={handleLanguageChange}
+                      label={t.header.language.english}
+                      open={openMenu === "mobileLanguage"}
+                      onOpenChange={(open) => setOpenMenu(open ? "mobileLanguage" : null)}
+                      {...menuIntent("mobileLanguage")}
+                    />
+                  ) : (
+                    <MobileLanguageTrigger
+                      label={t.header.language.english}
+                      {...placeholderIntent("mobileLanguage")}
+                    />
+                  )}
                 </div>
               </div>
             </div>
