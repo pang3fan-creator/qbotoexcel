@@ -11,32 +11,23 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * `font-display: optional`, not `swap`, and that is on purpose.
+ * No webfonts.
  *
- * Geist and the system fallback do not have the same metrics, so a swap is a visible
- * reflow: measured on a dev-server refresh, the header wordmark changed width from
- * 146px to 151px and back, and a single font swap moved 627 elements. `optional` never
- * swaps mid-flight — the font is used when it is already there (preloaded, and cached
- * immutably after the first visit) and otherwise the fallback stays for that page view.
- * The cost is a first-visit typography difference; the gain is that a refresh cannot
- * jitter.
+ * Geist (sans and mono) used to be served here behind `font-display: optional`, and both
+ * faces rode the critical path of the largest contentful paint. Only the sans face was
+ * preloaded (`components/font-preload.tsx`); the mono face was pulled in by the `font-mono`
+ * spans the initial HTML renders — below the fold, but in the first document, which is
+ * enough for the browser to fetch it at once. Measured on the PSI mobile trace: Geist
+ * 59,232 B at High priority ending at 196 ms, Geist Mono 58,814 B at VeryHigh ending at
+ * 291 ms, both before the observed paint at 1327 ms. Lighthouse's LCP graph counts every
+ * request that lands before that paint, whatever its priority, so 115 KiB was on it.
+ *
+ * The face was mostly not even shown: `optional` gives a font a 100 ms block window and
+ * then keeps the fallback for the whole page view, which a cold mobile visit rarely beats.
+ * The system stack costs a typography change and buys two things: those bytes leave the
+ * critical path, and the mid-flight swap that once reflowed 627 elements cannot happen,
+ * because there is nothing to swap.
  */
-@font-face {
-  font-family: "Geist";
-  src: url("../../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: optional;
-}
-
-@font-face {
-  font-family: "Geist Mono";
-  src: url("../../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: optional;
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -216,8 +207,8 @@ html:not([data-js]) .entrance {
 
 @layer base {
   :root {
-    --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
   html {
     scroll-behavior: smooth;

@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { createWithdrawalValidators } from "@libs/validators";
-import { createNextTranslationFunction } from "@libs/validators";
+import { createNextTranslationFunction } from "@libs/validators/translation";
 
 interface Withdrawal {
   id: string;

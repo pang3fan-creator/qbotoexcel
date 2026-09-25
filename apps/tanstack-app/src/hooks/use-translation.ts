@@ -2,7 +2,7 @@
 
 import { useNavigate } from '@tanstack/react-router'
 import { translations, type SupportedLocale, locales, type Translations } from '@libs/i18n'
-import { createNextTranslationFunction } from '@libs/validators'
+import { createNextTranslationFunction } from '@libs/validators/translation'
 import { config } from '@config'
 
 export function useTranslation() {

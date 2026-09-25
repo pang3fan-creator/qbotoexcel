@@ -35,12 +35,14 @@ describe('entrance animations', () => {
     expect(html).toContain('transition-delay:0.2s')
   })
 
-  it('never swaps a font in mid-flight', () => {
+  it('serves no webfont, so a font can never swap in mid-flight', () => {
     const css = readFileSync(new URL('../../../apps/tanstack-app/src/styles.css', import.meta.url), 'utf8')
     // Measured: Geist and the fallback have different metrics, and one swap moved 627
-    // elements on a dev refresh. `swap` is the thing that reflows; `optional` is not.
-    expect(css).toContain('font-display: optional')
-    expect(css).not.toContain('font-display: swap')
+    // elements on a dev refresh. The site dropped its webfonts over that — and over the
+    // 115 KiB they cost on the mobile critical path. A system stack has nothing to swap.
+    expect(css).not.toMatch(/@font-face\s*\{/)
+    expect(css).toMatch(/--font-sans:\s*ui-sans-serif/)
+    expect(css).toMatch(/--font-mono:\s*ui-monospace/)
   })
 })
 

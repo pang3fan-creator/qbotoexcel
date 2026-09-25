@@ -10,7 +10,10 @@ Internationalized data validation system built on Zod v4. Provides type-safe val
 # No installation needed - pure TypeScript library
 
 # Import validators factory
-import { createValidators, createNextTranslationFunction } from '@libs/validators'
+import { createValidators } from '@libs/validators'
+
+# Import the interpolation helper — its own module, never the barrel
+import { createNextTranslationFunction } from '@libs/validators/translation'
 
 # Import country codes for phone validation
 import { countryCodes, type CountryCode } from '@libs/validators'
@@ -33,7 +36,8 @@ import { countryCodes, type CountryCode } from '@libs/validators'
 'use client'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { createValidators, createNextTranslationFunction } from '@libs/validators'
+import { createValidators } from '@libs/validators'
+import { createNextTranslationFunction } from '@libs/validators/translation'
 import { useTranslation } from '@/hooks/use-translation'
 
 export function LoginForm() {
@@ -188,7 +192,7 @@ type SignupFormData = z.infer<typeof signupFormSchema>
 - Check parameter interpolation syntax: `{min}`, `{max}`, etc.
 
 ### Framework Integration Issues
-- **Next.js**: Use `createNextTranslationFunction` wrapper
+- **Next.js**: Use the `createNextTranslationFunction` wrapper from `@libs/validators/translation`. It is deliberately not re-exported from `@libs/validators`: that barrel carries the zod schemas, and `useTranslation` — on every page — pulls it in, which used to put zod (~63 KiB) into the public entry bundle. Import the subpath so a client page that only translates does not drag the validators along.
 - **Nuxt.js**: Pass `t` function directly to `createValidators`
 - Verify form library integration (React Hook Form vs VeeValidate)
 

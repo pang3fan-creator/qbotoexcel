@@ -62,6 +62,21 @@ function injectClarity(id: string): void {
  * (which keeps local runs and preview deployments clean without a GA4 admin filter),
  * the surface is not `/admin`, and — where the visitor's country requires it — consent
  * has been granted.
+ *
+ * It also waits before it injects anything. GA4 and Clarity are ~200 KiB between them —
+ * the second-largest thing on the page after the entry bundle — and Lighthouse's
+ * largest-contentful-paint graph counts *every* request that finished before the observed
+ * paint, whatever its priority. Started during the paint, they are part of it. So they
+ * start on the first interaction, or 2.5 s in, whichever comes first.
+ *
+ * The cost is deliberate and it is a measurement loss: a visit that ends inside those
+ * 2.5 s without a single interaction reaches GA4 as nothing at all. That is the accepted
+ * trade for taking ~200 KiB off the critical path of every page view.
+ *
+ * And the trade is not free in the other direction either: the same move that takes the
+ * tags out of the LCP graph puts their main-thread work after the first contentful paint,
+ * which is where total blocking time is counted. Before, they ran before it. So this can
+ * buy LCP at TBT's expense, and only a re-run of PSI against the deploy says which wins.
  */
 export function AnalyticsScripts() {
   const analytics = useLoaderData({ from: '__root__', select: (d) => d.analytics })
@@ -103,9 +118,32 @@ export function AnalyticsScripts() {
       }
     }
 
-    start()
     window.addEventListener(CONSENT_CHANGED_EVENT, start)
-    return () => window.removeEventListener(CONSENT_CHANGED_EVENT, start)
+
+    // Consent, when it is granted, calls `start` directly — it is never deferred.
+    let timeoutId: number | undefined
+    const events = ['pointerdown', 'keydown', 'touchstart', 'scroll'] as const
+    const stopWaiting = () => {
+      for (const event of events) window.removeEventListener(event, startOnce)
+      if (timeoutId === undefined) return
+      window.clearTimeout(timeoutId)
+      timeoutId = undefined
+    }
+    const startOnce = () => {
+      stopWaiting()
+      start()
+    }
+    for (const event of events) window.addEventListener(event, startOnce, { once: true, passive: true })
+    // Deliberately later than the largest contentful paint of a normal load. Lantern — the
+    // model behind the PSI score — counts a request towards the LCP only if it *finished*
+    // before the observed paint, so the tags have to start after it to fall outside that
+    // window. 2.5 s clears the ~1.3 s paint this page takes with room to spare.
+    timeoutId = window.setTimeout(startOnce, 2500)
+
+    return () => {
+      stopWaiting()
+      window.removeEventListener(CONSENT_CHANGED_EVENT, start)
+    }
   }, [analytics.gaId, analytics.clarityId, analytics.host, consent.required, sendPageView, surface])
 
   // One page_view per navigation, skipping the paths above.

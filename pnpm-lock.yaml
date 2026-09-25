@@ -164,9 +164,6 @@ importers:
       framer-motion:
         specifier: ^12.23.0
         version: 12.42.2(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      geist:
-        specifier: 1.4.2
-        version: 1.4.2
       input-otp:
         specifier: 1.4.2
         version: 1.4.2(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -4080,11 +4077,6 @@ packages:
 
   function-bind@1.1.2:
     resolution: {integrity: sha512-7XHNxH7qX9xG5mIwxkhumTox/MIRNcOgDrxWsMt2pAr23WHp6MrRlN7FBSFpCpr+oVO0F744iUgR82nJMfG2SA==}
-
-  geist@1.4.2:
-    resolution: {integrity: sha512-OQUga/KUc8ueijck6EbtT07L4tZ5+TZgjw8PyWfxo16sL5FWk7gNViPNU8hgCFjy6bJi9yuTP+CRpywzaGN8zw==}
-    peerDependencies:
-      next: '>=13.2.0'
 
   gel@2.2.0:
     resolution: {integrity: sha512-q0ma7z2swmoamHQusey8ayo8+ilVdzDt4WTxSPzq/yRqvucWRfymRVMvNgmSC0XK7eNjjEZEcplxpgaNojKdmQ==}
@@ -10095,8 +10087,6 @@ snapshots:
     optional: true
 
   function-bind@1.1.2: {}
-
-  geist@1.4.2: {}
 
   gel@2.2.0:
     dependencies:

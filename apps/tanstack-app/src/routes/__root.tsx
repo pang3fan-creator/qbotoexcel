@@ -11,7 +11,6 @@ import {
 } from '@tanstack/react-router'
 import { config } from '@config'
 import { APP_BASE_URL_META, safeBaseUrl } from '@/lib/seo'
-import { AboveTheFoldFontPreload } from '@/components/font-preload'
 import { getPublicFeatureFlags } from '@/lib/feature-flags'
 import { useSurface } from '@/lib/surface'
 import { locales } from '@libs/i18n'
@@ -171,7 +170,6 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
     <html lang={lang} data-surface={surface} suppressHydrationWarning>
       <head>
         <HeadContent />
-        <AboveTheFoldFontPreload />
         <ThemeScript />
         {/*
           Marks the document as scripted, before React hydrates, so the CSS fallback
@@ -201,6 +199,16 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
           {children}
           <AnalyticsScripts />
           <ConsentBanner />
+          {/*
+            Eager on purpose, and not a candidate for `lazy()`.
+
+            sonner's `Toaster` subscribes in an effect and never replays the toasts raised
+            before it mounted, so a host that is not there on the first frame silently drops
+            them — `useReferralClaim` raises one from the request it fires on mount. The only
+            version that cannot drop a toast is one that is already mounted, and by then the
+            chunk has been requested during hydration anyway, so nothing is saved on the
+            critical path.
+          */}
           <Toaster />
         </ThemeProvider>
         <Scripts />
