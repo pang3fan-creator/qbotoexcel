@@ -49,6 +49,31 @@ export function FooterBadges() {
   // the same height inside the chip, so the declared numbers only keep the aspect ratio.
   const badges: Badge[] = [
     {
+      href: 'https://www.aitoolzdir.com',
+      title: t.home.footer.aiToolzDirName,
+      content: (
+        <>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <rect width="7" height="7" x="3" y="3" rx="1" />
+            <rect width="7" height="7" x="14" y="3" rx="1" />
+            <rect width="7" height="7" x="14" y="14" rx="1" />
+            <rect width="7" height="7" x="3" y="14" rx="1" />
+          </svg>
+          <span className="text-sm font-semibold">{t.home.footer.aiToolzDirName}</span>
+        </>
+      ),
+    },
+    {
       href: 'https://whatisaitools.com/',
       title: t.home.footer.whatIsAiToolsName,
       content: (
