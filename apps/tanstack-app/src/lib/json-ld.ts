@@ -82,12 +82,13 @@ export function softwareApplicationNode({ siteUrl, path, title, datePublished, d
  * The page itself: ties the URL to the site, the app and the shared social image, so the
  * graph describes the page and not only the entities sitting on it.
  */
-export function webPageNode({ siteUrl, path, title, datePublished, dateModified }: {
+export function webPageNode({ siteUrl, path, title, datePublished, dateModified, breadcrumbId }: {
   siteUrl: string
   path: string
   title: string
   datePublished: string
   dateModified: string
+  breadcrumbId?: string
 }) {
   const url = `${siteUrl}${path}`
   return {
@@ -98,6 +99,8 @@ export function webPageNode({ siteUrl, path, title, datePublished, dateModified 
     isPartOf: { '@id': `${siteUrl}/#website` },
     // The converter is what the visitor came for, so it is the page's main entity.
     mainEntity: { '@id': `${url}#software` },
+    // Only pages with a breadcrumb carry the reference; the homepage has none.
+    ...(breadcrumbId ? { breadcrumb: { '@id': breadcrumbId } } : {}),
     inLanguage: config.app.i18n.defaultLocale,
     datePublished,
     dateModified,
@@ -133,15 +136,22 @@ export function pageGraph({ siteUrl, path, title, datePublished, dateModified, f
   faqItems: Array<{ question: string; answer: string; answerLink?: { text: string; tail?: string } }>
   trail?: Crumb[]
 }) {
+  // The homepage is passed as an empty path, but its canonical URL ends in a slash.
+  // Normalizing here keeps the WebPage and SoftwareApplication URLs identical to the
+  // canonical, and their `@id`s consistent with the `/#website` and `/#organization` ids.
+  const pagePath = path === '' ? '/' : path
+  const hasTrail = Boolean(trail && trail.length)
+  const breadcrumbId = `${siteUrl}${pagePath}#breadcrumb`
+
   return {
     '@context': 'https://schema.org',
     '@graph': [
       organizationNode(siteUrl),
       webSiteNode(siteUrl),
-      webPageNode({ siteUrl, path, title, datePublished, dateModified }),
-      softwareApplicationNode({ siteUrl, path, title, datePublished, dateModified }),
+      webPageNode({ siteUrl, path: pagePath, title, datePublished, dateModified, breadcrumbId: hasTrail ? breadcrumbId : undefined }),
+      softwareApplicationNode({ siteUrl, path: pagePath, title, datePublished, dateModified }),
       faqPageNode(faqItems),
-      ...(trail && trail.length ? [breadcrumbJsonLd(trail, siteUrl)] : []),
+      ...(hasTrail ? [{ ...breadcrumbJsonLd(trail as Crumb[], siteUrl), '@id': breadcrumbId }] : []),
     ],
   }
 }

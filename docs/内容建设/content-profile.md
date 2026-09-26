@@ -70,7 +70,7 @@ The H1 field is **not** reused by navigation or cards — it can be long.
 ```bash
 pnpm typecheck   # baseline: 0 errors
 pnpm build       # baseline: passes (Cloudflare Workers output)
-pnpm test        # baseline: 28 files / 246 tests — run once before committing
+pnpm test        # baseline: 29 files / 251 tests — run once before committing
 ```
 
 Verify in the **rendered artifact**, not the source diff: request the built HTML and read the text, links and JSON-LD that actually reached the page.
