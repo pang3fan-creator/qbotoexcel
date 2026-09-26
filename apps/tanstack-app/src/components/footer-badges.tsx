@@ -49,14 +49,6 @@ export function FooterBadges() {
   // the same height inside the chip, so the declared numbers only keep the aspect ratio.
   const badges: Badge[] = [
     {
-      href: 'https://lift-off.sh/p/qbotoexcel',
-      src: 'https://lift-off.sh/images/badges/badgeLaunchedLight.webp',
-      alt: t.home.footer.launchedOnLiftOff,
-      rel: 'noopener noreferrer nofollow',
-      width: 120,
-      height: 40,
-    },
-    {
       href: 'https://whatisaitools.com/',
       title: t.home.footer.whatIsAiToolsName,
       content: (
