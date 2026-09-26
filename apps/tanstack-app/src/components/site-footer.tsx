@@ -59,6 +59,11 @@ export function SiteFooter({ showBadges = false }: { showBadges?: boolean }) {
                   {t.home.footer.ofxToExcel}
                 </Link>
               </li>
+              <li>
+                <Link to="/ofx-to-xlsx" className={linkClass}>
+                  {t.home.footer.ofxToXlsx}
+                </Link>
+              </li>
             </ul>
           </div>
 

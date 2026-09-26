@@ -25,5 +25,9 @@ export const Route = createFileRoute('/(root)/ofx-to-excel')({
     jsonLd: buildJsonLd(),
     social: { url: '/ofx-to-excel', type: 'website' },
   }),
-  component: OfxConverterPage,
+  component: OfxToExcelPage,
 })
+
+function OfxToExcelPage() {
+  return <OfxConverterPage format="ofxToExcel" />
+}

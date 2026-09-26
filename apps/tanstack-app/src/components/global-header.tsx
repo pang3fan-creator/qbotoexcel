@@ -256,6 +256,11 @@ export default function Header({ className }: HeaderProps) {
                       {t.header.navigation.ofx}
                     </Link>
                   </li>
+                  <li>
+                    <Link to="/ofx-to-xlsx" className="block rounded-sm px-2 py-1.5 transition-colors hover:bg-accent hover:text-accent-foreground">
+                      {t.header.navigation.ofxXlsx}
+                    </Link>
+                  </li>
                 </ul>
               </div>
             </div>
@@ -368,6 +373,7 @@ export default function Header({ className }: HeaderProps) {
               <Link to="/qbo-to-xlsx" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.xlsx}</Link>
               <p className="px-1 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.header.navigation.ofxGroup}</p>
               <Link to="/ofx-to-excel" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.ofx}</Link>
+              <Link to="/ofx-to-xlsx" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.ofxXlsx}</Link>
               <Link to="/pricing" className="block py-2 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.pricing}</Link>
             </div>
             {/* Mobile Theme and Language Controls */}

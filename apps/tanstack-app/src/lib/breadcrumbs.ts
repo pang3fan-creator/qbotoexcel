@@ -16,6 +16,7 @@ export const PAGE_PATHS = {
   qboToCsv: '/qbo-to-csv',
   qboToXlsx: '/qbo-to-xlsx',
   ofxToExcel: '/ofx-to-excel',
+  ofxToXlsx: '/ofx-to-xlsx',
   pricing: '/pricing',
   about: '/about',
   privacy: '/privacy',

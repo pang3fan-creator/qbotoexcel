@@ -39,6 +39,7 @@ export const Route = createFileRoute('/llms.txt')({
           `- [QBO to CSV](${pageUrl('/qbo-to-csv')}): Output a plain CSV transaction table from a \`.qbo\` file.`,
           `- [QBO to XLSX](${pageUrl('/qbo-to-xlsx')}): Output an Excel-compatible \`.xlsx\` workbook from a \`.qbo\` file.`,
           `- [OFX to Excel](${pageUrl('/ofx-to-excel')}): Convert a bank \`.ofx\` statement to XLSX or CSV.`,
+          `- [OFX to XLSX](${pageUrl('/ofx-to-xlsx')}): Convert a bank \`.ofx\` statement to an Excel-compatible \`.xlsx\` workbook.`,
           '',
           '## Pricing',
           '',

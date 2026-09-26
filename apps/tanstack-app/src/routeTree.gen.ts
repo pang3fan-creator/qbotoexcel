@@ -26,6 +26,7 @@ import { Route as rootIndexRouteImport } from './routes/(root)/index'
 import { Route as rootAboutRouteImport } from './routes/(root)/about'
 import { Route as rootDashboardRouteImport } from './routes/(root)/dashboard'
 import { Route as rootOfxToExcelRouteImport } from './routes/(root)/ofx-to-excel'
+import { Route as rootOfxToXlsxRouteImport } from './routes/(root)/ofx-to-xlsx'
 import { Route as rootPaymentCancelRouteImport } from './routes/(root)/payment-cancel'
 import { Route as rootPaymentSuccessRouteImport } from './routes/(root)/payment-success'
 import { Route as rootPricingRouteImport } from './routes/(root)/pricing'
@@ -177,6 +178,11 @@ const rootDashboardRoute = rootDashboardRouteImport.update({
 const rootOfxToExcelRoute = rootOfxToExcelRouteImport.update({
   id: '/ofx-to-excel',
   path: '/ofx-to-excel',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootOfxToXlsxRoute = rootOfxToXlsxRouteImport.update({
+  id: '/ofx-to-xlsx',
+  path: '/ofx-to-xlsx',
   getParentRoute: () => rootRouteRoute,
 } as any)
 const rootPaymentCancelRoute = rootPaymentCancelRouteImport.update({
@@ -547,6 +553,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof rootAboutRoute
   '/dashboard': typeof rootDashboardRoute
   '/ofx-to-excel': typeof rootOfxToExcelRoute
+  '/ofx-to-xlsx': typeof rootOfxToXlsxRoute
   '/payment-cancel': typeof rootPaymentCancelRoute
   '/payment-success': typeof rootPaymentSuccessRoute
   '/pricing': typeof rootPricingRoute
@@ -631,6 +638,7 @@ export interface FileRoutesByTo {
   '/about': typeof rootAboutRoute
   '/dashboard': typeof rootDashboardRoute
   '/ofx-to-excel': typeof rootOfxToExcelRoute
+  '/ofx-to-xlsx': typeof rootOfxToXlsxRoute
   '/payment-cancel': typeof rootPaymentCancelRoute
   '/payment-success': typeof rootPaymentSuccessRoute
   '/pricing': typeof rootPricingRoute
@@ -720,6 +728,7 @@ export interface FileRoutesById {
   '/(root)/about': typeof rootAboutRoute
   '/(root)/dashboard': typeof rootDashboardRoute
   '/(root)/ofx-to-excel': typeof rootOfxToExcelRoute
+  '/(root)/ofx-to-xlsx': typeof rootOfxToXlsxRoute
   '/(root)/payment-cancel': typeof rootPaymentCancelRoute
   '/(root)/payment-success': typeof rootPaymentSuccessRoute
   '/(root)/pricing': typeof rootPricingRoute
@@ -808,6 +817,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/dashboard'
     | '/ofx-to-excel'
+    | '/ofx-to-xlsx'
     | '/payment-cancel'
     | '/payment-success'
     | '/pricing'
@@ -892,6 +902,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/dashboard'
     | '/ofx-to-excel'
+    | '/ofx-to-xlsx'
     | '/payment-cancel'
     | '/payment-success'
     | '/pricing'
@@ -980,6 +991,7 @@ export interface FileRouteTypes {
     | '/(root)/about'
     | '/(root)/dashboard'
     | '/(root)/ofx-to-excel'
+    | '/(root)/ofx-to-xlsx'
     | '/(root)/payment-cancel'
     | '/(root)/payment-success'
     | '/(root)/pricing'
@@ -1232,6 +1244,13 @@ declare module '@tanstack/react-router' {
       path: '/ofx-to-excel'
       fullPath: '/ofx-to-excel'
       preLoaderRoute: typeof rootOfxToExcelRouteImport
+      parentRoute: typeof rootRouteRoute
+    }
+    '/(root)/ofx-to-xlsx': {
+      id: '/(root)/ofx-to-xlsx'
+      path: '/ofx-to-xlsx'
+      fullPath: '/ofx-to-xlsx'
+      preLoaderRoute: typeof rootOfxToXlsxRouteImport
       parentRoute: typeof rootRouteRoute
     }
     '/(root)/payment-cancel': {
@@ -1742,6 +1761,7 @@ interface rootRouteRouteChildren {
   rootAboutRoute: typeof rootAboutRoute
   rootDashboardRoute: typeof rootDashboardRoute
   rootOfxToExcelRoute: typeof rootOfxToExcelRoute
+  rootOfxToXlsxRoute: typeof rootOfxToXlsxRoute
   rootPaymentCancelRoute: typeof rootPaymentCancelRoute
   rootPaymentSuccessRoute: typeof rootPaymentSuccessRoute
   rootPricingRoute: typeof rootPricingRoute
@@ -1756,6 +1776,7 @@ const rootRouteRouteChildren: rootRouteRouteChildren = {
   rootAboutRoute: rootAboutRoute,
   rootDashboardRoute: rootDashboardRoute,
   rootOfxToExcelRoute: rootOfxToExcelRoute,
+  rootOfxToXlsxRoute: rootOfxToXlsxRoute,
   rootPaymentCancelRoute: rootPaymentCancelRoute,
   rootPaymentSuccessRoute: rootPaymentSuccessRoute,
   rootPricingRoute: rootPricingRoute,

@@ -8,10 +8,12 @@ import { PAGE_PATHS, breadcrumbTrail } from '@/lib/breadcrumbs'
 import { OFX_EXTENSIONS } from '@/lib/qbo/extensions'
 import { useTranslation } from '@/hooks/use-translation'
 
-export function OfxConverterPage() {
+export type OfxFormatPage = 'ofxToExcel' | 'ofxToXlsx'
+
+export function OfxConverterPage({ format }: { format: OfxFormatPage }) {
   const { t } = useTranslation()
-  const page = t.formatPages.ofxToExcel
-  const trail = breadcrumbTrail(t, PAGE_PATHS.ofxToExcel)
+  const page = t.formatPages[format]
+  const trail = breadcrumbTrail(t, PAGE_PATHS[format])
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
