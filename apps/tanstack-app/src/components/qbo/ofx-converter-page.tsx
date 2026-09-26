@@ -8,7 +8,7 @@ import { PAGE_PATHS, breadcrumbTrail } from '@/lib/breadcrumbs'
 import { OFX_EXTENSIONS } from '@/lib/qbo/extensions'
 import { useTranslation } from '@/hooks/use-translation'
 
-export type OfxFormatPage = 'ofxToExcel' | 'ofxToXlsx'
+export type OfxFormatPage = 'ofxToExcel' | 'ofxToXlsx' | 'qfxToExcel'
 
 export function OfxConverterPage({ format }: { format: OfxFormatPage }) {
   const { t } = useTranslation()

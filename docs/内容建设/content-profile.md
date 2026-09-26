@@ -5,7 +5,7 @@
 
 ## 1. Where new pages are defined
 
-A **format/tool page** (`/qbo-to-csv`, `/qbo-to-xlsx`, `/ofx-to-excel`, `/ofx-to-xlsx`) is built from three places:
+A **format/tool page** (`/qbo-to-csv`, `/qbo-to-xlsx`, `/ofx-to-excel`, `/ofx-to-xlsx`, `/qfx-to-excel`) is built from three places:
 
 | File | What to add | If forgotten |
 | --- | --- | --- |

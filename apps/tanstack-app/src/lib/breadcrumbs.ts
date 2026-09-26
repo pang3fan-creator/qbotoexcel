@@ -17,6 +17,7 @@ export const PAGE_PATHS = {
   qboToXlsx: '/qbo-to-xlsx',
   ofxToExcel: '/ofx-to-excel',
   ofxToXlsx: '/ofx-to-xlsx',
+  qfxToExcel: '/qfx-to-excel',
   pricing: '/pricing',
   about: '/about',
   privacy: '/privacy',

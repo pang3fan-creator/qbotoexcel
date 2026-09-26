@@ -33,6 +33,7 @@ import { Route as rootPricingRouteImport } from './routes/(root)/pricing'
 import { Route as rootPrivacyRouteImport } from './routes/(root)/privacy'
 import { Route as rootQboToCsvRouteImport } from './routes/(root)/qbo-to-csv'
 import { Route as rootQboToXlsxRouteImport } from './routes/(root)/qbo-to-xlsx'
+import { Route as rootQfxToExcelRouteImport } from './routes/(root)/qfx-to-excel'
 import { Route as rootTermsRouteImport } from './routes/(root)/terms'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
@@ -213,6 +214,11 @@ const rootQboToCsvRoute = rootQboToCsvRouteImport.update({
 const rootQboToXlsxRoute = rootQboToXlsxRouteImport.update({
   id: '/qbo-to-xlsx',
   path: '/qbo-to-xlsx',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootQfxToExcelRoute = rootQfxToExcelRouteImport.update({
+  id: '/qfx-to-excel',
+  path: '/qfx-to-excel',
   getParentRoute: () => rootRouteRoute,
 } as any)
 const rootTermsRoute = rootTermsRouteImport.update({
@@ -560,6 +566,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof rootPrivacyRoute
   '/qbo-to-csv': typeof rootQboToCsvRoute
   '/qbo-to-xlsx': typeof rootQboToXlsxRoute
+  '/qfx-to-excel': typeof rootQfxToExcelRoute
   '/terms': typeof rootTermsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/health': typeof ApiHealthRoute
@@ -645,6 +652,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof rootPrivacyRoute
   '/qbo-to-csv': typeof rootQboToCsvRoute
   '/qbo-to-xlsx': typeof rootQboToXlsxRoute
+  '/qfx-to-excel': typeof rootQfxToExcelRoute
   '/terms': typeof rootTermsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/health': typeof ApiHealthRoute
@@ -735,6 +743,7 @@ export interface FileRoutesById {
   '/(root)/privacy': typeof rootPrivacyRoute
   '/(root)/qbo-to-csv': typeof rootQboToCsvRoute
   '/(root)/qbo-to-xlsx': typeof rootQboToXlsxRoute
+  '/(root)/qfx-to-excel': typeof rootQfxToExcelRoute
   '/(root)/terms': typeof rootTermsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/health': typeof ApiHealthRoute
@@ -824,6 +833,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/qbo-to-csv'
     | '/qbo-to-xlsx'
+    | '/qfx-to-excel'
     | '/terms'
     | '/api/chat'
     | '/api/health'
@@ -909,6 +919,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/qbo-to-csv'
     | '/qbo-to-xlsx'
+    | '/qfx-to-excel'
     | '/terms'
     | '/api/chat'
     | '/api/health'
@@ -998,6 +1009,7 @@ export interface FileRouteTypes {
     | '/(root)/privacy'
     | '/(root)/qbo-to-csv'
     | '/(root)/qbo-to-xlsx'
+    | '/(root)/qfx-to-excel'
     | '/(root)/terms'
     | '/api/chat'
     | '/api/health'
@@ -1293,6 +1305,13 @@ declare module '@tanstack/react-router' {
       path: '/qbo-to-xlsx'
       fullPath: '/qbo-to-xlsx'
       preLoaderRoute: typeof rootQboToXlsxRouteImport
+      parentRoute: typeof rootRouteRoute
+    }
+    '/(root)/qfx-to-excel': {
+      id: '/(root)/qfx-to-excel'
+      path: '/qfx-to-excel'
+      fullPath: '/qfx-to-excel'
+      preLoaderRoute: typeof rootQfxToExcelRouteImport
       parentRoute: typeof rootRouteRoute
     }
     '/(root)/terms': {
@@ -1768,6 +1787,7 @@ interface rootRouteRouteChildren {
   rootPrivacyRoute: typeof rootPrivacyRoute
   rootQboToCsvRoute: typeof rootQboToCsvRoute
   rootQboToXlsxRoute: typeof rootQboToXlsxRoute
+  rootQfxToExcelRoute: typeof rootQfxToExcelRoute
   rootTermsRoute: typeof rootTermsRoute
   rootIndexRoute: typeof rootIndexRoute
 }
@@ -1783,6 +1803,7 @@ const rootRouteRouteChildren: rootRouteRouteChildren = {
   rootPrivacyRoute: rootPrivacyRoute,
   rootQboToCsvRoute: rootQboToCsvRoute,
   rootQboToXlsxRoute: rootQboToXlsxRoute,
+  rootQfxToExcelRoute: rootQfxToExcelRoute,
   rootTermsRoute: rootTermsRoute,
   rootIndexRoute: rootIndexRoute,
 }

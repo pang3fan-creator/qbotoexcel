@@ -64,6 +64,11 @@ export function SiteFooter({ showBadges = false }: { showBadges?: boolean }) {
                   {t.home.footer.ofxToXlsx}
                 </Link>
               </li>
+              <li>
+                <Link to="/qfx-to-excel" className={linkClass}>
+                  {t.home.footer.qfxToExcel}
+                </Link>
+              </li>
             </ul>
           </div>
 

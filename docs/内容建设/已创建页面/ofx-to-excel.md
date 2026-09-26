@@ -114,7 +114,7 @@
 - 分布：H1 `1` · howTo 标题 `1` · hero 副标题 `1` · about 正文 `1` · format 正文 `1` · fieldGuide 正文 `1` · FAQ 答案 `2` —— **合计 8**
 - 测量切片：**正文**（hero→excelWorkflow）/ **FAQ** / **整页**
 - 承载其余语义的自然变体（**不计入**）：`OFX file`、`bank statement`、`OFX statement`、`transaction rows`、`spreadsheet`、`XLSX`
-  （**刻意不含 `QFX`**：工具只收 `.ofx`，且站内已清 QFX 文案——与 §8 口径一致）
+  （**本版文案刻意不含 `QFX`**；此判断后已作废：工具现在同时接受 `.qfx`，并已有独立页 `/qfx-to-excel`）
 - 反堆砌：任一 section 不超过 2 次；FAQ 的 2 次分散在 2 条不同答案。
 
 ---
@@ -162,7 +162,7 @@
 5. **What exactly do I get in the spreadsheet?** — 7 列，见字段表。
 6. **My file is `.qbo`, not `.ofx` — what now?** — 链接到 `/qbo-to-xlsx`。
 
-> ⚠️ FAQ 第 6 条是**唯一提到 QBO 的地方**。原先草稿里提 `.qfx`——**本版删除**，因为工具只接受 `.ofx`，`.qfx` 在本站无处可去（待决问题 #3）。
+> ⚠️ FAQ 第 6 条是**唯一提到 QBO 的地方**。原先草稿里提 `.qfx`——**本版删除**；该判断后已作废：工具随后接受 `.qfx`（`extensions.ts` 的 `OFX_EXTENSIONS`），并已有独立页 `/qfx-to-excel`。
 
 ---
 
