@@ -1,7 +1,7 @@
 # Content profile: QBOtoExcel
 
 > Contract read by the `content-builder` skill before any page work. Keep it short — it is a contract, not documentation.
-> Verified against `main` @ `e935cf3` (2026-09-26).
+> Verified against `main` @ `7b4cfd8` (2026-09-26).
 
 ## 1. Where new pages are defined
 
@@ -91,11 +91,19 @@ Verify in the **rendered artifact**, not the source diff: request the built HTML
 - **Commits and pushes require explicit owner consent.**
 - **⚠️ A push to `main` deploys to production.** Cloudflare Git integration is **enabled** (owner-confirmed 2026-09-21) — merging to `main` is a production release, not a staging step. The repo agrees that no *CI* job deploys (`.github/workflows/ci.yml` runs typecheck + build only), so the deploy happens in Cloudflare, not GitHub Actions; `pnpm deploy:cf` is a separate manual escape hatch and is never run without asking. **Never push code that has not been verified locally.**
 
-## 8. Structured data: why the tool pages omit `HowTo`
+## 8. Structured data decisions
 
-> Decision recorded 2026-09-26. Every tool page renders a visible "How to…" module, but the JSON-LD graph deliberately has no `HowTo` node. Do not add one.
+> Recorded 2026-09-26.
 
-- **Google removed the How-to rich result.** Search Central's changelog (2023-09-14) withdrew the How-to structured-data documentation because "this rich result is no longer shown in search results, on both desktop and mobile devices." A `HowTo` node therefore earns nothing in Google.
-- **The steps are already machine-readable.** The module renders a semantic `<ol><li>` list (`NumberedCards`), which is what crawlers and AI engines read. JSON-LD would only restate visible content.
-- **`FAQPage` is kept on purpose**, even though its Google rich result is also restricted ("only shown for well-known, authoritative government and health websites", and "will no longer appear in Google Search starting May 7, 2026"). It is retained for non-Google/AI engines and entity understanding, and costs nothing to keep — that is why FAQ and HowTo are treated differently.
-- **If `HowTo` is ever added**, add one `howToNode()` in `apps/tanstack-app/src/lib/json-ld.ts` fed from the existing `howTo.steps`, so all tool pages share it. Never wire it per page.
+**Tool pages + homepage** — `pageGraph()` emits `Organization` + `WebSite` + `WebPage` + `SoftwareApplication` + `FAQPage` (+ `BreadcrumbList`), linked by `@id`.
+
+**No `HowTo`.** Every tool page renders a visible "How to…" module, but the JSON-LD deliberately omits the node. Do not add it.
+
+- Google removed the How-to rich result: Search Central's changelog (2023-09-14) withdrew the How-to documentation because "this rich result is no longer shown in search results, on both desktop and mobile devices."
+- The steps are already a semantic `<ol><li>` list (`NumberedCards`), which is what crawlers and AI engines read.
+- **`FAQPage` is kept on purpose**, even though its Google rich result is restricted to "well-known, authoritative government and health websites" and is being retired ("will no longer appear in Google Search starting May 7, 2026"). It still helps non-Google/AI engines and costs nothing to keep.
+- If `HowTo` is ever added, wire one `howToNode()` in `apps/tanstack-app/src/lib/json-ld.ts` from the existing `howTo.steps` — never per page.
+
+**No `aggregateRating`/`Review`, no `Product`.** There are no real reviews and nothing is sold; both are structured-data spam here.
+
+**`/pricing` — no price markup yet.** The page already emits `Organization` + `FAQPage` (its 4 visible Q&As) + `BreadcrumbList`. Do **not** mark up prices while Pro is "Coming soon" and its only CTA is a waitlist email: a planned price is not a purchasable `Offer`, and a SaaS pricing page earns no Google rich result from one. When Pro has a real checkout, add a single `OfferCatalog` in `pricing.tsx` — one `Offer` per plan with `price`, `priceCurrency`, `availability` and `url` — and never mark up the unrendered template `plans`.
