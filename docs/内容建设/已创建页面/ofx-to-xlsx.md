@@ -1,6 +1,6 @@
 # 新页面大纲：`/ofx-to-xlsx`（文案重写）
 
-> Status: **待批准（awaiting approval）— 4 个待决问题已拍板（见 §12），待 pi agent 审查大纲后进入 Phase 3**
+> Status: **Phase 3 已完成；阻断项 A（日期事实错误）已按方案 1 修复（只改文案），实测验收全过（见 §13）；待 Gate 3 发布批准**
 > Target keyword: **`ofx to xlsx`** — length **2.5**（`to` 作虚词计 0.5）
 > Page type: **格式工具页（format/tool page）**
 > Language: `en` · URL: `/ofx-to-xlsx`
@@ -16,7 +16,7 @@
 |---|---|
 | 读者 | 手上有一个从网银/券商导出的 `.ofx`（或 `.qfx`）对账单，想拿到一个**真正的 Excel 工作簿**（.xlsx），能在 Excel、Sheets、LibreOffice 里直接打开的人 |
 | 搜索意图 | 我有个 OFX 文件，要变成能用的 .xlsx。**给我工具**，顺带告诉我拿到的文件里到底是什么（列、类型、兼容性） |
-| 本页交付物 | 浏览器内转换工具（不上传）+ **输出文件的格式说明**：单 sheet `Transactions`、7 列、日期/金额是类型化数值、在哪些软件能打开 |
+| 本页交付物 | 浏览器内转换工具（不上传）+ **输出文件的格式说明**：单 sheet `Transactions`、7 列、金额是真实数字 / 日期是 `YYYY-MM-DD` 可排序文本、在哪些软件能打开 |
 | Done 的定义 | 页面上线 → 被 Google 收录 → 拿到 impressions → 排名（后续观察，不在本轮验收内） |
 
 **边界声明（与相邻页分工，避免蚕食）**：
@@ -69,7 +69,7 @@
 4. **银行数据隐私供给不足**：只有 CapyParse 与 ExcelTool 明确说本地处理；ofxconverter.com / accountingconverter / ofxtocsv.com 都是上传式或含糊其辞。——本页沿用站内"文件不出浏览器"的真实承诺。
 5. **结构化数据参差**：三家零 schema。——本页沿用站内 `SoftwareApplication + FAQPage + BreadcrumbList`（契约禁止 HowTo）。
 
-**本页给什么**：可用的本地转换 + **"你拿到的 .xlsx 到底是什么"**（单表、7 列、类型化数值）+ 兼容性说明（Excel/Sheets/LibreOffice/Numbers）+ 与兄弟页的清晰分工。
+**本页给什么**：可用的本地转换 + **"你拿到的 .xlsx 到底是什么"**（单表、7 列、金额为真实数字、日期为可排序 ISO 文本）+ 兼容性说明（Excel/Sheets/LibreOffice/Numbers）+ 与兄弟页的清晰分工。
 
 **缺口成立，页面值得做。**
 
@@ -87,10 +87,10 @@
 | 2 | `howTo` | **How to Convert OFX to XLSX** | intro（含兄弟页边界链接）+ 3 步 + closing | 120 | **1**（标题） |
 | 3 | `about` | **What Is an XLSX File?** | 输出格式：OOXML/ZIP、自 Excel 2007 起的默认格式、类型化单元格；本工具产出单表 7 列 | 140 | **1**（正文） |
 | 4 | `useCases` | **Where the XLSX File Opens** | 兼容性：Excel / Google Sheets / LibreOffice Calc / Numbers、会计交付、记账工具导入、留存副本 | 100 | 0 |
-| 5 | `format` | **OFX and XLSX Are Different Kinds of File** | 格式对照 + 为什么双击打不开（短版）+ **4 个 point**（层级 vs 网格 / SGML vs OOXML / 文本 vs 类型化 / **转换丢掉什么**：只保留 7 个字段，表头、余额、券商持仓等均不进入工作簿——照实写并对齐 `converter.ts` 行为） | 170 | **1**（正文） |
+| 5 | `format` | **OFX and XLSX Are Different Kinds of File** | 格式对照 + 为什么双击打不开（短版）+ **4 个 point**（层级 vs 网格 / SGML vs OOXML / **数字 vs 文本**：金额为数字、日期为可排序文本 / **转换丢掉什么**：只保留 7 个字段，表头、余额、券商持仓等均不进入工作簿——照实写并对齐 `converter.ts` 行为） | 170 | **1**（正文） |
 | 6 | `fieldGuide` | **What Each Column in the Workbook Means** | `fieldGuide.intro`（**重写**）+ **7 行字段表**（事实沿用，**至少部分 row 描述改写**，避免与兄弟页逐字相同） | 110 | **1**（正文） |
 | 7 | `excelWorkflow` | **Using the Workbook After You Download It** | 4 步：直接打开（无导入向导）→ 核对两列类型 → 筛选排序 → 保存/分享 | 110 | 0 |
-| 8 | `faq` | **Questions About OFX to XLSX** | **6 条**（见 §8） | 200 | **2**（分散在 2 条答案里） |
+| 8 | `faq` | **Questions About OFX Files**（原计划 `Questions About OFX to XLSX`；实测该标题会让 FAQ 命中变 3 次、违反 ≤2 规则，故改为不带短语的标题） | **6 条**（见 §8） | 200 | **2**（分散在 2 条答案里） |
 | 9 | `cta` | **Convert your OFX file to XLSX** | title + subtitle + button（锚到 `#converter`） | 20 | 0 |
 | | | | **合计（计划）** | **1000** | **8** |
 
@@ -105,12 +105,12 @@
 | 元素 | 草案 | 长度 | 含关键词 |
 |---|---|---|---|
 | **H1** | `OFX to XLSX Converter` | 22 | ✅ 精确短语 |
-| **Meta title** | `OFX to XLSX Converter – Numbers, Not Text`（**已定稿**，见 §12 决策 1） | **54**（含 13 字符品牌后缀） | ✅ 精确短语 |
-| **Meta description** | `Convert a bank .ofx statement into a real .xlsx workbook — typed dates, numeric amounts, one clean sheet. Free, and the file never leaves your browser.` | **151** | — |
+| **Meta title** | `OFX to XLSX Converter – One Clean Sheet`（**定稿**，见 §12 决策 1/5） | **52**（含 13 字符品牌后缀） | ✅ 精确短语 |
+| **Meta description** | `Convert a bank .ofx statement into a real .xlsx workbook: one clean sheet, sortable dates, actual numbers. Free, and the file never leaves your browser.` | **152** | — |
 
 - 三者分工：H1 说明"这是什么"；meta title 在结果列表里靠**限定词抢点击**；description 给"拿到什么 + 为什么敢点"。
 - 均在站内实测区间内（meta title 50–55、description 148–157）。
-- **限定词必须与兄弟页不同**：`/ofx-to-excel` 用的是 `Free & Private`。已定稿 B（`Numbers, Not Text`），突出"金额/日期是真实类型"这一格式页差异点。
+- **限定词必须与兄弟页不同**：`/ofx-to-excel` 用的是 `Free & Private`。本页定稿 `One Clean Sheet`（原 `Numbers, Not Text` 因"日期是类型化数值"不成立而作废，见 §12 决策 5）。
 
 ---
 
@@ -124,7 +124,8 @@ keyword_length(ofx to xlsx) = 2.5   （ofx=1，to=0.5，xlsx=1）
 ```
 
 因此 **8 次命中 / 1000 词 = 2.0%**（不是朴素定义的 `8 ÷ 1000 = 0.8%`）；1%–3% 对应 **4–12 次**。
-**分母口径**：SSR `<main>` 可见文本，剔除 `<script>`/`<style>` 与共享 `OutputSpecs` 块，按空白分词（见 §10）。命中 = 完整短语 `ofx to xlsx`（大小写不敏感）。
+**分母口径**：SSR `<main>` 可见文本，剔除 `<script>`/`<style>`、共享 `OutputSpecs` 块与**导航/面包屑**，按空白分词（见 §10）。命中 = 完整短语 `ofx to xlsx`（大小写不敏感）。
+**计数范围**：导航与面包屑是 chrome、不是编辑内容，**不计入密度与逐段命中**；"含面包屑"的整页口径仅作透明性记录（见 §13），不作为判定依据。
 
 - 预算公式：`y = x · b / c` = `1000 × 0.02 ÷ 2.5` = **8 次**
 - 分布：H1 `1` · hero 副标题 `1` · howTo 标题 `1` · about 正文 `1` · format 正文 `1` · fieldGuide 正文 `1` · FAQ 答案 `2` —— **合计 8**
@@ -187,9 +188,9 @@ keyword_length(ofx to xlsx) = 2.5   （ofx=1，to=0.5，xlsx=1）
 **FAQ 6 条**（问题取自 PAA + 站内高频疑虑；`answerLink` 支持链接）：
 
 1. **How do I convert OFX to XLSX?** — 3 步简述（选/拖文件 → 浏览器解析 → 下载 .xlsx）。**【关键词命中 1】**
-2. **Why won't my OFX file open in Excel directly?** — **换角度**：OFX 是银行导出的交易流（SGML/XML 标记，不是表格），Excel 打开只会看到原始标签；本页的转换就是把交易列表展平成类型化单元格。**顺带一句"OFX 是什么"**（PAA 有 "What is an OFX File?"，本页 `about` 讲的是 XLSX，别完全留白）；不重复兄弟页的 SGML 历史解释。
+2. **Why won't my OFX file open in Excel directly?** — **换角度**：OFX 是银行导出的交易流（SGML/XML 标记，不是表格），Excel 打开只会看到原始标签；本页的转换就是把交易列表展平成表格列。**顺带一句"OFX 是什么"**（PAA 有 "What is an OFX File?"，本页 `about` 讲的是 XLSX，别完全留白）；不重复兄弟页的 SGML 历史解释。
 3. **Is OFX to XLSX different from OFX to Excel?** — 同一件事的两种说法；本页讲输出文件本身，[兄弟页] 讲拿到数据后的工作流。**【关键词命中 2】**（答案以文字提及兄弟页，链接已在 `howTo` 给出，避免同一锚文本堆叠）
-4. **Are the amounts and dates in the workbook real values, or text?** — 真实类型：金额是数字（右对齐、可求和），日期是 `YYYY-MM-DD`；不是文本（格式页差异点）。
+4. **Are the amounts in the workbook real numbers, or text?** — 金额是真实数字（可 SUM、排序、图表）；**日期是 `YYYY-MM-DD` 文本**，排序正确但不是 Excel 日期值（阻断项 A 修复后的诚实口径）。
 5. **Is my bank statement uploaded anywhere?** — **换角度**：不。工作簿是在浏览器内存里从你选的文件拼出来的，没有任何字节发往服务器；关掉标签页即消失。
 6. **I have a .qbo file instead. Can I use this?** — **换角度**：不能——`.qbo` 是 QuickBooks 的方言，本页只读 `.ofx`/`.qfx`。用 [QBO to XLSX]（`answerLink` → `/qbo-to-xlsx`），它专收 `.qbo`。
 
@@ -209,7 +210,8 @@ keyword_length(ofx to xlsx) = 2.5   （ofx=1，to=0.5，xlsx=1）
 - [ ] **正文词数 900–1100**（口径：SSR `<main>` 可见文本，剔除 `<script>`/`<style>`、**面包屑**与共享 `OutputSpecs` 块，按空白分词；抽取命令见 §6）
 - [ ] `ofx to xlsx` 命中 **8** 次；密度按**长度加权定义** = `8 × 2.5 ÷ 总词数` ≈ **2.0%**（区间 4–12 次）；FAQ 切片 <300 词，只报命中数（2）
 - [ ] 关键词出现在 **H1** 与 **howTo H2**；任一 section 不超过 2 次
-- [ ] meta title 含品牌后缀后 **54** 字符（区间 50–55）；description **151**（区间 148–157）
+- [ ] meta title 含品牌后缀后 **52** 字符（区间 50–55）；description **152**（区间 148–157）
+- [ ] 编辑内容 em dash ≤3（AI 写作特征；实测 **0**，共享错误文案里的 1 个不计）
 - [ ] FAQ 渲染出 **6 个 `[data-slot="accordion-item"]`** = JSON-LD `FAQPage` **6** 条（**不是 `<details>`**：组件用 Radix Accordion，见 `libs/react-shared/ui/accordion.tsx:18`）
 - [ ] 所有内部链接指向本站（本站只有 `en`，无跨语言问题）
 - [ ] 页面有 **≥2** 条爬虫可见内链（header + footer，已实测）
@@ -241,9 +243,46 @@ keyword_length(ofx to xlsx) = 2.5   （ofx=1，to=0.5，xlsx=1）
 
 | # | 问题 | 决定 | 影响 |
 |---|---|---|---|
-| 1 | Meta title 限定词 | **B：`OFX to XLSX Converter – Numbers, Not Text`**（54 含品牌后缀） | 与兄弟页 `Free & Private` 区分；突出类型化数值差异点 |
+| 1 | Meta title 限定词 | ~~B：`Numbers, Not Text`~~ → **`OFX to XLSX Converter – One Clean Sheet`**（52 含品牌后缀） | 原 B 建立在"日期是类型化数值"的错误事实上（见决策 5），改为描述真实产出：单 sheet、值干净 |
 | 2 | `about` 章节重心 | **写成 "What Is an XLSX File?"**（输出格式）；citation 用 Microsoft 文件格式页：`https://support.microsoft.com/en-us/excel/file-formats-that-are-supported-in-excel`（旧 URL 301 至此，实测 200），逐字引文（定义句，不含格式标签 `.xlsx`）：**"The default XML-based file format for Excel 2010 and Excel 2007."** | `about` 与兄弟页的 "What Is an OFX File?" 形成清晰分工 |
 | 3 | FAQ 6 条（§8） | **照单通过** | 按 §8 写 |
 | 4 | `useCases` / `excelWorkflow` 方向 | **认可**（兼容性 / 下载后四步） | 按 §4 写 |
 
-无剩余待决问题。**待 pi agent 审查大纲 + 站主最终批准（Gate 2）后进入 Phase 3。**
+| 5 | **阻断项 A**（日期非类型化数值） | **方案 1：只改文案**——日期表述改为 `YYYY-MM-DD text that sorts`；金额保留 real numbers；meta title/description/FAQ #4 同步 | 不动 `toXlsx` 与其余 4 个格式页。实测证据（`sheet1.xml`）：`Date` = `t="inlineStr"`，`Amount` = `<v>-12.5</v>` |
+| 6 | 密度计数范围（问题 B） | **导航/面包屑不计入**密度与逐段命中；"含面包屑"口径仅作记录 | §6/§13 已写明，数字可复现 |
+| 7 | em dash 过量（问题 C） | 编辑内容压到 **0**（站内兄弟页 5） | 共享错误文案 `noTransactionsInvestment` 保留 1 个，不属页面正文 |
+
+无剩余待决问题。**待 pi agent 复审 + 站主 Gate 3 发布批准。**
+
+---
+
+## 13. Phase 3 验收报告（实测，阻断项修复后重测）
+
+preview 抓 `http://localhost:7001/ofx-to-xlsx` 的 SSR HTML，按 §6 口径抽取 `page-editorial.html` 后计数（density 脚本官方口径）。
+
+| 指标 | 目标 | 实测 | 判定 |
+|---|---|---|---|
+| 正文词数（编辑内容口径） | 900–1100 | **1085** | ✅ |
+| `ofx to xlsx` 命中 | 8 | **8** | ✅ |
+| 密度（长度加权） | 2.0%（1%–3%） | **1.84%**（band 5–13） | ✅ |
+| 关键词在 H1 + howTo H2 | 是 | 两处都有 | ✅ |
+| 单段最大命中 | ≤2 | **hero 2 / faq 2** | ✅ |
+| meta title 含品牌后缀 | 50–55 | **52**（`One Clean Sheet`） | ✅ |
+| meta description | 148–157 | **152** | ✅ |
+| FAQ accordion item | 6 | **6** | ✅ |
+| JSON-LD FAQPage | 6 条 | **6 条**（Organization + SoftwareApplication + FAQPage + BreadcrumbList，无 HowTo） | ✅ |
+| `<details>` | 0（组件用 Radix Accordion） | **0** | ✅ |
+| 正文内链 | `/ofx-to-excel` + `/qbo-to-xlsx` | 均渲染（href 各 3 处，含 header/footer） | ✅ |
+| 渲染产物无 `undefined`/`NaN`/`[object Object]` | 是 | 是 | ✅ |
+| 编辑内容 em dash | ≤3 | **0** | ✅ |
+| `pnpm typecheck` / `pnpm build` / 全量 `pnpm test` | 全绿 | ✅（28 files / 246 tests） | ✅ |
+
+**含面包屑口径（仅记录，不判定）**：1089 词 / 9 次命中 / 2.07%——差值即面包屑里的 "OFX to XLSX"，按 §6 的计数范围说明剔除。
+
+**逐段命中分布**：hero 2 · howTo 1 · about 1 · useCases 0 · format 1 · fieldGuide 1 · excelWorkflow 0 · faq 2 · cta 0 = **8**。
+
+**事实修正记录（阻断项 A，方案 1）**：`toXlsx` 实测 `Date` = `t="inlineStr"`（文本）、`Amount` = `<v>`（数字）。文案中所有"日期是类型化数值"表述已清除（meta title/description、hero、about、format point、fieldGuide、excelWorkflow、FAQ #4），改为"金额是真实数字；日期是 `YYYY-MM-DD` 文本，排序正确但不是 Excel 日期值"。转换器代码与其余 4 个格式页未动。
+
+**与计划的偏离（1 处）**：FAQ 标题从 `Questions About OFX to XLSX` 改为 `Questions About OFX Files`——计划标题会产生第 3 次 FAQ 命中并违反"单段 ≤2"，故去掉短语。
+
+**待办**：Gate 3（提交/推送）——push 到 `main` = 生产上线；提交与推送均需站主明示同意。

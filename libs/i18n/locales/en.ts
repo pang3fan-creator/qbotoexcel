@@ -1924,12 +1924,12 @@ export const en: Locale = {
     },
     ofxToXlsx: {
       metadata: {
-        title: "OFX to XLSX Converter – Free & Private",
-        description: "Drop an OFX bank statement here and get an XLSX workbook back. This free OFX to XLSX converter runs in your browser, so your transactions are never uploaded.",
+        title: "OFX to XLSX Converter – One Clean Sheet",
+        description: "Convert a bank .ofx statement into a real .xlsx workbook: one clean sheet, sortable dates, actual numbers. Free, and the file never leaves your browser.",
       },
       hero: {
         title: "OFX to XLSX Converter",
-        subtitle: "Convert OFX to XLSX in your browser and get a workbook you can sort, filter, and total up.",
+        subtitle: "Convert OFX to XLSX in your browser and get a workbook with one clean sheet: sortable dates and amounts as actual numbers.",
       },
       converter: {
         uploadTitle: "Upload your OFX or QFX file",
@@ -1952,77 +1952,77 @@ export const en: Locale = {
       },
       howTo: {
         title: "How to Convert OFX to XLSX",
-        intro: "Your bank hands you an .ofx file, not a spreadsheet. Excel will not open it cleanly, and retyping a statement is not an option. This converter reads the file in your browser and gives you an XLSX workbook back.",
-        introLink: { lead: "If the file came from QuickBooks as a .qbo rather than from your bank as an .ofx, ", text: "QBO to XLSX", tail: " is the converter you need.", to: "/qbo-to-xlsx" },
-        steps: ["Choose your .ofx or .qfx file, or drag it onto the drop area", "Let the browser parse the statement — nothing is uploaded", "Download the XLSX workbook and open it in Excel"],
-        closing: "The output is one worksheet named Transactions, with a row for every statement line. There is no sign-up and no upload step: the file stays on your machine, and you can close the tab when you are finished."
+        intro: "An .ofx file is a statement, not a spreadsheet. Excel will not open it cleanly, and retyping the rows is nobody's idea of a good afternoon. This converter reads it in your browser and hands back a real workbook.",
+        introLink: { lead: "If you would rather start from the other end (what to do with the numbers once they are in Excel), the ", text: "OFX to Excel", tail: " guide covers that.", to: "/ofx-to-excel" },
+        steps: ["Choose your .ofx or .qfx file, or drag it onto the drop area", "Let the browser parse the statement; nothing is uploaded", "Download the .xlsx and open it in Excel, Sheets, or Calc"],
+        closing: "The download is a single worksheet named Transactions, one row per statement line. No sign-up, no upload: the file stays on your machine."
       },
       about: {
-        title: "What Is an OFX File?",
-        body: "OFX stands for Open Financial Exchange. Banks, credit unions, and brokerages use it to export statements, and it is the format behind the .ofx files you download from online banking. Most version 1.x files are SGML rather than XML: tags go unclosed and header values go unquoted, which is why tools that expect XML refuse to open them. Version 2.x is proper XML. This converter reads both. An OFX to XLSX conversion is then mostly a flattening job — the statement is a nested list of transactions, and the workbook is that same list laid out in rows.",
+        title: "What Is an XLSX File?",
+        body: "XLSX is the workbook format Excel has saved to by default since 2007. Under the hood it is a package of XML files zipped together, which is what lets a workbook store numbers as numbers, keep several sheets, and carry formatting. This converter writes one sheet, named Transactions, and nothing else: no formulas, no styling, no macros. An OFX to XLSX conversion is mostly a typing job, and that is the part worth getting right: amounts should land as real numbers you can sum, dates as sortable YYYY-MM-DD text, names and memos as plain text. It matters more than it sounds: a statement exported as plain text looks fine until you total a column and get zero.",
         citation: {
-          lead: "The Financial Data Exchange, whose OFX Work Group maintains the standard, describes that history the same way: \"OFX has evolved through the years from OFX 1.0, which used an SGML syntax, to the current OFX 2.2, which uses XML.\" The same page reports that \"more than 7,000 banks and brokerages use OFX\". See ",
-          text: "the OFX Work Group",
+          lead: "Microsoft lists .xlsx as \"The default XML-based file format for Excel 2010 and Excel 2007\". See ",
+          text: "File formats that are supported in Excel",
           tail: ".",
-          href: "https://financialdataexchange.org/about-fdx/ofx-work-group/",
+          href: "https://support.microsoft.com/en-us/excel/file-formats-that-are-supported-in-excel",
         }
       },
       useCases: {
-        title: "What an Exported Statement Lets You Do",
-        intro: "Once the transactions are rows, the spreadsheet does the rest. None of it needs a formula you have to invent; a filter and a SUM cover most of it.",
-        items: ["Reconcile the statement against your own records, line by line", "Total spending by month, payee, or account with a pivot table", "Catch duplicate or unusual charges that are easy to miss in a PDF", "Hand an accountant a workbook instead of a bank file they cannot open", "Check a loan or card balance against the bank's own running total"]
+        title: "Where the XLSX File Opens",
+        intro: "The .xlsx is the one spreadsheet format nearly everything reads. The same download opens in all of these, no import wizard:",
+        items: ["Excel on Windows and macOS, and Excel for the web", "Google Sheets: upload it and it opens as a native sheet", "LibreOffice Calc and Apple Numbers", "Bookkeeping tools that accept an .xlsx import", "An accountant or lender, who will ask for a spreadsheet rather than a bank file"]
       },
       format: {
-        title: "Why an OFX File Will Not Open in Excel Directly",
-        body: "Double-clicking an .ofx file rarely ends well. Excel either shows a wall of SGML tags or asks for a schema you do not have. OFX is not a table format: it is a hierarchy where every transaction hangs off a statement block, and the amount, date, and payee each live in their own child element. Excel's XML import expects a flat, well-formed document plus a mapping, and an OFX 1.x file is neither flat nor well-formed. You can sometimes force it through the Data tab, but you will still be mapping nodes by hand and losing whatever does not match the pattern you guessed. That is the gap an OFX to XLSX converter fills: it does the flattening and the mapping once, and hands you rows.",
+        title: "OFX and XLSX Are Different Kinds of File",
+        body: "OFX and XLSX are different kinds of file. An OFX statement is a stream of tagged records: each transaction nests inside a statement block, and the date, amount, and payee each live in their own tag. An XLSX workbook is a grid of cells. Excel can import XML, but it wants a flat, well-formed document and a mapping you build yourself. OFX 1.x, which many banks still export, is neither. That is the whole job of an OFX to XLSX converter: flatten the records into rows, map the tags to columns, and write the amounts as real numbers on the way in.",
         points: [
-          { title: "OFX is a hierarchy, not a table", body: "Transactions nest inside statement blocks, so there are no rows for Excel to read." },
-          { title: "OFX 1.x is not valid XML", body: "Unclosed tags and unquoted header values make a strict XML parser stop at the first line." },
-          { title: "Excel wants a schema", body: "The XML import path needs a mapping you would have to build by hand before it shows anything." },
-          { title: "Encoding varies by bank", body: "Accented names and currency symbols arrive differently depending on the institution." }
+          { title: "A statement stream, not a grid", body: "Transactions nest inside statement blocks, so there are no rows for Excel to read." },
+          { title: "SGML and XML, not OOXML", body: "OFX 1.x leaves tags unclosed; .xlsx is a zipped XML package Excel reads natively." },
+          { title: "Amounts as numbers", body: "Amounts are written as signed numbers, so SUM and sorting behave. Dates are YYYY-MM-DD text, which sorts in the right order." },
+          { title: "What the conversion leaves behind", body: "Only the seven transaction fields survive. Statement headers, balances, and brokerage positions stay in the original file." }
         ]
       },
       fieldGuide: {
         title: "What Each Column in the Workbook Means",
-        intro: "Every OFX to XLSX export lands in the same shape: one Transactions sheet, one row per transaction, and seven columns taken straight from the OFX record.",
+        intro: "Every OFX to XLSX conversion produces the same seven columns, taken straight from the transaction records.",
         columnLabel: "Column",
         valueLabel: "What it holds",
         rows: [
-          { field: "Date", description: "The posted date, written as YYYY-MM-DD." },
-          { field: "Type", description: "The transaction type from the OFX record, such as debit or credit." },
-          { field: "Amount", description: "The signed amount as a number, ready to sum or chart." },
-          { field: "Name", description: "The payee or name attached to the transaction." },
-          { field: "Memo", description: "The description or note that came with the entry." },
-          { field: "Transaction ID", description: "The FITID from the file, or the check number when the file had no FITID." },
-          { field: "Account", description: "The account the transaction belongs to, taken from the OFX file." }
+          { field: "Date", description: "The posted date, written as YYYY-MM-DD text that sorts in date order." },
+          { field: "Type", description: "The transaction type from the file, usually DEBIT or CREDIT." },
+          { field: "Amount", description: "The signed amount as a real number: money out negative, money in positive." },
+          { field: "Name", description: "The payee or counterparty, as the bank wrote it." },
+          { field: "Memo", description: "The free-text note that came with the entry, if any." },
+          { field: "Transaction ID", description: "The FITID from the file, or the check number when the entry has no FITID." },
+          { field: "Account", description: "The account the transaction belongs to, taken from the statement." }
         ]
       },
       excelWorkflow: {
-        title: "What to Do With the File in Excel",
-        intro: "The workbook is a starting point, not a finished report. Four steps cover most of what people open a statement for:",
+        title: "Using the Workbook After You Download It",
+        intro: "Nothing about the file needs setup. Four things cover the first five minutes:",
         steps: [
-          { title: "Turn on AutoFilter", body: "Select the header row and enable AutoFilter to narrow the sheet by type, amount, or account." },
-          { title: "Sort by date or amount", body: "Sorted by date the sheet reads like the statement; sorted by amount the largest charges surface first." },
-          { title: "Total the Amount column", body: "AutoSum gives you a statement total in one click, which is the quickest check against your bank." },
-          { title: "Pivot by month or account", body: "A PivotTable groups the rows by month, type, or account and turns them into a cash-flow view." }
+          { title: "Open it directly", body: "Double-click the .xlsx. Excel, Sheets, and Calc all open it without an import step." },
+          { title: "Check the Amount column", body: "Amounts arrive as real numbers, so they right-align and SUM works. The date column is YYYY-MM-DD text and sorts in order." },
+          { title: "Filter the rows", body: "Turn on AutoFilter on the header row to narrow the statement by type, month, or payee." },
+          { title: "Save it or hand it on", body: "Keep the .xlsx if someone will edit it; export CSV only when another tool demands plain text." }
         ]
       },
       faq: {
         title: "Questions About OFX Files",
         items: [
-          { question: "Why will my OFX file not open in Excel?", answer: "Because OFX is not a spreadsheet format. Version 1.x files are SGML with unclosed tags, so Excel reads them as raw text instead of a table." },
-          { question: "What is an OFX file?", answer: "It is a statement export used by banks and brokerages — Open Financial Exchange. Your bank usually offers it next to PDF and CSV in online banking." },
-          { question: "Is this OFX to XLSX converter free?", answer: "Yes. No account, no payment, and no per-file charge. Convert as many statements as you like." },
-          { question: "Is my bank statement uploaded anywhere?", answer: "No. The file is parsed in your browser and never sent to a server. Close the tab and the statement is gone from memory." },
-          { question: "What do I get in the workbook?", answer: "One OFX to XLSX run produces a single Transactions sheet: date, type, amount, name, memo, transaction ID, and account." },
+          { question: "How do I convert OFX to XLSX?", answer: "Choose your .ofx or .qfx file, let the browser parse it, then download the .xlsx. No sign-up, nothing uploaded." },
+          { question: "Why won't my OFX file open in Excel directly?", answer: "OFX is a statement stream (tagged records, not a table), so Excel reads it as raw text instead of rows. Your bank exports it next to PDF and CSV; converting it flattens those records into columns." },
+          { question: "Is OFX to XLSX different from OFX to Excel?", answer: "Same conversion, two names. This page covers the file you get back: its format, columns, and where it opens. The OFX to Excel guide covers what to do with the numbers once they are in Excel." },
+          { question: "Are the amounts in the workbook real numbers, or text?", answer: "Real numbers. The Amount column holds signed numeric values, so SUM, sorting, and charts work. Dates are different: they are YYYY-MM-DD text, which sorts correctly but is not an Excel date value." },
+          { question: "Is my bank statement uploaded anywhere?", answer: "No. The workbook is assembled in your browser's memory; no part of the statement is sent to a server. Close the tab and it is gone." },
           {
             question: "I have a .qbo file instead. Can I use this?",
-            answer: "No — this page reads .ofx and .qfx files. A QuickBooks .qbo file needs the ",
+            answer: "No. .qbo is QuickBooks' own dialect; this page reads .ofx and .qfx only. For .qbo, use the ",
             answerLink: { text: "QBO to XLSX", tail: " converter instead.", to: "/qbo-to-xlsx" }
           }
         ]
       },
-      cta: { title: "Convert your OFX file to XLSX", subtitle: "Free, local, and finished in a few seconds.", button: "Convert my OFX file" }
+      cta: { title: "Convert your OFX file to XLSX", subtitle: "Free, local, and never uploaded.", button: "Convert my OFX file" }
     }
   },
   legal: {
