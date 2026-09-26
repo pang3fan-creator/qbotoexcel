@@ -7,7 +7,9 @@ import { breadcrumbJsonLd, type Crumb } from '@/lib/breadcrumbs'
  * Each page used to assemble this by hand, which is why the inner pages described the
  * publisher as an inline Organization while the homepage described it as a top-level
  * node — four lookalike entities instead of one. Now every page emits the same
- * Organization with the same `@id`, and the SoftwareApplication points at it.
+ * Organization with the same `@id`, and the SoftwareApplication points at it. A single
+ * WebSite node roots the graph, and each page's WebPage node links the page to its site,
+ * its app and its breadcrumb, so nothing is described inline twice.
  */
 
 /** The one Organization entity, referenced by `@id` from every page. */
@@ -40,6 +42,18 @@ export function organizationNode(siteUrl: string) {
   }
 }
 
+/** The site as a whole — the root every page's `WebPage` declares itself part of. */
+export function webSiteNode(siteUrl: string) {
+  return {
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    url: siteUrl,
+    name: config.app.name,
+    publisher: { '@id': `${siteUrl}/#organization` },
+    inLanguage: config.app.i18n.defaultLocale,
+  }
+}
+
 export function softwareApplicationNode({ siteUrl, path, title, datePublished, dateModified }: {
   siteUrl: string
   path: string
@@ -49,6 +63,7 @@ export function softwareApplicationNode({ siteUrl, path, title, datePublished, d
 }) {
   return {
     '@type': 'SoftwareApplication',
+    '@id': `${siteUrl}${path}#software`,
     name: title,
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Any',
@@ -60,6 +75,33 @@ export function softwareApplicationNode({ siteUrl, path, title, datePublished, d
     author: { '@id': `${siteUrl}/#organization` },
     publisher: { '@id': `${siteUrl}/#organization` },
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  }
+}
+
+/**
+ * The page itself: ties the URL to the site, the app and the shared social image, so the
+ * graph describes the page and not only the entities sitting on it.
+ */
+export function webPageNode({ siteUrl, path, title, datePublished, dateModified }: {
+  siteUrl: string
+  path: string
+  title: string
+  datePublished: string
+  dateModified: string
+}) {
+  const url = `${siteUrl}${path}`
+  return {
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: title,
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    // The converter is what the visitor came for, so it is the page's main entity.
+    mainEntity: { '@id': `${url}#software` },
+    inLanguage: config.app.i18n.defaultLocale,
+    datePublished,
+    dateModified,
+    primaryImageOfPage: { '@type': 'ImageObject', url: `${siteUrl}/og-image.png` },
   }
 }
 
@@ -95,6 +137,8 @@ export function pageGraph({ siteUrl, path, title, datePublished, dateModified, f
     '@context': 'https://schema.org',
     '@graph': [
       organizationNode(siteUrl),
+      webSiteNode(siteUrl),
+      webPageNode({ siteUrl, path, title, datePublished, dateModified }),
       softwareApplicationNode({ siteUrl, path, title, datePublished, dateModified }),
       faqPageNode(faqItems),
       ...(trail && trail.length ? [breadcrumbJsonLd(trail, siteUrl)] : []),

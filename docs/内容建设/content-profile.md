@@ -34,7 +34,7 @@ A page that already exists (`/ofx-to-excel`) only needs the missing `formatPages
 6. **faq** — `title` + `items[]`, **6 items** measured on the live pages
 7. **cta** — `title` + `subtitle` + `button` (anchors to `#converter`)
 
-**Structured data**: JSON-LD `@graph` = `SoftwareApplication` + `FAQPage`. There is **no HowTo schema** on these pages — do not add it (rationale: §8).
+**Structured data**: JSON-LD `@graph` = `Organization` + `WebSite` + `WebPage` + `SoftwareApplication` + `FAQPage` + `BreadcrumbList`, linked by `@id`. There is **no HowTo schema** on these pages — do not add it (rationale: §8). Never add `aggregateRating`/`Review` (the site has no real reviews) or `Product` (nothing is sold).
 
 Section counts are the site's convention, not a law: deviate only when the SERP demands it, and say so.
 
