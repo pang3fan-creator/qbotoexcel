@@ -234,7 +234,7 @@ keyword_length(ofx to xlsx) = 2.5   （ofx=1，to=0.5，xlsx=1）
 | 1 | `libs/i18n/locales/en.ts` → `formatPages.ofxToXlsx` | **唯一改动**：重写 `metadata` / `hero` / `howTo` / `about`（含 citation）/ `useCases` / `format` / `fieldGuide` / `excelWorkflow` / `faq` / `cta` |
 | 2 | 路由 / 组件 / header / footer / sitemap / llms.txt | ✅ 已在 Phase 1 完成，**本轮不动** |
 | 3 | `/ofx-to-excel` 文案 | ❌ **不动**（契约） |
-| 4 | `docs/内容建设/关键词家族.md` | ⚠️ **冻结，我不写**；把登记行交给你贴 |
+| 4 | `docs/内容建设/关键词家族.md` | ⚠️ **冻结**（内容建设流程只读不改）；登记行**已于 2026-09-28 录入**，见该文档 §六 Registry |
 | 5 | 验收 | `pnpm typecheck` → `pnpm build` → 全量 `pnpm test`，再核对渲染产物与密度 |
 
 ---

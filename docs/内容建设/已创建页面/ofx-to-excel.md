@@ -203,7 +203,7 @@
 | 2 | `apps/tanstack-app/src/components/qbo/ofx-converter-page.tsx` | ✅ **已新建** `OfxConverterPage`；`related` 只渲染 home/csv/xlsx（排除自身）；hero 的转换器包裹层加了 `id="converter"` 让 CTA 锚点真正生效 |
 | 3 | `apps/tanstack-app/src/routes/(root)/ofx-to-excel.tsx` | ✅ 已改用新组件；JSON-LD `@graph` 已补 `FAQPage`（6 条） |
 | 4 | `apps/tanstack-app/src/routes/sitemap[.]xml.ts` | ✅ 已有 `/ofx-to-excel`，无需改 |
-| 5 | `docs/内容建设/关键词家族.md` | ⚠️ **冻结，我不写**；把登记行交给你贴 |
+| 5 | `docs/内容建设/关键词家族.md` | ⚠️ **冻结**（内容建设流程只读不改）；登记行**已于 2026-09-28 录入**，见该文档 §六 Registry |
 | 6 | 验收 | `pnpm typecheck` → `pnpm build` → `pnpm test`，再核对渲染产物 |
 
 ---
