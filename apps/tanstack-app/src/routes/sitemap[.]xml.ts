@@ -11,7 +11,7 @@ export const Route = createFileRoute('/sitemap.xml')({
         // moved since, and that is not worth a recrawl.
         const entries: Array<{ path: string; lastmod: string }> = [
           { path: '/', lastmod: '2026-09-21' },
-          { path: '/qbo-to-csv', lastmod: '2026-09-21' },
+          { path: '/qbo-to-csv', lastmod: '2026-09-28' },
           { path: '/qbo-to-xlsx', lastmod: '2026-09-21' },
           { path: '/ofx-to-excel', lastmod: '2026-09-21' },
           { path: '/ofx-to-xlsx', lastmod: '2026-09-26' },

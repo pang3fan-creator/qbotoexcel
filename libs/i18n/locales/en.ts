@@ -1696,6 +1696,7 @@ export const en = {
       useCases: {
         title: "When CSV Is the Right Output",
         intro: "CSV is a practical choice when you want the data to move cleanly between tools.",
+        introLink: { lead: "If the program at the other end is asking for a .qif rather than a table, ", text: "CSV to QIF", tail: " turns the same rows into one.", to: "/csv-to-qif" },
         items: ["Import transaction rows into a database or reporting tool", "Open the data in a spreadsheet without carrying workbook styling", "Pass a simple table to a script or data-processing workflow", "Send a lightweight transaction export to an accountant or teammate", "Keep the source values easy to inspect and transform"]
       },
       format: {
@@ -2082,7 +2083,8 @@ export const en = {
       },
       format: {
         title: "QFX, OFX and QBO: Same Family, Different Names",
-        body: "QFX, OFX and QBO are three names for one family of files. OFX, the Open Financial Exchange format, is the open version that banks and brokerages export; QFX is Quicken's version of it, and QBO is QuickBooks' version. The records inside have the same shape in all three: a date, an amount, a payee, a type and an id, wrapped in tags rather than columns. That is why none of them opens in Excel directly. Double-clicking a .qfx gives you a wall of tags, and Excel's XML import wants a flat document plus a hand-built mapping, which a .qfx is not. A QFX to Excel conversion removes that step: it walks the tagged records, maps them to columns, and writes the amounts as real numbers.",
+        body: "QFX, OFX and QBO are three names for one family of files. OFX, the Open Financial Exchange format, is the open version that banks and brokerages export; QFX is Quicken's version of it, and QBO is QuickBooks' version. The records inside have the same shape in all three: a date, an amount, a payee, a type and an id, wrapped in tags rather than columns. That is why none of them opens in Excel directly. Double-clicking a .qfx gives you a wall of tags, and Excel's XML import wants a flat document plus a hand-built mapping, which a .qfx is not. A QFX to Excel conversion removes that step: it walks the tagged records, maps them to columns, and writes the amounts as real numbers. A .qif is not one of those three names: it is Quicken's older export format, and it is plain text rather than tagged markup.",
+        bodyLink: { lead: "If the file you have is a .qif rather than a .qfx or an .ofx, ", text: "QIF to Excel", tail: " reads that format instead.", to: "/qif-to-excel" },
         points: [
           { title: "One format, three names", body: "QFX is Quicken's take on OFX. The same statement would arrive as .ofx from a bank and .qbo from QuickBooks." },
           { title: "A record stream, not a grid", body: "Each transaction sits in its own tagged block, so there are no rows for Excel to find." },
