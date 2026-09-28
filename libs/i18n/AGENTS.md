@@ -2,7 +2,9 @@
 
 ## Overview
 
-Centralized internationalization for the TanStack Start application. Provides type-safe translations with React hooks. Currently ships **English `en`** as the single source of truth; the framework is ready to add more locales (e.g. Spanish, French).
+Centralized internationalization for the TanStack Start application. Provides translations with React hooks. Currently ships **English `en`** as the single source of truth; the framework is ready to add more locales (e.g. Spanish, French).
+
+> ⚠️ **Translations are not type-checked today.** `Locale` is `Record<string, any>` (`locales/types.ts`), and `en` is annotated with it, so `Translations = typeof en` collapses to `Record<string, any>`: a mistyped or missing key renders `undefined` with no compile error. Check keys against `locales/en.ts` by hand until the type layer is restored (tracked separately).
 
 ## Supported Locales
 
@@ -13,7 +15,7 @@ Centralized internationalization for the TanStack Start application. Provides ty
 1. Add keys to `locales/en.ts` first
 2. Register the new locale in `libs/i18n/index.ts` (`locales` array, `localeLabels`, `translations`)
 3. Add a `locales/<code>.ts` file mirroring `en.ts`
-4. Keys are type-checked — missing translations cause TypeScript errors
+4. Keys are **not** type-checked today — check them against `locales/en.ts` by hand (see the note at the top)
 
 ## Usage in Components
 
