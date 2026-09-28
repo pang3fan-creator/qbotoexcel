@@ -291,6 +291,6 @@ preview 抓 `http://localhost:7010/qfx-to-excel` 的 SSR HTML，按 §6 口径�
 
 **逐段命中分布**：hero 2 · howTo 1 · about 1 · useCases 0 · format 1 · fieldGuide 1 · excelWorkflow 0 · faq 2 · cta 0 = **8**。
 
-**落地日（更正 2026-09-28）**：页面**尚未发布**。`sitemap` 的 `lastmod` 与 route 的 `datePublished`/`dateModified` 目前都是**建页日 `2026-09-26`**，**必须在实际推送当天一起改为推送日**（§11 第 2 条）。本文档初稿曾误把 09-26 当成"今天"、得出"勿需再改"的错误结论，已修正。
+**落地日**：**2026-09-28**（实际推送日）。`sitemap` 的 `lastmod` 与 route 的 `datePublished`/`dateModified` 均已改为 `2026-09-28`。本文档初稿曾误把 09-26 当成"今天"，已修正。
 
 **待办**：Gate 3（提交/推送）——push 到 `main` = 生产上线；提交与推送均需站主明示同意。

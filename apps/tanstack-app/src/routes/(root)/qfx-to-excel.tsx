@@ -11,8 +11,8 @@ function buildJsonLd() {
     siteUrl: safeBaseUrl(),
     path: '/qfx-to-excel',
     title: page.hero.title,
-    datePublished: '2026-09-26',
-    dateModified: '2026-09-26',
+    datePublished: '2026-09-28',
+    dateModified: '2026-09-28',
     faqItems: page.faq.items,
     trail: breadcrumbTrail(t, '/qfx-to-excel') ?? [],
   })
