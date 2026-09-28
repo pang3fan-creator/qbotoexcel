@@ -8,7 +8,7 @@ import { NativeSelect, NativeSelectOption } from '@libs/react-shared/ui/native-s
 import { decodeStatementBuffer, type QboTransaction } from '@/lib/qbo/converter'
 import { CSV_EXTENSIONS, acceptAttribute } from '@/lib/qbo/extensions'
 import { amountFor, detectDelimiter, findHeaderRow, guessMapping, guessMoneyInColumn, parseCsv } from '@/lib/qbo/csv'
-import { QIF_COLUMNS, countSkippedRows, rowSkipped, toQif, type QifColumn } from '@/lib/qbo/qif'
+import { QIF_COLUMNS, countSkippedRows, isoToQifDate, rowSkipped, toNumericAmount, toQif, type QifColumn } from '@/lib/qbo/qif'
 import { downloadBlob } from '@/lib/qbo/download'
 import { rowBand, track } from '@/lib/analytics-events'
 
@@ -36,6 +36,26 @@ export interface CsvToQifCopy {
   errors: { invalidFile: string; empty: string; noDate: string; noAmount: string; noRows: string }
 }
 
+/**
+ * A cell as the record will carry it.
+ *
+ * The date and the amount are not written as they were read: the date is rewritten as M/D/YYYY,
+ * and the amount is rounded to two decimals and may lose a currency symbol or a pair of brackets.
+ * The preview exists so that a wrong column is seen before the file is built rather than after it
+ * has imported, so it shows the written value. Everything else is written as it stands, and a row
+ * that would be dropped keeps its original cells so the cause is visible.
+ */
+const writtenValue = (row: QboTransaction, column: QifColumn, skipped: boolean): string => {
+  const raw = String(row[column] ?? '')
+  if (skipped) return raw
+  if (column === 'date') return isoToQifDate(row.date)
+  if (column === 'amount') {
+    const amount = toNumericAmount(row.amount)
+    return amount === null ? raw : amount.toFixed(2)
+  }
+  return raw
+}
+
 const NOT_MAPPED = ''
 
 /**
@@ -51,6 +71,9 @@ const NOT_MAPPED = ''
  * The preview shows the values the QIF will carry rather than the cells they came from, and
  * marks the rows the conversion would leave out. Both matter most in the two cases the file
  * cannot settle on its own: money split across two columns, and dates this cannot read.
+ *
+ * A row that would be left out is the exception to that: it is shown as it came, because the cell
+ * itself is the thing the reader needs to see.
  */
 export function CsvToQifTool({ copy }: { copy: CsvToQifCopy }) {
   const inputRef = useRef<HTMLInputElement>(null)
@@ -288,7 +311,7 @@ export function CsvToQifTool({ copy }: { copy: CsvToQifCopy }) {
                       <tr key={index} className={skipped ? 'border-t bg-destructive/5' : 'border-t'}>
                         {QIF_COLUMNS.map((column) => (
                           <td key={column} className="whitespace-nowrap px-2 py-1.5 text-muted-foreground">
-                            {String(transaction[column] ?? '') || '—'}
+                            {writtenValue(transaction, column, skipped)}
                           </td>
                         ))}
                         <td className="whitespace-nowrap px-2 py-1.5 text-destructive">{skipped ? copy.skippedRow : ''}</td>

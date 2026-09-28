@@ -268,8 +268,10 @@ export function toQif(rows: QboTransaction[]): Blob {
  * answer here: `T$1,234.56` is a line Quicken cannot read, so writing it produces a file that
  * fails to import with nothing on screen to explain why. Unreadable amounts are left out and
  * counted instead.
+ * Exported alongside {@link rowSkipped} so that a preview can show the amount as the file will
+ * carry it, rather than showing the cell and leaving the reader to work out the difference.
  */
-const toNumericAmount = (value: unknown): number | null => {
+export const toNumericAmount = (value: unknown): number | null => {
   if (typeof value === 'number') return Number.isFinite(value) ? value : null
   const parsed = parseAmount(String(value ?? ''))
   return typeof parsed === 'number' && Number.isFinite(parsed) ? parsed : null

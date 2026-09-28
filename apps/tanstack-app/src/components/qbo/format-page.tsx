@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { QboConverter, type ConversionResult, type QboOutputFocus } from '@/components/qbo/qbo-converter'
 import { CtaSection } from '@/components/cta-section'
 import { Reveal } from '@/components/reveal'
@@ -9,7 +10,7 @@ import type { Translations } from '@libs/i18n'
 import { useTranslation } from '@/hooks/use-translation'
 
 /** The format pages this renderer serves. Each keeps its own route and its own copy. */
-export type FormatPageKey = 'qboToCsv' | 'qboToXlsx' | 'ofxToExcel' | 'ofxToXlsx' | 'qfxToExcel' | 'qifToExcel'
+export type FormatPageKey = 'qboToCsv' | 'qboToXlsx' | 'ofxToExcel' | 'ofxToXlsx' | 'qfxToExcel' | 'qifToExcel' | 'csvToQif'
 
 /**
  * The prose blocks a format page can be built from.
@@ -65,7 +66,11 @@ const HEADING = 'text-3xl font-bold tracking-tight text-foreground md:text-4xl'
 interface FormatPageProps<K extends FormatPageKey> {
   /** Which copy block this page reads. */
   format: K
-  outputFocus: QboOutputFocus
+  /**
+   * What the shared converter should offer to download. A page that brings its own tool leaves
+   * this out, since the shared converter is then not rendered at all.
+   */
+  outputFocus?: QboOutputFocus
   /** This page's own blocks, in this page's own order. Only blocks this page has copy for. */
   sections: readonly PageSections<K>[]
   /** Accepted file extensions; they drive the input, the validation and the download name. */
@@ -79,6 +84,14 @@ interface FormatPageProps<K extends FormatPageKey> {
    */
   parse?: (text: string) => ConversionResult
   /**
+   * This page's own tool, when the shared converter is the wrong one for its direction.
+   *
+   * Every page that turns a statement into a table uses the shared converter. A page that goes
+   * the other way has a different set of controls and supplies its own here; everything else on
+   * the page, the hero and the sections around it, stays the same.
+   */
+  converter?: ReactNode
+  /**
    * Renders the shared output-specs table as an H3 tail under this block, rather than as a
    * band of its own. Which block hosts it is the page's choice, as is leaving it out.
    */
@@ -88,7 +101,7 @@ interface FormatPageProps<K extends FormatPageKey> {
 /** The blocks a given page actually has copy for — a route cannot list a block it lacks. */
 type PageSections<K extends FormatPageKey> = Extract<keyof Translations['formatPages'][K], FormatSection>
 
-export function FormatPage<K extends FormatPageKey>({ format, outputFocus, sections, extensions, parse, outputSpecsUnder }: FormatPageProps<K>) {
+export function FormatPage<K extends FormatPageKey>({ format, outputFocus, sections, extensions, parse, converter, outputSpecsUnder }: FormatPageProps<K>) {
   const { t } = useTranslation()
   const page = t.formatPages[format]
   /*
@@ -199,7 +212,7 @@ export function FormatPage<K extends FormatPageKey>({ format, outputFocus, secti
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <ToolHero trail={trail} title={page.hero.title} subtitle={page.hero.subtitle}>
-        <QboConverter outputFocus={outputFocus} extensions={extensions} copy={copy.converter} parse={parse} />
+        {converter ?? <QboConverter outputFocus={outputFocus} extensions={extensions} copy={copy.converter} parse={parse} />}
       </ToolHero>
 
       {/* The tint alternates down whatever list the page declared, so adding, dropping or
