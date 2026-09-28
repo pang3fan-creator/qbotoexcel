@@ -24,7 +24,7 @@
 ## 2. SERP 证据
 
 抓取时间 **2026-09-21**，Google.com，query `ofx to excel`，参数 `hl=en&gl=us&num=20`，用 ego-browser（用户真实 profile）。
-**注意**：本机出口 IP 在日本，Google 仍按 `gl=us` 返回英文结果，但 SERP 含个性化因素（用户已登录）；难度/流量数据不从此处取，以站主的 `docs/关键词家族.md` 为准。
+**注意**：本机出口 IP 在日本，Google 仍按 `gl=us` 返回英文结果，但 SERP 含个性化因素（用户已登录）；难度/流量数据不从此处取，以站主的 `docs/内容建设/关键词家族.md` 为准。
 
 | # | 站点 | URL | 页面类型 | 如何满足意图 | 备注（结构 / schema / 词数） |
 |---|---|---|---|---|---|
@@ -203,7 +203,7 @@
 | 2 | `apps/tanstack-app/src/components/qbo/ofx-converter-page.tsx` | ✅ **已新建** `OfxConverterPage`；`related` 只渲染 home/csv/xlsx（排除自身）；hero 的转换器包裹层加了 `id="converter"` 让 CTA 锚点真正生效 |
 | 3 | `apps/tanstack-app/src/routes/(root)/ofx-to-excel.tsx` | ✅ 已改用新组件；JSON-LD `@graph` 已补 `FAQPage`（6 条） |
 | 4 | `apps/tanstack-app/src/routes/sitemap[.]xml.ts` | ✅ 已有 `/ofx-to-excel`，无需改 |
-| 5 | `docs/关键词家族.md` | ⚠️ **冻结，我不写**；把登记行交给你贴 |
+| 5 | `docs/内容建设/关键词家族.md` | ⚠️ **冻结，我不写**；把登记行交给你贴 |
 | 6 | 验收 | `pnpm typecheck` → `pnpm build` → `pnpm test`，再核对渲染产物 |
 
 ---

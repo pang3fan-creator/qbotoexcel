@@ -77,7 +77,7 @@ Verify in the **rendered artifact**, not the source diff: request the built HTML
 
 ## 6. Keyword registry
 
-- Path: `docs/关键词家族.md`
+- Path: `docs/内容建设/关键词家族.md`
 - Format: plain Markdown tables — keyword, target slug, decision, status
 - ⚠️ **FROZEN.** The skill must **read** it and never write to it. Produced registry rows are handed to the owner to paste in.
 

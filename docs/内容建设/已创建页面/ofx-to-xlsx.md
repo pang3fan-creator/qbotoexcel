@@ -33,7 +33,7 @@
 ## 2. SERP 证据
 
 抓取时间 **2026-09-26**，Google.com，query `ofx to xlsx`，参数 `hl=en&gl=us&num=20`（Google 实际每页 9–10 条，取前 2 页），用 ego-browser（用户真实 profile，headful）。
-**注意**：profile 装有 AITDK 插件（会往结果里注入流量徽章），且 `hl=en` 下仍出现中文 UI 碎片；第 1–3 名三次加载稳定，4–9 名有重排。难度/流量数据不从此处取，以站主 Keyword Planner 实测（10–100/月）与 `docs/关键词家族.md` 为准。
+**注意**：profile 装有 AITDK 插件（会往结果里注入流量徽章），且 `hl=en` 下仍出现中文 UI 碎片；第 1–3 名三次加载稳定，4–9 名有重排。难度/流量数据不从此处取，以站主 Keyword Planner 实测（10–100/月）与 `docs/内容建设/关键词家族.md` 为准。
 
 | # | 站点 | URL | 页面类型 | 如何满足意图 | 备注（结构 / schema / 词数 / 新旧） |
 |---|---|---|---|---|---|
@@ -234,7 +234,7 @@ keyword_length(ofx to xlsx) = 2.5   （ofx=1，to=0.5，xlsx=1）
 | 1 | `libs/i18n/locales/en.ts` → `formatPages.ofxToXlsx` | **唯一改动**：重写 `metadata` / `hero` / `howTo` / `about`（含 citation）/ `useCases` / `format` / `fieldGuide` / `excelWorkflow` / `faq` / `cta` |
 | 2 | 路由 / 组件 / header / footer / sitemap / llms.txt | ✅ 已在 Phase 1 完成，**本轮不动** |
 | 3 | `/ofx-to-excel` 文案 | ❌ **不动**（契约） |
-| 4 | `docs/关键词家族.md` | ⚠️ **冻结，我不写**；把登记行交给你贴 |
+| 4 | `docs/内容建设/关键词家族.md` | ⚠️ **冻结，我不写**；把登记行交给你贴 |
 | 5 | 验收 | `pnpm typecheck` → `pnpm build` → 全量 `pnpm test`，再核对渲染产物与密度 |
 
 ---
