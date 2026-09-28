@@ -72,10 +72,48 @@ describe('amounts', () => {
     expect(amountOf('1,234,567')).toBe(1234567)
   })
 
+  it('reads the decoration a bank wraps around an amount', () => {
+    // Reading these is what keeps a currency-formatted column out of a QIF file as `T$1,234.56`,
+    // which Quicken cannot read at all. The decoration says nothing about the number.
+    expect(amountOf('$1,234.56')).toBe(1234.56)
+    expect(amountOf('$-99.00')).toBe(-99)
+    expect(amountOf('- $1,234.56')).toBe(-1234.56)
+    expect(amountOf('€1.234,56')).toBe(1234.56)
+    expect(amountOf('€-12,50')).toBe(-12.5)
+  })
+
+  it('reads brackets as a negative, which is how bookkeeping exports write one', () => {
+    expect(amountOf('(1,234.56)')).toBe(-1234.56)
+    expect(amountOf('($99.00)')).toBe(-99)
+    // Brackets mean negative whatever the sign inside them says.
+    expect(amountOf('(-99.00)')).toBe(-99)
+  })
+
+  it('reads U+2212 as a minus, since that is what a pasted value carries', () => {
+    expect(amountOf('\u221212.34')).toBe(-12.34)
+    expect(amountOf('\u2212$12.34')).toBe(-12.34)
+  })
+
+  it('reads a spelled-out direction, which some banks write instead of a sign', () => {
+    expect(amountOf('12.34 DR')).toBe(-12.34)
+    expect(amountOf('100.00 CR')).toBe(100)
+    expect(amountOf('12.34DR')).toBe(-12.34)
+    expect(amountOf('(12.34) DR')).toBe(-12.34)
+    expect(amountOf('$1,234.56 CR')).toBe(1234.56)
+  })
+
+  it('reads a space used to group thousands', () => {
+    expect(amountOf('1 234,56')).toBe(1234.56)
+    expect(amountOf('1 234.56')).toBe(1234.56)
+    expect(amountOf('- 1 234,56')).toBe(-1234.56)
+  })
+
   it('hands back text rather than guessing', () => {
-    expect(amountOf('€-12,50')).toBe('€-12,50')
-    expect(amountOf('- 1 234,56')).toBe('- 1 234,56')
     expect(amountOf('N/A')).toBe('N/A')
+    // A space that does not group digits is not a thousands separator, so it is not a number
+    // this can read — the point being that a wrong number is worse than an unread one.
+    expect(amountOf('12 34')).toBe('12 34')
+    expect(amountOf('12.34.56')).toBe('12.34.56')
   })
 
   it('leaves a missing amount empty instead of inventing a zero', () => {

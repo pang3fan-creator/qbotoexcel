@@ -9,5 +9,11 @@
 export const QBO_EXTENSIONS: string[] = ['.qbo']
 export const OFX_EXTENSIONS: string[] = ['.ofx', '.qfx']
 
+/** QIF is its own plain-text format, not another dialect of OFX, so it has its own parser. */
+export const QIF_EXTENSIONS: string[] = ['.qif']
+
+/** Input for the CSV-to-QIF tool, which reads a table rather than a statement. */
+export const CSV_EXTENSIONS: string[] = ['.csv']
+
 /** Value for the file input's `accept` attribute. */
 export const acceptAttribute = (extensions: string[]) => extensions.join(',')

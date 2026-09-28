@@ -5,8 +5,8 @@
  * `track()` forwards only the properties listed for that event, so a caller cannot leak
  * a file name, a row count or an account id into analytics even by accident.
  */
-export type SourceFormat = 'qbo' | 'ofx' | 'qfx'
-export type OutputFormat = 'xlsx' | 'csv' | 'both'
+export type SourceFormat = 'qbo' | 'ofx' | 'qfx' | 'qif' | 'csv'
+export type OutputFormat = 'xlsx' | 'csv' | 'both' | 'qif'
 export type RowBand = '1-10' | '11-100' | '101-1000' | '1000+'
 export type ConversionFailure = 'decode_error' | 'empty_result' | 'unknown'
 
@@ -55,6 +55,8 @@ export function sourceFormatFromFileName(fileName: string): SourceFormat {
   const lower = fileName.toLowerCase()
   if (lower.endsWith('.ofx')) return 'ofx'
   if (lower.endsWith('.qfx')) return 'qfx'
+  if (lower.endsWith('.qif')) return 'qif'
+  if (lower.endsWith('.csv')) return 'csv'
   return 'qbo'
 }
 

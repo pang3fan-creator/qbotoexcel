@@ -4,6 +4,8 @@ export interface QboTransaction {
   amount: number | string
   name: string
   memo: string
+  /** QIF only: OFX and QBO carry no category, so the column is absent on those pages. */
+  category?: string
   transactionId: string
   account: string
 }
@@ -187,13 +189,60 @@ const US_AMOUNT = /^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/
 // three digits is left to the American rule above, `12,500` becoming 12500.
 const EU_AMOUNT = /^[+-]?(\d{1,3}(\.\d{3})+(,\d+)?|\d+,\d{1,2})$/
 
-function parseAmount(value: string): number | string {
-  const raw = value.trim().replace(/^['"]+|['"]+$/g, '').trim()
-  if (!raw) return ''
-  if (PLAIN_AMOUNT.test(raw)) return Number(raw)
-  if (US_AMOUNT.test(raw)) return Number(raw.replace(/,/g, ''))
-  if (EU_AMOUNT.test(raw)) return Number(raw.replace(/\./g, '').replace(',', '.'))
-  return raw
+/** Marks a value as a negative by wrapping it: `(1,234.56)`. */
+const PARENTHESISED = /^\(.*\)$/
+/** Currency symbols and the various spaces used to group thousands. */
+const AMOUNT_DECORATION = /[$€£¥₹\u00a0\u202f]/g
+/** U+2212 MINUS SIGN, which is what a pasted or PDF-sourced value carries. */
+const UNICODE_MINUS = /\u2212/g
+// A plain space between digit groups is a thousands separator in some European exports
+// (`1 234,56`). Only a space that groups digits this way is removed, so an amount a user
+// typed wrong is still handed back rather than silently read as a different number.
+const SPACED_US_AMOUNT = /^[+-]?\d{1,3}(\s\d{3})+(\.\d+)?$/
+const SPACED_EU_AMOUNT = /^[+-]?\d{1,3}(\s\d{3})+(,\d+)?$/
+
+/** `12.34 DR` / `100.00 CR`: some banks write which way the money went as a suffix. */
+const DEBIT_CREDIT_SUFFIX = /\s*(DR|CR)\.?$/i
+
+/**
+ * A cell's text as a number, or the text itself when it cannot be read as one.
+ *
+ * The decoration is common rather than exotic, and stripping it before the shape is tested is
+ * what makes the test about the number rather than about the wrapping: a bank writes `$1,234.56`,
+ * marks money out as `(1,234.56)`, may add `DR` or `CR` after the figure, and anything that has
+ * been through a spreadsheet or a PDF may carry U+2212 instead of a hyphen.
+ *
+ * Returning the text on failure is deliberate, and callers depend on the difference: a spreadsheet
+ * shows the odd value so the user can fix it, while `toQif` refuses to write it at all.
+ */
+export function parseAmount(value: string): number | string {
+  const original = value.trim().replace(/^['"]+|['"]+$/g, '').trim()
+  if (!original) return ''
+
+  // The direction is sometimes spelled out rather than written as a sign. It is read first,
+  // because it sits on the outside of everything else.
+  const suffix = original.match(DEBIT_CREDIT_SUFFIX)
+  const spelled = suffix ? original.slice(0, suffix.index ?? 0).trim() : original
+
+  // Brackets next: the sign they carry is written nowhere else in the cell.
+  const negative = PARENTHESISED.test(spelled) || suffix?.[1].toUpperCase() === 'DR'
+  const raw = (PARENTHESISED.test(spelled) ? spelled.slice(1, -1) : spelled)
+    .replace(AMOUNT_DECORATION, '')
+    .replace(UNICODE_MINUS, '-')
+    // `- 1,234.56`: the sign is sometimes written apart from the number it applies to.
+    .replace(/^([+-])\s+/, '$1')
+    .trim()
+
+  const grouped = SPACED_US_AMOUNT.test(raw) || SPACED_EU_AMOUNT.test(raw) ? raw.replace(/\s/g, '') : raw
+
+  let parsed: number
+  if (PLAIN_AMOUNT.test(grouped)) parsed = Number(grouped)
+  else if (US_AMOUNT.test(grouped)) parsed = Number(grouped.replace(/,/g, ''))
+  else if (EU_AMOUNT.test(grouped)) parsed = Number(grouped.replace(/\./g, '').replace(',', '.'))
+  else return original
+
+  if (!Number.isFinite(parsed)) return original
+  return negative ? -Math.abs(parsed) : parsed
 }
 
 function normalizeDate(value: string): string {
@@ -307,14 +356,20 @@ export function isInvestmentStatement(source: unknown): boolean {
 /** Alias of {@link parseStatementFile}, kept for existing call sites. */
 export const parseQbo = parseStatementFile
 
-const headers: Array<keyof QboTransaction> = ['date', 'type', 'amount', 'name', 'memo', 'transactionId', 'account']
+/**
+ * The columns every statement page writes by default.
+ *
+ * A page whose source carries different fields passes its own list: a QIF file has a category
+ * and no transaction type, and writing a column that is empty on every row helps nobody.
+ */
+export const DEFAULT_HEADERS: Array<keyof QboTransaction> = ['date', 'type', 'amount', 'name', 'memo', 'transactionId', 'account']
 
 function cell(value: unknown): string {
   const text = String(value ?? '')
   return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
 }
 
-export function toCsv(transactions: QboTransaction[]): Blob {
+export function toCsv(transactions: QboTransaction[], headers: Array<keyof QboTransaction> = DEFAULT_HEADERS): Blob {
   const rows = [headers.join(','), ...transactions.map((tx) => headers.map((key) => cell(tx[key])).join(','))]
   return new Blob([`\uFEFF${rows.join('\r\n')}\r\n`], { type: 'text/csv;charset=utf-8' })
 }
@@ -365,7 +420,7 @@ function createZip(files: Array<{ name: string; data: Uint8Array }>): Blob {
   return new Blob([combined.buffer as ArrayBuffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
 }
 
-export function toXlsx(transactions: QboTransaction[]): Blob {
+export function toXlsx(transactions: QboTransaction[], headers: Array<keyof QboTransaction> = DEFAULT_HEADERS): Blob {
   const rows = [headers, ...transactions.map((tx) => headers.map((key) => tx[key]))]
   const sheetRows = rows.map((row, rowIndex) => `<row r="${rowIndex + 1}">${row.map((value, colIndex) => {
     const ref = `${String.fromCharCode(65 + colIndex)}${rowIndex + 1}`
