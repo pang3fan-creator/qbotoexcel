@@ -266,6 +266,16 @@ export default function Header({ className }: HeaderProps) {
                       {t.header.navigation.qfxToExcel}
                     </Link>
                   </li>
+                  <li>
+                    <Link to="/qif-to-excel" className="block rounded-sm px-2 py-1.5 transition-colors hover:bg-accent hover:text-accent-foreground">
+                      {t.header.navigation.qifToExcel}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/csv-to-qif" className="block rounded-sm px-2 py-1.5 transition-colors hover:bg-accent hover:text-accent-foreground">
+                      {t.header.navigation.csvToQif}
+                    </Link>
+                  </li>
                 </ul>
               </div>
             </div>
@@ -380,6 +390,8 @@ export default function Header({ className }: HeaderProps) {
               <Link to="/ofx-to-excel" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.ofx}</Link>
               <Link to="/ofx-to-xlsx" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.ofxXlsx}</Link>
               <Link to="/qfx-to-excel" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qfxToExcel}</Link>
+              <Link to="/qif-to-excel" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qifToExcel}</Link>
+              <Link to="/csv-to-qif" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.csvToQif}</Link>
               <Link to="/pricing" className="block py-2 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.pricing}</Link>
             </div>
             {/* Mobile Theme and Language Controls */}

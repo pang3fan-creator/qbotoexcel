@@ -1630,6 +1630,8 @@ export const en = {
       ofxToExcel: "OFX to Excel",
       ofxToXlsx: "OFX to XLSX",
       qfxToExcel: "QFX to Excel",
+      qifToExcel: "QIF to Excel",
+      csvToQif: "CSV to QIF",
       privacy: "Privacy Policy",
       terms: "Terms of Service",
       about: "About",
@@ -2129,6 +2131,85 @@ export const en = {
       cta: { title: "Convert your QFX file to Excel", subtitle: "No account, no upload, and no software to install.", button: "Convert my QFX file" }
     }
   },
+  /*
+    Two tool pages written on their own rather than through the format-page renderer. Only the
+    hero exists so far: the tool lands next, the copy after that, and both are chosen for these
+    pages rather than inherited from a sibling.
+  */
+  qifToExcel: {
+    metadata: {
+      title: "QIF to Excel",
+    },
+    hero: {
+      title: "QIF to Excel",
+      subtitle: "xxxxxxxxxxxxx",
+    },
+    converter: {
+      uploadTitle: "Upload your QIF file",
+      uploadDescription: "Drop a Quicken .qif file here, or choose one from your device.",
+      dropzone: "Drag and drop your .qif file here, or click to browse",
+      fileHint: "Your file is processed locally and never uploaded.",
+      convert: "Convert QIF file",
+      converting: "Converting...",
+      downloadExcel: "Download Excel",
+      downloadCsv: "Download CSV",
+      removeFile: "Remove file",
+      privacy: "Your financial data stays in your browser.",
+      success: "Converted {count} transactions successfully.",
+      investmentNotice: "This is an investment file, so only its cash transactions are included.",
+      errors: {
+        invalidFile: "Please choose a valid .qif file.",
+        noTransactions: "No transactions were found in this QIF file.",
+        noTransactionsInvestment: "No transactions were found. This looks like an investment file; only its cash transactions can be converted, and this one has none.",
+      },
+    },
+  },
+  csvToQif: {
+    metadata: {
+      title: "CSV to QIF",
+    },
+    hero: {
+      title: "CSV to QIF",
+      subtitle: "xxxxxxxxxxxxx",
+    },
+    tool: {
+      uploadTitle: "Choose your CSV file",
+      uploadDescription: "Pick the spreadsheet you want to turn into a Quicken file.",
+      dropzone: "Drag and drop your .csv here, or click to browse",
+      fileHint: "Your file is processed locally and never uploaded.",
+      removeFile: "Remove file",
+      mapTitle: "Match the columns",
+      mapDescription: "Tell the tool which column holds each field. They are guessed from your header row — change any that are wrong.",
+      ignoreOption: "Don't use",
+      moneyInColumn: "Money in (credit)",
+      headerless: "This file has no header row",
+      unnamedColumn: "Column {number}",
+      skippedRow: "Left out",
+      previewTitle: "First rows, as they will be written",
+      previewStatus: "Status",
+      convert: "Convert CSV file",
+      download: "Download QIF",
+      privacy: "Your data stays in your browser.",
+      success: "Wrote {count} transactions to the QIF file.",
+      skipped: "{count} rows were left out — they had no usable date or amount.",
+      columns: {
+        date: "Date",
+        amount: "Amount",
+        name: "Payee",
+        memo: "Memo",
+        category: "Category",
+        transactionId: "Number",
+        account: "Account",
+      },
+      errors: {
+        invalidFile: "Please choose a valid .csv file.",
+        empty: "That file has no rows.",
+        noDate: "Choose which column holds the date.",
+        noAmount: "Choose which column holds the amount.",
+        noRows: "No row had both a date and an amount, so there is nothing to write.",
+      },
+    },
+  },
   legal: {
     privacy: {
       metadata: {
@@ -2311,6 +2392,8 @@ export const en = {
     ofxToExcel: "OFX to Excel",
     ofxToXlsx: "OFX to XLSX",
     qfxToExcel: "QFX to Excel",
+    qifToExcel: "QIF to Excel",
+    csvToQif: "CSV to QIF",
     pricing: "Pricing",
     about: "About",
     privacy: "Privacy Policy",
@@ -2326,6 +2409,8 @@ export const en = {
       ofx: "OFX to Excel",
       ofxXlsx: "OFX to XLSX",
       qfxToExcel: "QFX to Excel",
+      qifToExcel: "QIF to Excel",
+      csvToQif: "CSV to QIF",
       ai: "AI Demo",
       premiumFeatures: "Premium Features",
       pricing: "Pricing",

@@ -133,7 +133,8 @@ export function pageGraph({ siteUrl, path, title, datePublished, dateModified, f
   title: string
   datePublished: string
   dateModified: string
-  faqItems: Array<{ question: string; answer: string; answerLink?: { text: string; tail?: string } }>
+  /** Omitted on a page that has no FAQ yet — an empty FAQPage is worse than none. */
+  faqItems?: Array<{ question: string; answer: string; answerLink?: { text: string; tail?: string } }>
   trail?: Crumb[]
 }) {
   // The homepage is passed as an empty path, but its canonical URL ends in a slash.
@@ -150,7 +151,9 @@ export function pageGraph({ siteUrl, path, title, datePublished, dateModified, f
       webSiteNode(siteUrl),
       webPageNode({ siteUrl, path: pagePath, title, datePublished, dateModified, breadcrumbId: hasTrail ? breadcrumbId : undefined }),
       softwareApplicationNode({ siteUrl, path: pagePath, title, datePublished, dateModified }),
-      faqPageNode(faqItems),
+      // Skipped entirely when the page has no FAQ: an FAQPage with no questions is worse
+      // than no FAQPage, and the placeholder pages start out with none.
+      ...(faqItems?.length ? [faqPageNode(faqItems)] : []),
       ...(hasTrail ? [{ ...breadcrumbJsonLd(trail as Crumb[], siteUrl), '@id': breadcrumbId }] : []),
     ],
   }

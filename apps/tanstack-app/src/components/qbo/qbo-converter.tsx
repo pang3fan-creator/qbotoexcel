@@ -3,22 +3,26 @@ import { Download, FileSpreadsheet, UploadCloud, X } from 'lucide-react'
 import { Button } from '@libs/react-shared/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@libs/react-shared/ui/card'
 import { useTranslation } from '@/hooks/use-translation'
-import { decodeStatementBuffer, isInvestmentStatement, parseStatementFile, toCsv, toXlsx, type QboTransaction } from '@/lib/qbo/converter'
+import { DEFAULT_HEADERS, decodeStatementBuffer, isInvestmentStatement, parseStatementFile, toCsv, toXlsx, type QboTransaction } from '@/lib/qbo/converter'
 import { QBO_EXTENSIONS, acceptAttribute } from '@/lib/qbo/extensions'
 import { rowBand, sourceFormatFromFileName, track } from '@/lib/analytics-events'
-
-function downloadBlob(blob: Blob, fileName: string) {
-  const url = URL.createObjectURL(blob)
-  const anchor = document.createElement('a')
-  anchor.href = url
-  anchor.download = fileName
-  document.body.appendChild(anchor)
-  anchor.click()
-  anchor.remove()
-  URL.revokeObjectURL(url)
-}
+import { downloadBlob } from '@/lib/qbo/download'
 
 export type QboOutputFocus = 'xlsx' | 'csv' | 'both'
+
+/** What a parse produced. The columns are the page's choice, so a source with a field the
+ * others lack — QIF's category, say — does not have to ship an empty column with it. */
+export interface ConversionResult {
+  transactions: QboTransaction[]
+  headers?: Array<keyof QboTransaction>
+  /** The file held an investment section, whose records could not be converted. */
+  investment?: boolean
+}
+
+const defaultParse = (text: string): ConversionResult => ({
+  transactions: parseStatementFile(text),
+  investment: isInvestmentStatement(text),
+})
 
 const DEFAULT_EXTENSIONS = QBO_EXTENSIONS
 
@@ -45,18 +49,22 @@ interface QboConverterProps {
   extensions?: string[]
   /** Converter copy. Defaults to the shared home page strings. */
   copy?: ConverterCopy
+  /** How to read the decoded file. Defaults to the OFX/QBO statement parser. */
+  parse?: (text: string) => ConversionResult
 }
 
 export function QboConverter({
   outputFocus = 'both',
   extensions = DEFAULT_EXTENSIONS,
   copy,
+  parse,
 }: QboConverterProps) {
   const { t } = useTranslation()
   const c = copy ?? t.home.converter
   const inputRef = useRef<HTMLInputElement>(null)
   const [file, setFile] = useState<File | null>(null)
   const [transactions, setTransactions] = useState<QboTransaction[]>([])
+  const [headers, setHeaders] = useState<Array<keyof QboTransaction>>(DEFAULT_HEADERS)
   const [error, setError] = useState('')
   const [investmentNote, setInvestmentNote] = useState(false)
   const [isConverting, setIsConverting] = useState(false)
@@ -89,24 +97,25 @@ export function QboConverter({
         track('conversion_failed', { reason: 'decode_error' })
         return
       }
-      const result = parseStatementFile(text)
-      // Brokerage statements keep their trades outside `<STMTTRN>`, so an empty result and a
-      // partial one both need explaining rather than leaving the user to guess why.
-      const investment = isInvestmentStatement(text)
-      if (!result.length) {
+      const result = (parse ?? defaultParse)(text)
+      // Brokerage files keep their trades outside the transaction records, so an empty result
+      // and a partial one both need explaining rather than leaving the user to guess why.
+      const investment = Boolean(result.investment)
+      if (!result.transactions.length) {
         setError(investment ? c.errors.noTransactionsInvestment : c.errors.noTransactions)
         setTransactions([])
         setInvestmentNote(false)
         track('conversion_failed', { reason: 'empty_result' })
         return
       }
-      setTransactions(result)
+      setTransactions(result.transactions)
+      setHeaders(result.headers ?? DEFAULT_HEADERS)
       setInvestmentNote(investment)
       // Coarse on purpose: the exact row count and the file name stay in the browser.
       track('file_converted', {
         source_format: sourceFormatFromFileName(file.name),
         output_format: outputFocus,
-        row_band: rowBand(result.length),
+        row_band: rowBand(result.transactions.length),
       })
     } catch (conversionError) {
       setError(conversionError instanceof Error ? conversionError.message : c.errors.invalidFile)
@@ -145,7 +154,17 @@ export function QboConverter({
           <UploadCloud className="mb-3 size-10 text-muted-foreground" />
           <span className="font-medium">{c.dropzone}</span>
           <span className="mt-1 text-sm text-muted-foreground">{c.fileHint}</span>
-          <input ref={inputRef} type="file" accept={acceptAttribute(extensions)} className="hidden" onChange={(event) => selectFile(event.target.files?.[0])} />
+          <input
+            ref={inputRef}
+            type="file"
+            accept={acceptAttribute(extensions)}
+            className="hidden"
+            onChange={(event) => {
+              selectFile(event.target.files?.[0])
+              // Clear the input so that picking the same file twice fires a change both times.
+              event.target.value = ''
+            }}
+          />
         </button>
 
         {file && (
@@ -171,7 +190,7 @@ export function QboConverter({
                   key={format}
                   variant="outline"
                   onClick={() => downloadBlob(
-                    format === 'xlsx' ? toXlsx(transactions) : toCsv(transactions),
+                    format === 'xlsx' ? toXlsx(transactions, headers) : toCsv(transactions, headers),
                     `${baseName}.${format}`,
                   )}
                 >
