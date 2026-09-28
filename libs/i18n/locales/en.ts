@@ -515,6 +515,7 @@ export const en: Locale = {
           provider: "Provider",
           providerOrderId: "Provider Order ID",
           createdAt: "Created At",
+          updatedAt: "Updated At",
           actions: "Actions"
         },
         actions: {
