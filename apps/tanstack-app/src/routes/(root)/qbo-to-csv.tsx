@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { getTranslations, safeBaseUrl, seoHead } from '@/lib/seo'
 import { breadcrumbTrail } from '@/lib/breadcrumbs'
 import { pageGraph } from '@/lib/json-ld'
-import { FormatConverterPage } from '@/components/qbo/format-converter-page'
+import { FormatPage } from '@/components/qbo/format-page'
 
 function buildJsonLd() {
   const t = getTranslations('en')
@@ -29,5 +29,12 @@ export const Route = createFileRoute('/(root)/qbo-to-csv')({
 })
 
 function QboToCsvPage() {
-  return <FormatConverterPage format="qboToCsv" outputFocus="csv" />
+  return (
+    <FormatPage
+      format="qboToCsv"
+      outputFocus="csv"
+      sections={['howTo', 'about', 'useCases', 'format', 'troubleshooting', 'scenarios', 'faq']}
+      outputSpecsUnder="format"
+    />
+  )
 }

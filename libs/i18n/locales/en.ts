@@ -1774,13 +1774,13 @@ export const en: Locale = {
           { title: "Single Transactions sheet", body: "The current export uses one worksheet so the transaction rows remain easy to inspect and filter." },
           { title: "Fields from the QBO record", body: "The worksheet can include date, type, amount, name, memo, transaction ID, and account." },
           { title: "Local processing", body: "The file is parsed in your browser and its QBO contents are not uploaded to our server." }
-        ]
-      },
-      citation: {
-        lead: "The .xlsx container itself is Office Open XML, the format published as ",
-        text: "ECMA-376",
-        tail: ".",
-        href: "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+        ],
+        citation: {
+          lead: "The .xlsx container itself is Office Open XML, the format published as ",
+          text: "ECMA-376",
+          tail: ".",
+          href: "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+        }
       },
       fieldGuide: {
         title: "What Each Column in the Workbook Means",

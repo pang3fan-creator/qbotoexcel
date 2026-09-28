@@ -165,12 +165,11 @@ export function CitedSource({ lead, text, tail, href }: {
 }
 
 /**
- * The output figures the tool pages share, rendered as the tail of the section that
- * describes the output rather than as a section of its own.
+ * The output figures the tool pages share.
  *
- * That placement is deliberate: every page alternates its section tints, so inserting a
- * new `<Section>` would flip the tint of every section below it. An H3 under the
- * existing H2 keeps one heading level per section and changes no tint.
+ * It renders as an H3 tail under whichever block a page hosts it in, rather than as a band
+ * of its own: it is a detail of the block that describes the output, not a topic in its own
+ * right. Which block hosts it — and whether a page uses it at all — is the page's choice.
  */
 export function OutputSpecs({ title, intro, columnLabel, valueLabel, rows, source }: {
   title: string

@@ -7,8 +7,8 @@ import type { ReactNode } from 'react'
  * Body copy lives in the locale files, so a sentence that carries a link is stored as
  * fragments — `lead`, the link text, `tail`, and the path — and stitched together around
  * this component. The path travels with the copy instead of being hardcoded in the
- * renderer: `format-converter-page.tsx` serves both /qbo-to-csv and /qbo-to-xlsx, where a
- * fixed destination would point one of those pages at itself.
+ * renderer: `format-page.tsx` renders every format page from one code path, so a fixed
+ * destination would point some of those pages at themselves.
  *
  * Keeping the link inside the prose, rather than in a block of its own, is the point of
  * these links — a reader should meet them mid-sentence, where they were already going to

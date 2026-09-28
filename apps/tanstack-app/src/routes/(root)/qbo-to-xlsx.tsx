@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { getTranslations, safeBaseUrl, seoHead } from '@/lib/seo'
 import { breadcrumbTrail } from '@/lib/breadcrumbs'
 import { pageGraph } from '@/lib/json-ld'
-import { FormatConverterPage } from '@/components/qbo/format-converter-page'
+import { FormatPage } from '@/components/qbo/format-page'
 
 function buildJsonLd() {
   const t = getTranslations('en')
@@ -29,5 +29,12 @@ export const Route = createFileRoute('/(root)/qbo-to-xlsx')({
 })
 
 function QboToXlsxPage() {
-  return <FormatConverterPage format="qboToXlsx" outputFocus="xlsx" />
+  return (
+    <FormatPage
+      format="qboToXlsx"
+      outputFocus="xlsx"
+      sections={['howTo', 'about', 'useCases', 'format', 'fieldGuide', 'excelWorkflow', 'faq']}
+      outputSpecsUnder="format"
+    />
+  )
 }

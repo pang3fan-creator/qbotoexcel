@@ -2,7 +2,8 @@ import { createFileRoute } from '@tanstack/react-router'
 import { getTranslations, safeBaseUrl, seoHead } from '@/lib/seo'
 import { breadcrumbTrail } from '@/lib/breadcrumbs'
 import { pageGraph } from '@/lib/json-ld'
-import { OfxConverterPage } from '@/components/qbo/ofx-converter-page'
+import { FormatPage } from '@/components/qbo/format-page'
+import { OFX_EXTENSIONS } from '@/lib/qbo/extensions'
 
 function buildJsonLd() {
   const t = getTranslations('en')
@@ -29,5 +30,13 @@ export const Route = createFileRoute('/(root)/qfx-to-excel')({
 })
 
 function QfxToExcelPage() {
-  return <OfxConverterPage format="qfxToExcel" />
+  return (
+    <FormatPage
+      format="qfxToExcel"
+      outputFocus="xlsx"
+      extensions={OFX_EXTENSIONS}
+      sections={['howTo', 'about', 'useCases', 'format', 'fieldGuide', 'excelWorkflow', 'faq']}
+      outputSpecsUnder="fieldGuide"
+    />
+  )
 }
