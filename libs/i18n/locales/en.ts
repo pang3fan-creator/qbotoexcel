@@ -2131,41 +2131,122 @@ export const en = {
         ]
       },
       cta: { title: "Convert your QFX file to Excel", subtitle: "No account, no upload, and no software to install.", button: "Convert my QFX file" }
-    }
+    },
+    qifToExcel: {
+      metadata: {
+        title: "QIF to Excel Converter – No Upload Needed",
+        description: "Use this QIF to Excel converter to turn a bank or Quicken .qif file into one sheet you can sort and total up. Nothing is uploaded, and no account is needed.",
+      },
+      hero: {
+        title: "QIF to Excel Converter",
+        subtitle: "Convert QIF to Excel in your browser and get one sheet of transactions, categories included, with nothing uploaded.",
+      },
+      converter: {
+        uploadTitle: "Upload your QIF file",
+        uploadDescription: "Drop a Quicken or bank .qif file here, or choose one from your device.",
+        dropzone: "Drag and drop your .qif file here, or click to browse",
+        fileHint: "Your file is processed locally and never uploaded.",
+        convert: "Convert QIF file",
+        converting: "Converting...",
+        downloadExcel: "Download Excel",
+        downloadCsv: "Download CSV",
+        removeFile: "Remove file",
+        privacy: "Your financial data stays in your browser.",
+        success: "Converted {count} transactions successfully.",
+        investmentNotice: "This is an investment file, so only its cash transactions are included.",
+        errors: {
+          invalidFile: "Please choose a valid .qif file.",
+          noTransactions: "No transactions were found in this QIF file.",
+          noTransactionsInvestment: "No transactions were found. This looks like an investment file; only its cash transactions can be converted, and this one has none."
+        }
+      },
+      howTo: {
+        title: "How to Convert QIF to Excel",
+        intro: "A .qif file is not a spreadsheet. It is a list of transactions written as plain text, one record after another, so Excel opens it as a wall of text with no columns in it. Nothing here needs installing or signing up for: the file is read in your browser and the sheet is built there too.",
+        steps: ["Choose your .qif file, or drag it onto the drop area", "Let the browser read the records; nothing is uploaded, and the file never leaves your machine", "Download the .xlsx, or the .csv if you would rather have plain text"],
+        closing: "You get one worksheet named Transactions, one row per transaction, and seven columns at most. Anything the file holds that a transaction table cannot take is left out and counted, so the number of rows you end up with is never a mystery."
+      },
+      about: {
+        title: "What a QIF File Looks Like Inside",
+        body: "A QIF file is older than XML and it shows. There is no schema, no header, no quoting and no delimiters. A record is a run of plain lines, and the first character of each line says what the rest of that line is. Once you know that much, a .qif stops looking like noise. Here is the shape of a single transaction: a D line carrying the date, a T line carrying the amount, a P line carrying the payee, sometimes an M line with a memo and an L line with the category, and then a caret on a line of its own, which closes the record. That caret is the only structural punctuation the format has. Everything between two carets belongs to one transaction. Files are usually organised into sections. An account block near the top names the account the records came from, and a line beginning !Type: opens each section: !Type:Bank for a current account, !Type:CCard for a card, !Type:Cash for cash. Quicken writes the same shape for all of them. A QIF to Excel conversion can only work with what a file actually holds, which is why the rest of this page is as specific as it is.",
+        citation: {
+          lead: "The format is old, but it is not abandoned: Quicken's own help still documents ",
+          text: "exporting data to a QIF file",
+          tail: ".",
+          href: "https://info.quicken.com/win/export-data-from-quicken",
+        }
+      },
+      fieldGuide: {
+        title: "The Letters a QIF Record Uses",
+        intro: "Every QIF file is written in the same small alphabet, and it is worth knowing even if you never edit one by hand. When a row does not survive a QIF to Excel conversion, the letter that carried it tells you what was lost.",
+        columnLabel: "Line begins with",
+        valueLabel: "What it carries",
+        rows: [
+          { field: "D", description: "The date. Quicken writes it as 3/4/2026, and the file carries no clue whether that means March 4th or the 4th of March." },
+          { field: "T", description: "The amount. Money out is negative in most files, but not in every one, which is why the converter reads the sign rather than assuming it." },
+          { field: "P", description: "The payee: the name that appears on the register line." },
+          { field: "M", description: "A memo or note, when the bank sent one along with the transaction." },
+          { field: "L", description: "The category, or the account the money moved to when the record is a transfer. Nested categories arrive as Parent:Child." },
+          { field: "N", description: "The check or reference number. In a card download this line is often simply absent." },
+          { field: "^", description: "Not a field at all. The caret ends the record, and everything since the previous caret belongs to one transaction." },
+          { field: "!Type:", description: "Also not a field. It opens a section: Bank, CCard, Cash, Oth A, Oth L, or Invst. Only the transaction sections are read." },
+          { field: "!Account", description: "The account block, whose N line names the account its section belongs to. The converter copies that name into the Account column." }
+        ]
+      },
+      format: {
+        title: "QIF, CSV and OFX: Three Ways to Write Down a Transaction",
+        body: "All three of these formats answer the same question, which is how you write a transaction down so that another program can read it. They answer it three different ways, and the differences explain almost every problem people run into when they try to open one of these files in Excel. A CSV is a grid. Commas separate the fields, the first line names them, and every spreadsheet has read that shape for decades. Because it already is a grid, Excel opens it directly. QIF is the oldest of the three. It dates from a time when files were read line by line, and it was built to be legible rather than to be parsed: a letter at the start of each line, a caret at the end of each record. It carries fields that a bank's CSV export often leaves out, such as the category and the check number. What it does not carry is a running balance or a currency. OFX came later, and it is what most banks export today. It is also a record stream rather than a grid, but its records are tagged with readable element names instead of single letters. So Excel opens a CSV directly and cannot open a .qif or an .ofx directly, because neither one has rows until something reads the records and lays them out. That laying out is the whole job here: a QIF to Excel conversion flattens records into rows, and invents nothing that was not already in the file.",
+        points: [
+          { title: "One purchase, three files", body: "The same coffee would be a row in a CSV, a set of lettered lines in a QIF, and a tagged block in an OFX file." },
+          { title: "A QIF says what; a CSV says where", body: "One marks each field with a letter, the other relies on the order of the columns. Neither is better, but only one of them is a table." },
+          { title: "What Excel actually needs", body: "A header row and rows under it. That is the entire reason this needs converting rather than importing." },
+          { title: "What survives", body: "Amounts, dates, payees, memos, categories and check numbers all come through. A running balance does not, because the file never had one to lose." }
+        ],
+        citation: {
+          lead: "QIF is the older of the two, and it is still in use. See ",
+          text: "the format's background",
+          tail: ", which notes that QIF predates OFX and remains widely used.",
+          href: "https://en.wikipedia.org/wiki/Quicken_Interchange_Format",
+        },
+        // Placed here rather than at the top of the page: this is the point where the reader has
+        // just compared the three formats and worked out that their file is the OFX one.
+        bodyLink: { lead: "OFX is the one most banks hand out today. If that is what you actually have, ", text: "OFX to Excel", tail: " reads those files and writes the same kind of sheet.", to: "/ofx-to-excel" }
+      },
+      useCases: {
+        title: "What the Sheet Lets You Do",
+        intro: "Once a QIF to Excel conversion has run, the records are rows, and the things you would otherwise do by eye become column operations.",
+        items: ["Check the sheet against the balance your bank or Quicken shows for the same account", "Total a year of spending by category, which is the field a bank CSV usually leaves out", "Filter to a single payee across several years without reading through the text", "Sort by amount to find the largest transactions in a statement you have not looked at since it arrived", "Hand your accountant a spreadsheet instead of a file they might not be able to open", "Keep a copy that still opens after the Quicken file behind it is gone"]
+      },
+      troubleshooting: {
+        title: "What Does Not Make It Into the Sheet",
+        intro: "A QIF file can hold things a transaction table cannot, and a converter that quietly invents a row for them is worse than one that says so. This one leaves them out and reports the count, so the number of rows you get is explainable.",
+        introLink: { lead: "It also only reads: there is no way here to produce a .qif file, so a spreadsheet cannot be turned back into one. That is a different tool, and ", text: "CSV to QIF", tail: " is where it lives.", to: "/csv-to-qif" },
+        items: [
+          { title: "Investment sections are left out", body: "A record in a !Type:Invst section describes a trade, not a payment: it has a security and a share count, and its total is not money in or out of the account. Reading it as a transaction amount would put a wrong figure in your sheet, so the whole section is skipped and the page tells you when that happened." },
+          { title: "Dates it cannot read are dropped", body: "QIF has no way of recording whether 03/04/2026 means March 4th or the 4th of March. Dates written with slashes are read the American way, because that is what Quicken writes. A date written with dots is read only when one of its numbers is above 12, since only then is there nothing to guess at. Anything else is left out and counted rather than guessed at, because a wrong date in a financial record is worse than a missing one." },
+          { title: "Splits keep their total", body: "When one purchase is split across several categories, QIF stores the splits inside the record. They are not expanded into separate rows here: the transaction stays one row carrying its full amount, which keeps the row count matching your statement." },
+          { title: "The lists are not transactions", body: "A QIF written as a full backup also carries the category list, the memorised transactions, the classes and the account list. None of those are transactions, so none of them end up in the sheet." },
+          { title: "What this tool is not", body: "It reads QIF files. It does not write them and it does not repair them, and if a file has lost records then no converter can bring back what is no longer there." }
+        ]
+      },
+      faq: {
+        title: "Questions About QIF Files",
+        items: [
+          { question: "How do I convert QIF to Excel?", answer: "Choose your .qif file, let the browser read it, then download the .xlsx. If you would rather have a plain text table, the same result downloads as .csv as well. There is no sign-up and nothing is uploaded." },
+          { question: "Can Excel open a QIF file on its own?", answer: "No. A .qif is a series of records closed by carets, not a table, so Excel shows you the raw text instead of rows and columns. Converting it first is what gives Excel something it can read." },
+          { question: "What is the difference between QIF and CSV?", answer: "A CSV is a grid with a header line and comma-separated fields, and almost everything reads it. A QIF is a record format from Quicken: each field is marked by a letter at the start of a line, and each record ends at a caret. A QIF can carry categories and check numbers that a plain bank CSV usually leaves out." },
+          { question: "Is QIF still used today?", answer: "Yes. Quicken still exports it, and its help pages still document how. The format is older than OFX, but it remains widely used. Old is not the same as gone." },
+          { question: "Which columns will the spreadsheet have?", answer: "date, amount, name, memo, category and transactionId, in that order, because those are the fields the records carry, plus an account column when the file names the account. That is the set of columns a QIF to Excel conversion here writes, whoever produced the file. QIF has no transaction-type field, so there is no Type column giving you a column full of nothing." },
+          { question: "Does it matter which bank or which version of Quicken wrote the file?", answer: "Not for reading it. The format is the same whoever wrote it, and every transaction section is converted: Bank, CCard, Cash, Oth A and Oth L. What does differ between files is how much they carry, since some send a category and a memo with each transaction and others send only the date and the amount." }
+        ]
+      },
+      cta: { title: "Convert your QIF file to Excel", subtitle: "No account, no upload, and nothing to install.", button: "Convert my QIF file" }
+    },
   },
   /*
-    Two tool pages written on their own rather than through the format-page renderer. Only the
-    hero exists so far: the tool lands next, the copy after that, and both are chosen for these
-    pages rather than inherited from a sibling.
+    One tool page still written on its own rather than through the format-page renderer: its copy
+    is not written yet, and it will be chosen for that page rather than inherited from a sibling.
   */
-  qifToExcel: {
-    metadata: {
-      title: "QIF to Excel",
-    },
-    hero: {
-      title: "QIF to Excel",
-      subtitle: "xxxxxxxxxxxxx",
-    },
-    converter: {
-      uploadTitle: "Upload your QIF file",
-      uploadDescription: "Drop a Quicken .qif file here, or choose one from your device.",
-      dropzone: "Drag and drop your .qif file here, or click to browse",
-      fileHint: "Your file is processed locally and never uploaded.",
-      convert: "Convert QIF file",
-      converting: "Converting...",
-      downloadExcel: "Download Excel",
-      downloadCsv: "Download CSV",
-      removeFile: "Remove file",
-      privacy: "Your financial data stays in your browser.",
-      success: "Converted {count} transactions successfully.",
-      investmentNotice: "This is an investment file, so only its cash transactions are included.",
-      errors: {
-        invalidFile: "Please choose a valid .qif file.",
-        noTransactions: "No transactions were found in this QIF file.",
-        noTransactionsInvestment: "No transactions were found. This looks like an investment file; only its cash transactions can be converted, and this one has none.",
-      },
-    },
-  },
   csvToQif: {
     metadata: {
       title: "CSV to QIF",

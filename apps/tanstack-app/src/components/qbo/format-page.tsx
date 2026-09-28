@@ -1,4 +1,4 @@
-import { QboConverter, type QboOutputFocus } from '@/components/qbo/qbo-converter'
+import { QboConverter, type ConversionResult, type QboOutputFocus } from '@/components/qbo/qbo-converter'
 import { CtaSection } from '@/components/cta-section'
 import { Reveal } from '@/components/reveal'
 import { ProseLink } from '@/components/prose-link'
@@ -9,7 +9,7 @@ import type { Translations } from '@libs/i18n'
 import { useTranslation } from '@/hooks/use-translation'
 
 /** The format pages this renderer serves. Each keeps its own route and its own copy. */
-export type FormatPageKey = 'qboToCsv' | 'qboToXlsx' | 'ofxToExcel' | 'ofxToXlsx' | 'qfxToExcel'
+export type FormatPageKey = 'qboToCsv' | 'qboToXlsx' | 'ofxToExcel' | 'ofxToXlsx' | 'qfxToExcel' | 'qifToExcel'
 
 /**
  * The prose blocks a format page can be built from.
@@ -71,6 +71,14 @@ interface FormatPageProps<K extends FormatPageKey> {
   /** Accepted file extensions; they drive the input, the validation and the download name. */
   extensions?: string[]
   /**
+   * How to read the file, when it is not an OFX/QBO statement.
+   *
+   * The default reader handles the OFX family; a page whose input is a different format
+   * supplies its own. It also decides the output's columns, through the headers it returns —
+   * which is how the QIF page writes a set of columns no other page writes.
+   */
+  parse?: (text: string) => ConversionResult
+  /**
    * Renders the shared output-specs table as an H3 tail under this block, rather than as a
    * band of its own. Which block hosts it is the page's choice, as is leaving it out.
    */
@@ -80,7 +88,7 @@ interface FormatPageProps<K extends FormatPageKey> {
 /** The blocks a given page actually has copy for — a route cannot list a block it lacks. */
 type PageSections<K extends FormatPageKey> = Extract<keyof Translations['formatPages'][K], FormatSection>
 
-export function FormatPage<K extends FormatPageKey>({ format, outputFocus, sections, extensions, outputSpecsUnder }: FormatPageProps<K>) {
+export function FormatPage<K extends FormatPageKey>({ format, outputFocus, sections, extensions, parse, outputSpecsUnder }: FormatPageProps<K>) {
   const { t } = useTranslation()
   const page = t.formatPages[format]
   /*
@@ -191,7 +199,7 @@ export function FormatPage<K extends FormatPageKey>({ format, outputFocus, secti
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <ToolHero trail={trail} title={page.hero.title} subtitle={page.hero.subtitle}>
-        <QboConverter outputFocus={outputFocus} extensions={extensions} copy={copy.converter} />
+        <QboConverter outputFocus={outputFocus} extensions={extensions} copy={copy.converter} parse={parse} />
       </ToolHero>
 
       {/* The tint alternates down whatever list the page declared, so adding, dropping or
