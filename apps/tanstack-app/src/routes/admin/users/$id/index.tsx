@@ -179,7 +179,7 @@ function UserDetailPage() {
   if (!id) {
     return (
       <div className="container mx-auto p-10">
-        <h1 className="text-2xl font-bold">{t.common.notFound || 'Not Found'}</h1>
+        <h1 className="text-2xl font-bold">{t.common.notFound}</h1>
         <p className="mt-4 text-muted-foreground">The requested user was not found.</p>
         <a href={`/admin/users`} className="text-blue-500 hover:text-blue-700 mt-4 inline-block">
           ← {t.actions.backToList}
@@ -225,7 +225,7 @@ function UserDetailPage() {
       </div>
 
       <h1 className="text-3xl font-bold mb-6">
-        {isEditMode ? t.admin.users.editUser : t.admin.users.createUser}
+        {isEditMode ? t.admin.users.actions.editUser : t.actions.createUser}
       </h1>
 
       {error && (

@@ -14,7 +14,8 @@ import { cn } from '@libs/ui/utils/cn'
 
 interface PlanFeatureBlock {
   name: string
-  tagline: string
+  /** Free carries a tagline; Pro carries a badge instead, so this one is optional. */
+  tagline?: string
   price: string
   features: string[]
   cta: string

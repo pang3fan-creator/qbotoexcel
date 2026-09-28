@@ -5,6 +5,7 @@ import { PageEntrance, Reveal } from '@/components/reveal'
 import { ProseLink } from '@/components/prose-link'
 import { CitedSource, FaqAccordion, FieldTable, IconList, NumberedCards, OutputSpecs, PointCards, Section } from '@/components/content-blocks'
 import { PAGE_PATHS, breadcrumbTrail } from '@/lib/breadcrumbs'
+import type { Translations } from '@libs/i18n'
 import { useTranslation } from '@/hooks/use-translation'
 
 /** The format pages this renderer serves. Each keeps its own route and its own copy. */
@@ -61,29 +62,38 @@ function Prose({ text, link, className }: { text: string; link?: ProseLinkSpec; 
 
 const HEADING = 'text-3xl font-bold tracking-tight text-foreground md:text-4xl'
 
-interface FormatPageProps {
+interface FormatPageProps<K extends FormatPageKey> {
   /** Which copy block this page reads. */
-  format: FormatPageKey
+  format: K
   outputFocus: QboOutputFocus
-  /** This page's own blocks, in this page's own order. */
-  sections: readonly FormatSection[]
+  /** This page's own blocks, in this page's own order. Only blocks this page has copy for. */
+  sections: readonly PageSections<K>[]
   /** Accepted file extensions; they drive the input, the validation and the download name. */
   extensions?: string[]
   /**
    * Renders the shared output-specs table as an H3 tail under this block, rather than as a
    * band of its own. Which block hosts it is the page's choice, as is leaving it out.
    */
-  outputSpecsUnder?: 'format' | 'fieldGuide'
+  outputSpecsUnder?: Extract<PageSections<K>, 'format' | 'fieldGuide'>
 }
 
-export function FormatPage({ format, outputFocus, sections, extensions, outputSpecsUnder }: FormatPageProps) {
-  const { t } = useTranslation()
-  const page: Record<string, any> = t.formatPages[format]
-  const trail = breadcrumbTrail(t, PAGE_PATHS[format])
-  const blocks = sections.filter((type) => Boolean(page[type]))
+/** The blocks a given page actually has copy for — a route cannot list a block it lacks. */
+type PageSections<K extends FormatPageKey> = Extract<keyof Translations['formatPages'][K], FormatSection>
 
-  function renderSection(type: FormatSection) {
-    const block = page[type]
+export function FormatPage<K extends FormatPageKey>({ format, outputFocus, sections, extensions, outputSpecsUnder }: FormatPageProps<K>) {
+  const { t } = useTranslation()
+  const page = t.formatPages[format]
+  /*
+    The renderer dispatches on a runtime string, so the block lookup itself needs one cast.
+    What the cast costs is bounded: `sections` is checked against this page's own keys, and
+    every block that comes out is read through the shared Prose/block components.
+  */
+  const copy = page as Record<string, any>
+  const trail = breadcrumbTrail(t, PAGE_PATHS[format])
+  const blocks = sections.filter((type) => Boolean(copy[type]))
+
+  function renderSection(type: PageSections<K>) {
+    const block = copy[type]
     const specs = outputSpecsUnder === type ? <OutputSpecs {...t.outputSpecs} /> : null
 
     switch (type) {
@@ -195,7 +205,7 @@ export function FormatPage({ format, outputFocus, sections, extensions, outputSp
               {page.hero.subtitle}
             </p>
             <div className="mx-auto mt-8 max-w-3xl text-left">
-              <QboConverter outputFocus={outputFocus} extensions={extensions} copy={page.converter} />
+              <QboConverter outputFocus={outputFocus} extensions={extensions} copy={copy.converter} />
             </div>
           </PageEntrance>
         </div>

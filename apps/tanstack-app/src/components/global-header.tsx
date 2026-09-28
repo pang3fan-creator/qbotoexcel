@@ -434,7 +434,7 @@ export default function Header({ className }: HeaderProps) {
                 </a>
                 {user.role === 'admin' && (
                   <a href={`/admin`} className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:text-foreground hover:bg-muted">
-                    {t.header.userMenu.adminPanel || 'Admin Panel'}
+                    {t.header.userMenu.adminPanel}
                   </a>
                 )}
                 <button

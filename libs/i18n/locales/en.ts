@@ -1,6 +1,4 @@
-import type { Locale } from './types'
-
-export const en: Locale = {
+export const en = {
   common: {
     welcome: "Welcome to QBOtoExcel",
     siteName: "QBOtoExcel",
@@ -13,6 +11,7 @@ export const en: Locale = {
     loading: "Loading...",
     unexpectedError: "An unexpected error occurred",
     notAvailable: "N/A",
+    notFound: "Not Found",
     viewPlans: "View Plans",
     yes: "Yes",
     no: "No",
@@ -2377,4 +2376,4 @@ export const en: Locale = {
       languageSelection: "Language Selection"
     }
   },
-} as const; 
+}; 
