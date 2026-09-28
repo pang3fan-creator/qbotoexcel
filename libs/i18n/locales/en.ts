@@ -1859,6 +1859,7 @@ export const en = {
       about: {
         title: "What Is an OFX File?",
         body: "OFX stands for Open Financial Exchange. Banks, credit unions, and brokerages use it to export statements, and it is the format behind the .ofx files you download from online banking. Most version 1.x files are SGML rather than XML: tags go unclosed and header values go unquoted, which is why tools that expect XML refuse to open them. Version 2.x is proper XML. This converter reads both. An OFX to Excel conversion is then mostly a flattening job — the statement is a nested list of transactions, and the spreadsheet is that same list laid out in rows.",
+        bodyLink: { lead: "Quicken's version of the same format is called .qfx; the ", text: "QFX to Excel", tail: " page explains what one contains.", to: "/qfx-to-excel" },
         citation: {
           lead: "The Financial Data Exchange, whose OFX Work Group maintains the standard, describes that history the same way: \"OFX has evolved through the years from OFX 1.0, which used an SGML syntax, to the current OFX 2.2, which uses XML.\" The same page reports that \"more than 7,000 banks and brokerages use OFX\". See ",
           text: "the OFX Work Group",
