@@ -236,7 +236,9 @@ export function CsvToQifTool({ copy }: { copy: CsvToQifCopy }) {
         )}
 
         {rows.length > 0 && (
-          <div className="flex flex-col gap-4 rounded-md border bg-muted/20 p-4">
+          /* A form rather than prose: the card's header is centred with every other tool's,
+             but the labels sit above their own controls and stay where the controls are. */
+          <div className="flex flex-col gap-4 rounded-md border bg-muted/20 p-4 text-left">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="text-sm font-medium">{copy.mapTitle}</p>
@@ -267,7 +269,7 @@ export function CsvToQifTool({ copy }: { copy: CsvToQifCopy }) {
         )}
 
         {transactions.length > 0 && (
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 text-left">
             <p className="text-sm font-medium">{copy.previewTitle}</p>
             <div className="overflow-x-auto rounded-md border">
               <table className="w-full text-left text-xs">

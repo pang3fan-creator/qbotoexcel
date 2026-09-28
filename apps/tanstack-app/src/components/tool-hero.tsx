@@ -35,8 +35,12 @@ export function ToolHero({ trail, title, subtitle, children }: {
               {subtitle}
             </p>
           )}
-          {/* `text-left` because the converter card is left-aligned inside a centred band. */}
-          <div className="mx-auto mt-8 max-w-3xl text-left">{children}</div>
+          {/*
+            No `text-left` here: the card is centred inside this band, the way the homepage's
+            hero already centred the converter sitting in its own. The pages disagreed about
+            this until the two were put side by side.
+          */}
+          <div className="mx-auto mt-8 max-w-3xl">{children}</div>
         </PageEntrance>
       </div>
     </section>
