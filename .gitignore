@@ -88,3 +88,7 @@ gitignore/
 
 .agents/*
 !.agents/product-marketing.md
+
+# Local MCP adapter config (per-machine, not shared)
+.pi/mcp-adapter.json
+.pi/mcp.json
