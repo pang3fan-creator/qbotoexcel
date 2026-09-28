@@ -168,7 +168,7 @@ keyword_length(ofx to xlsx) = 2.5   （ofx=1，to=0.5，xlsx=1）
 | `/ofx-to-excel` | `OFX to Excel` | `howTo.intro`（边界链接："想先看拿到数据后的工作流？"） |
 | `/qbo-to-xlsx` | `QBO to XLSX` | FAQ 第 6 条（`.qbo` 文件） |
 
-> 约束：站内格式页正文/FAQ 答案为字符串模板，正文内链只能来自 `introLink` 与 FAQ `answerLink`；本页无 `related` 区块（共享组件现状）。**刻意不回链到首页**，避免与兄弟页的链接结构雷同。
+> **约束已更新（2026-09-28）**：格式页现由 `format-page.tsx` 按**每页自己的 `sections` 列表**渲染；任意段落可用 `introLink` / `bodyLink` 携带内链，**段落数与内链数各页自定，不必对齐兄弟页**。**刻意不回链到首页。**
 
 **入站（爬虫怎么找到它，已实测）**：
 

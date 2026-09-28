@@ -88,6 +88,7 @@ Verify in the **rendered artifact**, not the source diff: request the built HTML
 - **Never state a number, price, limit or capability that cannot be verified against the site's own facts.**
 - `meta keywords` is never emitted anywhere (removed site-wide on purpose).
 - UI is **shadcn-first**: official `@shadcn` registry, components in `libs/react-shared/ui/`. `libs/react-shared/components/magicui/*` is frozen.
+- **Format pages are composed per page.** Each route passes its own ordered `sections` list to `format-page.tsx`. There is no block count, link count or link placement to match across pages: a page's internal links live wherever its writing calls for one (`introLink` / `bodyLink` on any paragraph, or a FAQ `answerLink`) and may be none. Do not copy a sibling page's structure.
 - **Commits and pushes require explicit owner consent.**
 - **⚠️ A push to `main` deploys to production.** Cloudflare Git integration is **enabled** (owner-confirmed 2026-09-21) — merging to `main` is a production release, not a staging step. The repo agrees that no *CI* job deploys (`.github/workflows/ci.yml` runs typecheck + build only), so the deploy happens in Cloudflare, not GitHub Actions; `pnpm deploy:cf` is a separate manual escape hatch and is never run without asking. **Never push code that has not been verified locally.**
 

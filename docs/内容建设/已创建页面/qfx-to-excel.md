@@ -171,7 +171,7 @@ keyword_length(qfx to excel) = 2.5   （qfx=1，to=0.5，excel=1）
 
 ⚠️ **`ofx-converter-page.tsx` 无条件读取 `howTo.introLink.lead`** → 本页 **`howTo.introLink` 必填**，不能省略。
 
-> 约束：站内格式页正文/FAQ 答案为字符串模板，正文内链只能来自 `introLink` 与 FAQ `answerLink`；本页无 `related` 区块。**不刻意链首页。**
+> **约束已更新（2026-09-28）**：格式页现由 `components/qbo/format-page.tsx` 按**每页自己的 `sections` 列表**渲染；任意段落可用 `introLink` / `bodyLink` 携带内链，**段落数与内链数各页自定，不必对齐兄弟页**。本页链接按内容落点自行安排。**不刻意链首页。**
 
 **入站（爬虫怎么找到它，已实测）**：
 

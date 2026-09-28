@@ -121,28 +121,32 @@
 
 ## 7. 链接
 
-**出站（`related` 区块，实现后实测）：**
+**出站（本页正文，实测渲染）：**
 
 | 目标 | 锚文本 | 位置 |
 |---|---|---|
-| `/` | `QBO to Excel` | `related` 区 |
-| `/qbo-to-csv` | `QBO to CSV` | `related` 区 |
-| `/qbo-to-xlsx` | `QBO to XLSX` | `related` 区 |
+| `/` | `QBO to Excel` | `howTo.introLink`（正文段落内） |
+| `/qbo-to-xlsx` | `QBO to XLSX` | FAQ 最后一条的 `answerLink` |
 
-> 约束：站内格式页模板的正文与 FAQ 答案都是**纯字符串**（`format-converter-page.tsx` 同理），渲染不了 `<Link>`。因此页面上的内链只能来自 `related` 区块与 CTA 锚点——本页出站链接就是上表 3 条（实测已渲染，且已排除自身）。FAQ 第 6 条只以**文字**提到 “QBO to XLSX converter”。
+> 本页**没有** `related` 区块 —— 全站都没有这个区块。上面两条就是本页全部的正文出站内链；数量由本页内容决定，不与其他页面看齐。
+
+> **约束已更新（2026-09-28）**：格式页现由 `components/qbo/format-page.tsx` 按**每页自己的 `sections` 列表**渲染；正文段落可用 `bodyLink` 直接内嵌链接，**段落数与内链数各页自定**。
 
 > 边界声明：**本页拥有 `ofx to excel`（OFX 银行对账单 → Excel）**；`/qbo-to-xlsx` 拥有 `qbo to xlsx`（QuickBooks 文件 → Excel）。两页互链但**锚文本不同**，避免被当成同一主题。
 
-**入站（爬虫怎么找到它）：**
+**入站（爬虫怎么找到它，实测）：**
 
-| 来源 | 类型 | 已确认？ |
+| 来源 | 链接所在 | 已确认？ |
 |---|---|---|
-| `/qbo-to-csv` 的 `related` 区块 | 页脚式内链 | ✅ 已存在 |
-| `/qbo-to-xlsx` 的 `related` 区块 | 页脚式内链 | ✅ 已存在 |
-| `/` 首页 `related` 区块 | 页脚式内链 | ❌ **本轮不加**（已决策：暂不扩首页） |
-| `sitemap.xml` | 发现（非权重） | ✅ 已存在 |
+| `/`（首页） | 正文段落内嵌（`bodyLink`） | ✅ |
+| `/qbo-to-csv` | 正文段落内嵌（`bodyLink`） | ✅ |
+| `/qbo-to-xlsx` | 正文段落内嵌（`bodyLink`） | ✅ |
+| `/ofx-to-xlsx` | `howTo.introLink`（正文） | ✅ |
+| `/qfx-to-excel` | FAQ 最后一条的 `answerLink`（正文） | ✅ |
+| `global-header` / `site-footer` | 导航 / 页脚 | ✅ |
+| `sitemap.xml` | 发现（非权重） | ✅ |
 
-**定稿：2 条爬虫可见内链，满足"非孤儿"底线。**
+**出站 2 条、正文入站 5 条**（均为 2026-09-28 实测）。此前“入站只有页脚式内链、仅 2 条”的说法基于已不存在的 `related` 区块，已更正。
 
 ---
 
