@@ -1,9 +1,9 @@
 import { QboConverter, type QboOutputFocus } from '@/components/qbo/qbo-converter'
-import { PageBreadcrumb } from '@/components/page-breadcrumb'
 import { CtaSection } from '@/components/cta-section'
-import { PageEntrance, Reveal } from '@/components/reveal'
+import { Reveal } from '@/components/reveal'
 import { ProseLink } from '@/components/prose-link'
 import { CitedSource, FaqAccordion, FieldTable, IconList, NumberedCards, OutputSpecs, PointCards, Section } from '@/components/content-blocks'
+import { ToolHero } from '@/components/tool-hero'
 import { PAGE_PATHS, breadcrumbTrail } from '@/lib/breadcrumbs'
 import type { Translations } from '@libs/i18n'
 import { useTranslation } from '@/hooks/use-translation'
@@ -190,26 +190,9 @@ export function FormatPage<K extends FormatPageKey>({ format, outputFocus, secti
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      {/* The hero stays hand-written: it is wider than a content section, and its padding
-          is what positions the H1 to match every other page. */}
-      <section className="border-b border-border">
-        <div className="container px-4 py-12 md:px-6 md:py-16">
-          <PageEntrance className="mx-auto max-w-5xl text-center">
-            <div className="mb-8">
-              <PageBreadcrumb trail={trail} className="justify-center" />
-            </div>
-            <h1 className="text-3xl font-bold leading-[1.15] tracking-tight text-foreground md:text-4xl lg:text-5xl">
-              {page.hero.title}
-            </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-              {page.hero.subtitle}
-            </p>
-            <div className="mx-auto mt-8 max-w-3xl text-left">
-              <QboConverter outputFocus={outputFocus} extensions={extensions} copy={copy.converter} />
-            </div>
-          </PageEntrance>
-        </div>
-      </section>
+      <ToolHero trail={trail} title={page.hero.title} subtitle={page.hero.subtitle}>
+        <QboConverter outputFocus={outputFocus} extensions={extensions} copy={copy.converter} />
+      </ToolHero>
 
       {/* The tint alternates down whatever list the page declared, so adding, dropping or
           reordering a block re-stripes the page by itself. No page has to match another's
