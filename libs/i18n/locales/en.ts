@@ -2027,19 +2027,19 @@ export const en: Locale = {
     },
     qfxToExcel: {
       metadata: {
-        title: "QFX to Excel Converter – Free & Private",
-        description: "Drop a QFX bank statement here and get a spreadsheet back. This free QFX to Excel converter runs in your browser, so your transactions are never uploaded.",
+        title: "QFX to Excel Converter – For Quicken Users",
+        description: "Use this free QFX to Excel converter to turn a Quicken .qfx statement into one clean Excel sheet in your browser. No upload, no account, and nothing to install.",
       },
       hero: {
         title: "QFX to Excel Converter",
-        subtitle: "Convert QFX to Excel in your browser and get a spreadsheet you can sort, filter, and total up.",
+        subtitle: "Convert QFX to Excel in your browser and get one clean sheet of Quicken transactions you can filter, sort, and hand to an accountant.",
       },
       converter: {
-        uploadTitle: "Upload your OFX or QFX file",
-        uploadDescription: "Drop an OFX or QFX file here or choose one from your device.",
-        dropzone: "Drag and drop your .ofx or .qfx file here, or click to browse",
+        uploadTitle: "Upload your QFX or OFX file",
+        uploadDescription: "Drop a Quicken .qfx file here, or choose one from your device.",
+        dropzone: "Drag and drop your .qfx or .ofx file here, or click to browse",
         fileHint: "Your file is processed locally and never uploaded.",
-        convert: "Convert OFX file",
+        convert: "Convert QFX file",
         converting: "Converting...",
         downloadExcel: "Download Excel",
         downloadCsv: "Download CSV",
@@ -2048,84 +2048,84 @@ export const en: Locale = {
         success: "Converted {count} transactions successfully.",
         investmentNotice: "This is an investment statement, so only its cash transactions are included.",
         errors: {
-          invalidFile: "Please choose a valid OFX or QFX file.",
-          noTransactions: "No transactions were found in this OFX or QFX file.",
-          noTransactionsInvestment: "No transactions were found. This looks like an investment statement — only its cash transactions can be converted, and this file has none."
+          invalidFile: "Please choose a valid .qfx or .ofx file.",
+          noTransactions: "No transactions were found in this QFX or OFX file.",
+          noTransactionsInvestment: "No transactions were found. This looks like an investment statement; only its cash transactions can be converted, and this file has none."
         }
       },
       howTo: {
-        title: "How to Convert OFX to Excel",
-        intro: "Your bank hands you an .ofx file, not a spreadsheet. Excel will not open it cleanly, and retyping a statement is not an option. This converter reads the file in your browser and gives you a workbook back.",
-        introLink: { lead: "If the file came from QuickBooks as a .qbo rather than from your bank as an .ofx, ", text: "QBO to Excel", tail: " is the converter you need.", to: "/" },
-        steps: ["Choose your .ofx or .qfx file, or drag it onto the drop area", "Let the browser parse the statement — nothing is uploaded", "Download the XLSX workbook and open it in Excel"],
-        closing: "The output is one worksheet named Transactions, with a row for every statement line. There is no sign-up and no upload step: the file stays on your machine, and you can close the tab when you are finished."
+        title: "How to Convert QFX to Excel",
+        intro: "A .qfx file is a transaction download from your bank, not a spreadsheet. Excel will not open it cleanly, and retyping a statement is not a plan. This converter reads it in your browser and hands back a workbook.",
+        introLink: { lead: "If the file came from QuickBooks as a .qbo rather than Quicken as a .qfx, ", text: "QBO to XLSX", tail: " is the converter you need.", to: "/qbo-to-xlsx" },
+        steps: ["Choose your .qfx file, or drag it onto the drop area", "Let the browser parse the statement; nothing is uploaded", "Download the .xlsx and open it in Excel, Sheets, or Calc"],
+        closing: "What you get is one worksheet named Transactions, one row per line on the statement. No sign-up, no upload, and the file stays on your machine."
       },
       about: {
-        title: "What Is an OFX File?",
-        body: "OFX stands for Open Financial Exchange. Banks, credit unions, and brokerages use it to export statements, and it is the format behind the .ofx files you download from online banking. Most version 1.x files are SGML rather than XML: tags go unclosed and header values go unquoted, which is why tools that expect XML refuse to open them. Version 2.x is proper XML. This converter reads both. An OFX to Excel conversion is then mostly a flattening job — the statement is a nested list of transactions, and the spreadsheet is that same list laid out in rows.",
+        title: "What Is a QFX File?",
+        body: "A .qfx file is Quicken's version of OFX: the transaction file your bank, card or brokerage produces for Quicken. It is one of three names for the same kind of file. Inside is a list of transactions, each with a posted date, an amount, a payee, a type and an id. What is not inside is a table. A .qfx is a stream of tagged records, so Excel finds no rows to read. The converter reads those tags, keeps the fields it can map, and writes them out as rows. A QFX to Excel conversion is mostly that flattening job.",
         citation: {
-          lead: "The Financial Data Exchange, whose OFX Work Group maintains the standard, describes that history the same way: \"OFX has evolved through the years from OFX 1.0, which used an SGML syntax, to the current OFX 2.2, which uses XML.\" The same page reports that \"more than 7,000 banks and brokerages use OFX\". See ",
+          lead: "QFX is Quicken's dialect of OFX, the open standard maintained by the Financial Data Exchange. See ",
           text: "the OFX Work Group",
           tail: ".",
           href: "https://financialdataexchange.org/about-fdx/ofx-work-group/",
         }
       },
       useCases: {
-        title: "What an Exported Statement Lets You Do",
-        intro: "Once the transactions are rows, the spreadsheet does the rest. None of it needs a formula you have to invent; a filter and a SUM cover most of it.",
-        items: ["Reconcile the statement against your own records, line by line", "Total spending by month, payee, or account with a pivot table", "Catch duplicate or unusual charges that are easy to miss in a PDF", "Hand an accountant a workbook instead of a bank file they cannot open", "Check a loan or card balance against the bank's own running total"]
+        title: "What You Get Once It Is a Spreadsheet",
+        intro: "Once the statement is rows, work you would do by eye becomes a column operation.",
+        items: ["Check the rows against the balance Quicken shows for the same account", "Total spending by month, payee, or card without opening Quicken", "Hand the accountant a workbook rather than a .qfx they may not be able to open", "Search a year of transactions for a single payee in one pass", "Keep a plain spreadsheet copy that opens anywhere, long after the Quicken file is gone"]
       },
       format: {
-        title: "Why an OFX File Will Not Open in Excel Directly",
-        body: "Double-clicking an .ofx file rarely ends well. Excel either shows a wall of SGML tags or asks for a schema you do not have. OFX is not a table format: it is a hierarchy where every transaction hangs off a statement block, and the amount, date, and payee each live in their own child element. Excel's XML import expects a flat, well-formed document plus a mapping, and an OFX 1.x file is neither flat nor well-formed. You can sometimes force it through the Data tab, but you will still be mapping nodes by hand and losing whatever does not match the pattern you guessed. That is the gap an OFX to Excel converter fills: it does the flattening and the mapping once, and hands you rows.",
+        title: "QFX, OFX and QBO: Same Family, Different Names",
+        body: "QFX, OFX and QBO are three names for one family of files. OFX, the Open Financial Exchange format, is the open version that banks and brokerages export; QFX is Quicken's version of it, and QBO is QuickBooks' version. The records inside have the same shape in all three: a date, an amount, a payee, a type and an id, wrapped in tags rather than columns. That is why none of them opens in Excel directly. Double-clicking a .qfx gives you a wall of tags, and Excel's XML import wants a flat document plus a hand-built mapping, which a .qfx is not. A QFX to Excel conversion removes that step: it walks the tagged records, maps them to columns, and writes the amounts as real numbers.",
         points: [
-          { title: "OFX is a hierarchy, not a table", body: "Transactions nest inside statement blocks, so there are no rows for Excel to read." },
-          { title: "OFX 1.x is not valid XML", body: "Unclosed tags and unquoted header values make a strict XML parser stop at the first line." },
-          { title: "Excel wants a schema", body: "The XML import path needs a mapping you would have to build by hand before it shows anything." },
-          { title: "Encoding varies by bank", body: "Accented names and currency symbols arrive differently depending on the institution." }
+          { title: "One format, three names", body: "QFX is Quicken's take on OFX. The same statement would arrive as .ofx from a bank and .qbo from QuickBooks." },
+          { title: "A record stream, not a grid", body: "Each transaction sits in its own tagged block, so there are no rows for Excel to find." },
+          { title: "Excel reads the tags as text", body: "Open a .qfx and you see markup, not numbers, which is why a column total is impossible until the file is converted." },
+          { title: "What survives the conversion", body: "The seven transaction fields. Statement headers, running balances and any brokerage positions stay in the original file." }
         ]
       },
       fieldGuide: {
-        title: "What Each Column in the Spreadsheet Means",
-        intro: "Every OFX to Excel export lands in the same shape: one Transactions sheet, one row per transaction, and seven columns taken straight from the OFX record.",
+        title: "What Each Column in the Workbook Means",
+        intro: "Every QFX to Excel conversion writes the same seven columns, taken straight from the transaction records in the file.",
         columnLabel: "Column",
         valueLabel: "What it holds",
         rows: [
-          { field: "Date", description: "The posted date, written as YYYY-MM-DD." },
-          { field: "Type", description: "The transaction type from the OFX record, such as debit or credit." },
-          { field: "Amount", description: "The signed amount as a number, ready to sum or chart." },
-          { field: "Name", description: "The payee or name attached to the transaction." },
-          { field: "Memo", description: "The description or note that came with the entry." },
-          { field: "Transaction ID", description: "The FITID from the file, or the check number when the file had no FITID." },
-          { field: "Account", description: "The account the transaction belongs to, taken from the OFX file." }
+          { field: "Date", description: "The posted date, written as YYYY-MM-DD text, which sorts in date order." },
+          { field: "Type", description: "The transaction type from the file, such as DEBIT, CREDIT or CHECK." },
+          { field: "Amount", description: "The signed amount as a real number, negative for money out." },
+          { field: "Name", description: "The payee or counterparty, as it was written in the file." },
+          { field: "Memo", description: "The free-text note that came with the entry, when there is one." },
+          { field: "Transaction ID", description: "The FITID from the file, or the check number when the entry has no FITID." },
+          { field: "Account", description: "The account the transaction belongs to, taken from the statement." }
         ]
       },
       excelWorkflow: {
-        title: "What to Do With the File in Excel",
-        intro: "The workbook is a starting point, not a finished report. Four steps cover most of what people open a statement for:",
+        title: "Using the Workbook After You Download It",
+        intro: "The workbook opens like any other. Four things are worth doing first:",
         steps: [
-          { title: "Turn on AutoFilter", body: "Select the header row and enable AutoFilter to narrow the sheet by type, amount, or account." },
-          { title: "Sort by date or amount", body: "Sorted by date the sheet reads like the statement; sorted by amount the largest charges surface first." },
-          { title: "Total the Amount column", body: "AutoSum gives you a statement total in one click, which is the quickest check against your bank." },
-          { title: "Pivot by month or account", body: "A PivotTable groups the rows by month, type, or account and turns them into a cash-flow view." }
+          { title: "Open it directly", body: "Double-click the .xlsx. Excel, Sheets and Calc all read it without an import step." },
+          { title: "Check the Amount column", body: "Amounts land as real numbers, so they right-align and SUM works. The date column is YYYY-MM-DD text and sorts in order." },
+          { title: "Filter to one payee or month", body: "Turn on AutoFilter and narrow the statement the way you would in Quicken." },
+          { title: "Reconcile against Quicken", body: "Compare a running total in the sheet with the balance Quicken shows for the same account." }
         ]
       },
       faq: {
-        title: "Questions About OFX Files",
+        title: "Questions About QFX Files",
         items: [
-          { question: "Why will my OFX file not open in Excel?", answer: "Because OFX is not a spreadsheet format. Version 1.x files are SGML with unclosed tags, so Excel reads them as raw text instead of a table." },
-          { question: "What is an OFX file?", answer: "It is a statement export used by banks and brokerages — Open Financial Exchange. Your bank usually offers it next to PDF and CSV in online banking." },
-          { question: "Is this OFX to Excel converter free?", answer: "Yes. No account, no payment, and no per-file charge. Convert as many statements as you like." },
-          { question: "Is my bank statement uploaded anywhere?", answer: "No. The file is parsed in your browser and never sent to a server. Close the tab and the statement is gone from memory." },
-          { question: "What do I get in the spreadsheet?", answer: "One OFX to Excel run produces a single Transactions sheet: date, type, amount, name, memo, transaction ID, and account." },
+          { question: "How do I convert QFX to Excel?", answer: "Choose your .qfx file, let the browser parse it, then download the .xlsx. There is no sign-up and nothing is uploaded." },
+          { question: "Can Excel open a QFX file on its own?", answer: "No. A .qfx is a tagged transaction file, not a spreadsheet, so Excel shows the raw tags instead of rows. Converting it first gives Excel the columns it expects." },
+          { question: "What program opens a QFX file?", answer: "Quicken reads a .qfx natively, and this converter reads it in the browser. Office software, Excel included, needs the file converted first." },
+          { question: "Is QFX the same as OFX?", answer: "Yes. QFX is Quicken's version of OFX and QBO is QuickBooks' version; the records are the same, which is why one QFX to Excel converter can read a .qfx and a .ofx alike." },
+          { question: "Is my QFX file uploaded anywhere?", answer: "No. The file is parsed in your browser and never sent to a server. Close the tab and the statement is gone from memory." },
           {
-            question: "I have a .qbo file instead. Can I use this?",
-            answer: "No — this page reads .ofx and .qfx files. A QuickBooks .qbo file needs the ",
-            answerLink: { text: "QBO to XLSX", tail: " converter instead.", to: "/qbo-to-xlsx" }
+            question: "I have an .ofx file instead. Can I use this?",
+            answer: "Yes. A .qfx and a .ofx are the same format under different names, and this page reads both. The ",
+            answerLink: { text: "OFX to Excel", tail: " page covers that name in detail.", to: "/ofx-to-excel" }
           }
         ]
       },
-      cta: { title: "Convert your QFX file to Excel", subtitle: "Free, local, and finished in a few seconds.", button: "Convert my QFX file" }
+      cta: { title: "Convert your QFX file to Excel", subtitle: "No account, no upload, and no software to install.", button: "Convert my QFX file" }
     }
   },
   legal: {
