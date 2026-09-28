@@ -25,7 +25,7 @@ export function SiteFooter({ showBadges = false }: { showBadges?: boolean }) {
   return (
     <footer className="border-t border-border py-10">
       <div className="container px-4 md:px-6">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-6">
           <div className="sm:col-span-2 lg:col-span-1">
             <Logo size="md" />
           </div>
@@ -69,11 +69,23 @@ export function SiteFooter({ showBadges = false }: { showBadges?: boolean }) {
                   {t.home.footer.qfxToExcel}
                 </Link>
               </li>
+            </ul>
+          </div>
+
+          <div>
+            <p className={columnTitleClass}>{t.home.footer.qifTitle}</p>
+            <ul className={columnListClass}>
               <li>
                 <Link to="/qif-to-excel" className={linkClass}>
                   {t.home.footer.qifToExcel}
                 </Link>
               </li>
+            </ul>
+          </div>
+
+          <div>
+            <p className={columnTitleClass}>{t.home.footer.csvTitle}</p>
+            <ul className={columnListClass}>
               <li>
                 <Link to="/csv-to-qif" className={linkClass}>
                   {t.home.footer.csvToQif}

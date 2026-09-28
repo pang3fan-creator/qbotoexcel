@@ -1624,6 +1624,8 @@ export const en = {
       navTitle: "Company",
       qboTitle: "QBO",
       ofxTitle: "OFX",
+      qifTitle: "QIF",
+      csvTitle: "CSV",
       qboToExcel: "QBO to Excel",
       qboToCsv: "QBO to CSV",
       qboToXlsx: "QBO to XLSX",
@@ -2403,6 +2405,8 @@ export const en = {
     navigation: {
       qboGroup: "QBO",
       ofxGroup: "OFX",
+      qifGroup: "QIF",
+      csvGroup: "CSV",
       qboToExcel: "QBO to Excel",
       csv: "QBO to CSV",
       xlsx: "QBO to XLSX",

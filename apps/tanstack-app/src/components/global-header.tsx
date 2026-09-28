@@ -33,6 +33,51 @@ const navPanelClosedClass = `${navPanelClass} invisible opacity-0 transition-opa
 /** Pinned-open state, used on touch devices where neither hover nor focus fires. */
 const navPanelOpenClass = `${navPanelClass} visible opacity-100`;
 
+/**
+ * One dropdown in the primary navigation.
+ *
+ * There are four of these, differing only by their label and their links, and there were
+already two copies of this markup before the last two arrived — which is the arrangement that
+drifts. The open state stays in the header, because a panel opens four ways (hover, focus-within,
+* a click, and Escape) and only the click is local to the group.
+ */
+function NavGroup({ label, open, onToggle, links }: {
+  label: string;
+  open: boolean;
+  onToggle: () => void;
+  links: Array<{ to: string; label: string }>;
+}) {
+  const triggerClass = "inline-flex items-center gap-1 rounded-sm text-sm font-medium text-muted-foreground transition-colors group-hover:text-foreground group-focus-within:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50";
+  const linkClass = "block rounded-sm px-2 py-1.5 transition-colors hover:bg-accent hover:text-accent-foreground";
+
+  return (
+    <div className="group relative">
+      <button
+        type="button"
+        aria-haspopup="true"
+        aria-expanded={open}
+        data-nav-trigger="true"
+        onClick={onToggle}
+        className={triggerClass}
+      >
+        {label}
+        <ChevronDownIcon className={`size-3 transition-transform group-hover:rotate-180 group-focus-within:rotate-180 ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+      </button>
+      <div className={open ? navPanelOpenClass : navPanelClosedClass}>
+        <ul className="grid w-56 gap-1 rounded-md border border-border bg-popover p-2 text-sm text-popover-foreground shadow">
+          {links.map((link) => (
+            <li key={link.to}>
+              <Link to={link.to} className={linkClass}>
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 export default function Header({ className }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openNavGroup, setOpenNavGroup] = useState<string | null>(null);
@@ -204,81 +249,43 @@ export default function Header({ className }: HeaderProps) {
             converter link, so it — not this nav — is the reliable crawl path.
           */}
           <nav className="hidden lg:flex items-center gap-6" onMouseLeave={() => setOpenNavGroup(null)}>
-            <div className="group relative">
-              <button
-                type="button"
-                aria-haspopup="true"
-                aria-expanded={openNavGroup === "qbo"}
-                data-nav-trigger="true"
-                onClick={() => setOpenNavGroup(openNavGroup === "qbo" ? null : "qbo")}
-                className="inline-flex items-center gap-1 rounded-sm text-sm font-medium text-muted-foreground transition-colors group-hover:text-foreground group-focus-within:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-              >
-                {t.header.navigation.qboGroup}
-                <ChevronDownIcon className={`size-3 transition-transform group-hover:rotate-180 group-focus-within:rotate-180 ${openNavGroup === "qbo" ? "rotate-180" : ""}`} aria-hidden="true" />
-              </button>
-              <div className={openNavGroup === "qbo" ? navPanelOpenClass : navPanelClosedClass}>
-                <ul className="grid w-56 gap-1 rounded-md border border-border bg-popover p-2 text-sm text-popover-foreground shadow">
-                  <li>
-                    <Link to="/" className="block rounded-sm px-2 py-1.5 transition-colors hover:bg-accent hover:text-accent-foreground">
-                      {t.header.navigation.qboToExcel}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/qbo-to-csv" className="block rounded-sm px-2 py-1.5 transition-colors hover:bg-accent hover:text-accent-foreground">
-                      {t.header.navigation.csv}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/qbo-to-xlsx" className="block rounded-sm px-2 py-1.5 transition-colors hover:bg-accent hover:text-accent-foreground">
-                      {t.header.navigation.xlsx}
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-            </div>
+            <NavGroup
+              label={t.header.navigation.qboGroup}
+              open={openNavGroup === "qbo"}
+              onToggle={() => setOpenNavGroup(openNavGroup === "qbo" ? null : "qbo")}
+              links={[
+                { to: "/", label: t.header.navigation.qboToExcel },
+                { to: "/qbo-to-csv", label: t.header.navigation.csv },
+                { to: "/qbo-to-xlsx", label: t.header.navigation.xlsx },
+              ]}
+            />
 
-            <div className="group relative">
-              <button
-                type="button"
-                aria-haspopup="true"
-                aria-expanded={openNavGroup === "ofx"}
-                data-nav-trigger="true"
-                onClick={() => setOpenNavGroup(openNavGroup === "ofx" ? null : "ofx")}
-                className="inline-flex items-center gap-1 rounded-sm text-sm font-medium text-muted-foreground transition-colors group-hover:text-foreground group-focus-within:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-              >
-                {t.header.navigation.ofxGroup}
-                <ChevronDownIcon className={`size-3 transition-transform group-hover:rotate-180 group-focus-within:rotate-180 ${openNavGroup === "ofx" ? "rotate-180" : ""}`} aria-hidden="true" />
-              </button>
-              <div className={openNavGroup === "ofx" ? navPanelOpenClass : navPanelClosedClass}>
-                <ul className="grid w-56 gap-1 rounded-md border border-border bg-popover p-2 text-sm text-popover-foreground shadow">
-                  <li>
-                    <Link to="/ofx-to-excel" className="block rounded-sm px-2 py-1.5 transition-colors hover:bg-accent hover:text-accent-foreground">
-                      {t.header.navigation.ofx}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/ofx-to-xlsx" className="block rounded-sm px-2 py-1.5 transition-colors hover:bg-accent hover:text-accent-foreground">
-                      {t.header.navigation.ofxXlsx}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/qfx-to-excel" className="block rounded-sm px-2 py-1.5 transition-colors hover:bg-accent hover:text-accent-foreground">
-                      {t.header.navigation.qfxToExcel}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/qif-to-excel" className="block rounded-sm px-2 py-1.5 transition-colors hover:bg-accent hover:text-accent-foreground">
-                      {t.header.navigation.qifToExcel}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/csv-to-qif" className="block rounded-sm px-2 py-1.5 transition-colors hover:bg-accent hover:text-accent-foreground">
-                      {t.header.navigation.csvToQif}
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-            </div>
+            <NavGroup
+              label={t.header.navigation.ofxGroup}
+              open={openNavGroup === "ofx"}
+              onToggle={() => setOpenNavGroup(openNavGroup === "ofx" ? null : "ofx")}
+              links={[
+                { to: "/ofx-to-excel", label: t.header.navigation.ofx },
+                { to: "/ofx-to-xlsx", label: t.header.navigation.ofxXlsx },
+                { to: "/qfx-to-excel", label: t.header.navigation.qfxToExcel },
+              ]}
+            />
+
+            {/* QIF and CSV are their own formats, not OFX variants — their pages used to sit in
+                the OFX panel, which said the opposite. */}
+            <NavGroup
+              label={t.header.navigation.qifGroup}
+              open={openNavGroup === "qif"}
+              onToggle={() => setOpenNavGroup(openNavGroup === "qif" ? null : "qif")}
+              links={[{ to: "/qif-to-excel", label: t.header.navigation.qifToExcel }]}
+            />
+
+            <NavGroup
+              label={t.header.navigation.csvGroup}
+              open={openNavGroup === "csv"}
+              onToggle={() => setOpenNavGroup(openNavGroup === "csv" ? null : "csv")}
+              links={[{ to: "/csv-to-qif", label: t.header.navigation.csvToQif }]}
+            />
 
             <Link to="/pricing" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
               {t.header.navigation.pricing}
@@ -390,7 +397,9 @@ export default function Header({ className }: HeaderProps) {
               <Link to="/ofx-to-excel" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.ofx}</Link>
               <Link to="/ofx-to-xlsx" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.ofxXlsx}</Link>
               <Link to="/qfx-to-excel" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qfxToExcel}</Link>
+              <p className="px-1 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.header.navigation.qifGroup}</p>
               <Link to="/qif-to-excel" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qifToExcel}</Link>
+              <p className="px-1 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.header.navigation.csvGroup}</p>
               <Link to="/csv-to-qif" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.csvToQif}</Link>
               <Link to="/pricing" className="block py-2 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.pricing}</Link>
             </div>
