@@ -6,14 +6,10 @@ import { ProseLink } from '@/components/prose-link'
 import { CitedSource, FaqAccordion, FieldTable, IconList, NumberedCards, OutputSpecs, PointCards, Section } from '@/components/content-blocks'
 import { ToolHero } from '@/components/tool-hero'
 import { PAGE_PATHS, breadcrumbTrail } from '@/lib/breadcrumbs'
-import type { Translations } from '@libs/i18n'
+import type { FormatPageCopy, FormatPageKey } from '@libs/i18n/locales/format-pages'
 import { useTranslation } from '@/hooks/use-translation'
 
-/** The format pages this renderer serves. Each keeps its own route and its own copy. */
-export type FormatPageKey = 'qboToCsv' | 'qboToXlsx' | 'ofxToExcel' | 'ofxToXlsx' | 'qfxToExcel' | 'qifToExcel' | 'qifToCsv' | 'csvToQif'
-
-/**
- * The prose blocks a format page can be built from.
+/** The prose blocks a format page can be built from.
  *
  * A page lists the ones it needs, once each, in the order it wants them — that list is
  * the page's outline, and two pages are free to share no structure at all. A listed block
@@ -64,8 +60,16 @@ function Prose({ text, link, className }: { text: string; link?: ProseLinkSpec; 
 const HEADING = 'text-3xl font-bold tracking-tight text-foreground md:text-4xl'
 
 interface FormatPageProps<K extends FormatPageKey> {
-  /** Which copy block this page reads. */
+  /** Which page this is. Names the breadcrumb path, and pins `page` to this page's copy. */
   format: K
+  /**
+   * This page's own copy, imported by the route from `@libs/i18n/locales/format-pages`.
+   *
+   * It arrives as a prop rather than being read off `t` so that a page carries its own prose
+   * and only its own: the eight pages' copy is 80 kB, and the entry chunk used to carry all
+   * of it for every visitor, including the ones who never open a format page.
+   */
+  page: FormatPageCopy<K>
   /**
    * What the shared converter should offer to download. A page that brings its own tool leaves
    * this out, since the shared converter is then not rendered at all.
@@ -99,11 +103,10 @@ interface FormatPageProps<K extends FormatPageKey> {
 }
 
 /** The blocks a given page actually has copy for — a route cannot list a block it lacks. */
-type PageSections<K extends FormatPageKey> = Extract<keyof Translations['formatPages'][K], FormatSection>
+type PageSections<K extends FormatPageKey> = Extract<keyof FormatPageCopy<K>, FormatSection>
 
-export function FormatPage<K extends FormatPageKey>({ format, outputFocus, sections, extensions, parse, converter, outputSpecsUnder }: FormatPageProps<K>) {
+export function FormatPage<K extends FormatPageKey>({ format, page, outputFocus, sections, extensions, parse, converter, outputSpecsUnder }: FormatPageProps<K>) {
   const { t } = useTranslation()
-  const page = t.formatPages[format]
   /*
     The renderer dispatches on a runtime string, so the block lookup itself needs one cast.
     What the cast costs is bounded: `sections` is checked against this page's own keys, and

@@ -3,12 +3,14 @@ import { getTranslations, safeBaseUrl, seoHead } from '@/lib/seo'
 import { breadcrumbTrail } from '@/lib/breadcrumbs'
 import { pageGraph } from '@/lib/json-ld'
 import { FormatPage } from '@/components/qbo/format-page'
+import { csvToQif } from '@libs/i18n/locales/format-pages/csv-to-qif'
+import { csvToQifHead } from '@libs/i18n/locales/format-pages/csv-to-qif-head'
 import { CsvToQifTool } from '@/components/tools/csv-to-qif-tool'
 import { useTranslation } from '@/hooks/use-translation'
 
 function buildJsonLd() {
   const t = getTranslations('en')
-  const page = t.formatPages.csvToQif
+  const page = csvToQifHead
   return pageGraph({
     siteUrl: safeBaseUrl(),
     path: '/csv-to-qif',
@@ -21,7 +23,7 @@ function buildJsonLd() {
 }
 
 export const Route = createFileRoute('/(root)/csv-to-qif')({
-  head: () => seoHead('en', (t) => t.formatPages.csvToQif.metadata, {
+  head: () => seoHead('en', () => csvToQifHead.metadata, {
     canonicalUrl: '/csv-to-qif',
     robots: 'index, follow',
     jsonLd: buildJsonLd(),
@@ -42,6 +44,7 @@ function CsvToQifPage() {
   return (
     <FormatPage
       format="csvToQif"
+      page={csvToQif}
       sections={['howTo', 'fieldGuide', 'about', 'format', 'troubleshooting', 'faq']}
       converter={<CsvToQifTool copy={t.csvToQif.tool} />}
     />

@@ -3,10 +3,12 @@ import { getTranslations, safeBaseUrl, seoHead } from '@/lib/seo'
 import { breadcrumbTrail } from '@/lib/breadcrumbs'
 import { pageGraph } from '@/lib/json-ld'
 import { FormatPage } from '@/components/qbo/format-page'
+import { qboToCsv } from '@libs/i18n/locales/format-pages/qbo-to-csv'
+import { qboToCsvHead } from '@libs/i18n/locales/format-pages/qbo-to-csv-head'
 
 function buildJsonLd() {
   const t = getTranslations('en')
-  const page = t.formatPages.qboToCsv
+  const page = qboToCsvHead
   return pageGraph({
     siteUrl: safeBaseUrl(),
     path: '/qbo-to-csv',
@@ -19,7 +21,7 @@ function buildJsonLd() {
 }
 
 export const Route = createFileRoute('/(root)/qbo-to-csv')({
-  head: () => seoHead('en', (t) => t.formatPages.qboToCsv.metadata, {
+  head: () => seoHead('en', () => qboToCsvHead.metadata, {
     canonicalUrl: '/qbo-to-csv',
     robots: 'index, follow',
     jsonLd: buildJsonLd(),
@@ -32,6 +34,7 @@ function QboToCsvPage() {
   return (
     <FormatPage
       format="qboToCsv"
+      page={qboToCsv}
       outputFocus="csv"
       sections={['howTo', 'about', 'useCases', 'format', 'troubleshooting', 'scenarios', 'faq']}
       outputSpecsUnder="format"

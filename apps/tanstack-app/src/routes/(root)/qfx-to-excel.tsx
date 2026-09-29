@@ -3,11 +3,13 @@ import { getTranslations, safeBaseUrl, seoHead } from '@/lib/seo'
 import { breadcrumbTrail } from '@/lib/breadcrumbs'
 import { pageGraph } from '@/lib/json-ld'
 import { FormatPage } from '@/components/qbo/format-page'
+import { qfxToExcel } from '@libs/i18n/locales/format-pages/qfx-to-excel'
+import { qfxToExcelHead } from '@libs/i18n/locales/format-pages/qfx-to-excel-head'
 import { OFX_EXTENSIONS } from '@/lib/qbo/extensions'
 
 function buildJsonLd() {
   const t = getTranslations('en')
-  const page = t.formatPages.qfxToExcel
+  const page = qfxToExcelHead
   return pageGraph({
     siteUrl: safeBaseUrl(),
     path: '/qfx-to-excel',
@@ -20,7 +22,7 @@ function buildJsonLd() {
 }
 
 export const Route = createFileRoute('/(root)/qfx-to-excel')({
-  head: () => seoHead('en', (t) => t.formatPages.qfxToExcel.metadata, {
+  head: () => seoHead('en', () => qfxToExcelHead.metadata, {
     canonicalUrl: '/qfx-to-excel',
     robots: 'index, follow',
     jsonLd: buildJsonLd(),
@@ -33,6 +35,7 @@ function QfxToExcelPage() {
   return (
     <FormatPage
       format="qfxToExcel"
+      page={qfxToExcel}
       outputFocus="xlsx"
       extensions={OFX_EXTENSIONS}
       sections={['howTo', 'about', 'useCases', 'format', 'fieldGuide', 'excelWorkflow', 'faq']}

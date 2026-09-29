@@ -3,10 +3,12 @@ import { getTranslations, safeBaseUrl, seoHead } from '@/lib/seo'
 import { breadcrumbTrail } from '@/lib/breadcrumbs'
 import { pageGraph } from '@/lib/json-ld'
 import { FormatPage } from '@/components/qbo/format-page'
+import { qboToXlsx } from '@libs/i18n/locales/format-pages/qbo-to-xlsx'
+import { qboToXlsxHead } from '@libs/i18n/locales/format-pages/qbo-to-xlsx-head'
 
 function buildJsonLd() {
   const t = getTranslations('en')
-  const page = t.formatPages.qboToXlsx
+  const page = qboToXlsxHead
   return pageGraph({
     siteUrl: safeBaseUrl(),
     path: '/qbo-to-xlsx',
@@ -19,7 +21,7 @@ function buildJsonLd() {
 }
 
 export const Route = createFileRoute('/(root)/qbo-to-xlsx')({
-  head: () => seoHead('en', (t) => t.formatPages.qboToXlsx.metadata, {
+  head: () => seoHead('en', () => qboToXlsxHead.metadata, {
     canonicalUrl: '/qbo-to-xlsx',
     robots: 'index, follow',
     jsonLd: buildJsonLd(),
@@ -32,6 +34,7 @@ function QboToXlsxPage() {
   return (
     <FormatPage
       format="qboToXlsx"
+      page={qboToXlsx}
       outputFocus="xlsx"
       sections={['howTo', 'about', 'useCases', 'format', 'fieldGuide', 'excelWorkflow', 'faq']}
       outputSpecsUnder="format"

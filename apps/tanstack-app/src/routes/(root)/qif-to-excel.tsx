@@ -3,6 +3,8 @@ import { getTranslations, safeBaseUrl, seoHead } from '@/lib/seo'
 import { breadcrumbTrail } from '@/lib/breadcrumbs'
 import { pageGraph } from '@/lib/json-ld'
 import { FormatPage } from '@/components/qbo/format-page'
+import { qifToExcel } from '@libs/i18n/locales/format-pages/qif-to-excel'
+import { qifToExcelHead } from '@libs/i18n/locales/format-pages/qif-to-excel-head'
 import type { ConversionResult } from '@/components/qbo/qbo-converter'
 import { QIF_EXTENSIONS } from '@/lib/qbo/extensions'
 import { parseQif, qifHeaders } from '@/lib/qbo/qif'
@@ -22,7 +24,7 @@ function parseQifFile(text: string): ConversionResult {
 
 function buildJsonLd() {
   const t = getTranslations('en')
-  const page = t.formatPages.qifToExcel
+  const page = qifToExcelHead
   return pageGraph({
     siteUrl: safeBaseUrl(),
     path: '/qif-to-excel',
@@ -35,7 +37,7 @@ function buildJsonLd() {
 }
 
 export const Route = createFileRoute('/(root)/qif-to-excel')({
-  head: () => seoHead('en', (t) => t.formatPages.qifToExcel.metadata, {
+  head: () => seoHead('en', () => qifToExcelHead.metadata, {
     canonicalUrl: '/qif-to-excel',
     robots: 'index, follow',
     jsonLd: buildJsonLd(),
@@ -48,6 +50,7 @@ function QifToExcelPage() {
   return (
     <FormatPage
       format="qifToExcel"
+      page={qifToExcel}
       outputFocus="xlsx"
       extensions={QIF_EXTENSIONS}
       parse={parseQifFile}
