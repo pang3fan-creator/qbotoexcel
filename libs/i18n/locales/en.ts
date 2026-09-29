@@ -2258,7 +2258,7 @@ export const en = {
       howTo: {
         title: "How to Convert CSV to QIF",
         intro: "Two files, one direction: the spreadsheet you already have, and the Quicken file you need. A CSV to QIF conversion runs entirely in your browser, and the one thing it cannot work out on its own is which column holds which field.",
-        introLink: { lead: "If the file you already have is a .qif, ", text: "the other direction needs no column mapping", tail: " because a QIF names its own fields.", to: "/qif-to-csv" },
+        introLink: { lead: "If the file you already have is a .qif, ", text: "the QIF to CSV converter", tail: " reads it without any column mapping, because a QIF names its own fields.", to: "/qif-to-csv" },
         steps: [
           "Choose your .csv file, or drag it onto the drop area",
           "Check the column matches; they are guessed from your header row, and every one of them can be changed",
