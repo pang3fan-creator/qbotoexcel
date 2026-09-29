@@ -202,9 +202,11 @@ export function parseQif(source: unknown): QifParseResult {
     }
 
     const code = line[0].toUpperCase()
-    // The first occurrence wins: QIF writes one field per code per record, and a repeated
-    // code is malformed rather than a continuation.
-    if (fields[code] === undefined) fields[code] = line.slice(1)
+    // The last value wins. A repeated code is not a continuation (only `XS` records have those,
+    // and `A` is the format's multi-line field), but the reference still describes a second value
+    // as overwriting the first, so the record is read the way an import would read it rather than
+    // the way it was written.
+    fields[code] = line.slice(1)
   }
 
   flush()

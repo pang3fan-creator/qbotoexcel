@@ -211,3 +211,29 @@ describe('QIF account column', () => {
     expect(withoutAccount).toEqual(QIF_COLUMNS.filter((column) => column !== 'account'))
   })
 })
+
+describe('QIF repeated field codes', () => {
+  /*
+    A record that repeats a code is malformed rather than a continuation, but it is still read the
+    way an import reads it: the last value wins. Reading the first one instead would show the
+    reader a different transaction from the one the same file produces on import, which is the
+    whole job this page does.
+  */
+  it('reads the last value when a record repeats a code', () => {
+    const { transactions } = parseQif([
+      '!Type:Bank',
+      'D9/28/2026',
+      'T-12.34',
+      'PGrocery Store',
+      'Mfirst line',
+      'Msecond line',
+      'LFood:Groceries',
+      'LFood:Household',
+      '^',
+    ].join('\n'))
+
+    expect(transactions).toHaveLength(1)
+    expect(transactions[0].memo).toBe('second line')
+    expect(transactions[0].category).toBe('Food:Household')
+  })
+})
