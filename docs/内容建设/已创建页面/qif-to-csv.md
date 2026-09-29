@@ -303,8 +303,12 @@
 
 **顺带获得的权威表述**（同一页）：*"QIF is being replaced over time by new QXF (Quicken Transfer Format) file format."* —— 厂商自己说明该格式正在被取代，可用于回答 PAA "Is QIF still used today?"。
 
-**待站主决定的两项改进**（本次未动，避免与正在进行的审查冲突）：
-1. 新页：`about` 区块改为同时覆盖"格式状态 + 在哪转换"，把 Quicken 该页作为第三条引用，并补上 PAA 答案
-2. `/qif-to-excel`：把 "The format is old, but it is not abandoned" 补半句 Quicken 原话（being replaced over time by QXF），措辞更准
+**三项待办处理结果（2026-09-29 完成）**：
 
-**一处未坐实**：`/csv-to-qif` 的 "ten columns, the first seven in exactly this order" —— 该页确有 "Required file format" 一节且写着 "must include all required columns, in the correct order"，但该节的具体列数未取到，待补一次探针。
+| 项 | 结果 |
+|---|---|
+| 新页第三条引用 + PAA 答案 | ✅ `about` 区块重命名为 **"About QIF, and where the conversion runs"**，写入 Quicken 原话并挂上 `info.quicken.com/win/export-data-from-quicken`（第 3 条外链）；FAQ 新增第 3 条 **"Is QIF still used today?"**（6 → 7 条，JSON-LD 同步为 7）。新页 1,583 → **1,683 词 / 10 次 / 1.49%** |
+| `/qif-to-excel` 的 "not abandoned" | ✅ citation 的 `tail` 补为 ", while noting that QIF is a legacy format being replaced over time by QXF."（仅此一处，+14 词）。该页 2,054 → **2,068 词 / 9 次 / 1.09%** ⚠️ 离 1% 下限只剩 0.09，**此后动这页前必须先量** |
+| `/csv-to-qif` 的 "ten columns" | ✅ **证实为真，未改**。Quicken 原文：*"The file must contain the first seven comma separated columns in exactly this order to be processed. The last three comma-separated columns are optional…"* → 7 + 3 = 十列。该页所以 1,777 词 / 9 次 / 1.27% 不变 |
+
+验证：与上一版比对，**仅** `qif-to-csv.html` 与 `qif-to-excel.html` 变化；`tsc` 0 错误；定向测试 106/106。

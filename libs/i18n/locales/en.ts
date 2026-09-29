@@ -2175,7 +2175,7 @@ export const en = {
         citation: {
           lead: "The format is old, but it is not abandoned: Quicken's own help still documents ",
           text: "exporting data to a QIF file",
-          tail: ".",
+          tail: ", while noting that QIF is a legacy format being replaced over time by QXF.",
           href: "https://info.quicken.com/win/export-data-from-quicken",
         }
       },
@@ -2430,14 +2430,16 @@ export const en = {
         ]
       },
       about: {
-        title: "Where the conversion happens",
-        body: "The file is read by the page you are looking at, and the CSV is built in the same tab. There is no upload, so no copy of your statements sits on a server, and nobody has to make an account before a QIF to CSV conversion will run. That is how the tool is built, not a setting you can turn off.",
+        title: "About QIF, and where the conversion runs",
+        body: "QIF is an old format, and Quicken's own help says so: it describes QIF as a legacy format and notes that it is being replaced over time by QXF. It is still documented and still exported, which is reason enough for a page like this one to exist. The conversion runs in the tab you are reading: the file is parsed here, the CSV is built here, and nothing is uploaded, so no copy of your statements sits on a server and there is no account to make before a QIF to CSV conversion will run.",
+        citation: { lead: "Quicken's Windows help describes the format and what replaces it: ", text: "exporting financial data to a QIF file", tail: ".", href: "https://info.quicken.com/win/export-data-from-quicken" },
       },
       faq: {
         title: "QIF to CSV questions",
         items: [
           { question: "What is the difference between QIF and CSV?", answer: "QIF is a record format: each transaction is a block of coded lines, and one file can hold several accounts in sections. CSV is a single flat table with one row per transaction. Converting between them flattens the structure, which is why the account column in a QIF to CSV conversion appears on some files and not others." },
           { question: "Does converting a QIF file to CSV lose anything?", answer: "Four things do not come across: the cleared mark, split lines, the account type and any investing records. The date, amount, payee, memo, category and check number do, because a QIF file has a field for each of them." },
+          { question: "Is QIF still used today?", answer: "Quicken's own help still documents it and still describes exporting to it, while calling QIF a legacy format that is being replaced over time by QXF. If you have a .qif file in front of you, that is what it is." },
           { question: "Why does my CSV have more columns than the last one I converted?", answer: "The account column is written only when the file names its accounts. A file exported from a single register does not name one, so that conversion has six columns and this one has seven." },
           { question: "Are the dates and amounts text or numbers?", answer: "The date is text, written as YYYY-MM-DD when it can be read. The amount is a number, so totals work without cleaning anything up first." },
           { question: "Can I convert a file I did not export myself?", answer: "Yes, as long as it uses the standard field codes that a QIF to CSV conversion reads. A code the reader does not recognise is ignored rather than treated as an error, and a record with neither a date nor an amount is skipped, since that is a section header rather than a transaction." },
