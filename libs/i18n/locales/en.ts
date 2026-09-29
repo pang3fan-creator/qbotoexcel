@@ -2166,7 +2166,7 @@ export const en = {
         title: "How to Convert QIF to Excel",
         intro: "A .qif file is not a spreadsheet. It is a list of transactions written as plain text, one record after another, so Excel opens it as a wall of text with no columns in it. Nothing here needs installing or signing up for: the file is read in your browser and the sheet is built there too.",
         steps: ["Choose your .qif file, or drag it onto the drop area", "Let the browser read the records; nothing is uploaded, and the file never leaves your machine", "Download the .xlsx, or the .csv if you would rather have plain text"],
-        closing: "You get one worksheet named Transactions, one row per transaction, and seven columns at most. Anything the file holds that a transaction table cannot take is left out and counted, so the number of rows you end up with is never a mystery."
+        closing: "You get one worksheet named Transactions, one row per transaction, and seven columns at most. A date or an amount the file wrote in a way this could not read is carried over as the text it was, rather than guessed at or thrown away. An investment section is the one thing left out, and the result says so when that happens."
       },
       about: {
         title: "What a QIF File Looks Like Inside",
@@ -2180,7 +2180,7 @@ export const en = {
       },
       fieldGuide: {
         title: "The Letters a QIF Record Uses",
-        intro: "Every QIF file is written in the same small alphabet, and it is worth knowing even if you never edit one by hand. When a row does not survive a QIF to Excel conversion, the letter that carried it tells you what was lost.",
+        intro: "Every QIF file is written in the same small alphabet, and it is worth knowing even if you never edit one by hand. The letter in front of a value is where the sheet got it, and it is the thing to look at when a QIF to Excel conversion leaves a cell as the text the file wrote rather than as a value it could read.",
         columnLabel: "Line begins with",
         valueLabel: "What it carries",
         rows: [
@@ -2221,11 +2221,11 @@ export const en = {
       },
       troubleshooting: {
         title: "What Does Not Make It Into the Sheet",
-        intro: "A QIF file can hold things a transaction table cannot, and a converter that quietly invents a row for them is worse than one that says so. This one leaves them out and reports the count, so the number of rows you get is explainable.",
+        intro: "A QIF file can hold things a transaction table cannot, and a converter that quietly invents a row for them is worse than one that says so. This one says so: an investment section is left out with a note in the result, and a date or an amount it cannot read is carried over as the text it was.",
         introLink: { lead: "It also only reads: there is no way here to produce a .qif file, so a spreadsheet cannot be turned back into one. That is a different tool, and ", text: "CSV to QIF", tail: " is where it lives.", to: "/csv-to-qif" },
         items: [
           { title: "Investment sections are left out", body: "A record in a !Type:Invst section describes a trade, not a payment: it has a security and a share count, and its total is not money in or out of the account. Reading it as a transaction amount would put a wrong figure in your sheet, so the whole section is skipped and the page tells you when that happened." },
-          { title: "Dates it cannot read are dropped", body: "QIF has no way of recording whether 03/04/2026 means March 4th or the 4th of March. Dates written with slashes are read the American way, because that is what Quicken writes. A date written with dots is read only when one of its numbers is above 12, since only then is there nothing to guess at. Anything else is left out and counted rather than guessed at, because a wrong date in a financial record is worse than a missing one." },
+          { title: "Dates it cannot read stay as the file wrote them", body: "QIF has no way of recording whether 03/04/2026 means March 4th or the 4th of March. Dates written with slashes are read the American way, because that is what Quicken writes. A date written with dots is read only when one of its numbers is above 12, since only then is there nothing to guess at. Anything else is carried over as the text the file had rather than guessed at, because a wrong date in a financial record is worse than one you can see is wrong." },
           { title: "Splits keep their total", body: "When one purchase is split across several categories, QIF stores the splits inside the record. They are not expanded into separate rows here: the transaction stays one row carrying its full amount, which keeps the row count matching your statement." },
           { title: "The lists are not transactions", body: "A QIF written as a full backup also carries the category list, the memorised transactions, the classes and the account list. None of those are transactions, so none of them end up in the sheet." },
           { title: "What this tool is not", body: "It reads QIF files. It does not write them and it does not repair them, and if a file has lost records then no converter can bring back what is no longer there." }

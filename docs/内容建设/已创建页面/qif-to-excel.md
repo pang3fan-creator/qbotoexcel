@@ -313,10 +313,10 @@ keyword_length(qif to excel) = 2.5   （qif=1，to=0.5，excel=1）
 
 | 指标 | 结果 |
 |---|---|
-| 词数 | **1963**（自然长度；站主明确要求不卡词数） |
+| 词数 | **2029**（定稿时 1963；2026-09-28 修订后 2029，见 §14.4） |
 | `qif to excel` 命中 | **9** |
-| 密度（长度加权） | **1.15%** ← 带内（1%–3%），脚本 verdict `ok` |
-| FAQ 切片 | 360 词 / 2 次 / 1.39% `ok` |
+| 密度（长度加权） | **1.11%** ← 带内（1%–3%），脚本 verdict `ok` |
+| FAQ 切片 | 355 词 / 2 次 / 1.41% `ok` |
 | 单段最大命中 | 2（hero：H1 + 副标题）；FAQ 2 次分在**不同**问答 |
 | em dash | **0** |
 | meta title | **54** 字符（含品牌后缀） |
@@ -333,7 +333,7 @@ keyword_length(qif to excel) = 2.5   （qif=1，to=0.5，excel=1）
 
 | # | 计划 | 实际 | 原因 |
 |---|---|---|---|
-| 1 | 目标约 1000 词 | **1963 词** | 站主指示：不卡词数、不向兄弟页对齐，按主题自身逻辑写。QIF 这个主题确实有更多可讲的东西（格式解剖 + 字段码表 + 三格式对比 + 边界） |
+| 1 | 目标约 1000 词 | **1963 词**（修订后 2029） | 站主指示：不卡词数、不向兄弟页对齐，按主题自身逻辑写。QIF 这个主题确实有更多可讲的东西（格式解剖 + 字段码表 + 三格式对比 + 边界） |
 | 2 | 词数 900–1100 作验收项 | **取消该验收项** | 同上；改为“密度落带内 + 无堆砌 + 读起来自然” |
 | 3 | `fieldGuide` = 输出列 | **`fieldGuide` = QIF 字段码表**；输出列改由 FAQ 5 + `howTo.closing` 说明 | 输出列是每个兄弟页都在讲的东西（雷同源），而**字段码表是只有这页能有的资产** |
 | 4 | 内链：`howTo.intro` + FAQ 末条 | **`format.bodyLink` → `/ofx-to-excel`；`troubleshooting.introLink` → `/csv-to-qif`** | 站主指出：“连链接位置都抄兄弟页”＝模板化。改成**按本文自己的脉络找落点**：讲 OFX 的地方接 OFX 页；讲“只读不写”的地方接反向工具 |
@@ -343,6 +343,63 @@ keyword_length(qif to excel) = 2.5   （qif=1，to=0.5，excel=1）
 
 ### 14.3 顺带发现（**未改，需站主定**）
 
-1. **全站 header 的 `class` 里带一个 `undefined`**（`z-40 undefined`）：`Header` 未传 `className` 时模板字符串直接拼接所致。**每一个页面都有**（首页/兄弟页实测同样），属既有问题。因会触及已收录页面，**本轮未动**。
-2. **文件表头用的是字段键**（`name`、`transactionId`、`category`），不是人话标签——而兄弟页的 field guide 写的是 “Name”“Transaction ID”。**本页按文件实际表头写**（避免写出与产物不符的说明），但**站内 6 个已上线页存在这处不一致**，需你定是否统一。
+1. **全站 header 的 `class` 里带一个 `undefined`**（`z-40 undefined`）：`Header` 未传 `className` 时模板字符串直接拼接所致。**每一个页面都有**（首页/兄弟页实测同样），属既有问题。→ **已于 2026-09-28 修复**（一行：`${className ? ` ${className}` : ''}`），验证：9 个页面的 `<main>` 逐字节未变，只有 `<header>` 的 class 变化。
+2. **文件表头用的是字段键**（`name`、`transactionId`、`category`），不是人话标签——而 4 个兄弟页（`qbo-to-xlsx` / `ofx-to-excel` / `ofx-to-xlsx` / `qfx-to-excel`）的 field guide 写的是 “Transaction ID”“Name”。**本页按文件实际表头写**（避免写出与产物不符的说明）。→ **待定**：建议下一轮把产物表头改成人话标签（另需改 `llms.txt` 那句与本页 FAQ 的列名答案），详见待办清单。
 3. **`llms.txt` 已修**：原句把字段清单写死为 `date/type/amount/…`（对 QIF 页不成立），已改为按格式分述；首段补上 `.qif`/`.qfx` 与 CSV→QIF。
+
+### 14.4 定稿后修订（2026-09-28，上线后审查发现）
+
+五处文案**声称了代码没有的能力**或**站在已失效的前提上**：
+
+| # | 位置 | 原文 | 事实 |
+|---|---|---|---|
+| 1 | `howTo.closing` | “Anything … is **left out and counted**” | 共享转换器既不丢行也不计数 |
+| 2 | `troubleshooting.intro` | “This one **leaves them out and reports the count**” | 同上 |
+| 3 | `troubleshooting` 的日期条目正文 | “Anything else is **left out and counted**” | 同上 |
+| 4 | `fieldGuide.intro` | “When a row **does not survive** a QIF to Excel conversion” | 没有行会丢 |
+| 5 | `troubleshooting` 的日期条目标题 | “Dates it cannot read **are dropped**” | 与同一条已改的正文自相矛盾 |
+
+均改为事实描述：**读不出的值原样作为文本带过去**；真正被丢的只有投资段，且结果面板会提示。
+修订后实测：**2029 词 / 9 次 / 1.11%** `ok`（FAQ 355 / 2 / 1.41%）；FAQ 6 = JSON-LD 6；em dash 0；既有 8 个已收录页 `<main>` 逐字节未变。
+
+---
+
+## 15. 已知输入边界（文案与答疑的硬约束）
+
+全部从代码核实（`qifDateToIso` / `parseAmount` / `toXlsx` / `rowSkipped`），不是估算。
+
+### 15.1 日期（`qifDateToIso`，本页与 `/csv-to-qif` 共用同一个读取器）
+
+**能读：**
+
+- `YYYY-MM-DD` / `YYYY/MM/DD`；后面跟时间戳也照读（`2026-09-28T13:45:00` → 取日期，时间丢弃）
+- 英文月份名：`Sep 28, 2026` · `28 Sep 2026` · `Sep. 28th, 2026`（可带时间）
+- 数字型，分隔符 `/ - . '` 四选一；两位年份按 Quicken 的切口（`70` 及以上算 1900 年代，以下算 2000 年代，如 `9/28'26`）
+- 第一个数字 > 12 时按“日在前”读（`28/09/2026`）
+
+**读不出（原样当文本带过去，不猜）：**
+
+- 点分且两个数字都 ≤ 12：`03.04.2026` → **判为读不出**（与横杠**故意不对称**，见下一条）
+- 8 位无分隔：`20260304`
+- 其他任何形状
+- ⚠️ 横杠或斜杠且两个数字都 ≤ 12：`03-04-2026` / `03/04/2026` → **按美式读**（月在前）
+
+### 15.2 金额（`parseAmount`，同两页共用）
+
+**能读：** `$ € £ ¥ ₹` · 千位逗号 `1,234.56` · **欧式小数逗号** `12,50` / `1.234,56` · 空格千分位 `1 234,56` · 括号负数 `(1,234.56)` · U+2212 负号 · 符号与数字分开写 `- 1,234.56` · **英文** `DR`/`CR` 后缀（不分大小写，可带点）
+
+**读不出：** 非英文的借贷方向词（德语 `Soll`/`Haben` 等）· 其他任何形状
+
+**刻意规则（不是缺陷）：** 逗号后恰好三位按美式千分位读——`12,500` 是 12500，不是 12.5。
+
+### 15.3 读不出之后的后果（⚠️ 两个方向**不一样**，文案严禁混写）
+
+| | `/qif-to-excel`（读 QIF） | `/csv-to-qif`（读 CSV） |
+|---|---|---|
+| 日期/金额读不出 | **原样作为文本写进表格**（`toXlsx` 只在值是 number 时写数字单元格，否则写 `inlineStr`）—— **不丢、不计数** | **整行丢弃并计数**（`rowSkipped` / `countSkippedRows`），结果面板报 `{count} rows were left out…` |
+| 真正被丢的 | 只有投资段（`!Type:Invst`）—— 结果面板出 `investmentNotice` | 读不出日期/金额的行 |
+| 计数 | **无任何丢弃计数** | 有，且显示在结果面板 |
+
+**★ 这处差异已经出过一次事故。** 本页的三处文案（`howTo.closing`、`troubleshooting.intro`、`troubleshooting` 的日期条目正文）当初**照抄了 CSV 页**，写成“读不出的行会被丢弃并计数”——与共享转换器的行为不符，于 2026-09-28 修正为“原样作为文本带过去”。**教训：两个方向的失败处理不同，不能互相照抄；写任何“我们不 X”的句子之前，先回代码确认。**
+
+> 同一轮还修了两处**站在已失效前提上**的文案：`fieldGuide.intro` 的 “When a row does not survive a QIF to Excel conversion” 与 `troubleshooting` 的日期条目标题 “Dates it cannot read are dropped”。详见 §14.4。

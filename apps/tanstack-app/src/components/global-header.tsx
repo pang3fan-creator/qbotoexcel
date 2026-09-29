@@ -225,7 +225,7 @@ export default function Header({ className }: HeaderProps) {
   };
 
   return (
-    <header className={`w-full bg-background/90 backdrop-blur-sm border-b border-border sticky top-0 z-40 ${className}`}>
+    <header className={`w-full bg-background/90 backdrop-blur-sm border-b border-border sticky top-0 z-40${className ? ` ${className}` : ''}`}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Logo and brand */}
