@@ -107,4 +107,29 @@ describe('OFX support', () => {
   it('keeps parseQbo as an alias of parseStatementFile', () => {
     expect(parseQbo(sample)).toEqual(parseStatementFile(sample))
   })
+
+  /*
+    The QIF to CSV page tells the reader two things about the file they download: a comma in a
+    payee will not split the row, and the file opens cleanly in a spreadsheet. Both are promises
+    about bytes, so both are pinned here rather than trusted to the prose.
+  */
+  it('quotes a field holding a comma, and doubles a quotation mark inside it', async () => {
+    const rows = [{ date: '2026-09-29', type: 'DEBIT', amount: -12.34, name: 'Smith, John and Co.', memo: 'Called it "paid"', transactionId: 'N1', account: '' }]
+    const line = (await toCsv(rows).text()).split('\r\n')[1]
+    expect(line).toContain('"Smith, John and Co."')
+    expect(line).toContain('"Called it ""paid"""')
+    expect(line.split(',').length).toBeGreaterThan(7)
+  })
+
+  it('opens the CSV with a byte-order mark and ends every row with CRLF', async () => {
+    const rows = parseQbo(sample)
+    const blob = toCsv(rows)
+    // Blob.text() decodes UTF-8 and drops a leading BOM, so the mark is checked on the bytes.
+    const bytes = new Uint8Array(await blob.arrayBuffer())
+    expect([bytes[0], bytes[1], bytes[2]]).toEqual([0xef, 0xbb, 0xbf])
+    const csv = await blob.text()
+    expect(csv.endsWith('\r\n')).toBe(true)
+    expect(csv.split('\r\n').join('')).not.toContain('\n')
+    expect(csv.split('\r\n')).toHaveLength(rows.length + 2)
+  })
 })

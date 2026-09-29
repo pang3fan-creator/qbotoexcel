@@ -35,6 +35,7 @@ import { Route as rootPrivacyRouteImport } from './routes/(root)/privacy'
 import { Route as rootQboToCsvRouteImport } from './routes/(root)/qbo-to-csv'
 import { Route as rootQboToXlsxRouteImport } from './routes/(root)/qbo-to-xlsx'
 import { Route as rootQfxToExcelRouteImport } from './routes/(root)/qfx-to-excel'
+import { Route as rootQifToCsvRouteImport } from './routes/(root)/qif-to-csv'
 import { Route as rootQifToExcelRouteImport } from './routes/(root)/qif-to-excel'
 import { Route as rootTermsRouteImport } from './routes/(root)/terms'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
@@ -226,6 +227,11 @@ const rootQboToXlsxRoute = rootQboToXlsxRouteImport.update({
 const rootQfxToExcelRoute = rootQfxToExcelRouteImport.update({
   id: '/qfx-to-excel',
   path: '/qfx-to-excel',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootQifToCsvRoute = rootQifToCsvRouteImport.update({
+  id: '/qif-to-csv',
+  path: '/qif-to-csv',
   getParentRoute: () => rootRouteRoute,
 } as any)
 const rootQifToExcelRoute = rootQifToExcelRouteImport.update({
@@ -580,6 +586,7 @@ export interface FileRoutesByFullPath {
   '/qbo-to-csv': typeof rootQboToCsvRoute
   '/qbo-to-xlsx': typeof rootQboToXlsxRoute
   '/qfx-to-excel': typeof rootQfxToExcelRoute
+  '/qif-to-csv': typeof rootQifToCsvRoute
   '/qif-to-excel': typeof rootQifToExcelRoute
   '/terms': typeof rootTermsRoute
   '/api/chat': typeof ApiChatRoute
@@ -668,6 +675,7 @@ export interface FileRoutesByTo {
   '/qbo-to-csv': typeof rootQboToCsvRoute
   '/qbo-to-xlsx': typeof rootQboToXlsxRoute
   '/qfx-to-excel': typeof rootQfxToExcelRoute
+  '/qif-to-csv': typeof rootQifToCsvRoute
   '/qif-to-excel': typeof rootQifToExcelRoute
   '/terms': typeof rootTermsRoute
   '/api/chat': typeof ApiChatRoute
@@ -761,6 +769,7 @@ export interface FileRoutesById {
   '/(root)/qbo-to-csv': typeof rootQboToCsvRoute
   '/(root)/qbo-to-xlsx': typeof rootQboToXlsxRoute
   '/(root)/qfx-to-excel': typeof rootQfxToExcelRoute
+  '/(root)/qif-to-csv': typeof rootQifToCsvRoute
   '/(root)/qif-to-excel': typeof rootQifToExcelRoute
   '/(root)/terms': typeof rootTermsRoute
   '/api/chat': typeof ApiChatRoute
@@ -853,6 +862,7 @@ export interface FileRouteTypes {
     | '/qbo-to-csv'
     | '/qbo-to-xlsx'
     | '/qfx-to-excel'
+    | '/qif-to-csv'
     | '/qif-to-excel'
     | '/terms'
     | '/api/chat'
@@ -941,6 +951,7 @@ export interface FileRouteTypes {
     | '/qbo-to-csv'
     | '/qbo-to-xlsx'
     | '/qfx-to-excel'
+    | '/qif-to-csv'
     | '/qif-to-excel'
     | '/terms'
     | '/api/chat'
@@ -1033,6 +1044,7 @@ export interface FileRouteTypes {
     | '/(root)/qbo-to-csv'
     | '/(root)/qbo-to-xlsx'
     | '/(root)/qfx-to-excel'
+    | '/(root)/qif-to-csv'
     | '/(root)/qif-to-excel'
     | '/(root)/terms'
     | '/api/chat'
@@ -1343,6 +1355,13 @@ declare module '@tanstack/react-router' {
       path: '/qfx-to-excel'
       fullPath: '/qfx-to-excel'
       preLoaderRoute: typeof rootQfxToExcelRouteImport
+      parentRoute: typeof rootRouteRoute
+    }
+    '/(root)/qif-to-csv': {
+      id: '/(root)/qif-to-csv'
+      path: '/qif-to-csv'
+      fullPath: '/qif-to-csv'
+      preLoaderRoute: typeof rootQifToCsvRouteImport
       parentRoute: typeof rootRouteRoute
     }
     '/(root)/qif-to-excel': {
@@ -1827,6 +1846,7 @@ interface rootRouteRouteChildren {
   rootQboToCsvRoute: typeof rootQboToCsvRoute
   rootQboToXlsxRoute: typeof rootQboToXlsxRoute
   rootQfxToExcelRoute: typeof rootQfxToExcelRoute
+  rootQifToCsvRoute: typeof rootQifToCsvRoute
   rootQifToExcelRoute: typeof rootQifToExcelRoute
   rootTermsRoute: typeof rootTermsRoute
   rootIndexRoute: typeof rootIndexRoute
@@ -1845,6 +1865,7 @@ const rootRouteRouteChildren: rootRouteRouteChildren = {
   rootQboToCsvRoute: rootQboToCsvRoute,
   rootQboToXlsxRoute: rootQboToXlsxRoute,
   rootQfxToExcelRoute: rootQfxToExcelRoute,
+  rootQifToCsvRoute: rootQifToCsvRoute,
   rootQifToExcelRoute: rootQifToExcelRoute,
   rootTermsRoute: rootTermsRoute,
   rootIndexRoute: rootIndexRoute,

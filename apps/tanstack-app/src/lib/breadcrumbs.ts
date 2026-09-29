@@ -19,6 +19,7 @@ export const PAGE_PATHS = {
   ofxToXlsx: '/ofx-to-xlsx',
   qfxToExcel: '/qfx-to-excel',
   qifToExcel: '/qif-to-excel',
+  qifToCsv: '/qif-to-csv',
   csvToQif: '/csv-to-qif',
   pricing: '/pricing',
   about: '/about',

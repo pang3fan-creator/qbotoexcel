@@ -80,6 +80,11 @@ export function SiteFooter({ showBadges = false }: { showBadges?: boolean }) {
                   {t.home.footer.qifToExcel}
                 </Link>
               </li>
+              <li>
+                <Link to="/qif-to-csv" className={linkClass}>
+                  {t.home.footer.qifToCsv}
+                </Link>
+              </li>
             </ul>
           </div>
 

@@ -277,7 +277,10 @@ export default function Header({ className }: HeaderProps) {
               label={t.header.navigation.qifGroup}
               open={openNavGroup === "qif"}
               onToggle={() => setOpenNavGroup(openNavGroup === "qif" ? null : "qif")}
-              links={[{ to: "/qif-to-excel", label: t.header.navigation.qifToExcel }]}
+              links={[
+                { to: "/qif-to-excel", label: t.header.navigation.qifToExcel },
+                { to: "/qif-to-csv", label: t.header.navigation.qifToCsv },
+              ]}
             />
 
             <NavGroup
@@ -399,6 +402,7 @@ export default function Header({ className }: HeaderProps) {
               <Link to="/qfx-to-excel" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qfxToExcel}</Link>
               <p className="px-1 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.header.navigation.qifGroup}</p>
               <Link to="/qif-to-excel" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qifToExcel}</Link>
+              <Link to="/qif-to-csv" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qifToCsv}</Link>
               <p className="px-1 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.header.navigation.csvGroup}</p>
               <Link to="/csv-to-qif" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.csvToQif}</Link>
               <Link to="/pricing" className="block py-2 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.pricing}</Link>

@@ -10,7 +10,7 @@ import type { Translations } from '@libs/i18n'
 import { useTranslation } from '@/hooks/use-translation'
 
 /** The format pages this renderer serves. Each keeps its own route and its own copy. */
-export type FormatPageKey = 'qboToCsv' | 'qboToXlsx' | 'ofxToExcel' | 'ofxToXlsx' | 'qfxToExcel' | 'qifToExcel' | 'csvToQif'
+export type FormatPageKey = 'qboToCsv' | 'qboToXlsx' | 'ofxToExcel' | 'ofxToXlsx' | 'qfxToExcel' | 'qifToExcel' | 'qifToCsv' | 'csvToQif'
 
 /**
  * The prose blocks a format page can be built from.

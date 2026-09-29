@@ -90,13 +90,15 @@
 
 **正文预算 ≈ 1,750 词**（自下而上估：每段先写清它必须说什么，字数从内容落出来，不是从兄弟页抄来的）。**关键词预算 9 次**（见 §6）。本页段数 9，`/qif-to-excel` 是 7 段、`/csv-to-qif` 是 6 段 —— 段数、顺序、各段内容均不同，这是有意的（§7 铁律）。
 
+> **成稿实测（2026-09-29）**：正文 **1,587 词 / 10 次 / 1.58%**（带 1–3%）。初稿 1,284 词，经交叉审查补入「两种格式」一节与两处权威引用后升至 1,587。六项竞争空白全覆盖；竞争者正文 575–1,789 词、中位约 744。
+
 | # | 区块 id | 标题（页面语言，原样写出） | 覆盖什么 | 词 | 命中 |
 |---|---|---|---|---|---|
 | 1 | hero | `QIF to CSV Converter` | H1 + 副标题（这一步在浏览器里做完，文件不发出）+ 转换器 | 55 | 1 |
-| 2 | howTo | `How to convert a QIF file to CSV` | intro + 3 步（选文件 → 在预览里核对行与列 → 下载 CSV）+ closing | 210 | 2 |
+| 2 | howTo | `How to convert QIF to CSV` | intro + 3 步（选文件 → 按下 Convert 后核对它报出的**行数** → 下载 CSV）+ closing。⚠️ 共享转换器**没有预览表格**（只渲染 `Converted {count} transactions successfully` 与下载按钮），初稿写的“在预览里核对行与列”是假声明，成稿已改 | 210 | 2 |
 | 3 | fieldGuide | `What each column holds` | **7 列、没有 Type**：Date / Amount / Name / Memo / Category / Transaction ID / Account（各自来自哪个 QIF 字段、缺失时是什么；`Account` 条件性出现） | 250 | 1 |
 | 4 | troubleshooting | `What the table leaves behind` | 4 项：对账状态（`C`）、分录拆分（`S`/`E`/`$`）、账户类型（`!Type:`）、投资账户段（`!Type:Invst`）—— **只写格式本身装不下的东西**，不写解析器实现与约定的分歧（见 §12.3） | 290 | 0 |
-| 5 | excelWorkflow | `Opening the CSV in a spreadsheet` | intro + 4 步（逗号不会把行拆散因为已加引号 / 用 Data→From Text 控制日期与金额的类型 / 金额列设为货币格式 / 需要多工作表就再导一次） | 230 | 0 |
+| 5 | excelWorkflow | `Opening the CSV in a spreadsheet` | intro + 4 步（**成稿重排**：逗号不会把行拆散（已加引号、内部引号翻倍） / BOM 让重音字符不乱码 / Excel 可能重解析日期列，需用 Data → From Text/CSV 控制 / 金额列是数字所以求和直接可用） | 230 | 0 |
 | 6 | useCases | `Who converts a QIF file to CSV` | 3 项：离开 Quicken 的人、要交给会计的人、把旧 Money/GnuCash 记录搬进新工具的人 | 190 | 1 |
 | 7 | about | `Where the conversion happens` | 浏览器内读取与生成；文件不经过服务器；与隐私页口径一致 | 160 | 1 |
 | 8 | faq | `QIF to CSV questions` | 6 条（见 §8） | 330 | 2 |
@@ -169,7 +171,7 @@
 
 **机器可核**
 
-- [ ] 正文词数落在 **1,400–2,100**（预算 1,750 的 ±20%），超出需说明原因
+- [x] 正文词数 **1,587** —— 落在 1,400–2,100 区间内（初稿 1,284 未达，补引文与格式解释后达标）
 - [ ] 关键词 **9 次**（±2），整页密度在 **1%–3%** 带内；切片数与百分比按脚本原样记录
 - [ ] 关键词出现在 H1，且**至多 3 个小节标题**中；单区块不超过 2 次
 - [ ] meta title 含品牌后 **50–55**；description **148–157**
@@ -239,3 +241,70 @@
 同一份 QIF 参考写明 `N` 字段的含义是：**"Number of the check. Can also be 'Deposit', 'Transfer', 'Print', 'ATM', 'EFT'."**
 而本站的 QIF **写出器**（`toQif`）把 `transactionId`（来自 OFX 的 `<FITID>` 或 `<CHECKNUM>`）写进 `N`。
 对用户自己映射的列没问题（`/csv-to-qif` 的 `N` 列由用户决定），但**若日后做 OFX/QFX → QIF 这类页面**，"把 FITID 写进 `N`"与这条约定不一致，届时需先想清楚再写文案。
+
+### 14.2 成稿阶段对大纲的修正（2026-09-29）
+
+| 项 | 大纲原计划 | 成稿实际 | 原因 |
+|---|---|---|---|
+| howTo 第 2 步 | “在预览里核对行与列” | “按下 Convert 后核对它报出的行数” | **共享转换器没有预览表格**（`qbo-converter.tsx` 只渲染成功行 + 下载按钮）。原计划站在不存在的能力上，写文案时才发现 |
+| 列对应表措辞 | 日期为“原样文本” | 日期“可读时写成 `YYYY-MM-DD`，读不出才保留原文” | `qifDateToIso` 会把可识别日期**规范化**，原计划把两种处理混为一谈 |
+| excelWorkflow 四步 | 引号 / 日期类型 / 货币格式 / 多工作表 | 引号 / BOM / 日期重解析 / 金额是数字 | 按“读者打开后真正会遇到的四件事”重排 |
+| 正文长度 | 1,750 词 | **1,284 词** | 预算按每段上限估；成稿按每段实际需要写。六项空白全覆盖，不补凑数字句 |
+| 关键词次数 | 9 次 | **10 次**（1.95%） | 成文后自然落点比计划多一处；在带内（1–3%），分散于 8 个不同区块，无单区块超过 2 次 |
+| 链接 `tail` 写法 | — | 三条 tail 全部改为以**单词**开头 | `Prose` 在链接与 tail 之间插一个 JSX 空格，tail 若以逗号开头会渲染成 `mapping , because`。站内既有链接一律如此写 |
+| 内链落点 | 拟在 useCases 处 | 落在 `troubleshooting.intro`（新页 → `/csv-to-qif`）与 `excelWorkflow.intro`（新页 → `/qif-to-excel`）；`fieldGuide.intro`（`/qif-to-excel` → 新页）与 `howTo.intro`（`/csv-to-qif` → 新页） | 按“读者读到哪一句会产生下一个问题”决定，四句彼此不重复 |
+
+**刻意不写的**：PAA 里的 *"Is QIF still used today?"* 未作答 —— 回答它要断言 **Quicken 厂商的行为**（还导出、还支持），本站自身事实无法自证，按“不得声明无法核实的事实”留白。
+
+### 14.3 交叉审查后的补齐（2026-09-29，站主指出“漏了权威外链”）
+
+初稿 **0 条外链**，而站内其余 7 个工具页各带 1–2 条（RFC 4180 / ECMA-376 / OFX 标准 / Quicken 帮助）。补齐：
+
+| 所在区块 | 引用 | 支撑的声明 | 核实方式 |
+|---|---|---|---|
+| `format`（新增区块） | **RFC 4180** 第 2 节 | “字段含逗号/引号/换行时加双引号，引号翻倍” | 逐条读过原文（第 1、6、7 条）✓ |
+| `troubleshooting` | **QIF 格式参考** | 对账标记、分录拆分、账户类型、投资段都是格式自身的属性 | 逐句读过原文 ✓ |
+
+同时：新增「Two formats, one flat table」一节（补上初稿缺的“两种格式是什么”解释），并加实了 `fieldGuide` 的 Name/Memo 行、`useCases` 三条、`troubleshooting` 四条。正文 **1,284 → 1,587 词**。
+
+**附带发现（未处理）**：`/qif-to-excel` 的 about 引用了 `info.quicken.com/win/export-data-from-quicken`，句子为“Quicken's own help still documents exporting data to a QIF file”。该站是**客户端渲染**（Scroll Sites），`curl` 抓不到正文，**本次无法证实**；该站导航里 QIF 只出现在**导入**侧，导出侧条目是 **QXF**。需一次真浏览器核实后再定。
+
+---
+
+### 14.4 成稿验证（2026-09-29）
+
+- 定向测试 **106 条通过**（新增 2 条：CSV 引号规则、BOM 与 CRLF 字节级断言）
+- `pnpm build` ✓ · `tsc --noEmit` **0 错误**
+- 其余 **12 个页面 `<main>` 逐字节一致**；仅 `/qif-to-excel`（1.11%→**1.10%**）与 `/csv-to-qif`（1.28%→**1.27%**）按授权变化，差异正是追加的那句话
+- 新页外链 **2 条**（均已逐句核实原文）、内链 2 条（`/qif-to-excel`、`/csv-to-qif`）
+- 每页均有 **2 条**可爬入站链接（移动菜单 + 页脚）；两个被改页各多出 1 条正文内链
+- JSON-LD：`Organization / WebSite / WebPage / SoftwareApplication / FAQPage / BreadcrumbList`，FAQ **6 条**与页面可见数量一致，无 `HowTo`、无评分
+- 正文 em dash **0** · 反引号 **0**
+
+---
+
+### 14.5 全站外链审计（2026-09-29，站主授权）
+
+**方法**：ego-browser 有头模式（真实用户 profile），逐条打开站内 8 条外链，取**渲染后正文**并按所引声明做探针。
+⚠️ **方法教训**：`info.quicken.com` 是客户端渲染（Scroll Sites），`curl` 只能拿到导航壳、拿不到正文 —— 本次因这一点误判过一次（见下）。纯静态页（RFC 4180、Wikipedia、Microsoft、ECMA）用 `curl` 即可。
+
+| 页面 | 来源 | 核实结果 |
+|---|---|---|
+| `/qbo-to-xlsx` | ECMA-376 | ✅ "ECMA-376 Office Open XML file formats" |
+| `/ofx-to-xlsx` | Microsoft 文件格式支持页 | ✅ 逐字命中 ".xlsx — The default XML-based file format for Excel 2010 and Excel 2007" |
+| `/ofx-to-excel`、`/qfx-to-excel` | FDX OFX Work Group | ✅ "OFX Work Group" + "Open Financial Exchange is an open standard"（注："QFX 是 Quicken 对 OFX 的方言"一句该页并未写，属毗邻陈述，链接挂在其后一句来源上） |
+| `/qbo-to-csv` | RFC 4180 | ✅ 第 1、6、7 条逐字命中 |
+| `/qif-to-excel` | Quicken 帮助 · 导出数据 | ✅ **正文原文："Export financial data to a QIF file — QIF (Quicken Interchange Format) is a legacy file format…"** |
+| `/csv-to-qif`（about） | Quicken 帮助 · CSV 导入 | ✅ 两句警告逐字命中（重复检测与转账识别） |
+| `/csv-to-qif`（format） | Quicken 帮助 · QIF 导入对话框 | ✅ 页面标题即所引之问题 |
+| `/qif-to-excel`、`/qif-to-csv` | Wikipedia QIF | ✅ 英文版含 "last row is used for import"（注：浏览器 profile 会把 en 链接重定向到中文版，正文同源） |
+
+**审计中推翻的一个判断**：此前据该站导航（QIF 只出现在"导入"侧、导出侧条目是 QXF）推断 `/qif-to-excel` 的引用可能不实。取得正文后确认**引用成立**，推断作废 —— 与 §12.3 同源的一条教训：**侧边导航不是正文，不能据它下结论**。
+
+**顺带获得的权威表述**（同一页）：*"QIF is being replaced over time by new QXF (Quicken Transfer Format) file format."* —— 厂商自己说明该格式正在被取代，可用于回答 PAA "Is QIF still used today?"。
+
+**待站主决定的两项改进**（本次未动，避免与正在进行的审查冲突）：
+1. 新页：`about` 区块改为同时覆盖"格式状态 + 在哪转换"，把 Quicken 该页作为第三条引用，并补上 PAA 答案
+2. `/qif-to-excel`：把 "The format is old, but it is not abandoned" 补半句 Quicken 原话（being replaced over time by QXF），措辞更准
+
+**一处未坐实**：`/csv-to-qif` 的 "ten columns, the first seven in exactly this order" —— 该页确有 "Required file format" 一节且写着 "must include all required columns, in the correct order"，但该节的具体列数未取到，待补一次探针。

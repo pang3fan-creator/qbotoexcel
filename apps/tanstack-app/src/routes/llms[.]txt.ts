@@ -42,6 +42,7 @@ export const Route = createFileRoute('/llms.txt')({
           `- [OFX to XLSX](${pageUrl('/ofx-to-xlsx')}): Convert a bank \`.ofx\` statement to an Excel-compatible \`.xlsx\` workbook.`,
           `- [QFX to Excel](${pageUrl('/qfx-to-excel')}): Convert a Quicken \`.qfx\` statement to XLSX or CSV.`,
           `- [QIF to Excel](${pageUrl('/qif-to-excel')}): Convert a Quicken \`.qif\` file to XLSX or CSV.`,
+          `- [QIF to CSV](${pageUrl('/qif-to-csv')}): Read a Quicken \`.qif\` file into a plain \`.csv\` table.`,
           `- [CSV to QIF](${pageUrl('/csv-to-qif')}): Turn a spreadsheet \`.csv\` into a Quicken \`.qif\` file.`,
           '',
           '## Pricing',
