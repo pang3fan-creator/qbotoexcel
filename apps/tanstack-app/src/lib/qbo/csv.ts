@@ -110,8 +110,10 @@ export function parseCsv(text: string, delimiter = ','): string[][] {
 const HEADER_HINTS: Array<{ column: QifColumn; patterns: RegExp }> = [
   { column: 'date', patterns: /^(transaction\s*)?date$|^posted|^date\b/i },
   // `debit` and `withdrawal` name the column a two-column export puts money out in, which is
-  // the signed side when the other one is mapped as money in.
-  { column: 'amount', patterns: /^amount$|^value$|^sum$|^total$|debit|withdrawal|money out|paid out/i },
+  // the signed side when the other one is mapped as money in. The lookahead keeps `Debit Card`
+  // out of it: that names the card, not a column of money, and guessing it as the amount would
+  // put a figure from the wrong column in every row.
+  { column: 'amount', patterns: /^amount$|^value$|^sum$|^total$|debit(?!\s*card)|withdrawal|money out|paid out/i },
   { column: 'name', patterns: /payee|^name$|description|merchant|counterparty|^details$/i },
   { column: 'memo', patterns: /memo|^note|narrative|^reference note/i },
   { column: 'category', patterns: /^categor/i },

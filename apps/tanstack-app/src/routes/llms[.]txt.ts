@@ -29,7 +29,7 @@ export const Route = createFileRoute('/llms.txt')({
           '',
           `${app.name} is a free, browser-based file converter. Files are parsed locally with JavaScript, so transaction data never leaves the user's device and nothing is uploaded to a server. There is no sign-up, no per-file fee, and no limit on single-file conversions.`,
           '',
-          'Each converted transaction becomes one row, and the header row uses the field names as written. The `.qbo`, `.ofx` and `.qfx` converters write `date`, `type`, `amount`, `name`, `memo`, `transactionId` and `account`. The `.qif` converter writes `date`, `amount`, `name`, `memo`, `category`, `transactionId` and `account`, because QIF carries a category and has no transaction-type field; its `account` column is written only when the file names accounts. Dates are written as `YYYY-MM-DD` text; the amount is the only numeric column.',
+          'Each converted transaction becomes one row, and the header row carries readable column names: the `.qbo`, `.ofx` and `.qfx` converters write `Date`, `Type`, `Amount`, `Name`, `Memo`, `Transaction ID` and `Account`. The `.qif` converter writes `Date`, `Amount`, `Name`, `Memo`, `Category`, `Transaction ID` and `Account`, because QIF carries a category and has no transaction-type field; its `Account` column is written only when the file names accounts. Dates are written as `YYYY-MM-DD` text; the amount is the only numeric column.',
           '',
           'A `.qbo` file is a bank transaction file used by QuickBooks; an `.ofx` file is the equivalent bank statement format. Both are transaction streams, not full ledger backups.',
           '',

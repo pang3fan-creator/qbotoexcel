@@ -205,7 +205,7 @@ keyword_length(qif to excel) = 2.5   （qif=1，to=0.5，excel=1）
 3. **What is the difference between QIF and CSV?**（PAA 逐字） — CSV 是通用的表格交换格式（逗号分列、首行标题）；QIF 是 Quicken 的记录格式（`^` 结束一条记录、单字母字段码），**能带分类和支票号**，但不带货币、不带账户余额。
 4. **Is QIF still used today?**（PAA 逐字） — 是：**Quicken 至今仍在导出它**（其官方帮助文档就是为导出 `.qif` 而写）。
    ⚠️ **只能写到两处引用支撑得住的为止**：Wikipedia 能支撑"仍然被广泛使用"，Quicken 官方能支撑"Quicken 还在导出"。**不要写"很多银行也提供 `.qif` 下载"** —— 没有可核实的来源。
-5. **Which columns will the spreadsheet have?** — 7 列：`date`、`amount`、`name`、`memo`、`category`、`transactionId`、`account`；**QIF 没有"交易类型"列**，所以不会给你一列空的 Type；**账户列只在文件写明了账户时才出现**。
+5. **Which columns will the spreadsheet have?** — 7 列（**产物表头 = 页面字段表用的标签**）：`Date`、`Amount`、`Name`、`Memo`、`Category`、`Transaction ID`、`Account`；**QIF 没有"交易类型"列**，所以不会给你一列空的 Type；**账户列只在文件写明了账户时才出现**。
 6. **Can I go the other way — build a QIF from a spreadsheet?** — 可以，用 [CSV to QIF]（`answerLink` → `/csv-to-qif`）。**【命中 2】**
    ⚠️ 命中落在**答案**里，因此答案需自然包含完整短语（例如“…the other way round from QIF to Excel.”）。
 
@@ -344,7 +344,7 @@ keyword_length(qif to excel) = 2.5   （qif=1，to=0.5，excel=1）
 ### 14.3 顺带发现（**未改，需站主定**）
 
 1. **全站 header 的 `class` 里带一个 `undefined`**（`z-40 undefined`）：`Header` 未传 `className` 时模板字符串直接拼接所致。**每一个页面都有**（首页/兄弟页实测同样），属既有问题。→ **已于 2026-09-28 修复**（一行：`${className ? ` ${className}` : ''}`），验证：9 个页面的 `<main>` 逐字节未变，只有 `<header>` 的 class 变化。
-2. **文件表头用的是字段键**（`name`、`transactionId`、`category`），不是人话标签——而 4 个兄弟页（`qbo-to-xlsx` / `ofx-to-excel` / `ofx-to-xlsx` / `qfx-to-excel`）的 field guide 写的是 “Transaction ID”“Name”。**本页按文件实际表头写**（避免写出与产物不符的说明）。→ **待定**：建议下一轮把产物表头改成人话标签（另需改 `llms.txt` 那句与本页 FAQ 的列名答案），详见待办清单。
+2. **文件表头用的是字段键**（`name`、`transactionId`、`category`），不是人话标签——而 4 个兄弟页（`qbo-to-xlsx` / `ofx-to-excel` / `ofx-to-xlsx` / `qfx-to-excel`）的 field guide 写的是 “Transaction ID”“Name”。→ **已于 2026-09-28 修复**：`toCsv` / `toXlsx` 现在写 `HEADER_LABELS`（`Date` / `Type` / `Amount` / `Name` / `Memo` / `Category` / `Transaction ID` / `Account`），与 4 个页面原本就写着的标签一致；本页 FAQ 的列名答案与 `llms.txt` 那句也同步改了。往返已验证：产物表头喂回 `/csv-to-qif`，**7 个字段映射全部认中**（第 8 个槽位 Money in 在产物里无对应列，正确地保持空）。
 3. **`llms.txt` 已修**：原句把字段清单写死为 `date/type/amount/…`（对 QIF 页不成立），已改为按格式分述；首段补上 `.qif`/`.qfx` 与 CSV→QIF。
 
 ### 14.4 定稿后修订（2026-09-28，上线后审查发现）
@@ -361,6 +361,8 @@ keyword_length(qif to excel) = 2.5   （qif=1，to=0.5，excel=1）
 
 均改为事实描述：**读不出的值原样作为文本带过去**；真正被丢的只有投资段，且结果面板会提示。
 修订后实测：**2029 词 / 9 次 / 1.11%** `ok`（FAQ 355 / 2 / 1.41%）；FAQ 6 = JSON-LD 6；em dash 0；既有 8 个已收录页 `<main>` 逐字节未变。
+
+> **同日第二件事**：产物表头由字段键改为页面字段表用的标签（`Date` / `Type` / `Amount` / `Name` / `Memo` / `Category` / `Transaction ID` / `Account`）。本页 FAQ 的列名答案随之改为大写标签；`llms.txt` 那句 “the header row uses the field names as written” 也改掉了。8 个页面的 `<main>` 仍逐字节未变（共享转换器不渲染表头）。
 
 ---
 

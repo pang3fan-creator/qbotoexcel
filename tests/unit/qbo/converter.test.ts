@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { parseQbo, decodeStatementBuffer, parseStatementFile, toCsv, toXlsx } from '../../../apps/tanstack-app/src/lib/qbo/converter'
+import { guessMapping } from '../../../apps/tanstack-app/src/lib/qbo/csv'
+import { qifHeaders } from '../../../apps/tanstack-app/src/lib/qbo/qif'
 
 const sample = `<OFX><BANKACCTFROM><ACCTID>123</ACCTID></BANKACCTFROM><STMTTRN><TRNTYPE>DEBIT</TRNTYPE><DTPOSTED>20260102</DTPOSTED><TRNAMT>-12.50</TRNAMT><FITID>A1</FITID><NAME>Coffee</NAME><MEMO>Morning</MEMO></STMTTRN></OFX>`
 const sgmlSample = `OFXHEADER:100\nDATA:OFXSGML\n<OFX><BANKACCTFROM><ACCTID>123\n</BANKACCTFROM><STMTTRN><TRNTYPE>DEBIT\n<DTPOSTED>20260102120000[0:GMT]\n<TRNAMT>\"1,234.56\"\n<FITID>A2\n<NAME>Market\n<MEMO>Groceries\n<STMTTRN><TRNTYPE>CREDIT\n<DTPOSTED>20260103\n<TRNAMT>25.00\n<FITID>A3\n<NAME>Refund\n</BANKTRANLIST></OFX>`
@@ -30,6 +32,33 @@ describe('QBO converter', () => {
     const transactions = parseQbo(sample)
     expect(toCsv(transactions).size).toBeGreaterThan(0)
     expect(toXlsx(transactions).size).toBeGreaterThan(0)
+  })
+})
+
+describe('exported header row', () => {
+  const rows = parseQbo(sample)
+
+  it('names the columns the way the pages do', async () => {
+    const csv = await toCsv(rows).text()
+    expect(csv.replace(/^\uFEFF/, '').split('\r\n')[0]).toBe('Date,Type,Amount,Name,Memo,Transaction ID,Account')
+  })
+
+  it('writes the same names into the workbook', async () => {
+    // The workbook is a stored, uncompressed zip, so its sheet XML reads as plain text.
+    const sheet = await toXlsx(rows).text()
+    for (const label of ['Date', 'Type', 'Amount', 'Name', 'Memo', 'Transaction ID', 'Account']) {
+      expect(sheet).toContain(`<t>${label}</t>`)
+    }
+  })
+
+  it('names the QIF columns the way that page says it does', async () => {
+    const csv = await toCsv(rows, qifHeaders([{ ...rows[0], account: 'Checking' }])).text()
+    expect(csv.replace(/^\uFEFF/, '').split('\r\n')[0]).toBe('Date,Amount,Name,Memo,Category,Transaction ID,Account')
+  })
+
+  it('writes names the CSV to QIF matcher still recognises', () => {
+    const labels = ['Date', 'Type', 'Amount', 'Name', 'Memo', 'Category', 'Transaction ID', 'Account']
+    expect(guessMapping(labels)).toMatchObject({ date: 0, amount: 2, name: 3, memo: 4, category: 5, transactionId: 6, account: 7 })
   })
 })
 

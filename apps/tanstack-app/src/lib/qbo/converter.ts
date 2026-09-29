@@ -364,13 +364,36 @@ export const parseQbo = parseStatementFile
  */
 export const DEFAULT_HEADERS: Array<keyof QboTransaction> = ['date', 'type', 'amount', 'name', 'memo', 'transactionId', 'account']
 
+/**
+ * What the first row of an exported file says, as opposed to the keys the code reads by.
+ *
+ * A downloaded file is read by a person before it is read by anything else, and
+ * `transactionId` is not what the pages say that column is called. The keys stay what the code
+ * passes around; only the file spells them out. The names are the ones the field guides use, and
+ * {@link guessMapping} recognises every one of them, so a converted file can be dragged straight
+ * back into the CSV to QIF tool.
+ */
+export const HEADER_LABELS: Record<keyof QboTransaction, string> = {
+  date: 'Date',
+  type: 'Type',
+  amount: 'Amount',
+  name: 'Name',
+  memo: 'Memo',
+  category: 'Category',
+  transactionId: 'Transaction ID',
+  account: 'Account',
+}
+
+/** The header row of an exported file, in the order the columns are written. */
+const headerRow = (headers: Array<keyof QboTransaction>) => headers.map((key) => HEADER_LABELS[key] ?? key)
+
 function cell(value: unknown): string {
   const text = String(value ?? '')
   return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
 }
 
 export function toCsv(transactions: QboTransaction[], headers: Array<keyof QboTransaction> = DEFAULT_HEADERS): Blob {
-  const rows = [headers.join(','), ...transactions.map((tx) => headers.map((key) => cell(tx[key])).join(','))]
+  const rows = [headerRow(headers).map(cell).join(','), ...transactions.map((tx) => headers.map((key) => cell(tx[key])).join(','))]
   return new Blob([`\uFEFF${rows.join('\r\n')}\r\n`], { type: 'text/csv;charset=utf-8' })
 }
 
@@ -421,7 +444,7 @@ function createZip(files: Array<{ name: string; data: Uint8Array }>): Blob {
 }
 
 export function toXlsx(transactions: QboTransaction[], headers: Array<keyof QboTransaction> = DEFAULT_HEADERS): Blob {
-  const rows = [headers, ...transactions.map((tx) => headers.map((key) => tx[key]))]
+  const rows = [headerRow(headers), ...transactions.map((tx) => headers.map((key) => tx[key]))]
   const sheetRows = rows.map((row, rowIndex) => `<row r="${rowIndex + 1}">${row.map((value, colIndex) => {
     const ref = `${String.fromCharCode(65 + colIndex)}${rowIndex + 1}`
     const isNumber = typeof value === 'number' && Number.isFinite(value)

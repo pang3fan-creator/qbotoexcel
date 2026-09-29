@@ -81,6 +81,13 @@ describe('CSV column guessing', () => {
     expect(guessMoneyInColumn(['Date', 'Description', 'Debit', 'Credit'])).toBe(3)
   })
 
+  it('does not read a card as a column of money', () => {
+    // `Debit Card` names the card, not a column of money; guessing it as the amount would put
+    // the wrong figure in every row of a file whose amount column is called something else.
+    expect(guessMapping(['Date', 'Description', 'Debit Card', 'Amount']).amount).toBe(3)
+    expect(guessMapping(['Date', 'Description', 'Debit Card']).amount).toBeUndefined()
+  })
+
   it('finds no money-in column in a single-amount file', () => {
     expect(guessMoneyInColumn(['Date', 'Description', 'Amount'])).toBeUndefined()
   })
