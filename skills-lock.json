@@ -6,6 +6,54 @@
       "sourceType": "github",
       "skillPath": "skills/analytics/SKILL.md",
       "computedHash": "f7f83a1c1c4ad904deba3164076b0407df00832463e93d998b36efe781f26867"
+    },
+    "tinyship-ai": {
+      "source": "saas-sources-org/tinyship-skills",
+      "sourceType": "github",
+      "skillPath": "skills/tinyship-ai/SKILL.md",
+      "computedHash": "a3ef616fb898d7a596991f886681d928c6737b3cac48e16f0c4c56b0f5235a66"
+    },
+    "tinyship-auth": {
+      "source": "saas-sources-org/tinyship-skills",
+      "sourceType": "github",
+      "skillPath": "skills/tinyship-auth/SKILL.md",
+      "computedHash": "9cc3f2cda4e924ae400dda56b1fd9e1844c8e2b9790e6937e59da88e6a99e129"
+    },
+    "tinyship-brand": {
+      "source": "saas-sources-org/tinyship-skills",
+      "sourceType": "github",
+      "skillPath": "skills/tinyship-brand/SKILL.md",
+      "computedHash": "7c88f40c3e6ceec2a9e9a6c0e56473148561c0c4e29bc8ab4ec9fbb195f971cc"
+    },
+    "tinyship-cloudflare": {
+      "source": "saas-sources-org/tinyship-skills",
+      "sourceType": "github",
+      "skillPath": "skills/tinyship-cloudflare/SKILL.md",
+      "computedHash": "918d8538dcc9f0fca6055914bd2ab6f48e82e84bb4d75893c4bf36ce2c86492f"
+    },
+    "tinyship-deploy": {
+      "source": "saas-sources-org/tinyship-skills",
+      "sourceType": "github",
+      "skillPath": "skills/tinyship-deploy/SKILL.md",
+      "computedHash": "b4031648efa3fe4f95fc5b02090711422f94d5cf6081c24c5202982e5c71a901"
+    },
+    "tinyship-feature": {
+      "source": "saas-sources-org/tinyship-skills",
+      "sourceType": "github",
+      "skillPath": "skills/tinyship-feature/SKILL.md",
+      "computedHash": "dc2d949bbc20dee679aa866a07b297f3d72ab82e50cb615f52e995de338fffe8"
+    },
+    "tinyship-payment": {
+      "source": "saas-sources-org/tinyship-skills",
+      "sourceType": "github",
+      "skillPath": "skills/tinyship-payment/SKILL.md",
+      "computedHash": "2ac6c9a1457f54fc2501f50a1f4487480ad0fb237c569bea734e9ae9eb018901"
+    },
+    "tinyship-setup": {
+      "source": "saas-sources-org/tinyship-skills",
+      "sourceType": "github",
+      "skillPath": "skills/tinyship-setup/SKILL.md",
+      "computedHash": "917dc9968f037373ea22b4a4fa2c5e77e317c18cc3cf3ed87dfc26c6cbe8db5f"
     }
   }
 }
