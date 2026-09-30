@@ -63,6 +63,7 @@ export const ofxToExcel = {
   fieldGuide: {
     title: "What Each Column in the Spreadsheet Means",
     intro: "Every OFX to Excel export lands in the same shape: one Transactions sheet, one row per transaction, and seven columns taken straight from the OFX record.",
+    introLink: { lead: "The same seven columns come out as ", text: "a plain CSV file", tail: " if the next step wants text rather than a workbook.", to: "/ofx-to-csv" },
     columnLabel: "Column",
     valueLabel: "What it holds",
     rows: [

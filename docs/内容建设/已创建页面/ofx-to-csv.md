@@ -206,3 +206,22 @@ sections={['howTo', 'about', 'format', 'fieldGuide', 'troubleshooting', 'useCase
 2. **密度 0.76% 跌出下限**（当时只有 4 次命中，且 3 次堆在标题里）—— 补到 10 次、分布到正文各块。
 
 **采纳审查的加分项**：加了那条 `.qbo` FAQ（链到 `/qbo-to-csv`，既接了 PAA 的“我手上是别的格式”困惑，也添一条内链）。
+
+**站主捉到的一个界面 bug（2026-09-30）**：页脚 OFX 列里 `OFX to Excel` 与 `OFX to CSV` 挤在同一行。
+根因：插入新链接时只匹配了 `<Link>` 自身，把第二个 `<Link>` 追加到了同一个 `<li>` 里（其他列都是每个链接一个 `<li>`）。
+已修为各自一个 `<li>`，并截图确认（无头浏览器 `agent-browser`，`ego-browser` 截图会超时）。
+**教训（验证盲区）**：接线新导航项时，不能只数 `href` 出现了几次 —— **必须查列表项包裹**（`<li>` 数 === 链接数），
+否则链接存在、位置却错。同类改动以后按这个验。
+
+**站主提出的反向内链（同日）**：新页指向了兄弟页，兄弟页却没有指向它，新页会显得孤立。
+选了 **三页**，每句都接在原文已经引出的问题上（不是硬插）：
+
+| 源页面 | 位置 | 锚文本 | 接在什么之后 |
+| --- | --- | --- | --- |
+| `/ofx-to-excel` | `fieldGuide.introLink` | `a plain CSV file` | “…seven columns taken straight from the OFX record.” → “The same seven columns come out as …” |
+| `/ofx-to-xlsx` | `format.bodyLink` | `OFX to CSV` | “write the amounts as real numbers on the way in.” → “If plain text is what the next tool wants instead, …” |
+| `/qif-to-csv` | `about.bodyLink` | `the OFX to CSV page` | “…there is no account to make before a QIF to CSV conversion will run.”（前文刚提过 QXF/QIF）→ “如果文件是 .qfx 而不是 .qif …” |
+
+三个锚文本各不相同（一个说产物、一个点名目的页、一个带 page 字），密度复测三页均仍在带内：
+**1.75% / 1.82% / 1.61%** ✓（加词但不加自己关键词，所以略降 ✓）。
+渲染比对：**只有这三页的 `<main>` 变化** ✓，首页正文仍为 3 条内链、未动 ✓。

@@ -52,6 +52,7 @@ export const ofxToXlsx = {
   format: {
     title: "OFX and XLSX Are Different Kinds of File",
     body: "OFX and XLSX are different kinds of file. An OFX statement is a stream of tagged records: each transaction nests inside a statement block, and the date, amount, and payee each live in their own tag. An XLSX workbook is a grid of cells. Excel can import XML, but it wants a flat, well-formed document and a mapping you build yourself. OFX 1.x, which many banks still export, is neither. That is the whole job of an OFX to XLSX converter: flatten the records into rows, map the tags to columns, and write the amounts as real numbers on the way in.",
+    bodyLink: { lead: "If plain text is what the next tool wants instead, ", text: "OFX to CSV", tail: " writes the same rows without the workbook around them.", to: "/ofx-to-csv" },
     points: [
       { title: "A statement stream, not a grid", body: "Transactions nest inside statement blocks, so there are no rows for Excel to read." },
       { title: "SGML and XML, not OOXML", body: "OFX 1.x leaves tags unclosed; .xlsx is a zipped XML package Excel reads natively." },

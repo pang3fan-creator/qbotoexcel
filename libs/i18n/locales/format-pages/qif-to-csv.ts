@@ -98,6 +98,7 @@ export const qifToCsv = {
   about: {
     title: "About QIF, and where the conversion runs",
     body: "QIF is an old format, and Quicken's own help says so: it describes QIF as a legacy format and notes that it is being replaced over time by QXF. It is still documented and still exported, which is reason enough for a page like this one to exist. The conversion runs in the tab you are reading: the file is parsed here, the CSV is built here, and nothing is uploaded, so no copy of your statements sits on a server and there is no account to make before a QIF to CSV conversion will run.",
+    bodyLink: { lead: "If the file you have from your bank is a .qfx rather than a .qif, ", text: "the OFX to CSV page", tail: " reads that one.", to: "/ofx-to-csv" },
     citation: { lead: "Quicken's Windows help describes the format and what replaces it: ", text: "exporting financial data to a QIF file", tail: ".", href: "https://info.quicken.com/win/export-data-from-quicken" },
   },
   cta: {
