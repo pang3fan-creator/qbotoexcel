@@ -32,9 +32,9 @@ A page that already exists (`/ofx-to-excel`) only needs the missing blocks fille
 A format page is `<FormatPage format="<key>" page={copy} sections={[...]} />`. The renderer has a fixed
 vocabulary of blocks; a page lists the ones it wants, once each, **in its own order**:
 
-`howTo` · `about` · `useCases` · `format` · `fieldGuide` · `excelWorkflow` · `troubleshooting` · `scenarios` · `faq` · `cta`
+`howTo` · `about` · `useCases` · `format` · `fieldGuide` · `excelWorkflow` · `troubleshooting` · `scenarios` · `faq`
 
-(`hero` + the converter widget are not optional and are not in `sections`.)
+`hero`, the converter widget and the closing `cta` band render on every format page and are **not** part of `sections`.
 
 Shapes: `howTo` = `title` + `intro` + **3 steps (plain strings)** + `closing` · `about` = `title` + `body`
 (+ optional `citation`) · `useCases` = `title` + `intro` + `items[]` (strings) · `format` = `title` + `body` + `points[]`
@@ -135,4 +135,5 @@ Verify in the **rendered artifact**, not the source diff: request the built HTML
 - **QIF field codes**: `N` = *"Number of the check. Can also be 'Deposit', 'Transfer', 'Print', 'ATM', 'EFT'."* `A` (address) holds up to 5 lines and is the format's only multi-line field; continuation lines exist only in `XS` (invoice line items), which is why `M` is not a continuation. A class is written after a slash (`Food/Groceries`). A repeated field code is read as the **last** value, matching *"the last row is used for import"*.
 - **Consequence for a future OFX/QFX → QIF page**: writing `<FITID>` into `N` conflicts with the meaning above — `N` is a check number, not an import id. Decide where the fit id goes *before* writing that page.
 - **The two directions fail differently.** Both read dates and amounts with the same reader, but in the QIF → Excel direction an unreadable value is passed through as text and **not** counted, while the statement direction drops the row and counts it. Never copy one page's failure wording onto the other.
+- **A CSV has no types at all.** `toCsv` joins `String(value)` — every cell is text. The amount is a *plain decimal string* (no symbol, no thousands separator, no DR/CR) and the date is `YYYY-MM-DD` *text*, which sorts correctly but is not a date value. A spreadsheet reads the decimal as a number and sorts the date on its own; that is a fact about the reader, not about the file. **Never write "dates and amounts written as values"** on a CSV page — three of the four CSV/QIF pages had to correct exactly that sentence, and `toXlsx` is the only writer that emits typed cells (`<v>` for numbers, `inlineStr` for everything else).
 - **Reader** (for reproducibility): `parseAmount` and `qifDateToIso` in `lib/qbo/`, with `rowSkipped` / `countSkippedRows` deciding what a conversion reports.

@@ -266,6 +266,7 @@ export default function Header({ className }: HeaderProps) {
               onToggle={() => setOpenNavGroup(openNavGroup === "ofx" ? null : "ofx")}
               links={[
                 { to: "/ofx-to-excel", label: t.header.navigation.ofx },
+                { to: "/ofx-to-csv", label: t.header.navigation.ofxCsv },
                 { to: "/ofx-to-xlsx", label: t.header.navigation.ofxXlsx },
                 { to: "/qfx-to-excel", label: t.header.navigation.qfxToExcel },
               ]}
@@ -398,6 +399,7 @@ export default function Header({ className }: HeaderProps) {
               <Link to="/qbo-to-xlsx" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.xlsx}</Link>
               <p className="px-1 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.header.navigation.ofxGroup}</p>
               <Link to="/ofx-to-excel" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.ofx}</Link>
+              <Link to="/ofx-to-csv" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.ofxCsv}</Link>
               <Link to="/ofx-to-xlsx" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.ofxXlsx}</Link>
               <Link to="/qfx-to-excel" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qfxToExcel}</Link>
               <p className="px-1 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.header.navigation.qifGroup}</p>

@@ -109,13 +109,13 @@ sections={['howTo', 'about', 'format', 'fieldGuide', 'troubleshooting', 'useCase
 
 | 块 | 内容计划 |
 | --- | --- |
-| `howTo` | 3 步：选 **.ofx 或 .qfx**（页面只接受这两种扩展名，与 `/ofx-to-excel` 一致；`.qbo` 是另一页）→ 转换（列出会读到哪 7 列）→ 下载 CSV。收尾句点明“文件没离开这台机器” |
+| `howTo` | 3 步：选 **.ofx 或 .qfx**（页面只接受这两种扩展名，与 `/ofx-to-excel` 一致；`.qbo` 是另一页）→ 转换（每个交易记录变成一行）→ **核对它报告的行数**再下载。收尾句说清楚产物：**金额是普通十进制、日期是 `YYYY-MM-DD` 文本**（不是“值”），并点明余额与币种不进 CSV |
 | `about` | OFX 是记录流、CSV 是平表；一份对账单里有什么，平表保得住什么。**外链 1** |
 | `format` | OFX vs CSV 的本质差别（记录流 vs 网格）：为什么不能直接双击打开 .ofx；为什么币种/余额/投资明细进不了 CSV |
 | `fieldGuide` | 7 列对照表：列名 → OFX 标签 → 注意点（`FITID` 缺失时用支票号；`TRNTYPE` 是什么；金额符号） |
 | `troubleshooting` | 0 行的三种原因（纯投资对账单 / 没有 `<STMTTRN>` / 编码声明与实际不符）；金额正负号；重复 `FITID`。**外链 2** |
 | `useCases` | CSV 拿去干什么：导入别的记账软件、做透视表、跟银行流水对账 |
-| `faq` | 先吃 PAA：How do I open an OFX file? / Do I need Excel installed? / Where did the currency and balance go? / Is my file uploaded?（+ 2–3 条自有） |
+| `faq` | 先吃 PAA：How do I open an OFX file? / Do I need Excel installed? / Where did the currency and balance go? / Is my file uploaded?（+ `.qbo` 那条，链到 `/qbo-to-csv`） |
 
 **微文案（转换器卡片）**：`Choose your OFX file` / `Drop a .ofx or .qfx here, or click to browse` / `Your file is read in this tab and never uploaded.` 等 —— 与兄弟页措辞区分开，**且不得提 `.qbo`**（本页 accept 列表不含它）。
 
@@ -190,3 +190,19 @@ sections={['howTo', 'about', 'format', 'fieldGuide', 'troubleshooting', 'useCase
 - [ ] **已收录页面逐字节比对**：拿上一个提交重新渲染做基线，归一化 SSR 时间戳后，只有新页与 sitemap / llms / 导航应有变化
 - [ ] 外链 1 条（FDX）可访问、且确实说了被引用的那句话
 - [ ] 文案零硬编码、零 em dash、正文零反引号
+
+---
+
+## 13. 实施记录（2026-09-30，第二步完成）
+
+**建的/改的 12 个文件**：`format-pages/ofx-to-csv-head.ts`（新）· `format-pages/ofx-to-csv.ts`（新）· `format-pages/index.ts` · `routes/(root)/ofx-to-csv.tsx`（新）· `routeTree.gen.ts`（构建自动重生）· `lib/breadcrumbs.ts` · `global-header.tsx`（桌面 + 移动）· `site-footer.tsx` · `llms[.]txt.ts` · `sitemap[.]xml.ts` · `en.ts`（3 个标签键）· 本大纲。
+
+**验证**：`pnpm build` ✓ · tsc 0 错误 ✓ · 定向测试 124/124 ✓ · **13 个已收录页面的 `<main>` 逐字节未变** ✓ · 新页 H1/7 列/FAQ 7=JSON-LD 7/导航 2 处/页脚/sitemap/llms 全部到位 ✓ · meta title 53 含品牌、description 157，均在带内 ✓ · 密度 **1.72%**（10 次命中，脚本判定 ok ✓）。
+
+**审查报回后修正的两处（写下来免得再犯）**：
+
+1. **“dates and amounts written as values”是假话** —— 三处都有（散文 closing / hero 副标题 / meta description），已全部改成
+   “金额是普通十进制、日期是 `YYYY-MM-DD` 文本”。已补进 `content-profile.md` §9（CSV 根本没有类型），因为四个兄弟页里三个都说过同一句。
+2. **密度 0.76% 跌出下限**（当时只有 4 次命中，且 3 次堆在标题里）—— 补到 10 次、分布到正文各块。
+
+**采纳审查的加分项**：加了那条 `.qbo` FAQ（链到 `/qbo-to-csv`，既接了 PAA 的“我手上是别的格式”困惑，也添一条内链）。

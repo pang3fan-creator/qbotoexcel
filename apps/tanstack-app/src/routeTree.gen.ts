@@ -26,6 +26,7 @@ import { Route as rootIndexRouteImport } from './routes/(root)/index'
 import { Route as rootAboutRouteImport } from './routes/(root)/about'
 import { Route as rootCsvToQifRouteImport } from './routes/(root)/csv-to-qif'
 import { Route as rootDashboardRouteImport } from './routes/(root)/dashboard'
+import { Route as rootOfxToCsvRouteImport } from './routes/(root)/ofx-to-csv'
 import { Route as rootOfxToExcelRouteImport } from './routes/(root)/ofx-to-excel'
 import { Route as rootOfxToXlsxRouteImport } from './routes/(root)/ofx-to-xlsx'
 import { Route as rootPaymentCancelRouteImport } from './routes/(root)/payment-cancel'
@@ -182,6 +183,11 @@ const rootCsvToQifRoute = rootCsvToQifRouteImport.update({
 const rootDashboardRoute = rootDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootOfxToCsvRoute = rootOfxToCsvRouteImport.update({
+  id: '/ofx-to-csv',
+  path: '/ofx-to-csv',
   getParentRoute: () => rootRouteRoute,
 } as any)
 const rootOfxToExcelRoute = rootOfxToExcelRouteImport.update({
@@ -577,6 +583,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof rootAboutRoute
   '/csv-to-qif': typeof rootCsvToQifRoute
   '/dashboard': typeof rootDashboardRoute
+  '/ofx-to-csv': typeof rootOfxToCsvRoute
   '/ofx-to-excel': typeof rootOfxToExcelRoute
   '/ofx-to-xlsx': typeof rootOfxToXlsxRoute
   '/payment-cancel': typeof rootPaymentCancelRoute
@@ -666,6 +673,7 @@ export interface FileRoutesByTo {
   '/about': typeof rootAboutRoute
   '/csv-to-qif': typeof rootCsvToQifRoute
   '/dashboard': typeof rootDashboardRoute
+  '/ofx-to-csv': typeof rootOfxToCsvRoute
   '/ofx-to-excel': typeof rootOfxToExcelRoute
   '/ofx-to-xlsx': typeof rootOfxToXlsxRoute
   '/payment-cancel': typeof rootPaymentCancelRoute
@@ -760,6 +768,7 @@ export interface FileRoutesById {
   '/(root)/about': typeof rootAboutRoute
   '/(root)/csv-to-qif': typeof rootCsvToQifRoute
   '/(root)/dashboard': typeof rootDashboardRoute
+  '/(root)/ofx-to-csv': typeof rootOfxToCsvRoute
   '/(root)/ofx-to-excel': typeof rootOfxToExcelRoute
   '/(root)/ofx-to-xlsx': typeof rootOfxToXlsxRoute
   '/(root)/payment-cancel': typeof rootPaymentCancelRoute
@@ -853,6 +862,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/csv-to-qif'
     | '/dashboard'
+    | '/ofx-to-csv'
     | '/ofx-to-excel'
     | '/ofx-to-xlsx'
     | '/payment-cancel'
@@ -942,6 +952,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/csv-to-qif'
     | '/dashboard'
+    | '/ofx-to-csv'
     | '/ofx-to-excel'
     | '/ofx-to-xlsx'
     | '/payment-cancel'
@@ -1035,6 +1046,7 @@ export interface FileRouteTypes {
     | '/(root)/about'
     | '/(root)/csv-to-qif'
     | '/(root)/dashboard'
+    | '/(root)/ofx-to-csv'
     | '/(root)/ofx-to-excel'
     | '/(root)/ofx-to-xlsx'
     | '/(root)/payment-cancel'
@@ -1292,6 +1304,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof rootDashboardRouteImport
+      parentRoute: typeof rootRouteRoute
+    }
+    '/(root)/ofx-to-csv': {
+      id: '/(root)/ofx-to-csv'
+      path: '/ofx-to-csv'
+      fullPath: '/ofx-to-csv'
+      preLoaderRoute: typeof rootOfxToCsvRouteImport
       parentRoute: typeof rootRouteRoute
     }
     '/(root)/ofx-to-excel': {
@@ -1837,6 +1856,7 @@ interface rootRouteRouteChildren {
   rootAboutRoute: typeof rootAboutRoute
   rootCsvToQifRoute: typeof rootCsvToQifRoute
   rootDashboardRoute: typeof rootDashboardRoute
+  rootOfxToCsvRoute: typeof rootOfxToCsvRoute
   rootOfxToExcelRoute: typeof rootOfxToExcelRoute
   rootOfxToXlsxRoute: typeof rootOfxToXlsxRoute
   rootPaymentCancelRoute: typeof rootPaymentCancelRoute
@@ -1856,6 +1876,7 @@ const rootRouteRouteChildren: rootRouteRouteChildren = {
   rootAboutRoute: rootAboutRoute,
   rootCsvToQifRoute: rootCsvToQifRoute,
   rootDashboardRoute: rootDashboardRoute,
+  rootOfxToCsvRoute: rootOfxToCsvRoute,
   rootOfxToExcelRoute: rootOfxToExcelRoute,
   rootOfxToXlsxRoute: rootOfxToXlsxRoute,
   rootPaymentCancelRoute: rootPaymentCancelRoute,
