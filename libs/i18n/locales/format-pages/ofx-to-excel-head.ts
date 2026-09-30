@@ -9,7 +9,9 @@
  */
 export const ofxToExcelHead = {
   metadata: {
-    title: "OFX to Excel Converter – Free & Private",
+    // 59 of the 60 characters allowed, brand suffix included. The next word added here fails
+    // tests/unit/seo/metadata-length.test.ts — shorten another part of the title first.
+    title: "OFX to Excel Converter – Seven Columns, Sorted",
     description: "Drop an OFX bank statement here and get a spreadsheet back. This free OFX to Excel converter runs in your browser, so your transactions are never uploaded.",
   },
   hero: {

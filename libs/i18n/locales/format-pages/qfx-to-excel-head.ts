@@ -9,7 +9,7 @@
  */
 export const qfxToExcelHead = {
   metadata: {
-    title: "QFX to Excel Converter – For Quicken Users",
+    title: "QFX to Excel Converter – Every Row, One Sheet",
     description: "Use this free QFX to Excel converter to turn a Quicken .qfx statement into one clean Excel sheet in your browser. No upload, no account, and nothing to install.",
   },
   hero: {

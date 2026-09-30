@@ -63,12 +63,17 @@ Not needed for format pages. The homepage carries its own section set (`hero`, `
 - Meta description: `<page>-head.ts` → `metadata.description`
 - OG/Twitter title+description are derived from the same two fields (`seoHead` `social` option)
 
-**Length conventions (measured from live pages):**
+**Length standard (owner, 2026-09-30):**
 
-| Field | Range | Live samples |
+| Field | Limit | How to use it |
 | --- | --- | --- |
-| meta title incl. brand suffix | 50–55 chars | home 50, qbo-to-csv 55, qbo-to-xlsx 52, ofx-to-excel 55, ofx-to-xlsx 52 |
-| meta description | 148–157 chars | home 148, qbo-to-csv 155, qbo-to-xlsx 150, ofx-to-excel 157, ofx-to-xlsx 152 |
+| meta title incl. brand suffix | **at most 60 characters** | aim near 60; the suffix ` \| QBOtoExcel` uses 13 of them |
+| meta description | **at most 160 characters** | aim near 160 |
+
+There is no other range. An earlier version of this section listed `50–55` and `148–157`, but those were **measurements of the
+pages as they happened to stand**, labelled "conventions", read back as a contract, and then used to justify an edit the owner
+had not asked for. They are deleted, here and everywhere. `tests/unit/seo/metadata-length.test.ts` enforces the two limits
+above and nothing else; "close to the cap" stays a writing judgement.
 
 The H1 field is **not** reused by navigation or cards — it can be long.
 
@@ -85,8 +90,13 @@ The H1 field is **not** reused by navigation or cards — it can be long.
 ```bash
 pnpm typecheck   # baseline: 0 errors
 pnpm build       # baseline: passes (Cloudflare Workers output)
-pnpm test        # baseline: 35 files / 320 tests (verified at 593fae0) — run once before committing
+pnpm test        # baseline: 36 files / 323 tests (recounted 2026-09-30; +3 is tests/unit/seo/metadata-length.test.ts) — run once before committing
 ```
+
+Anything that touches `metadata.title` or `metadata.description` must pass `tests/unit/seo/metadata-length.test.ts`:
+a rendered title (brand suffix included) stays within 60 characters and a description within 160, on every page.
+There is no lower bound — nearness to the cap is a judgement call, not a number — and the suite reports every offending
+page at once. One title shipped at 63 characters on 2026-09-30 before this file existed.
 
 Verify in the **rendered artifact**, not the source diff: request the built HTML and read the text, links and JSON-LD that actually reached the page.
 
@@ -99,13 +109,34 @@ Verify in the **rendered artifact**, not the source diff: request the built HTML
 ## 7. Site policies the skill must respect
 
 - **No hardcoded user-facing strings.** Every string comes from `libs/i18n/locales/en.ts`.
-- **Do not change copy on an existing live page** beyond what the current task explicitly authorises. The reason is not tidiness: these pages are indexed and may already be earning impressions, so an edit can change what the page says, or what a search engine believes it says, and the cost lands on traffic. This is **not a ban** on ever touching them. Decide the change first, keep it small, and make it on purpose. **Never change one as a side effect**: a shared component, a class or a translation key that a live page renders *is* a change to that page, so verify the live pages render byte-identically before and after (re-render the previous commit as the baseline — do not compare against a screenshot or a capture from an earlier round, which will lie to you). **Normalise the SSR hydration timestamp first** (the inline `u:1790675855368` changes on *every* build) or compare `<main>` only: without that, all thirteen pages report as changed and a real change hides in the noise.
+- **Do not change copy on an existing live page** beyond what the current task explicitly authorises. The reason is not tidiness: these pages are indexed and may already be earning impressions, so an edit can change what the page says, or what a search engine believes it says, and the cost lands on traffic. This is **not a ban** on ever touching them. Decide the change first, keep it small, and make it on purpose.
+  **What counts as indexed content, and the gate it needs** (owner, restated 2026-09-30): `metadata.title`,
+  `metadata.description`, `hero.title` (the H1), every prose block, and every FAQ question and answer. A change to any of
+  them needs the owner **told before the edit and asked for approval** — name the page and the field, then wait. **Code is
+  not covered by this rule**: tests, scripts, types, refactors, build config and docs can be changed without asking.
+  **The failure this rule exists to stop**: on 2026-09-30 an agent read a "148–157 description band" in this very file,
+  concluded a 160-character *live* description violated it, and trimmed it — indexed content, changed unasked, on the
+  strength of a number the agent itself had written down two rounds earlier. Nobody had asked for that edit, and the
+  "band" turned out to be a measurement of the pages as they stood, not a standard. Both were undone. **Do not reason your
+  way to an edit on an indexed field. Ask.** **Never change one as a side effect**: a shared component, a class or a translation key that a live page renders *is* a change to that page, so verify the live pages render byte-identically before and after (re-render the previous commit as the baseline — do not compare against a screenshot or a capture from an earlier round, which will lie to you). **Normalise the SSR hydration timestamp first** (the inline `u:1790675855368` changes on *every* build) or compare `<main>` only: without that, all thirteen pages report as changed and a real change hides in the noise.
 - **Never state a number, price, limit or capability that cannot be verified against the site's own facts.**
 - `meta keywords` is never emitted anywhere (removed site-wide on purpose).
 - UI is **shadcn-first**: official `@shadcn` registry, components in `libs/react-shared/ui/`. `libs/react-shared/components/magicui/*` is frozen.
 - **Align the chrome; never align the content.** The design system is shared on purpose: the hero band, the converter card, the header, the footer, section spacing and the alternating tint. What is *not* shared is the page's own composition — how many sections it has, in what order, how long each one is, how many points or rows or cards it carries, where its links sit. Two pages that share a hero and a card and share nothing else is the goal. Two pages that share a shape are drift, and drift across a dozen pages is how a site turns into bulk output.
 - **Length is decided by the topic, not by a convention.** There is no site word band and no target to hit. The estimate comes from the outline: after the SERP evidence and the competitive gap, write out what this page needs to say, and the length falls out of that. If the topic needs 2,000 words, write 2,000; if it needs 900, write 900. What gets checked afterwards is the density band (1%–3%, length-weighted), the absence of stuffing, and whether it reads like a person wrote it — never a word count measured against another page. **Do not open a sibling page's copy to see how long a section should be or how many points it should have.** (The sibling is legitimate evidence for exactly one thing: whether a keyword is already claimed.)
 - **The density denominator is what the first crawl sees.** Count the visible copy in the pre-rendered HTML: H1, hero subtitle, section headings, prose, tables, FAQ questions and answers, the CTA, and the converter card's statically rendered labels (title, description, dropzone, file hint, convert button, privacy line). Do **not** count meta fields, navigation, footer, boilerplate, or any string that appears only in a transient or conditional state — the loading label, the three error messages, the success line, and the download buttons, which render only after a conversion (`qbo-converter.tsx` gates them behind `transactions.length > 0`). The rule exists because the same page was counted two ways in one round: **1,583 from the artifact, 1,631 from the i18n file** — a 48-word spread made entirely of strings no crawler ever sees. Quote the artifact number, and say which extraction produced it. Same extraction every page, so the numbers stay comparable across pages.
+  **The extraction, in commands**, so that two people get the same denominator:
+
+```bash
+pnpm build
+# serve the built worker and fetch each page to /tmp/<page>.html, then reduce it to visible copy:
+#   take <main>, drop <script>/<style>, strip tags, unescape entities, collapse whitespace -> /tmp/<page>.txt
+node ~/.agents/skills/content-builder/scripts/density.mjs --keyword "<the page's keyword>" --text page=/tmp/<page>.txt
+```
+
+  **Report words and hits beside the percentage** — `2121 words / 11 hits / 1.30%`, never a bare percentage. Three review
+  rounds have gone into reconciling density figures that could not be checked against each other: two extractions were in
+  play, and one number arrived without its inputs.
 - **Links are writing decisions, not page furniture.** How many internal and external links a page carries, and where each one sits, is settled sentence by sentence while writing: an internal link goes where the prose has just raised the reader's next question, and a citation goes next to the claim it supports, because an external source is there to make *that claim* checkable. There is no per-page-type position for a link and no target count; zero in a section is a normal outcome. The constraints that are real are these: an internal link resolves to a page in the same language, the page has a crawlable entry point (the header, footer and sitemap already provide one, so the body needs no minimum), and an external source is reachable and actually says what it is cited for. **Anchor text** has two shapes that work, both already in use: (a) name the destination, in the words that page uses for itself (`the QIF to CSV converter`); (b) let the lead clause carry the topic and let the anchor carry the reason to click (`…the plain CSV version of this page, if a table without a workbook is what you are after`). What does not work: a negative (`the other direction needs no column mapping`) or any phrase that points back at the current page — the reader has to infer the destination, and a search engine gets no signal about it. The **homepage** carries three in-body prose links and does not grow that number; its footer already reaches every page.
 - **Format pages are still composed per page.** Each route passes its own ordered `sections` list to `format-page.tsx`, and any paragraph may carry one internal link (`introLink` / `bodyLink`, or a FAQ `answerLink`) or none.
 - **Commits and pushes require explicit owner consent.**
@@ -134,6 +165,57 @@ Verify in the **rendered artifact**, not the source diff: request the built HTML
 
 - **QIF field codes**: `N` = *"Number of the check. Can also be 'Deposit', 'Transfer', 'Print', 'ATM', 'EFT'."* `A` (address) holds up to 5 lines and is the format's only multi-line field; continuation lines exist only in `XS` (invoice line items), which is why `M` is not a continuation. A class is written after a slash (`Food/Groceries`). A repeated field code is read as the **last** value, matching *"the last row is used for import"*.
 - **Consequence for a future OFX/QFX → QIF page**: writing `<FITID>` into `N` conflicts with the meaning above — `N` is a check number, not an import id. Decide where the fit id goes *before* writing that page.
-- **The two directions fail differently.** Both read dates and amounts with the same reader, but in the QIF → Excel direction an unreadable value is passed through as text and **not** counted, while the statement direction drops the row and counts it. Never copy one page's failure wording onto the other.
+- **The two directions fail differently.** They share one reader for dates and amounts, but they do different things when it cannot read a value. **Reading a QIF** pushes the record through with the amount kept as text and **not** counted. **Writing a QIF** (`toQif`) is the strict one: `rowSkipped` leaves out any row whose date or amount will not survive the trip and `countSkippedRows` counts it, so the caller can say so instead of the file silently failing to import. **Reading a statement** (OFX/QFX/QBO) is neither: `parseStatementFile` is a plain map over `<STMTTRN>` blocks and drops nothing, which is what lets a QFX-era page promise a row per transaction. Never copy one page's failure wording onto the other — and check which of the three directions a sentence is about before writing it.
 - **A CSV has no types at all.** `toCsv` joins `String(value)` — every cell is text. The amount is a *plain decimal string* (no symbol, no thousands separator, no DR/CR) and the date is `YYYY-MM-DD` *text*, which sorts correctly but is not a date value. A spreadsheet reads the decimal as a number and sorts the date on its own; that is a fact about the reader, not about the file. **Never write "dates and amounts written as values"** on a CSV page — three of the four CSV/QIF pages had to correct exactly that sentence, and `toXlsx` is the only writer that emits typed cells (`<v>` for numbers, `inlineStr` for everything else).
 - **Reader** (for reproducibility): `parseAmount` and `qifDateToIso` in `lib/qbo/`, with `rowSkipped` / `countSkippedRows` deciding what a conversion reports.
+
+---
+
+## 10. Titles, and the words that are not the main keyword
+
+### 10.1 A page title is one main word plus a property of the *output*
+
+`metadata.title` carries exactly two parts; the brand is appended by `lib/seo.ts` as ` | QBOtoExcel`.
+
+- ✓ **A property of the artifact** (it says what the reader gets): `Rows You Can Sort`, `Any Column Order`, `One Clean Sheet`,
+  `Sorted Rows, Real Numbers`, `Every Row, One Sheet`, `One Sheet, No Formulas`, `Seven Columns, No Cleanup`
+- ✗ **A property of the site** (it says how we are): `No Upload Needed`, `Free & Private`, `For Quicken Users`, `Export to Excel`.
+  These belong in the description and the FAQ, not in the title.
+
+The standard is section 3: **a rendered title — brand suffix included — is at most 60 characters, and a description at most
+160, with both sitting near the cap where the page's message allows it.** Do not invent a lower bound or a band: this
+section previously listed `120–160` for descriptions and `50–55` for titles, both of which were made up here, both of
+which blocked edits that were fine, and the first of which waved through one that was not. `tests/unit/seo/metadata-length.test.ts`
+holds exactly the two limits. A title carries no second keyword (see 10.3), which is what keeps it short enough to use.
+
+### 10.2 Why: four pages were getting rewritten (measured 2026-09-30)
+
+Reading the titles Google actually *displayed* for `site:qbotoexcel.com`, four pages came back rewritten, all in the same way:
+the tail phrase was hoisted to the front and the brand pushed into the middle.
+
+| Page | What we wrote | What Google displayed |
+| --- | --- | --- |
+| `/qif-to-excel` | `QIF to Excel Converter – No Upload Needed` | `No Upload Needed \| QBOtoExcel - QIF to Excel Converter` |
+| `/qfx-to-excel` | `QFX to Excel Converter – For Quicken Users` | `For Quicken Users \| QBOtoExcel - QFX to Excel Converter` |
+| `/qbo-to-xlsx` | `QBO to XLSX Converter – Export to Excel` | `Export to Excel \| QBOtoExcel - QBO to XLSX Converter` |
+| `/ofx-to-excel` | `OFX to Excel Converter – Free & Private` | `Free & Private \| QBOtoExcel - OFX to Excel Converter` |
+
+**This is a hypothesis, not a rule.** Three of the five titles Google left alone also end in a site property (`Free & Local`,
+`Nothing Uploaded`, `Export Transactions`), and a `site:` listing is only a sample of what Google shows *for that query* —
+some other query may get a different title. Rewriting is **not** a penalty. The rule in 10.1 is the direction that costs nothing to follow.
+
+### 10.3 Alias words go into the prose, never into the title
+
+A word that means the same thing as the page's main keyword (`quickbooks export to excel` on the homepage, `quicken to excel`
+on `/qif-to-excel`) is folded in through the body or a FAQ item, **not** by adding a second keyword to the title — a second
+keyword is exactly the raw material a rewrite works from. A page never needs a second page for a word it can answer.
+
+An alias sentence is only allowed when it is true *as a statement about the format*:
+
+- ✓ `A .qbo file is what QuickBooks writes when you export a Web Connect file.`
+- ✗ Anything that exists only to hold the keyword, such as "many people search for QuickBooks to Excel".
+
+⚠️ **Added words dilute density, so pair them with the page's own keyword.** Both alias edits on 2026-09-30 raised the
+page's density rather than lowering it (`/qif-to-excel` 1.21% → 1.30%, homepage 1.68% → 1.76%) because each new sentence
+contains that page's main word. **`title` and `description` are not counted** — they live outside `<main>` — so retitling
+is density-neutral.

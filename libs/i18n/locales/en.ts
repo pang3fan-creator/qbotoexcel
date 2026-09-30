@@ -1605,6 +1605,7 @@ export const en = {
         { question: "How do I convert QBO to CSV?", answer: "Upload the file, convert it in your browser, then download the CSV result." },
         { question: "How do I convert QBO to XLSX?", answer: "Upload the file, convert it in your browser, then download the XLSX result, which opens directly in Excel." },
         { question: "Do I need QuickBooks to use this?", answer: "No. The conversion runs in your browser, so you can convert without installing QuickBooks." },
+        { question: "Can I convert a QuickBooks export to Excel?", answer: "Yes. A .qbo file is what QuickBooks writes when you export a Web Connect file. Drop it on the converter above and the QBO to Excel conversion returns one row per transaction, with no QuickBooks installed on this machine and nothing uploaded." },
         { question: "Is my financial data safe?", answer: "Yes. Your QBO file is processed locally and is not uploaded to our server." },
         { question: "What fields are in the output?", answer: "Date, transaction type, amount, name, memo, transaction ID, and account." },
         { question: "Is it free?", answer: "Yes, it is free to use. On a single QBO file, there is no charge." },

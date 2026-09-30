@@ -9,7 +9,7 @@
  */
 export const qboToXlsxHead = {
   metadata: {
-    title: "QBO to XLSX Converter – Export to Excel",
+    title: "QBO to XLSX Converter – Values, Not Formulas",
     description: "Convert a QuickBooks QBO file to a QBO to XLSX workbook in your browser. Each transaction becomes a row in Excel, ready to sort, filter, and total up.",
   },
   hero: { title: "QBO to XLSX Converter", subtitle: "Convert a QuickBooks QBO file into an Excel-compatible XLSX workbook in your browser." },
