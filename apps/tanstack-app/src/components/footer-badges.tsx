@@ -49,6 +49,14 @@ export function FooterBadges() {
   // the same height inside the chip, so the declared numbers only keep the aspect ratio.
   const badges: Badge[] = [
     {
+      href: 'https://kittylaunch.com/p/qbo-to-excel-converter?utm_source=badge',
+      src: 'https://kittylaunch.com/api/public/badges/launch_badge.svg?style=pill&theme=light',
+      alt: t.home.footer.verifiedByKittyLaunch,
+      rel: 'noopener noreferrer nofollow',
+      width: 156,
+      height: 40,
+    },
+    {
       href: 'https://launchzone.co/tools/qbotoexcel',
       src: 'https://launchzone.co/badge.svg',
       alt: t.home.footer.featuredOnLaunchZone,
