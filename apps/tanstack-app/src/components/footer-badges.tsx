@@ -49,6 +49,14 @@ export function FooterBadges() {
   // the same height inside the chip, so the declared numbers only keep the aspect ratio.
   const badges: Badge[] = [
     {
+      href: 'https://launchzone.co/tools/qbotoexcel',
+      src: 'https://launchzone.co/badge.svg',
+      alt: t.home.footer.featuredOnLaunchZone,
+      rel: 'noopener noreferrer nofollow',
+      width: 114,
+      height: 40,
+    },
+    {
       href: 'https://www.aitoolzdir.com',
       title: t.home.footer.aiToolzDirName,
       content: (

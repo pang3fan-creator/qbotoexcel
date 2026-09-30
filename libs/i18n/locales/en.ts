@@ -1639,6 +1639,7 @@ export const en = {
       terms: "Terms of Service",
       about: "About",
       contact: "Contact",
+      featuredOnLaunchZone: "Featured on LaunchZone",
       aiToolzDirName: "AI Toolz Dir",
       whatIsAiToolsName: "What Is Ai Tools",
       nextLaunchTop1Winner: "Next Launch Top 1 Daily Winner",
