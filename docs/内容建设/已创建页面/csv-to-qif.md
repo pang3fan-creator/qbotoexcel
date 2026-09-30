@@ -14,7 +14,7 @@
 | URL | `/csv-to-qif`（已建、已接线，本轮只写文案） |
 | 语言 | 英文（站内唯一语言） |
 | 读者 | 手里有一个 **银行导出的 CSV**，要把它导进 Quicken / GnuCash / MoneyDance / YNAB / Banktivity 的人 |
-| 注册表状态 | 第 107 行：站主 KP 实测 **100–1000/月**、竞争低；同簇 11 个长尾词 |
+| 注册表状态 | registry：站主 KP 实测 **100–1000/月**、竞争低；同簇 11 个长尾词 |
 | 冲突检查 | ✅ 无。全站只有本页认领 `csv to qif`。`/qbo-to-csv` 是**反向**（QBO→表格），`/qif-to-excel` 是**反格式**（QIF→表格），三者互不重叠（边界见 §12） |
 | 完成的样子 | 上传 → 映射被猜中 → 预览 → 下载 `.qif`；文案逐条与代码对得上，且**说得清为什么不能直接导 CSV** |
 
@@ -225,7 +225,7 @@ H1 ×1 · hero 副标题 ×1 · `howTo` H2 ×1 · `fieldGuide` intro ×1 · `abo
 | `apps/tanstack-app/src/components/tools/csv-to-qif-tool.tsx` | （若 §13 ② 选 (a)）预览的日期列改为显示 `isoToQifDate` 的值（转不出则显示原文 + `Left out`），金额列改为按 `toFixed(2)` 显示 —— 字符串字段本来就是原样写出，不用动。`isoToQifDate` 已导出 ✓；`toNumericAmount` 目前是 `qif.ts` 私有（`:272`），**需导出**（或加一个 `writtenAmount` helper）供预览复用，保证“预览的判断”与“写出的判断”是同一套 |
 | `apps/tanstack-app/src/routes/(root)/csv-to-qif.tsx` | 改走共享 `FormatPage`（同 `/qif-to-excel` 做法）：`sections={['howTo','fieldGuide','about','format','troubleshooting','faq']}`、`converter={<CsvToQifTool copy={t.csvToQif.tool} />}`、`faqItems` |
 | `apps/tanstack-app/src/components/tools/csv-to-qif-page.tsx` | **删除**（被孤立的独立页组件，迁完就成孤儿 —— 同 `/qif-to-excel` 上一轮的做法） |
-| `docs/内容建设/关键词家族.md` | 第 107 行状态改为已写文案；**顺带修第 106 行**（`qif to excel` 还写着“文案待做”，实际已完成） |
+| `docs/内容建设/关键词.md` | 把 `csv to qif` 那行状态改为已写文案；**顺带修 `qif to excel` 那行**（还写着“文案待做”，实际已完成） |
 | `docs/内容建设/待办清单.md` | 勾掉本页；记录新发现 |
 | `apps/tanstack-app/src/routes/llms[.]txt.ts` | ✅ **已复核，无需改**（首段已覆盖 `.qif`/CSV→QIF） |
 

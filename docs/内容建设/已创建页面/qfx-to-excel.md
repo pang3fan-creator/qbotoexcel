@@ -30,7 +30,7 @@
 | `/ofx-to-xlsx`（兄弟页，不动文案） | `ofx to xlsx` | **输出文件本身**（单表、列、兼容性） |
 | `/`（首页） | `qbo to excel` | QuickBooks QBO |
 
-**必读背景**：registry（`关键词家族.md`）把 `qfx to excel` 定性为**品牌衍生词**（KD 21.7，Keyword Planner 实测 **10–100/月**、竞争低）——"截流 Quicken 用户"，不是正面争的通用头部词。**本页按"补矩阵 + 接住 Quicken 用户"来做，不追求大流量。**
+**必读背景**：registry（`关键词.md`）把 `qfx to excel` 定性为**品牌衍生词**（KD 21.7，Keyword Planner 实测 **10–100/月**、竞争低）——"截流 Quicken 用户"，不是正面争的通用头部词。**本页按"补矩阵 + 接住 Quicken 用户"来做，不追求大流量。**
 
 ---
 
@@ -243,7 +243,7 @@ keyword_length(qfx to excel) = 2.5   （qfx=1，to=0.5，excel=1）
 | 2 | `apps/tanstack-app/src/routes/sitemap[.]xml.ts` **+** `routes/(root)/qfx-to-excel.tsx` | ✅ 已完成：`lastmod`（sitemap）**和** `pageGraph` 的 `datePublished` / `dateModified`（route）**一起**改为落地日 `2026-09-28`，schema 与 sitemap 一致 |
 | 3 | 路由 / 组件 / header / footer / llms.txt / breadcrumbs | ✅ 已在 Phase 1 完成，**本轮不动** |
 | 4 | `/ofx-to-excel`、`/ofx-to-xlsx` 文案 | ❌ **不动**（契约） |
-| 5 | `docs/内容建设/关键词家族.md` | ⚠️ **冻结**（内容建设流程只读不改）；登记行**已于 2026-09-28 录入**，见该文档 §六 Registry |
+| 5 | `docs/内容建设/关键词.md` | **登记表只读**（内容建设流程不改；数据与登记行由站主提供）；登记行**已于 2026-09-28 录入**，见 `关键词.md` §3 |
 | 6 | 验收 | `pnpm build` → `pnpm typecheck` → 全量 `pnpm test`，再核对渲染产物与密度 |
 
 ---

@@ -32,7 +32,7 @@
 | `/csv-to-qif`（**反向页**，本轮不做） | `csv to qif` | **反方向**：把表格写成 `.qif`。与本页方向相反、关键词不同，**不冲突** |
 | `/`（首页） | `qbo to excel` | QuickBooks QBO |
 
-**必读背景**：registry（`关键词家族.md` §六）把 `qif to excel` 定性为**新输入家族**（KD 18.8；站主 Keyword Planner 实测 **100–1000/月、竞争低、年同比 +900%**）。本页按"**补齐矩阵 + 接住 QIF 用户**"来做，不追求大流量；**不宣称"隐私"是本站独占**（见 §3）。
+**必读背景**：registry（`关键词.md` §3 登记表）把 `qif to excel` 定性为**新输入家族**（KD 18.8；站主 Keyword Planner 实测 **100–1000/月、竞争低、年同比 +900%**）。本页按"**补齐矩阵 + 接住 QIF 用户**"来做，不追求大流量；**不宣称"隐私"是本站独占**（见 §3）。
 
 ---
 
@@ -282,7 +282,7 @@ keyword_length(qif to excel) = 2.5   （qif=1，to=0.5，excel=1）
 | 4 | `routes/(root)/qif-to-excel.tsx` | 元数据路径改为 `t.formatPages.qifToExcel.metadata`；**把 FAQ 传给 `pageGraph.faqItems`**（补 `FAQPage`） |
 | 5 | `routes/llms[.]txt.ts` | 修**两处已不成立的话**：①第 32 行的字段清单（现在写的是一律 `date/type/amount/…`，对 QIF 页是错的）→ 改为按格式说明；②首段"converts QuickBooks `.qbo` and bank `.ofx`"→ 补上 `.qif` / `.qfx` / CSV→QIF |
 | 6 | `routes/sitemap[.]xml.ts` **+** `routes/(root)/qif-to-excel.tsx` | `lastmod` 与 `datePublished`/`dateModified` **一起**改为实际落地日 |
-| 7 | `docs/内容建设/关键词家族.md` | Registry 该行状态改为"已上线 + 落地日"（站主授权代录） |
+| 7 | `docs/内容建设/关键词.md` | Registry 该行状态改为"已上线 + 落地日"（站主授权代录） |
 | 8 | `docs/内容建设/待办清单.md` | 勾掉本次关闭的两项（H1 命名、llms.txt 假声明） |
 | 9 | 兄弟页文案 / `/csv-to-qif` | ❌ **本轮不动**（`/csv-to-qif` 需要它自己的关键词流程） |
 

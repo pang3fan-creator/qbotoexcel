@@ -199,7 +199,7 @@
 5. `apps/tanstack-app/src/components/site-footer.tsx` → QIF 列
 6. `apps/tanstack-app/src/routes/sitemap[.]xml.ts` → 路径 + `lastmod: 2026-09-29`
 7. `apps/tanstack-app/src/routes/llms[.]txt.ts` → 一行页面说明
-8. `docs/内容建设/关键词家族.md` → 登记一行（站主授权代录）
+8. `docs/内容建设/关键词.md` → 登记一行（站主授权代录）
 9. **引擎零改动**：`parseQif` / `qifHeaders` / `toCsv` 均已存在，本页不碰 `qif.ts`、`converter.ts`
 
 ---
