@@ -49,6 +49,14 @@ export function FooterBadges() {
   // the same height inside the chip, so the declared numbers only keep the aspect ratio.
   const badges: Badge[] = [
     {
+      href: 'https://devhub.best/projects/qbotoexcel?utm_source=badge',
+      src: 'https://r2.direasy-multi-tenant.focusapps.app/uploads/616d0b1a-3979-4b8c-94d1-b4f1fedd3ead/1783239702078/53yqmim54zv/featured-on-light.svg',
+      alt: t.home.footer.featuredOnDevHub,
+      rel: 'noopener noreferrer nofollow',
+      width: 136,
+      height: 40,
+    },
+    {
       href: 'https://smolhunt.com/projects/qbotoexcel?utm_source=badge',
       src: 'https://smolhunt.com/smolhunt/images/badges/featured-on-light.svg',
       alt: t.home.footer.featuredOnSmolHunt,
