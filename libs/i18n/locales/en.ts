@@ -1641,6 +1641,7 @@ export const en = {
       terms: "Terms of Service",
       about: "About",
       contact: "Contact",
+      listedOnBoostDomainRating: "Listed on BoostDomainRating",
       featuredOnSitePatent: "Featured on SitePatent",
       featuredOnMediaProNet: "Featured on MEDIAPRONET",
       featuredOnCodeTrendy: "Featured on CodeTrendy",

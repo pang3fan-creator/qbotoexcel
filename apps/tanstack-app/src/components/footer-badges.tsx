@@ -49,6 +49,14 @@ export function FooterBadges() {
   // the same height inside the chip, so the declared numbers only keep the aspect ratio.
   const badges: Badge[] = [
     {
+      href: 'https://boostdomainrating.com/item/qbotoexcel.com?utm_source=badge',
+      src: 'https://boostdomainrating.com/api/badge/qbotoexcel.com',
+      alt: t.home.footer.listedOnBoostDomainRating,
+      rel: 'noopener noreferrer nofollow',
+      width: 206,
+      height: 40,
+    },
+    {
       href: 'https://sitepatent.com/?utm_source=qbotoexcel.com&utm_medium=badge',
       src: 'https://sitepatent.com/api/badge?style=classic',
       alt: t.home.footer.featuredOnSitePatent,
