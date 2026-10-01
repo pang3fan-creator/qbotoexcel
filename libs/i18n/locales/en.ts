@@ -1641,6 +1641,7 @@ export const en = {
       terms: "Terms of Service",
       about: "About",
       contact: "Contact",
+      listedOnLaunchpadly: "Listed on Launchpadly",
       featuredOnPostYourStartup: "Featured on PostYourStartup",
       featuredOnLaunchZone: "Featured on LaunchZone",
       aiToolzDirName: "AI Toolz Dir",

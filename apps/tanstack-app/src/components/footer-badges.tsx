@@ -49,6 +49,14 @@ export function FooterBadges() {
   // the same height inside the chip, so the declared numbers only keep the aspect ratio.
   const badges: Badge[] = [
     {
+      href: 'https://launchpadly.co/startup/qbotoexcel?ref=badge',
+      src: 'https://launchpadly.co/embed/badges/startup/qbotoexcel.svg?variant=listed-on',
+      alt: t.home.footer.listedOnLaunchpadly,
+      rel: 'noopener noreferrer nofollow',
+      width: 217,
+      height: 40,
+    },
+    {
       href: 'https://postyourstartup.co/startup/qbotoexcel?ref=badge',
       src: 'https://postyourstartup.co/api/badge/qbotoexcel?theme=light',
       alt: t.home.footer.featuredOnPostYourStartup,
