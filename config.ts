@@ -45,9 +45,11 @@ export const config = {
       /**
        * Logo icon URL (path relative to public folder or absolute URL)
        * Recommended size: 40x40px for square icon
+       * The 192px icon from the favicon set, which covers this logo at up to 6x pixel density
+       * and carries the same artwork as the favicon, the manifest and the structured data.
        * @example '/logo.svg' or 'https://example.com/logo.png'
        */
-      iconUrl: '/logo.svg',
+      iconUrl: '/android-chrome-192x192.png',
 
       /**
        * Full logo image URL (optional, includes icon and text)
@@ -60,9 +62,12 @@ export const config = {
       /**
        * Custom CSS classes for the icon container
        * Use this to add background color, border, rounded corners, padding, etc.
+       * Empty because the logo carries its own: the icon is a coloured disc on a transparent
+       * square, so a container background and padding would only draw a second disc of the same
+       * colour around the first and shrink the mark inside it.
        * @example 'bg-primary rounded-full p-1' or 'bg-white shadow-sm rounded-lg'
        */
-      iconClassName: 'bg-chart-1 rounded-full p-2' as string,
+      iconClassName: '' as string,
     },
 
     /**
