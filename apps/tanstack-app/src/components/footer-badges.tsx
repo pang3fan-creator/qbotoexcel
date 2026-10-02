@@ -49,6 +49,14 @@ export function FooterBadges() {
   // the same height inside the chip, so the declared numbers only keep the aspect ratio.
   const badges: Badge[] = [
     {
+      href: 'https://findtop.tools/projects/qbotoexcel?utm_source=badge',
+      src: 'https://findtop.tools/findtoptools/images/badges/featured-on-light.svg',
+      alt: t.home.footer.featuredOnFindTopTools,
+      rel: 'noopener noreferrer nofollow',
+      width: 136,
+      height: 40,
+    },
+    {
       href: 'https://1000tools.best/projects/qbotoexcel?utm_source=badge',
       src: 'https://1000tools.best/images/badges/featured-on-light.svg',
       alt: t.home.footer.featuredOn1000Tools,
