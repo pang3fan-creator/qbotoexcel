@@ -1641,6 +1641,7 @@ export const en = {
       terms: "Terms of Service",
       about: "About",
       contact: "Contact",
+      featuredOnSmolStartup: "Featured on Smol Startup",
       featuredOnShipThing: "Featured on ShipThing",
       featuredOnSmolLaunchpad: "Featured on Smol LaunchPad",
       featuredOnFindTopTools: "Featured on Find Top Tools",
