@@ -1,6 +1,6 @@
 # Product marketing context: QBOtoExcel
 
-Document version: v1 · Last updated: 2026-09-23
+Document version: v2 · Last updated: 2026-10-03
 
 > Read by the marketing skills (`analytics`, `attribution`, `ab-testing`, …) before they
 > ask anything. Keep it factual — if a claim is not verifiable against the live site, it
@@ -66,9 +66,14 @@ Copy for both lives in `libs/i18n/locales/en.ts` (`pricing.*`), which is also wh
 
 ## Channels in use
 
-Search (primary), directory listings (a badge wall on the homepage, all `nofollow`), and
-AI answer surfaces via `llms.txt`. Social and email are not running yet.
+Search (primary), directory listings (exchange badges kept on an unlinked, `noindex`
+`/partners` page — all `nofollow`, absent from the sitemap and linked from nowhere), and
+AI answer surfaces via `llms.txt`. New exchange badges go on `/partners`, never the
+homepage. Social and email are not running yet.
 
 ## Changelog
 
+- v2 · 2026-10-03 — directory badges moved off the homepage to an unlinked, `noindex`
+  `/partners` page (`nofollow`, absent from the sitemap): the wall no longer sits on any
+  crawlable path, and new exchange badges are added there.
 - v1 · 2026-09-23 — first version. Product, audience, positioning, funnel, pricing, compliance constraints and channels, each checked against the live site or the code.

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { useTranslation } from '@/hooks/use-translation'
+import { partners } from '@libs/i18n/locales/partners'
 
 interface BadgeBase {
   href: string
@@ -15,9 +15,9 @@ type Badge = BadgeBase &
   )
 
 /**
- * The chip every badge sits in. The strip collects 23 badges designed by 23 different
- * sites; without a shared frame they read as 23 unrelated decorations. One box, one
- * height and one border is what turns them into a strip.
+ * The chip every badge sits in. The wall collects badges designed by dozens of
+ * different sites; without a shared frame they read as unrelated decorations. One
+ * box, one height and one border is what turns them into a set.
  */
 const BADGE_CHIP =
   'inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-lg border border-[#E8E8E8] bg-white px-3'
@@ -34,24 +34,19 @@ const BADGE_CHIP =
 const BADGE_TONE = 'grayscale opacity-75 transition duration-200 hover:grayscale-0 hover:opacity-100'
 
 /**
- * Directory badge strip. Homepage-only: the (root) layout renders it through
- * SiteFooter only on `/`. Every outbound link is nofollow.
+ * Directory badge wall for the noindex `/partners` page. The page is unlinked
+ * (orphan) and absent from the sitemap; every outbound link is nofollow.
  *
- * Capped at `max-w-3xl` rather than filling the footer: the strip is a credibility
- * signal, not a feature, and a narrower window shows four badges instead of nine on a
- * wide screen. The rest stay reachable by scrolling, and mobile is unaffected because
- * its viewport is already narrower than the cap.
+ * Renders a bare wrapping grid — the page owns padding and width.
  */
-export function FooterBadges() {
-  const { t } = useTranslation()
-
+export function PartnersBadges() {
   // Newest badge first. Display dimensions are the artwork's own; every badge renders at
   // the same height inside the chip, so the declared numbers only keep the aspect ratio.
   const badges: Badge[] = [
     {
       href: 'https://smolstartup.com/projects/qbotoexcel?utm_source=badge',
       src: 'https://smolstartup.com/smolstartup/images/badges/featured-on-light.svg',
-      alt: t.home.footer.featuredOnSmolStartup,
+      alt: partners.badges.featuredOnSmolStartup,
       rel: 'noopener noreferrer nofollow',
       width: 136,
       height: 40,
@@ -59,7 +54,7 @@ export function FooterBadges() {
     {
       href: 'https://shipthing.com/projects/qbotoexcel?utm_source=badge',
       src: 'https://shipthing.com/shipthing/images/badges/featured-on-light.svg',
-      alt: t.home.footer.featuredOnShipThing,
+      alt: partners.badges.featuredOnShipThing,
       rel: 'noopener noreferrer nofollow',
       width: 136,
       height: 40,
@@ -67,7 +62,7 @@ export function FooterBadges() {
     {
       href: 'https://smollaunchpad.com/projects/qbotoexcel?utm_source=badge',
       src: 'https://smollaunchpad.com/smollaunchpad/images/badges/featured-on-light.svg',
-      alt: t.home.footer.featuredOnSmolLaunchpad,
+      alt: partners.badges.featuredOnSmolLaunchpad,
       rel: 'noopener noreferrer nofollow',
       width: 136,
       height: 40,
@@ -75,7 +70,7 @@ export function FooterBadges() {
     {
       href: 'https://findtop.tools/projects/qbotoexcel?utm_source=badge',
       src: 'https://findtop.tools/findtoptools/images/badges/featured-on-light.svg',
-      alt: t.home.footer.featuredOnFindTopTools,
+      alt: partners.badges.featuredOnFindTopTools,
       rel: 'noopener noreferrer nofollow',
       width: 136,
       height: 40,
@@ -83,7 +78,7 @@ export function FooterBadges() {
     {
       href: 'https://1000tools.best/projects/qbotoexcel?utm_source=badge',
       src: 'https://1000tools.best/images/badges/featured-on-light.svg',
-      alt: t.home.footer.featuredOn1000Tools,
+      alt: partners.badges.featuredOn1000Tools,
       rel: 'noopener noreferrer nofollow',
       width: 136,
       height: 40,
@@ -91,7 +86,7 @@ export function FooterBadges() {
     {
       href: 'https://devhub.best/projects/qbotoexcel?utm_source=badge',
       src: 'https://r2.direasy-multi-tenant.focusapps.app/uploads/616d0b1a-3979-4b8c-94d1-b4f1fedd3ead/1783239702078/53yqmim54zv/featured-on-light.svg',
-      alt: t.home.footer.featuredOnDevHub,
+      alt: partners.badges.featuredOnDevHub,
       rel: 'noopener noreferrer nofollow',
       width: 136,
       height: 40,
@@ -99,7 +94,7 @@ export function FooterBadges() {
     {
       href: 'https://smolhunt.com/projects/qbotoexcel?utm_source=badge',
       src: 'https://smolhunt.com/smolhunt/images/badges/featured-on-light.svg',
-      alt: t.home.footer.featuredOnSmolHunt,
+      alt: partners.badges.featuredOnSmolHunt,
       rel: 'noopener noreferrer nofollow',
       width: 136,
       height: 40,
@@ -107,7 +102,7 @@ export function FooterBadges() {
     {
       href: 'https://saashunt.best/projects/qbotoexcel?utm_source=badge',
       src: 'https://saashunt.best/images/badges/featured-on-light.svg',
-      alt: t.home.footer.featuredOnSaasHunt,
+      alt: partners.badges.featuredOnSaasHunt,
       rel: 'noopener noreferrer nofollow',
       width: 136,
       height: 40,
@@ -115,7 +110,7 @@ export function FooterBadges() {
     {
       href: 'https://boostdomainrating.com/item/qbotoexcel.com?utm_source=badge',
       src: 'https://boostdomainrating.com/api/badge/qbotoexcel.com',
-      alt: t.home.footer.listedOnBoostDomainRating,
+      alt: partners.badges.listedOnBoostDomainRating,
       rel: 'noopener noreferrer nofollow',
       width: 206,
       height: 40,
@@ -123,7 +118,7 @@ export function FooterBadges() {
     {
       href: 'https://sitepatent.com/?utm_source=qbotoexcel.com&utm_medium=badge',
       src: 'https://sitepatent.com/api/badge?style=classic',
-      alt: t.home.footer.featuredOnSitePatent,
+      alt: partners.badges.featuredOnSitePatent,
       rel: 'nofollow noopener noreferrer',
       width: 157,
       height: 40,
@@ -131,7 +126,7 @@ export function FooterBadges() {
     {
       href: 'https://mediapronet.com/?utm_source=qbotoexcel.com&utm_medium=badge',
       src: 'https://mediapronet.com/api/badge?style=classic',
-      alt: t.home.footer.featuredOnMediaProNet,
+      alt: partners.badges.featuredOnMediaProNet,
       rel: 'nofollow noopener noreferrer',
       width: 157,
       height: 40,
@@ -139,7 +134,7 @@ export function FooterBadges() {
     {
       href: 'https://codetrendy.com/?utm_source=qbotoexcel.com&utm_medium=badge',
       src: 'https://codetrendy.com/api/badge?style=classic',
-      alt: t.home.footer.featuredOnCodeTrendy,
+      alt: partners.badges.featuredOnCodeTrendy,
       rel: 'nofollow noopener noreferrer',
       width: 157,
       height: 40,
@@ -147,7 +142,7 @@ export function FooterBadges() {
     {
       href: 'https://launchpadly.co/startup/qbotoexcel?ref=badge',
       src: 'https://launchpadly.co/embed/badges/startup/qbotoexcel.svg?variant=listed-on',
-      alt: t.home.footer.listedOnLaunchpadly,
+      alt: partners.badges.listedOnLaunchpadly,
       rel: 'noopener noreferrer nofollow',
       width: 217,
       height: 40,
@@ -155,7 +150,7 @@ export function FooterBadges() {
     {
       href: 'https://postyourstartup.co/startup/qbotoexcel?ref=badge',
       src: 'https://postyourstartup.co/api/badge/qbotoexcel?theme=light',
-      alt: t.home.footer.featuredOnPostYourStartup,
+      alt: partners.badges.featuredOnPostYourStartup,
       rel: 'noopener noreferrer nofollow',
       width: 154,
       height: 40,
@@ -163,14 +158,14 @@ export function FooterBadges() {
     {
       href: 'https://launchzone.co/tools/qbotoexcel',
       src: 'https://launchzone.co/badge.svg',
-      alt: t.home.footer.featuredOnLaunchZone,
+      alt: partners.badges.featuredOnLaunchZone,
       rel: 'noopener noreferrer nofollow',
       width: 114,
       height: 40,
     },
     {
       href: 'https://www.aitoolzdir.com',
-      title: t.home.footer.aiToolzDirName,
+      title: partners.badges.aiToolzDirName,
       content: (
         <>
           <svg
@@ -189,13 +184,13 @@ export function FooterBadges() {
             <rect width="7" height="7" x="14" y="14" rx="1" />
             <rect width="7" height="7" x="3" y="14" rx="1" />
           </svg>
-          <span className="text-sm font-semibold">{t.home.footer.aiToolzDirName}</span>
+          <span className="text-sm font-semibold">{partners.badges.aiToolzDirName}</span>
         </>
       ),
     },
     {
       href: 'https://whatisaitools.com/',
-      title: t.home.footer.whatIsAiToolsName,
+      title: partners.badges.whatIsAiToolsName,
       content: (
         <>
           <svg
@@ -213,14 +208,14 @@ export function FooterBadges() {
             <path d="M9 18h6" />
             <path d="M10 22h4" />
           </svg>
-          <span className="text-sm font-semibold">{t.home.footer.whatIsAiToolsName}</span>
+          <span className="text-sm font-semibold">{partners.badges.whatIsAiToolsName}</span>
         </>
       ),
     },
     {
       href: 'https://nextlaunch.io/projects/qbotoexcel',
       src: 'https://nextlaunch.io/images/badges/top1-light.svg',
-      alt: t.home.footer.nextLaunchTop1Winner,
+      alt: partners.badges.nextLaunchTop1Winner,
       rel: 'noopener noreferrer nofollow',
       width: 177,
       height: 40,
@@ -228,14 +223,14 @@ export function FooterBadges() {
     {
       href: 'https://startupfa.st',
       src: 'https://startupfa.st/images/badges/powered-by-light.svg',
-      alt: t.home.footer.poweredByStartupFast,
+      alt: partners.badges.poweredByStartupFast,
       rel: 'noopener noreferrer nofollow',
       width: 95,
       height: 40,
     },
     {
       href: 'https://ai-findr.com/',
-      title: t.home.footer.aiFindrName,
+      title: partners.badges.aiFindrName,
       content: (
         <>
           <svg
@@ -252,13 +247,13 @@ export function FooterBadges() {
             <circle cx="11" cy="11" r="8" />
             <path d="m21 21-4.3-4.3" />
           </svg>
-          <span className="text-sm font-semibold">{t.home.footer.aiFindrName}</span>
+          <span className="text-sm font-semibold">{partners.badges.aiFindrName}</span>
         </>
       ),
     },
     {
       href: 'https://www.seewhatnewai.com',
-      title: t.home.footer.seewhatnewaiName,
+      title: partners.badges.seewhatnewaiName,
       content: (
         <>
           <svg
@@ -276,21 +271,21 @@ export function FooterBadges() {
             <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
             <path d="M2 12h20" />
           </svg>
-          <span className="text-sm font-semibold">{t.home.footer.seewhatnewaiName}</span>
+          <span className="text-sm font-semibold">{partners.badges.seewhatnewaiName}</span>
         </>
       ),
     },
     {
       href: 'https://www.saashub.com/qbotoexcel?utm_source=badge&utm_campaign=badge&utm_content=qbotoexcel&badge_variant=color&badge_kind=approved',
       src: 'https://cdn-b.saashub.com/img/badges/approved-color.png?v=1',
-      alt: t.home.footer.approvedOnSaashub,
+      alt: partners.badges.approvedOnSaashub,
       rel: 'noopener noreferrer nofollow',
       width: 120,
       height: 40,
     },
     {
       href: 'https://describepicture.cc/',
-      title: t.home.footer.aiImageDescriberName,
+      title: partners.badges.aiImageDescriberName,
       content: (
         <>
           <svg
@@ -308,14 +303,14 @@ export function FooterBadges() {
             <circle cx="9" cy="9" r="2" />
             <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
           </svg>
-          <span className="text-sm font-semibold">{t.home.footer.aiImageDescriberName}</span>
+          <span className="text-sm font-semibold">{partners.badges.aiImageDescriberName}</span>
         </>
       ),
     },
     {
       href: 'https://newtool.site/item/qbotoexcel',
       src: 'https://newtool.site/badges/newtool-light.svg',
-      alt: t.home.footer.featuredOnNewTool,
+      alt: partners.badges.featuredOnNewTool,
       rel: 'noopener noreferrer nofollow',
       width: 156,
       height: 40,
@@ -323,20 +318,20 @@ export function FooterBadges() {
     {
       href: 'https://tinyhunt.dev/projects/qbotoexcel?utm_source=badge',
       src: 'https://r2.direasy-multi-tenant.focusapps.app/uploads/616d0b1a-3979-4b8c-94d1-b4f1fedd3ead/1783232956807/nynif7cioz/featured-on-light.svg',
-      alt: t.home.footer.featuredOnTinyHunt,
+      alt: partners.badges.featuredOnTinyHunt,
       rel: 'noopener noreferrer nofollow',
       width: 136,
       height: 40,
     },
     {
       href: 'https://www.aitoolgo.com',
-      title: t.home.footer.aiToolGoName,
-      content: <span className="text-sm font-semibold">{t.home.footer.aiToolGoName}</span>,
+      title: partners.badges.aiToolGoName,
+      content: <span className="text-sm font-semibold">{partners.badges.aiToolGoName}</span>,
     },
     {
       href: 'https://altern.ai/ai/qbo-to-excel-converter',
       src: 'https://data.altern.ai/alternbadge.png',
-      alt: t.home.footer.featuredOnAltern,
+      alt: partners.badges.featuredOnAltern,
       width: 114,
       height: 40,
     },
@@ -351,8 +346,8 @@ export function FooterBadges() {
             </g>
           </svg>
           <span className="flex flex-col leading-[1.2]">
-            <span className="text-[10px]">{t.home.footer.boworaFeaturedOn}</span>
-            <span className="text-sm font-bold">{t.home.footer.boworaName}</span>
+            <span className="text-[10px]">{partners.badges.boworaFeaturedOn}</span>
+            <span className="text-sm font-bold">{partners.badges.boworaName}</span>
           </span>
         </>
       ),
@@ -368,8 +363,8 @@ export function FooterBadges() {
             </svg>
           </span>
           <span className="flex flex-col leading-[1.2]">
-            <span className="text-xs font-bold text-[#15170F]">{t.home.footer.featuredOnLaunchedTools}</span>
-            <span className="text-[10px] text-[#878C79]">{t.home.footer.launchedToolsReviewed}</span>
+            <span className="text-xs font-bold text-[#15170F]">{partners.badges.featuredOnLaunchedTools}</span>
+            <span className="text-[10px] text-[#878C79]">{partners.badges.launchedToolsReviewed}</span>
           </span>
         </>
       ),
@@ -377,29 +372,29 @@ export function FooterBadges() {
     {
       href: 'https://uno.directory',
       src: 'https://uno.directory/uno-directory.svg',
-      alt: t.home.footer.listedOnUnoDirectory,
+      alt: partners.badges.listedOnUnoDirectory,
       width: 133,
       height: 40,
     },
     {
       href: 'https://aiagentsdirectory.com/agent/qbotoexcel',
       src: 'https://aiagentsdirectory.com/featured-badge.svg?v=2024',
-      alt: t.home.footer.featuredOnAiAgentsDirectory,
-      title: t.home.footer.aiAgentsDirectoryTitle,
+      alt: partners.badges.featuredOnAiAgentsDirectory,
+      title: partners.badges.aiAgentsDirectoryTitle,
       width: 160,
       height: 40,
     },
     {
       href: 'https://dang.ai',
       src: 'https://assets.dang.ai/badges/dang-verified-light.png',
-      alt: t.home.footer.verifiedOnDang,
+      alt: partners.badges.verifiedOnDang,
       width: 111,
       height: 40,
     },
     {
       href: 'https://sellwithboost.com',
       src: 'https://sellwithboost.com/badge/listing.svg',
-      alt: t.home.footer.listedOnSellWithBoost,
+      alt: partners.badges.listedOnSellWithBoost,
       rel: 'noopener noreferrer nofollow',
       width: 160,
       height: 40,
@@ -407,7 +402,7 @@ export function FooterBadges() {
     {
       href: 'https://submitaitools.org',
       src: 'https://submitaitools.org/static_submitaitools/images/submitaitools.png',
-      alt: t.home.footer.featuredOnSubmitAiTools,
+      alt: partners.badges.featuredOnSubmitAiTools,
       width: 120,
       height: 40,
       className: 'rounded-md',
@@ -415,7 +410,7 @@ export function FooterBadges() {
     {
       href: 'https://fuun.fun',
       src: 'https://pic1.imgdb.cn/i/0341I88YnpkSEo9lQrPJew.svg',
-      alt: t.home.footer.featuredOnFuun,
+      alt: partners.badges.featuredOnFuun,
       rel: 'noopener noreferrer nofollow',
       width: 148,
       height: 40,
@@ -423,7 +418,7 @@ export function FooterBadges() {
     {
       href: 'https://xinquji.com',
       src: 'https://xinquji.com/badge?lang=en',
-      alt: t.home.footer.featuredOnXinquji,
+      alt: partners.badges.featuredOnXinquji,
       rel: 'noopener noreferrer nofollow',
       width: 148,
       height: 40,
@@ -431,63 +426,59 @@ export function FooterBadges() {
     {
       href: 'https://www.aiheron.com/',
       src: 'https://frogdr.com/aiheron.com/badge-white.svg?badge=1&s=ui',
-      alt: t.home.footer.featuredOnAiheron,
-      title: t.home.footer.aiheronTitle,
+      alt: partners.badges.featuredOnAiheron,
+      title: partners.badges.aiheronTitle,
       width: 185,
       height: 40,
     },
     {
       href: 'https://twelve.tools',
       src: 'https://twelve.tools/badge0-white.svg',
-      alt: t.home.footer.featuredOnTwelveTools,
+      alt: partners.badges.featuredOnTwelveTools,
       width: 148,
       height: 40,
     },
     {
       href: 'https://www.toolpilot.ai/',
       src: 'https://www.toolpilot.ai/cdn/shop/files/f-w_690x151_crop_center.png',
-      alt: t.home.footer.featuredOnToolpilot,
+      alt: partners.badges.featuredOnToolpilot,
       width: 183,
       height: 40,
     },
     {
       href: 'https://toolhunter.ai/ai-tool/qbo-to-excel?ref=badge',
       src: 'https://toolhunter.ai/badge/qbo-to-excel.svg?theme=light',
-      alt: t.home.footer.featuredOnToolhunter,
+      alt: partners.badges.featuredOnToolhunter,
       width: 160,
       height: 40,
     },
   ]
 
   return (
-    <div className="container px-4 md:px-6 mt-8">
-      <div className="mx-auto max-w-3xl overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border">
-        <div className="mx-auto flex w-max items-center gap-4">
-          {badges.map((badge) => (
-            <a
-              key={'src' in badge ? badge.src : badge.href}
-              href={badge.href}
-              title={badge.title}
-              target="_blank"
-              rel={badge.rel ?? 'noopener nofollow'}
-              className={`${BADGE_CHIP} ${BADGE_TONE}`}
-            >
-              {'src' in badge ? (
-                <img
-                  src={badge.src}
-                  alt={badge.alt}
-                  width={badge.width}
-                  height={badge.height}
-                  loading="lazy"
-                  className={`h-7 w-auto${badge.className ? ` ${badge.className}` : ''}`}
-                />
-              ) : (
-                badge.content
-              )}
-            </a>
-          ))}
-        </div>
-      </div>
+    <div className="flex flex-wrap items-start justify-center gap-4">
+      {badges.map((badge) => (
+        <a
+          key={'src' in badge ? badge.src : badge.href}
+          href={badge.href}
+          title={badge.title}
+          target="_blank"
+          rel={badge.rel ?? 'noopener nofollow'}
+          className={`${BADGE_CHIP} ${BADGE_TONE}`}
+        >
+          {'src' in badge ? (
+            <img
+              src={badge.src}
+              alt={badge.alt}
+              width={badge.width}
+              height={badge.height}
+              loading="lazy"
+              className={`h-7 w-auto${badge.className ? ` ${badge.className}` : ''}`}
+            />
+          ) : (
+            badge.content
+          )}
+        </a>
+      ))}
     </div>
   )
 }

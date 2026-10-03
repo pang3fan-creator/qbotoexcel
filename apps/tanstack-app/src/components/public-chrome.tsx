@@ -14,13 +14,13 @@ import { SiteFooter } from '@/components/site-footer'
  * call sites behave identically: a `useSharedApp()` under the frame would otherwise
  * work on the layout path and throw on the 404 path.
  */
-export function PublicChrome({ children, showBadges = false }: { children: ReactNode; showBadges?: boolean }) {
+export function PublicChrome({ children }: { children: ReactNode }) {
   const { t, locale } = useTranslation()
   return (
     <SharedAppProvider value={{ t, locale }}>
       <Header />
       <main className="flex-1">{children}</main>
-      <SiteFooter showBadges={showBadges} />
+      <SiteFooter />
     </SharedAppProvider>
   )
 }

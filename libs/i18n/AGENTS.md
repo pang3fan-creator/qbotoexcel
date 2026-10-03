@@ -12,7 +12,7 @@ Centralized internationalization for the TanStack Start application. Provides ty
 
 ## Adding Translations
 
-1. Add keys to `locales/en.ts` first — unless they are one route's page copy, which goes in `locales/format-pages/` (see below)
+1. Add keys to `locales/en.ts` first — unless they are one route's page copy, which goes in that page's own module: `locales/format-pages/` for a format page, or a sibling module such as `locales/partners.ts` (see below)
 2. Register the new locale in `libs/i18n/index.ts` (`locales` array, `localeLabels`, `translations`)
 3. Add a `locales/<code>.ts` file mirroring `en.ts`, checked with `satisfies Translations` — never with a `: SomeType` annotation, which would erase every check
 4. Keys are type-checked — a wrong or missing key is a TypeScript error
@@ -34,6 +34,8 @@ function MyComponent() {
 libs/i18n/
 ├── locales/
 │   ├── en.ts               # English translations (source of truth)
+│   ├── partners-head.ts    # what that page's `head` reads
+│   ├── partners.ts         # Copy for the /partners page — one route reads it
 │   ├── format-pages/       # The eight format pages, split so one page carries one page's prose
 │   │   ├── index.ts        # Name → copy map, for its types
 │   │   ├── <page>-head.ts  # metadata + hero + faq — what that page's `head` reads
@@ -86,6 +88,13 @@ still checked where the page reads it — the check moves from "against the shap
 This is for **route-level** copy. Shared copy — the header, the footer, a button label used in
 two places — stays in `en.ts`, where it is downloaded once and used everywhere. If a second
 reader appears, move it back.
+
+A route whose whole page copy is small still gets its own module rather than living in
+`en.ts`: `/partners` keeps its intro and badge labels in `locales/partners.ts`. The
+`head`/prose split applies to it too — its metadata sits in `locales/partners-head.ts`,
+because anything `head` reads rides in the entry chunk regardless of how small the block
+is. The dividing line is what `head` reads, not the size of the copy. (That page is
+English-only — `noindex`, orphan — so `partners.ts` is not part of the locale mirror.)
 
 `locales/format-pages/index.ts` is **types only** — a `typeof import(...)` map with no runtime
 value behind it, so there is nothing there to import by accident and drag eight pages of prose

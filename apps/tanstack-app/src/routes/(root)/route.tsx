@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, useRouterState } from '@tanstack/react-router'
+import { createFileRoute, Outlet } from '@tanstack/react-router'
 import { PublicChrome } from '@/components/public-chrome'
 
 export const Route = createFileRoute('/(root)')({
@@ -6,9 +6,8 @@ export const Route = createFileRoute('/(root)')({
 })
 
 function RootLayout() {
-  const pathname = useRouterState({ select: (s) => s.location.pathname })
   return (
-    <PublicChrome showBadges={pathname === '/'}>
+    <PublicChrome>
       <Outlet />
     </PublicChrome>
   )

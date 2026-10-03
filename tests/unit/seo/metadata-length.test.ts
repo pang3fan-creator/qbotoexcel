@@ -11,6 +11,7 @@ import { qfxToExcelHead } from '@libs/i18n/locales/format-pages/qfx-to-excel-hea
 import { qifToExcelHead } from '@libs/i18n/locales/format-pages/qif-to-excel-head'
 import { qifToCsvHead } from '@libs/i18n/locales/format-pages/qif-to-csv-head'
 import { csvToQifHead } from '@libs/i18n/locales/format-pages/csv-to-qif-head'
+import { partnersHead } from '@libs/i18n/locales/partners-head'
 
 /**
  * The two length limits, counted as rendered.
@@ -54,6 +55,10 @@ const otherPages: Array<[string, Page]> = [
   [PAGE_PATHS.terms, en.legal.terms],
 ]
 
+/** Pages the router serves that deliberately stay out of `PAGE_PATHS` (no breadcrumb, noindex).
+ *  Listed by hand so the length limits below still see them. */
+const orphanPages: Array<[string, Page]> = [['/partners', partnersHead]]
+
 describe('page metadata length', () => {
   const originalBaseUrl = process.env.APP_BASE_URL
 
@@ -78,7 +83,7 @@ describe('page metadata length', () => {
   })
 
   it('keeps every rendered title within 60 characters', () => {
-    const out = [...formatPages, ...otherPages]
+    const out = [...formatPages, ...otherPages, ...orphanPages]
       .map(([path, page]) => ({ path, title: renderedTitle(page) }))
       .filter(({ title }) => title.length > TITLE_MAX)
       .map(({ path, title }) => `${path} — ${title.length} chars: ${title}`)
@@ -86,7 +91,7 @@ describe('page metadata length', () => {
   })
 
   it('keeps every description within 160 characters', () => {
-    const out = [...formatPages, ...otherPages]
+    const out = [...formatPages, ...otherPages, ...orphanPages]
       .map(([path, page]) => ({ path, length: page.metadata.description.length }))
       .filter(({ length }) => length > DESCRIPTION_MAX)
       .map(({ path, length }) => `${path} — ${length} chars`)

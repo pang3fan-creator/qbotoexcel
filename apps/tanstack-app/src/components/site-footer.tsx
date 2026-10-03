@@ -1,7 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { Logo } from '@libs/react-shared/ui/logo'
 import { useTranslation } from '@/hooks/use-translation'
-import { FooterBadges } from '@/components/footer-badges'
 
 /**
  * Site-wide footer for all (root) pages: brand, converter columns, legal links
@@ -12,11 +11,8 @@ import { FooterBadges } from '@/components/footer-badges'
  * group. A search engine may discount links it never renders as visible, so the
  * footer carries an always-visible copy. Keep the two in sync when a converter
  * page is added or renamed.
- *
- * The directory badge strip is homepage-only and appears only when `showBadges`
- * is set by the (root) layout. Admin uses its own layout and is unaffected.
  */
-export function SiteFooter({ showBadges = false }: { showBadges?: boolean }) {
+export function SiteFooter() {
   const { t } = useTranslation()
   const linkClass = 'transition-colors hover:text-foreground'
   const columnTitleClass = 'text-sm font-semibold text-foreground'
@@ -137,7 +133,6 @@ export function SiteFooter({ showBadges = false }: { showBadges?: boolean }) {
           </p>
         </div>
       </div>
-      {showBadges && <FooterBadges />}
     </footer>
   )
 }
