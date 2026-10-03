@@ -170,6 +170,11 @@ email: {
 - Prefer providing both `html` and `text`
 - REST API uses `reply_to`; Workers binding uses `replyTo`
 - REST returns delivery arrays; Workers binding returns `messageId`
+- **Email Sending is gated on plan**: Cloudflare's API schema marks it
+  `x-cfPlanAvailability: { free: false, pro: true }`, and the token needs the
+  `com.cloudflare.api.account.email.sending.create` permission. On a Free zone every
+  `/email/sending/*` call — including the read-only `limits` endpoint — returns
+  code 10000 `Authentication error`, which is why the default provider is Resend.
 
 ### Add New Template
 

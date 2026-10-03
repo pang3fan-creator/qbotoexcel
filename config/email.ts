@@ -5,9 +5,13 @@ import { getEnvForService } from './utils';
 
 export const emailConfig = {
   /**
-   * Default Email Provider
+   * Resend, not Cloudflare. Cloudflare Email Sending needs the
+   * `com.cloudflare.api.account.email.sending.create` token permission AND a Pro+ zone
+   * plan (`x-cfPlanAvailability.free = false` in Cloudflare's API schema); qbotoexcel.com
+   * is on Free, so every `/email/sending/*` call answers code 10000 "Authentication error"
+   * no matter which token is used. Revisit only when both are fixed.
    */
-  defaultProvider: 'cloudflare',
+  defaultProvider: 'resend',
 
   /**
    * Default Sender Email
