@@ -38,6 +38,7 @@ import { Route as rootQboToCsvRouteImport } from './routes/(root)/qbo-to-csv'
 import { Route as rootQboToPdfRouteImport } from './routes/(root)/qbo-to-pdf'
 import { Route as rootQboToXlsxRouteImport } from './routes/(root)/qbo-to-xlsx'
 import { Route as rootQfxToExcelRouteImport } from './routes/(root)/qfx-to-excel'
+import { Route as rootQfxToPdfRouteImport } from './routes/(root)/qfx-to-pdf'
 import { Route as rootQifToCsvRouteImport } from './routes/(root)/qif-to-csv'
 import { Route as rootQifToExcelRouteImport } from './routes/(root)/qif-to-excel'
 import { Route as rootTermsRouteImport } from './routes/(root)/terms'
@@ -245,6 +246,11 @@ const rootQboToXlsxRoute = rootQboToXlsxRouteImport.update({
 const rootQfxToExcelRoute = rootQfxToExcelRouteImport.update({
   id: '/qfx-to-excel',
   path: '/qfx-to-excel',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootQfxToPdfRoute = rootQfxToPdfRouteImport.update({
+  id: '/qfx-to-pdf',
+  path: '/qfx-to-pdf',
   getParentRoute: () => rootRouteRoute,
 } as any)
 const rootQifToCsvRoute = rootQifToCsvRouteImport.update({
@@ -607,6 +613,7 @@ export interface FileRoutesByFullPath {
   '/qbo-to-pdf': typeof rootQboToPdfRoute
   '/qbo-to-xlsx': typeof rootQboToXlsxRoute
   '/qfx-to-excel': typeof rootQfxToExcelRoute
+  '/qfx-to-pdf': typeof rootQfxToPdfRoute
   '/qif-to-csv': typeof rootQifToCsvRoute
   '/qif-to-excel': typeof rootQifToExcelRoute
   '/terms': typeof rootTermsRoute
@@ -699,6 +706,7 @@ export interface FileRoutesByTo {
   '/qbo-to-pdf': typeof rootQboToPdfRoute
   '/qbo-to-xlsx': typeof rootQboToXlsxRoute
   '/qfx-to-excel': typeof rootQfxToExcelRoute
+  '/qfx-to-pdf': typeof rootQfxToPdfRoute
   '/qif-to-csv': typeof rootQifToCsvRoute
   '/qif-to-excel': typeof rootQifToExcelRoute
   '/terms': typeof rootTermsRoute
@@ -796,6 +804,7 @@ export interface FileRoutesById {
   '/(root)/qbo-to-pdf': typeof rootQboToPdfRoute
   '/(root)/qbo-to-xlsx': typeof rootQboToXlsxRoute
   '/(root)/qfx-to-excel': typeof rootQfxToExcelRoute
+  '/(root)/qfx-to-pdf': typeof rootQfxToPdfRoute
   '/(root)/qif-to-csv': typeof rootQifToCsvRoute
   '/(root)/qif-to-excel': typeof rootQifToExcelRoute
   '/(root)/terms': typeof rootTermsRoute
@@ -892,6 +901,7 @@ export interface FileRouteTypes {
     | '/qbo-to-pdf'
     | '/qbo-to-xlsx'
     | '/qfx-to-excel'
+    | '/qfx-to-pdf'
     | '/qif-to-csv'
     | '/qif-to-excel'
     | '/terms'
@@ -984,6 +994,7 @@ export interface FileRouteTypes {
     | '/qbo-to-pdf'
     | '/qbo-to-xlsx'
     | '/qfx-to-excel'
+    | '/qfx-to-pdf'
     | '/qif-to-csv'
     | '/qif-to-excel'
     | '/terms'
@@ -1080,6 +1091,7 @@ export interface FileRouteTypes {
     | '/(root)/qbo-to-pdf'
     | '/(root)/qbo-to-xlsx'
     | '/(root)/qfx-to-excel'
+    | '/(root)/qfx-to-pdf'
     | '/(root)/qif-to-csv'
     | '/(root)/qif-to-excel'
     | '/(root)/terms'
@@ -1412,6 +1424,13 @@ declare module '@tanstack/react-router' {
       path: '/qfx-to-excel'
       fullPath: '/qfx-to-excel'
       preLoaderRoute: typeof rootQfxToExcelRouteImport
+      parentRoute: typeof rootRouteRoute
+    }
+    '/(root)/qfx-to-pdf': {
+      id: '/(root)/qfx-to-pdf'
+      path: '/qfx-to-pdf'
+      fullPath: '/qfx-to-pdf'
+      preLoaderRoute: typeof rootQfxToPdfRouteImport
       parentRoute: typeof rootRouteRoute
     }
     '/(root)/qif-to-csv': {
@@ -1906,6 +1925,7 @@ interface rootRouteRouteChildren {
   rootQboToPdfRoute: typeof rootQboToPdfRoute
   rootQboToXlsxRoute: typeof rootQboToXlsxRoute
   rootQfxToExcelRoute: typeof rootQfxToExcelRoute
+  rootQfxToPdfRoute: typeof rootQfxToPdfRoute
   rootQifToCsvRoute: typeof rootQifToCsvRoute
   rootQifToExcelRoute: typeof rootQifToExcelRoute
   rootTermsRoute: typeof rootTermsRoute
@@ -1928,6 +1948,7 @@ const rootRouteRouteChildren: rootRouteRouteChildren = {
   rootQboToPdfRoute: rootQboToPdfRoute,
   rootQboToXlsxRoute: rootQboToXlsxRoute,
   rootQfxToExcelRoute: rootQfxToExcelRoute,
+  rootQfxToPdfRoute: rootQfxToPdfRoute,
   rootQifToCsvRoute: rootQifToCsvRoute,
   rootQifToExcelRoute: rootQifToExcelRoute,
   rootTermsRoute: rootTermsRoute,

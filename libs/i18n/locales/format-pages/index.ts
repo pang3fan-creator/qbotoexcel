@@ -16,6 +16,7 @@
 type FormatPageMap = {
   qboToCsv: typeof import('./qbo-to-csv')['qboToCsv']
   qboToPdf: typeof import('./qbo-to-pdf')['qboToPdf']
+  qfxToPdf: typeof import('./qfx-to-pdf')['qfxToPdf']
   qboToXlsx: typeof import('./qbo-to-xlsx')['qboToXlsx']
   ofxToExcel: typeof import('./ofx-to-excel')['ofxToExcel']
   ofxToCsv: typeof import('./ofx-to-csv')['ofxToCsv']

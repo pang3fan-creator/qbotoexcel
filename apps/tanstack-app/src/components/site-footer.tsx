@@ -75,6 +75,11 @@ export function SiteFooter() {
                   {t.home.footer.qfxToExcel}
                 </Link>
               </li>
+              <li>
+                <Link to="/qfx-to-pdf" className={linkClass}>
+                  {t.home.footer.qfxToPdf}
+                </Link>
+              </li>
             </ul>
           </div>
 

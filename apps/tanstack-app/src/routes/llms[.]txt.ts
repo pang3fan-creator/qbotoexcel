@@ -40,6 +40,7 @@ export const Route = createFileRoute('/llms.txt')({
           `- [QBO to XLSX](${pageUrl('/qbo-to-xlsx')}): Output an Excel-compatible \`.xlsx\` workbook from a \`.qbo\` file.`,
           `- [OFX to Excel](${pageUrl('/ofx-to-excel')}): Convert a bank \`.ofx\` statement to XLSX or CSV.`,
           `- [QBO to PDF](${pageUrl('/qbo-to-pdf')}): Draw a printable PDF statement out of a QuickBooks \`.qbo\` file, with the file\'s own period and balances.`,
+          `- [QFX to PDF](${pageUrl('/qfx-to-pdf')}): Turn a bank\'s \`.qfx\` download into a printable PDF statement, drawn in the browser with the file\'s own period and balances.`,
           `- [OFX to CSV](${pageUrl('/ofx-to-csv')}): Read a bank \`.ofx\` or \`.qfx\` statement into a plain \`.csv\` table.`,
           `- [OFX to XLSX](${pageUrl('/ofx-to-xlsx')}): Convert a bank \`.ofx\` statement to an Excel-compatible \`.xlsx\` workbook.`,
           `- [QFX to Excel](${pageUrl('/qfx-to-excel')}): Convert a Quicken \`.qfx\` statement to XLSX or CSV.`,

@@ -270,6 +270,7 @@ export default function Header({ className }: HeaderProps) {
                 { to: "/ofx-to-csv", label: t.header.navigation.ofxCsv },
                 { to: "/ofx-to-xlsx", label: t.header.navigation.ofxXlsx },
                 { to: "/qfx-to-excel", label: t.header.navigation.qfxToExcel },
+                { to: "/qfx-to-pdf", label: t.header.navigation.qfxPdf },
               ]}
             />
 
@@ -404,6 +405,7 @@ export default function Header({ className }: HeaderProps) {
               <Link to="/ofx-to-csv" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.ofxCsv}</Link>
               <Link to="/ofx-to-xlsx" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.ofxXlsx}</Link>
               <Link to="/qfx-to-excel" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qfxToExcel}</Link>
+              <Link to="/qfx-to-pdf" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qfxPdf}</Link>
               <p className="px-1 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.header.navigation.qifGroup}</p>
               <Link to="/qif-to-excel" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qifToExcel}</Link>
               <Link to="/qif-to-csv" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qifToCsv}</Link>
