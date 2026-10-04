@@ -2,9 +2,9 @@
  * toPdf — the statement as a document a person can read, print and file.
  *
  * The other writers produce files for spreadsheets and tools; this one produces a document.
- * So it lays a statement out: a header built only from facts the file itself carries, one row
- * per transaction listed chronologically, and a running balance computed from the rows when
- * the file states its closing balance.
+ * So it lays a statement out: a grid-ruled table whose header is built only from facts the
+ * file itself carries, one row per transaction listed chronologically, and a running balance
+ * computed from the rows when the file states its closing balance.
  *
  * Hand-rolled the way toXlsx hand-rolls its ZIP container: every byte comes from this module,
  * which is what lets a test assert on the artifact directly. Content streams stay uncompressed
@@ -14,8 +14,16 @@
  * it is replaced with '?' and the page says so in words. A CP1252-encoded QBO cannot carry
  * anything further anyway, which was verified against real files.
  *
- * Nothing here may run on a server: this runs in the browser tab like every converter, and the
- * bytes must stay free of Node APIs.
+ * Layout rules the live tests bought the hard way (2026-10-04):
+ *  - Column order never changes: a print statement's columns are the file's DEFAULT_HEADERS
+ *    order, and only Name/Memo are allowed to wrap.
+ *  - Atomic columns (dates, amounts, ids, account, balance) are sized by their longest single
+ *    piece and are never scaled below that; a long payee takes room from the wrapping columns,
+ *    never from a date.
+ *  - Labels wrap like cells, and the header row is as tall as the tallest label needs.
+ *
+ * Nothing here may run on a server: this runs in the browser tab like every converter, and
+ * the bytes must stay free of Node APIs.
  */
 
 import { DEFAULT_HEADERS, HEADER_LABELS, type QboTransaction, type StatementMeta } from './converter'
@@ -29,12 +37,16 @@ const SMALL_SIZE = 9
 const BODY_SIZE = 8
 const LEAD = 11.5
 /** Average Helvetica advance width at 8 pt — sizes columns from text length. An approximation:
- *  a column packed with wide capitals can outgrow it, which is what the visual artifact check is
- *  for; the number is never trusted to hold a page together. */
+ *  a column packed with wide capitals can outgrow it, which is what the visual artifact check
+ *  is for; the number is never trusted to hold a page together. */
 const CHAR_W = 4.45
 const FOOTER_Y = 30
 const TABLE_TOP = 676
+/** A column never draws closer to its rule than this, on both sides. */
+const CELL_PAD = 5
 const BALANCE_LABEL = 'Running balance'
+const GRID_GRAY = 0.8
+const GRID_WIDTH = 0.6
 
 /** The bytes the base-14 fonts can draw. Latin-1 passes; the rest degrades to '?', never warps. */
 const CP1252_SPECIALS: Record<string, number> = {
@@ -87,9 +99,11 @@ const valueOf = (row: QboTransaction, key: keyof QboTransaction): string => {
   return value == null ? '' : String(value)
 }
 
-/** Greedy wrap on spaces, hard-breaking any single word wider than its column. */
+/** Greedy wrap on spaces, hard-breaking any single word wider than its column. The epsilon
+ *  keeps a boundary case on the right side of the floor: a column sized by a 13-character
+ *  token lands on per = 12.999999999998, and without the epsilon the token wraps raw. */
 function wrap(text: string, width: number): string[] {
-  const per = Math.max(1, Math.floor((width - 6) / CHAR_W))
+  const per = Math.max(1, Math.floor((width - CELL_PAD * 2) / CHAR_W + 1e-4))
   if (text.length <= per) return [text]
   const out: string[] = []
   let line = ''
@@ -106,6 +120,9 @@ function wrap(text: string, width: number): string[] {
   if (line) out.push(line)
   return out.length ? out : ['']
 }
+
+/** The widest single word — the width a column that cannot wrap has to be. */
+const longestWord = (text: string): number => Math.max(1, ...text.split(' ').map((tok) => tok.length))
 
 export function toPdf(
   transactions: QboTransaction[],
@@ -136,31 +153,60 @@ export function toPdf(
     return value
   })
 
-  // Columns: the table's choices, minus Account when no row names one, plus the balance
-  // column only when the file stated a closing balance for the chain to hang from.
+  // Columns keep the file's own order — date, type, amount, name, memo, id, account, balance.
+  // Account drops when no row names one; the balance column appears only when the wrapper
+  // stated a balance for the chain to hang from.
   const showAccount = ordered.some((row) => row.account)
   const keys = headers.filter((key) => key !== 'account' || showAccount)
-  const columns: LayoutColumn[] = keys.map((key) => {
-    const label = HEADER_LABELS[key] ?? String(key)
-    const longest = ordered.reduce((max, row) => Math.max(max, Math.min(valueOf(row, key).length, 42)), label.length)
-    return { key, label, width: Math.max(46, Math.min(168, longest * CHAR_W + 10)), x: 0 }
-  })
-  if (hasBalance) {
-    const longest = ordered.reduce((max, row, i) => Math.max(max, balances[i] == null ? 0 : money(balances[i]!).length), BALANCE_LABEL.length)
-    columns.push({ key: 'balance', label: BALANCE_LABEL, width: Math.max(46, longest * CHAR_W + 10), x: 0 })
+  const columns: LayoutColumn[] = keys.map((key) => ({ key, label: HEADER_LABELS[key] ?? String(key), width: 0, x: 0 }))
+  if (hasBalance) columns.push({ key: 'balance', label: BALANCE_LABEL, width: 0, x: 0 })
+
+  // Widths: atomic columns need their widest word, whole, unscaled — measured once across
+  // the label's tokens and the cells' tokens, with one pad pair added. Name and memo are
+  // the flexible pair: they can wrap, so they share what the atoms leave, in proportion to
+  // how much text each column carries.
+  const usable = PAGE_W - MARGIN * 2
+  const flexKeys = new Set(['name', 'memo'])
+  const flexWeights: Record<string, number> = {}
+  let atomicTotal = 0
+  for (const col of columns) {
+    if (flexKeys.has(String(col.key))) {
+      flexWeights[String(col.key)] = ordered.reduce(
+        (max, row) => Math.max(max, Math.min(valueOf(row, col.key as keyof QboTransaction).length, 42)),
+        col.label.length,
+      )
+      continue
+    }
+    const tokenMax = ordered.reduce((max, row, i) => {
+      const text = col.key === 'balance'
+        ? (balances[i] == null ? '' : money(balances[i] as number))
+        : valueOf(row, col.key as keyof QboTransaction)
+      return Math.max(max, longestWord(text))
+    }, longestWord(col.label))
+    col.width = Math.min(168, Math.max(46, tokenMax * CHAR_W + CELL_PAD * 2))
+    atomicTotal += col.width
   }
 
-  // Fit: scale every column down together when the table wants more width than a page has.
-  const usable = PAGE_W - MARGIN * 2
-  const total = columns.reduce((sum, col) => sum + col.width, 0)
-  if (total > usable) {
-    const scale = usable / total
-    for (const col of columns) col.width *= scale
+  if (atomicTotal > usable) {
+    // A pathological file — even the atoms cannot fit. Scale the atoms, because there is no
+    // page for an unwrapped date; the flexible columns get whatever the atoms leave, floor 40.
+    const scale = usable / atomicTotal
+    for (const col of columns) if (!flexKeys.has(String(col.key))) col.width *= scale
+    atomicTotal = usable
+  }
+  const remaining = Math.max(0, usable - atomicTotal)
+  const weightSum = flexKeys.size ? Object.values(flexWeights).reduce((a, b) => a + b, 0) : 0
+  for (const col of columns) {
+    if (!flexKeys.has(String(col.key))) continue
+    const weight = flexWeights[String(col.key)] ?? 0
+    col.width = weightSum ? Math.max(40, (remaining * weight) / weightSum) : 40
   }
   let cursor = MARGIN
   for (const col of columns) { col.x = cursor; cursor += col.width }
 
-  // Wrap once, so pagination knows each row's height before it starts placing rows.
+  // Wrap once: labels first (they decide the header row's height), then every cell.
+  const labelLines = columns.map((col) => wrap(col.label, col.width))
+  const headerLines = Math.max(1, ...labelLines.map((lines) => lines.length))
   const tableRows = ordered.map((row, i) =>
     columns.map((col) => {
       const text = col.key === 'balance'
@@ -170,7 +216,10 @@ export function toPdf(
     }),
   )
   const rowHeights = tableRows.map((cells) => Math.max(1, ...cells.map((lines) => lines.length)))
-  const pageBlockTop = TABLE_TOP - LEAD
+
+  // The first data row sits under a header tall enough for its labels; every page repeats it.
+  const firstBaseline = TABLE_TOP - headerLines * LEAD - 4
+  const pageBlockTop = firstBaseline
   const pageBottom = MARGIN + LEAD
 
   // Whole wrapped rows per page: a row never splits across a page break. Header block and
@@ -196,19 +245,49 @@ export function toPdf(
   const counts = `${ordered.length} transaction${ordered.length === 1 ? '' : 's'}`
   const countLine = closing == null ? counts : `${counts}  -  Closing balance ${meta?.curDef ?? ''} ${money(closing)}`.replace(/\s+/g, ' ')
 
-
   const streamFor = (page: number): string => {
     const rowsOnPage = pages[page] ?? []
     const parts: string[] = []
+
+    // The grid, drawn before any text so every rule sits under the words. Two strokes per
+    // page: one path of horizontals (the table's top, a rule under the header, one rule under
+    // every row) and one path of verticals (each column edge plus the table's right edge).
+    const tableW = columns.reduce((sum, col) => sum + col.width, 0)
+    const tableRight = MARGIN + tableW
+    const hEdges: number[] = [TABLE_TOP + 8, TABLE_TOP - (headerLines - 1) * LEAD - 8]
+    let yWalk = firstBaseline
+    for (const i of rowsOnPage) {
+      hEdges.push(yWalk - (rowHeights[i] - 1) * LEAD - 8)
+      yWalk -= rowHeights[i] * LEAD + 3
+    }
+    const gridTop = TABLE_TOP + 8
+    const gridBottom = hEdges[hEdges.length - 1]
+    const vEdges = [MARGIN, ...columns.slice(0, -1).map((col) => col.x + col.width), tableRight]
+    const hPath = hEdges
+      .filter((y) => y <= gridTop && y >= Math.min(gridBottom, MARGIN))
+      .map((y) => `${Math.round(MARGIN)} ${Math.round(y)} m ${Math.round(tableRight)} ${Math.round(y)} l`)
+      .join('\n')
+    const vPath = vEdges.map((x) => `${Math.round(x)} ${Math.round(gridTop)} m ${Math.round(x)} ${Math.round(gridBottom)} l`).join('\n')
+    parts.push(`q ${GRID_GRAY} G ${GRID_WIDTH} w\n${hPath}\nS\nQ`)
+    parts.push(`q ${GRID_GRAY} G ${GRID_WIDTH} w\n${vPath}\nS\nQ`)
+
     parts.push(`BT /F2 ${TITLE_SIZE} Tf ${MARGIN} ${PAGE_H - MARGIN - 8} Td (${pdfString('Statement')}) Tj ET`)
     for (const [offset, extra] of [identity, countLine].filter(Boolean).entries()) {
       parts.push(`BT /F1 ${SMALL_SIZE} Tf ${MARGIN} ${PAGE_H - MARGIN - 26 - offset * 14} Td (${pdfString(extra)}) Tj ET`)
     }
-    const headerY = TABLE_TOP
-    for (const col of columns) {
-      parts.push(`BT /F2 ${BODY_SIZE} Tf ${Math.round(col.x)} ${Math.round(headerY)} Td (${pdfString(col.label)}) Tj ET`)
+
+    // Header labels, wrapped, top line down.
+    for (const [ci, lines] of labelLines.entries()) {
+      for (const [li, line] of lines.entries()) {
+        if (line) {
+          const x = Math.round(columns[ci].x)
+          const y = Math.round(TABLE_TOP - li * LEAD)
+          parts.push(`BT /F2 ${BODY_SIZE} Tf ${x} ${y} Td (${pdfString(line)}) Tj ET`)
+        }
+      }
     }
-    let y = headerY - LEAD - 4
+
+    let y = firstBaseline
     for (const i of rowsOnPage) {
       for (const [ci, lines] of tableRows[i].entries()) {
         for (const [li, line] of lines.entries()) {
@@ -221,6 +300,7 @@ export function toPdf(
       }
       y -= rowHeights[i] * LEAD + 3
     }
+
     const label = `Page ${page + 1} of ${totalPages}`
     const centered = Math.round(PAGE_W / 2 - (label.length * CHAR_W) / 2)
     parts.push(`BT /F1 ${BODY_SIZE} Tf ${centered} ${FOOTER_Y} Td (${pdfString(label)}) Tj ET`)

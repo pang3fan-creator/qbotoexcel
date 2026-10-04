@@ -100,6 +100,11 @@ page at once. One title shipped at 63 characters on 2026-09-30 before this file 
 
 Verify in the **rendered artifact**, not the source diff: request the built HTML and read the text, links and JSON-LD that actually reached the page.
 
+**Test fixtures and generated artifacts live in `gitignore/testfile/`** — inside the project so the owner can find and use them
+(owner convention, restated 2026-10-04), never in `/tmp`. The directory is gitignored: fixtures go in by hand or by copy,
+generated files (the env-gated PDF artifact, for instance) write straight there. When a fixture is created for a live test,
+say which file covers which edge case, so the owner's manual pass reads without archaeology.
+
 A tolerant viewer is not a verdict. `file`, browsers and other forgiving readers scan and rebuild when a binary
 artifact is bent: the PDF writer shipped an xref table displaced by one entry and every viewer opened it happily,
 while a strict parser (pypdf strict=True) rejected it outright. Binary artifacts count as valid only after a strict

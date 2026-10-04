@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_HEADERS, parseStatementFile, parseStatementMeta, toCsv } from '../../../apps/tanstack-app/src/lib/qbo/converter'
+import { DEFAULT_HEADERS, decodeStatementBuffer, parseStatementFile, parseStatementMeta, toCsv } from '../../../apps/tanstack-app/src/lib/qbo/converter'
 import { toPdf } from '../../../apps/tanstack-app/src/lib/qbo/pdf'
 
 /**
@@ -34,7 +34,7 @@ const manyTransactions = Array.from({ length: 120 }, (_, i) => {
   return {
     date: `2026-${String(1 + (i % 12)).padStart(2, '0')}-${String(1 + (i % 28)).padStart(2, '0')}`,
     type: isDebit ? 'DEBIT' : 'CREDIT',
-    // 符号跟 type 走：fixture 里不再出现 CREDIT 的负数这种自相矛盾的演示数据。
+    // Sign follows type: no more CREDIT with a negative amount, a self-contradicting demo row.
     amount: `${isDebit ? '-' : ''}${10 + i}.25`,
     name: `Payee ${i}`,
     memo: '',
@@ -133,8 +133,11 @@ describe('toPdf structure', () => {
   it('draws the running balance column only when the file states a closing balance', async () => {
     const { text } = await pdfText(toPdf(parseStatementFile(statement), DEFAULT_HEADERS, parseStatementMeta(statement)))
     // Chronological: +50.00, +177.25, -42.50. Opening = 100.00 - 184.75 = -84.75, so the
-    // chain runs -34.75, then 142.50, then lands exactly on the closing 100.00.
-    expect(text).toContain('Running balance')
+    // chain runs -34.75, then 142.50, then lands exactly on the closing 100.00. The column's
+    // label may wrap ('Running' / 'balance' on two lines in a narrow column), so the test
+    // reads the drawn tokens, not the label as one string.
+    expect(text).toContain('(Running)')
+    expect(text).toContain('(balance)')
     expect(text).toContain('-34.75')
     expect(text).toContain('142.50')
     expect(text).toContain('100.00')
@@ -165,12 +168,74 @@ describe('toPdf structure', () => {
  * when the environment asks for it, so a routine test run never writes files.
  */
 describe.skipIf(process.env.PDF_ARTIFACT !== '1')('artifact export', () => {
-  it('writes a printable statement artifact to /tmp', async () => {
+  it('writes a printable statement artifact to gitignore/testfile', async () => {
+    // The owner's convention (2026-10-04): every test file lives in gitignore/testfile, so
+    // this project's fixtures and generated artifacts stay inside the project and out of /tmp.
     const fs = await import('node:fs')
+    fs.mkdirSync('gitignore/testfile', { recursive: true })
     const rows = manyTransactions.slice(0, 47)
     const meta = { curDef: 'USD', ledgerBalance: 8234.61, startDate: '2026-01-01', endDate: '2026-12-31' }
     const blob = toPdf(rows, DEFAULT_HEADERS, meta)
-    fs.writeFileSync('/tmp/QBOtoExcel-statement.pdf', Buffer.from(await blob.arrayBuffer()))
-    expect(fs.statSync('/tmp/QBOtoExcel-statement.pdf').size).toBeGreaterThan(2000)
+    fs.writeFileSync('gitignore/testfile/QBOtoExcel-statement.pdf', Buffer.from(await blob.arrayBuffer()))
+    expect(fs.statSync('gitignore/testfile/QBOtoExcel-statement.pdf').size).toBeGreaterThan(2000)
+  })
+})
+
+describe('the true file path: bytes -> decode -> parse -> write', () => {
+  /**
+   * The live page reached this path with a real file and produced "MÃ¼ller" for a cp1252
+   * file whose bytes were verified correct (0xfc). Every earlier test had handed JS strings
+   * straight to the parser, so the decode step was the one layer nothing had ever covered.
+   */
+  const latin1 = (s: string): Uint8Array => Uint8Array.from([...s].map(ch => ch.charCodeAt(0) & 0xff))
+
+  it('keeps ü and é intact from a cp1252-declared file all the way into the PDF', async () => {
+    const qbo = [
+      'OFXHEADER:100', 'DATA:OFXSGML', 'VERSION:102', 'ENCODING:USASCII', 'CHARSET:1252', '',
+      '<OFX>', '<STMTTRN>', '<TRNTYPE>DEBIT', '<DTPOSTED>20260801', '<TRNAMT>-12.50',
+      '<FITID>A1', '<NAME>Client Müller', '<MEMO>Café run', '</STMTTRN>', '</OFX>', '',
+    ].join('\r\n')
+    const decoded = decodeStatementBuffer(latin1(qbo).buffer)
+    const rows = parseStatementFile(decoded)
+    expect(rows[0].name).toBe('Client Müller')
+    expect(rows[0].memo).toBe('Café run')
+
+    const { bytes } = await pdfText(toPdf(rows))
+    // The drawn glyphs must read Müller, not the Ã¼ double-decode.
+    expect(bytes.includes(0xfc)).toBe(true)
+    expect(bytes.includes(0xe9)).toBe(true)
+    // The exact damage seen on the live page: 0xc3 0xbc is UTF-8's encoding of ü, which
+    // arrives in the artifact only when a string was double-transcoded before writing.
+    let double = false
+    for (let i = 0; i < bytes.length - 1; i++) if (bytes[i] === 0xc3 && bytes[i + 1] === 0xbc) double = true
+    expect(double).toBe(false)
+  })
+})
+
+describe('grid and atom columns', () => {
+  /** The shape the owner's live test exposed: one very long payee took no column but its own. */
+  const cramped = [
+    { date: '2026-08-01', type: 'CREDIT', amount: '2500.00', name: 'Client Müller', memo: 'Opening deposit', transactionId: 'P01', account: 'Checking-4321' },
+    { date: '2026-08-05', type: 'DEBIT', amount: '-42.50', name: 'A Really Long Payee Name That Should Wrap Across Multiple Lines', memo: 'Printer paper', transactionId: 'P02', account: 'Checking-4321' },
+    { date: '2026-08-09', type: 'DEBIT', amount: '-155.25', name: 'Utilities (City Water & Power)', memo: 'Check 1201', transactionId: 'P03', account: 'Checking-4321' },
+  ]
+
+  it('never wraps an atom: dates, amounts, ids and the account stay whole beside a long payee', async () => {
+    const { text } = await pdfText(toPdf(cramped, DEFAULT_HEADERS, { curDef: 'USD', ledgerBalance: 2302.25, startDate: '2026-08-01', endDate: '2026-08-31' }))
+    const tokens = ['(2026-08-01)', '(2026-08-05)', '(2026-08-09)', '(2500.00)', '(-42.50)', '(-155.25)', '(P01)', '(P02)', '(P03)', '(Checking-4321)']
+    // One report lists every gap at once, so a single run tells the whole story.
+    const missing = tokens.filter((token) => !text.includes(token))
+    expect(missing).toEqual([])
+    // And the damage the live page showed must not reappear in any shape.
+    expect(text).not.toMatch(/\(2026-08-\)/)
+    expect(text).not.toMatch(/\(Checking-4\)/)
+  })
+
+  it('strokes a grid: one path for the row rules, one for the column edges', async () => {
+    const { text } = await pdfText(toPdf(cramped))
+    expect(text).toContain('0.8 G 0.6 w') // the grid's stroke colour and width
+    // Two paths × a move per boundary: rows + top/header rule, and every column edge.
+    const moves = text.match(/[^ \n] m\b/g)?.length ?? 0
+    expect(moves).toBeGreaterThanOrEqual(10)
   })
 })
