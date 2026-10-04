@@ -19,6 +19,8 @@ export const qboToPdf = {
     uploadDescription: 'A statement worth printing comes out in this tab.',
     dropzone: 'Drag and drop your .qbo file here, or click to browse',
     fileHint: 'One QBO file at a time, and the file never leaves the tab.',
+    dropzoneActive: 'Release the file to convert it',
+    dropzoneOverlay: 'Release the file anywhere on this page to load it.',
     convert: 'Convert QBO file',
     converting: 'Drawing the statement...',
     downloadPdf: 'Download PDF',

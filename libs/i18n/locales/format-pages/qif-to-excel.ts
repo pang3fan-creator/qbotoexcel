@@ -13,6 +13,8 @@ export const qifToExcel = {
     uploadDescription: "Drop a Quicken or bank .qif file here, or choose one from your device.",
     dropzone: "Drag and drop your .qif file here, or click to browse",
     fileHint: "Your file is processed locally and never uploaded.",
+    dropzoneActive: "Release the file to convert it",
+    dropzoneOverlay: "Release the file anywhere on this page to load it.",
     convert: "Convert QIF file",
     converting: "Converting...",
     downloadExcel: "Download Excel",

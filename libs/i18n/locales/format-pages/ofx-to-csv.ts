@@ -11,6 +11,8 @@ export const ofxToCsv = {
     uploadDescription: "Pick the bank statement you want as a table.",
     dropzone: "Drag and drop your .ofx or .qfx file here, or click to browse",
     fileHint: "Your statement is read in this tab and never uploaded.",
+    dropzoneActive: "Release the file to convert it",
+    dropzoneOverlay: "Release the file anywhere on this page to load it.",
     convert: "Convert OFX file",
     converting: "Converting...",
     downloadExcel: "Download Excel",

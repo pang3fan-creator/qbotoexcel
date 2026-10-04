@@ -13,6 +13,8 @@ export const ofxToXlsx = {
     uploadDescription: "Drop an OFX or QFX file here or choose one from your device.",
     dropzone: "Drag and drop your .ofx or .qfx file here, or click to browse",
     fileHint: "Your file is processed locally and never uploaded.",
+    dropzoneActive: "Release the file to convert it",
+    dropzoneOverlay: "Release the file anywhere on this page to load it.",
     convert: "Convert OFX file",
     converting: "Converting...",
     downloadExcel: "Download Excel",

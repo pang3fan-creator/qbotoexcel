@@ -1,5 +1,5 @@
-import { useCallback, useMemo, useRef, useState } from 'react'
-import { Download, FileSpreadsheet, UploadCloud, X } from 'lucide-react'
+import { useCallback, useMemo, useState } from 'react'
+import { Download, FileSpreadsheet, X } from 'lucide-react'
 import { Button } from '@libs/react-shared/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@libs/react-shared/ui/card'
 import { Checkbox } from '@libs/react-shared/ui/checkbox'
@@ -10,6 +10,7 @@ import { CSV_EXTENSIONS, acceptAttribute } from '@/lib/qbo/extensions'
 import { amountFor, detectDelimiter, findHeaderRow, guessMapping, guessMoneyInColumn, parseCsv } from '@/lib/qbo/csv'
 import { QIF_COLUMNS, countSkippedRows, isoToQifDate, rowSkipped, toNumericAmount, toQif, type QifColumn } from '@/lib/qbo/qif'
 import { downloadBlob } from '@/lib/qbo/download'
+import { ToolDropzone } from '@/components/tool-dropzone'
 import { rowBand, track } from '@/lib/analytics-events'
 
 export interface CsvToQifCopy {
@@ -17,6 +18,8 @@ export interface CsvToQifCopy {
   uploadDescription: string
   dropzone: string
   fileHint: string
+  dropzoneActive: string
+  dropzoneOverlay: string
   removeFile: string
   mapTitle: string
   mapDescription: string
@@ -76,7 +79,6 @@ const NOT_MAPPED = ''
  * itself is the thing the reader needs to see.
  */
 export function CsvToQifTool({ copy }: { copy: CsvToQifCopy }) {
-  const inputRef = useRef<HTMLInputElement>(null)
   const [file, setFile] = useState<File | null>(null)
   const [text, setText] = useState('')
   const [headerless, setHeaderless] = useState(false)
@@ -210,28 +212,16 @@ export function CsvToQifTool({ copy }: { copy: CsvToQifCopy }) {
         <CardDescription>{copy.uploadDescription}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
-        <button
-          type="button"
-          className="flex min-h-48 w-full flex-col items-center justify-center rounded-lg border-2 border-dashed border-border p-6 text-center transition-colors hover:border-primary hover:bg-muted/30"
-          onClick={() => inputRef.current?.click()}
-          onDragOver={(event) => event.preventDefault()}
-          onDrop={(event) => { event.preventDefault(); void selectFile(event.dataTransfer.files[0]) }}
-        >
-          <UploadCloud className="mb-3 size-10 text-muted-foreground" />
-          <span className="font-medium">{copy.dropzone}</span>
-          <span className="mt-1 text-sm text-muted-foreground">{copy.fileHint}</span>
-          <input
-            ref={inputRef}
-            type="file"
-            accept={acceptAttribute(CSV_EXTENSIONS)}
-            className="hidden"
-            onChange={(event) => {
-              void selectFile(event.target.files?.[0])
-              // Clear the input so that picking the same file twice fires a change both times.
-              event.target.value = ''
-            }}
-          />
-        </button>
+        <ToolDropzone
+          accept={acceptAttribute(CSV_EXTENSIONS)}
+          labels={{
+            dropzone: copy.dropzone,
+            fileHint: copy.fileHint,
+            dropzoneActive: copy.dropzoneActive,
+            dropzoneOverlay: copy.dropzoneOverlay,
+          }}
+          onFile={(nextFile) => void selectFile(nextFile)}
+        />
 
         {file && (
           <div className="flex items-center justify-between rounded-md border p-3 text-sm">

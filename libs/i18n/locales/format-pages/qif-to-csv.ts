@@ -13,6 +13,8 @@ export const qifToCsv = {
     uploadDescription: "Drop a Quicken, Money or GnuCash .qif file here, or pick one from your device.",
     dropzone: "Drag and drop your .qif file here, or click to browse",
     fileHint: "Read in this browser. Nothing is uploaded.",
+    dropzoneActive: "Release the file to convert it",
+    dropzoneOverlay: "Release the file anywhere on this page to load it.",
     convert: "Convert QIF file",
     converting: "Converting...",
     downloadExcel: "Download Excel",

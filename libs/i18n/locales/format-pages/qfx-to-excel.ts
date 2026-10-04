@@ -13,6 +13,8 @@ export const qfxToExcel = {
     uploadDescription: "Drop a Quicken .qfx file here, or choose one from your device.",
     dropzone: "Drag and drop your .qfx or .ofx file here, or click to browse",
     fileHint: "Your file is processed locally and never uploaded.",
+    dropzoneActive: "Release the file to convert it",
+    dropzoneOverlay: "Release the file anywhere on this page to load it.",
     convert: "Convert QFX file",
     converting: "Converting...",
     downloadExcel: "Download Excel",

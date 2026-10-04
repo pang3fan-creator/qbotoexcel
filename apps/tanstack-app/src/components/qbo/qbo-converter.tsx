@@ -1,5 +1,5 @@
-import { useCallback, useRef, useState } from 'react'
-import { Download, FileSpreadsheet, UploadCloud, X } from 'lucide-react'
+import { useCallback, useState } from 'react'
+import { Download, FileSpreadsheet, X } from 'lucide-react'
 import { Button } from '@libs/react-shared/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@libs/react-shared/ui/card'
 import { useTranslation } from '@/hooks/use-translation'
@@ -8,6 +8,7 @@ import { toPdf } from '@/lib/qbo/pdf'
 import { QBO_EXTENSIONS, acceptAttribute } from '@/lib/qbo/extensions'
 import { rowBand, sourceFormatFromFileName, track } from '@/lib/analytics-events'
 import { downloadBlob } from '@/lib/qbo/download'
+import { ToolDropzone } from '@/components/tool-dropzone'
 
 export type QboOutputFocus = 'xlsx' | 'csv' | 'both' | 'pdf'
 
@@ -35,6 +36,9 @@ export interface ConverterCopy {
   uploadDescription: string
   dropzone: string
   fileHint: string
+  /** Only these two are shown while a file drag is in flight; every copy source carries them. */
+  dropzoneActive: string
+  dropzoneOverlay: string
   convert: string
   converting: string
   downloadExcel: string
@@ -68,7 +72,6 @@ export function QboConverter({
   // Annotated so the optional PDF-only labels are readable off `c` even when `copy` is
   // undefined and the fallback is the home converter, which does not carry them.
   const c: ConverterCopy = copy ?? t.home.converter
-  const inputRef = useRef<HTMLInputElement>(null)
   const [file, setFile] = useState<File | null>(null)
   const [transactions, setTransactions] = useState<QboTransaction[]>([])
   const [headers, setHeaders] = useState<Array<keyof QboTransaction>>(DEFAULT_HEADERS)
@@ -156,28 +159,16 @@ export function QboConverter({
         <CardDescription>{c.uploadDescription}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
-        <button
-          type="button"
-          className="flex min-h-48 w-full flex-col items-center justify-center rounded-lg border-2 border-dashed border-border p-6 text-center transition-colors hover:border-primary hover:bg-muted/30"
-          onClick={() => inputRef.current?.click()}
-          onDragOver={(event) => event.preventDefault()}
-          onDrop={(event) => { event.preventDefault(); selectFile(event.dataTransfer.files[0]) }}
-        >
-          <UploadCloud className="mb-3 size-10 text-muted-foreground" />
-          <span className="font-medium">{c.dropzone}</span>
-          <span className="mt-1 text-sm text-muted-foreground">{c.fileHint}</span>
-          <input
-            ref={inputRef}
-            type="file"
-            accept={acceptAttribute(extensions)}
-            className="hidden"
-            onChange={(event) => {
-              selectFile(event.target.files?.[0])
-              // Clear the input so that picking the same file twice fires a change both times.
-              event.target.value = ''
-            }}
-          />
-        </button>
+        <ToolDropzone
+          accept={acceptAttribute(extensions)}
+          labels={{
+            dropzone: c.dropzone,
+            fileHint: c.fileHint,
+            dropzoneActive: c.dropzoneActive,
+            dropzoneOverlay: c.dropzoneOverlay,
+          }}
+          onFile={selectFile}
+        />
 
         {file && (
           <div className="flex items-center justify-between rounded-md border p-3 text-sm">
@@ -196,11 +187,14 @@ export function QboConverter({
           <div className="flex flex-col gap-3 rounded-md border bg-muted/20 p-4">
             <p className="text-sm font-medium">{c.success.replace('{count}', String(transactions.length))}</p>
             {investmentNote && <p className="text-xs text-muted-foreground">{c.investmentNotice}</p>}
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {/* Two downloads share a two-col grid; a lone download (the PDF page) takes
+                the full row, matching the CSV-to-QIF tool's single outline button. */}
+            <div className={downloadFormats.length > 1 ? 'grid grid-cols-1 gap-2 sm:grid-cols-2' : 'flex flex-col gap-2'}>
               {downloadFormats.map((format) => (
                 <Button
                   key={format}
                   variant="outline"
+                  className="w-full"
                   onClick={() => downloadBlob(
                     format === 'pdf'
                       ? toPdf(transactions, headers, meta)
