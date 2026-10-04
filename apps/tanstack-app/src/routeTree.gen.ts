@@ -35,6 +35,7 @@ import { Route as rootPaymentSuccessRouteImport } from './routes/(root)/payment-
 import { Route as rootPricingRouteImport } from './routes/(root)/pricing'
 import { Route as rootPrivacyRouteImport } from './routes/(root)/privacy'
 import { Route as rootQboToCsvRouteImport } from './routes/(root)/qbo-to-csv'
+import { Route as rootQboToPdfRouteImport } from './routes/(root)/qbo-to-pdf'
 import { Route as rootQboToXlsxRouteImport } from './routes/(root)/qbo-to-xlsx'
 import { Route as rootQfxToExcelRouteImport } from './routes/(root)/qfx-to-excel'
 import { Route as rootQifToCsvRouteImport } from './routes/(root)/qif-to-csv'
@@ -229,6 +230,11 @@ const rootPrivacyRoute = rootPrivacyRouteImport.update({
 const rootQboToCsvRoute = rootQboToCsvRouteImport.update({
   id: '/qbo-to-csv',
   path: '/qbo-to-csv',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootQboToPdfRoute = rootQboToPdfRouteImport.update({
+  id: '/qbo-to-pdf',
+  path: '/qbo-to-pdf',
   getParentRoute: () => rootRouteRoute,
 } as any)
 const rootQboToXlsxRoute = rootQboToXlsxRouteImport.update({
@@ -598,6 +604,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof rootPricingRoute
   '/privacy': typeof rootPrivacyRoute
   '/qbo-to-csv': typeof rootQboToCsvRoute
+  '/qbo-to-pdf': typeof rootQboToPdfRoute
   '/qbo-to-xlsx': typeof rootQboToXlsxRoute
   '/qfx-to-excel': typeof rootQfxToExcelRoute
   '/qif-to-csv': typeof rootQifToCsvRoute
@@ -689,6 +696,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof rootPricingRoute
   '/privacy': typeof rootPrivacyRoute
   '/qbo-to-csv': typeof rootQboToCsvRoute
+  '/qbo-to-pdf': typeof rootQboToPdfRoute
   '/qbo-to-xlsx': typeof rootQboToXlsxRoute
   '/qfx-to-excel': typeof rootQfxToExcelRoute
   '/qif-to-csv': typeof rootQifToCsvRoute
@@ -785,6 +793,7 @@ export interface FileRoutesById {
   '/(root)/pricing': typeof rootPricingRoute
   '/(root)/privacy': typeof rootPrivacyRoute
   '/(root)/qbo-to-csv': typeof rootQboToCsvRoute
+  '/(root)/qbo-to-pdf': typeof rootQboToPdfRoute
   '/(root)/qbo-to-xlsx': typeof rootQboToXlsxRoute
   '/(root)/qfx-to-excel': typeof rootQfxToExcelRoute
   '/(root)/qif-to-csv': typeof rootQifToCsvRoute
@@ -880,6 +889,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/qbo-to-csv'
+    | '/qbo-to-pdf'
     | '/qbo-to-xlsx'
     | '/qfx-to-excel'
     | '/qif-to-csv'
@@ -971,6 +981,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/qbo-to-csv'
+    | '/qbo-to-pdf'
     | '/qbo-to-xlsx'
     | '/qfx-to-excel'
     | '/qif-to-csv'
@@ -1066,6 +1077,7 @@ export interface FileRouteTypes {
     | '/(root)/pricing'
     | '/(root)/privacy'
     | '/(root)/qbo-to-csv'
+    | '/(root)/qbo-to-pdf'
     | '/(root)/qbo-to-xlsx'
     | '/(root)/qfx-to-excel'
     | '/(root)/qif-to-csv'
@@ -1379,6 +1391,13 @@ declare module '@tanstack/react-router' {
       path: '/qbo-to-csv'
       fullPath: '/qbo-to-csv'
       preLoaderRoute: typeof rootQboToCsvRouteImport
+      parentRoute: typeof rootRouteRoute
+    }
+    '/(root)/qbo-to-pdf': {
+      id: '/(root)/qbo-to-pdf'
+      path: '/qbo-to-pdf'
+      fullPath: '/qbo-to-pdf'
+      preLoaderRoute: typeof rootQboToPdfRouteImport
       parentRoute: typeof rootRouteRoute
     }
     '/(root)/qbo-to-xlsx': {
@@ -1884,6 +1903,7 @@ interface rootRouteRouteChildren {
   rootPricingRoute: typeof rootPricingRoute
   rootPrivacyRoute: typeof rootPrivacyRoute
   rootQboToCsvRoute: typeof rootQboToCsvRoute
+  rootQboToPdfRoute: typeof rootQboToPdfRoute
   rootQboToXlsxRoute: typeof rootQboToXlsxRoute
   rootQfxToExcelRoute: typeof rootQfxToExcelRoute
   rootQifToCsvRoute: typeof rootQifToCsvRoute
@@ -1905,6 +1925,7 @@ const rootRouteRouteChildren: rootRouteRouteChildren = {
   rootPricingRoute: rootPricingRoute,
   rootPrivacyRoute: rootPrivacyRoute,
   rootQboToCsvRoute: rootQboToCsvRoute,
+  rootQboToPdfRoute: rootQboToPdfRoute,
   rootQboToXlsxRoute: rootQboToXlsxRoute,
   rootQfxToExcelRoute: rootQfxToExcelRoute,
   rootQifToCsvRoute: rootQifToCsvRoute,

@@ -257,6 +257,7 @@ export default function Header({ className }: HeaderProps) {
                 { to: "/", label: t.header.navigation.qboToExcel },
                 { to: "/qbo-to-csv", label: t.header.navigation.csv },
                 { to: "/qbo-to-xlsx", label: t.header.navigation.xlsx },
+                { to: "/qbo-to-pdf", label: t.header.navigation.pdf },
               ]}
             />
 
@@ -397,6 +398,7 @@ export default function Header({ className }: HeaderProps) {
               <Link to="/" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qboToExcel}</Link>
               <Link to="/qbo-to-csv" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.csv}</Link>
               <Link to="/qbo-to-xlsx" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.xlsx}</Link>
+              <Link to="/qbo-to-pdf" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.pdf}</Link>
               <p className="px-1 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.header.navigation.ofxGroup}</p>
               <Link to="/ofx-to-excel" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.ofx}</Link>
               <Link to="/ofx-to-csv" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.ofxCsv}</Link>

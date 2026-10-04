@@ -11,6 +11,8 @@ import { qfxToExcelHead } from '@libs/i18n/locales/format-pages/qfx-to-excel-hea
 import { qifToExcelHead } from '@libs/i18n/locales/format-pages/qif-to-excel-head'
 import { qifToCsvHead } from '@libs/i18n/locales/format-pages/qif-to-csv-head'
 import { csvToQifHead } from '@libs/i18n/locales/format-pages/csv-to-qif-head'
+import { qboToPdf } from '@libs/i18n/locales/format-pages/qbo-to-pdf'
+import { qboToPdfHead } from '@libs/i18n/locales/format-pages/qbo-to-pdf-head'
 import { partnersHead } from '@libs/i18n/locales/partners-head'
 
 /**
@@ -33,6 +35,7 @@ type Page = { metadata: { title: string; description: string } }
 /** Every format page the router knows. Kept in step by the first test below. */
 const formatPages: Array<[string, Page]> = [
   [PAGE_PATHS.qboToCsv, qboToCsvHead],
+  [PAGE_PATHS.qboToPdf, qboToPdfHead],
   [PAGE_PATHS.qboToXlsx, qboToXlsxHead],
   [PAGE_PATHS.ofxToExcel, ofxToExcelHead],
   [PAGE_PATHS.ofxToCsv, ofxToCsvHead],
@@ -96,5 +99,13 @@ describe('page metadata length', () => {
       .filter(({ length }) => length > DESCRIPTION_MAX)
       .map(({ path, length }) => `${path} — ${length} chars`)
     expect(out).toEqual([])
+  })
+
+  it('names the PDF download button copy on the one page that renders it', () => {
+    // The shared download list branches on outputFocus==='pdf', whose label is an optional
+    // ConverterCopy field: only this page supplies it, and without it the button renders
+    // textless. Optional-plus-one-page-of-one needs an assertion, or nothing else would
+    // spot the gap until a human clicked the button on a shipped page.
+    expect(qboToPdf.converter.downloadPdf?.length).toBeGreaterThan(3)
   })
 })

@@ -3,12 +3,13 @@ import { Download, FileSpreadsheet, UploadCloud, X } from 'lucide-react'
 import { Button } from '@libs/react-shared/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@libs/react-shared/ui/card'
 import { useTranslation } from '@/hooks/use-translation'
-import { DEFAULT_HEADERS, decodeStatementBuffer, isInvestmentStatement, parseStatementFile, toCsv, toXlsx, type QboTransaction } from '@/lib/qbo/converter'
+import { DEFAULT_HEADERS, decodeStatementBuffer, isInvestmentStatement, parseStatementFile, toCsv, toXlsx, type QboTransaction, type StatementMeta } from '@/lib/qbo/converter'
+import { toPdf } from '@/lib/qbo/pdf'
 import { QBO_EXTENSIONS, acceptAttribute } from '@/lib/qbo/extensions'
 import { rowBand, sourceFormatFromFileName, track } from '@/lib/analytics-events'
 import { downloadBlob } from '@/lib/qbo/download'
 
-export type QboOutputFocus = 'xlsx' | 'csv' | 'both'
+export type QboOutputFocus = 'xlsx' | 'csv' | 'both' | 'pdf'
 
 /** What a parse produced. The columns are the page's choice, so a source with a field the
  * others lack — QIF's category, say — does not have to ship an empty column with it. */
@@ -17,6 +18,8 @@ export interface ConversionResult {
   headers?: Array<keyof QboTransaction>
   /** The file held an investment section, whose records could not be converted. */
   investment?: boolean
+  /** The envelope's own facts — period, currency, closing balance — when the caller's parse reads them. */
+  meta?: StatementMeta
 }
 
 const defaultParse = (text: string): ConversionResult => ({
@@ -36,6 +39,8 @@ export interface ConverterCopy {
   converting: string
   downloadExcel: string
   downloadCsv: string
+  /** Only the PDF output needs this; the PDF page's copy supplies it. */
+  downloadPdf?: string
   removeFile: string
   privacy: string
   success: string
@@ -60,11 +65,14 @@ export function QboConverter({
   parse,
 }: QboConverterProps) {
   const { t } = useTranslation()
-  const c = copy ?? t.home.converter
+  // Annotated so the optional PDF-only labels are readable off `c` even when `copy` is
+  // undefined and the fallback is the home converter, which does not carry them.
+  const c: ConverterCopy = copy ?? t.home.converter
   const inputRef = useRef<HTMLInputElement>(null)
   const [file, setFile] = useState<File | null>(null)
   const [transactions, setTransactions] = useState<QboTransaction[]>([])
   const [headers, setHeaders] = useState<Array<keyof QboTransaction>>(DEFAULT_HEADERS)
+  const [meta, setMeta] = useState<StatementMeta | undefined>(undefined)
   const [error, setError] = useState('')
   const [investmentNote, setInvestmentNote] = useState(false)
   const [isConverting, setIsConverting] = useState(false)
@@ -72,6 +80,7 @@ export function QboConverter({
   const selectFile = useCallback((nextFile: File | undefined) => {
     setError('')
     setTransactions([])
+    setMeta(undefined)
     setInvestmentNote(false)
     if (!nextFile) return
     const name = nextFile.name.toLowerCase()
@@ -110,6 +119,7 @@ export function QboConverter({
       }
       setTransactions(result.transactions)
       setHeaders(result.headers ?? DEFAULT_HEADERS)
+      setMeta(result.meta)
       setInvestmentNote(investment)
       // Coarse on purpose: the exact row count and the file name stay in the browser.
       track('file_converted', {
@@ -133,7 +143,9 @@ export function QboConverter({
     const stem = extension ? rawName.slice(0, rawName.length - extension.length) : rawName
     return stem || 'transactions'
   })()
-  const downloadFormats: Array<'xlsx' | 'csv'> = outputFocus === 'csv'
+  const downloadFormats: Array<'pdf' | 'xlsx' | 'csv'> = outputFocus === 'pdf'
+    ? ['pdf']
+    : outputFocus === 'csv'
     ? ['csv', 'xlsx']
     : ['xlsx', 'csv']
 
@@ -190,12 +202,14 @@ export function QboConverter({
                   key={format}
                   variant="outline"
                   onClick={() => downloadBlob(
-                    format === 'xlsx' ? toXlsx(transactions, headers) : toCsv(transactions, headers),
+                    format === 'pdf'
+                      ? toPdf(transactions, headers, meta)
+                      : format === 'xlsx' ? toXlsx(transactions, headers) : toCsv(transactions, headers),
                     `${baseName}.${format}`,
                   )}
                 >
                   <Download className="mr-2 size-4" />
-                  {format === 'xlsx' ? c.downloadExcel : c.downloadCsv}
+                  {format === 'pdf' ? c.downloadPdf : format === 'xlsx' ? c.downloadExcel : c.downloadCsv}
                 </Button>
               ))}
             </div>

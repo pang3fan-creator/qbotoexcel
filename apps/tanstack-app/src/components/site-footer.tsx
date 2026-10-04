@@ -44,6 +44,11 @@ export function SiteFooter() {
                   {t.home.footer.qboToXlsx}
                 </Link>
               </li>
+              <li>
+                <Link to="/qbo-to-pdf" className={linkClass}>
+                  {t.home.footer.qboToPdf}
+                </Link>
+              </li>
             </ul>
           </div>
 

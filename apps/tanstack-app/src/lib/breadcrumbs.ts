@@ -15,6 +15,7 @@ export interface Crumb {
 export const PAGE_PATHS = {
   qboToCsv: '/qbo-to-csv',
   qboToXlsx: '/qbo-to-xlsx',
+  qboToPdf: '/qbo-to-pdf',
   ofxToExcel: '/ofx-to-excel',
   ofxToCsv: '/ofx-to-csv',
   ofxToXlsx: '/ofx-to-xlsx',

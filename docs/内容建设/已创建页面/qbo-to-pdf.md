@@ -92,7 +92,7 @@ AI Overview 的推荐语里混着两类非转换意图 ✗：①"我的 QBO 文�
 3. `ConversionResult` 增加可选字段 `meta?: StatementMeta` —— 纯类型级改动 ✓：`defaultParse` 不设它 ✓ 既有页面运行时零变化 ✓ 测试零改动 ✓
 4. **PDF 页路由传自己的 `parse` prop**（本仓本来就允许每页传 ✓）：内部复用与 defaultParse 相同的组合，再附上 meta ✓
    —— meta 坐着现有链条进组件 ✓ **QboConverter 无需新增 prop** ✓
-5. **现有页面渲染不变** ✓ —— 它们不读 meta ✓ → 全部已收录产物逐字节不变 ✓（验收兜底见 §10 ✓）
+- [ ] **接线后：14 个已收录页面的 `<main>` 逐字节不变**（`PAGE_PATHS` 13 项 + 首页 ✓ 基线 = 渲染上一提交 ✓）+ `sitemap.xml` / `llms.txt` **允许且只允许** +1 行（新页自己的登记 ✓）—— 这两条清单的ChCh变化是预期结果，不算改动
 6. 期初 = 期末 − Σ(数值金额) ✓ 纯计算 ✓ 不编造 ✓；余额列金额读不出数字 → 显示原文本 ✓ 文件没给余额就不显示余额行 ✗
 
 ### 3.5 写出器规格（第 2 步的实施蓝图）
@@ -190,7 +190,7 @@ SoftwareApplication + FAQPage + Breadcrumb（全站既有模式 ✓）✓ `dateP
    - `QboOutputFocus` 联合类型加 `'pdf'`（纯类型）
    - `ConversionResult` 加可选 `meta?`（纯类型，见 §3.4）
    - `ConverterCopy` 加**可选** `downloadPdf?` 等新字符串（纯类型；旧 copy 对象照常满足）
-   - 组件内两处分叉**把新分支放在最前**，老值走的表达式一个字符不变：
+   - 组件内两处分叉**把新分支放在最前**（老值得到的是同一份返回 ✓；表达式的语序与类型注解有重排 ✗ → 行为证据不是“逐字符”而是 §10 的 14 页 `<main>` 比对 ✓ —— **别再把“一个字符不变”当卖点写过汇报与提交信息** ✗ 2026-10-04 复审纠正）：
      行 ~136：`outputFocus === 'pdf' ? ['pdf'] : outputFocus === 'csv' ? ['csv','xlsx'] : ['xlsx','csv']`
      行 ~136 的类型注解同步放宽：Array 这处注解从只含 xlsx/csv 放宽为还含 pdf（只改表达式不改注解会直接类型报错）
      行 ~193：`format === 'pdf' ? toPdf(...) : format === 'xlsx' ? toXlsx(...) : toCsv(...)`

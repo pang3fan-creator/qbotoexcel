@@ -6,7 +6,7 @@
  * a file name, a row count or an account id into analytics even by accident.
  */
 export type SourceFormat = 'qbo' | 'ofx' | 'qfx' | 'qif' | 'csv'
-export type OutputFormat = 'xlsx' | 'csv' | 'both' | 'qif'
+export type OutputFormat = 'xlsx' | 'csv' | 'both' | 'qif' | 'pdf'
 export type RowBand = '1-10' | '11-100' | '101-1000' | '1000+'
 export type ConversionFailure = 'decode_error' | 'empty_result' | 'unknown'
 
