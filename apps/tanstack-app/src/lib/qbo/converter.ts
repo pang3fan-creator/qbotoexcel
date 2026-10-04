@@ -339,6 +339,50 @@ export function parseStatementFile(source: unknown): QboTransaction[] {
   }))
 }
 
+/**
+ * The statement wrapper's header facts, which the rows themselves do not carry.
+ *
+ * Kept out of `parseStatementFile` on purpose: that function returns an array and its
+ * 26 call-sites read it as one, so this reads the envelope separately and every field is
+ * optional because every one of them is something a file can leave out. First occurrence
+ * wins, matching how the row parser reads a single statement.
+ */
+export interface StatementMeta {
+  curDef?: string
+  ledgerBalance?: number
+  startDate?: string
+  endDate?: string
+}
+
+/** The first `<TAG>value` before the next `<`, which is the shape OFX statements actually take. */
+function headerTagValue(text: string, tag: string): string | undefined {
+  const match = text.match(new RegExp('<' + tag + '>([^<\\r\\n]+)'))
+  return match?.[1]?.trim() || undefined
+}
+
+export function parseStatementMeta(source: string): StatementMeta | undefined {
+  if (typeof source !== 'string' || !source.trim()) return undefined
+  const meta: StatementMeta = {}
+  const curDef = headerTagValue(source, 'CURDEF')
+  if (curDef) meta.curDef = curDef
+  const balance = headerTagValue(source, 'BALAMT')
+  if (balance) {
+    const amount = parseAmount(balance)
+    if (typeof amount === 'number') meta.ledgerBalance = amount
+  }
+  const start = headerTagValue(source, 'DTSTART')
+  if (start) {
+    const date = normalizeDate(start)
+    if (date) meta.startDate = date
+  }
+  const end = headerTagValue(source, 'DTEND')
+  if (end) {
+    const date = normalizeDate(end)
+    if (date) meta.endDate = date
+  }
+  return Object.keys(meta).length ? meta : undefined
+}
+
 const INVESTMENT_MARKERS = /<INVSTMTRS\b|<INVTRANLIST\b|<INVACCTFROM\b|<BUYMF\b|<SELLMF\b|<BUYSTOCK\b|<SELLSTOCK\b|<INVBANKTRAN\b/i
 
 /**

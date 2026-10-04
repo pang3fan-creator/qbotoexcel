@@ -100,6 +100,11 @@ page at once. One title shipped at 63 characters on 2026-09-30 before this file 
 
 Verify in the **rendered artifact**, not the source diff: request the built HTML and read the text, links and JSON-LD that actually reached the page.
 
+A tolerant viewer is not a verdict. `file`, browsers and other forgiving readers scan and rebuild when a binary
+artifact is bent: the PDF writer shipped an xref table displaced by one entry and every viewer opened it happily,
+while a strict parser (pypdf strict=True) rejected it outright. Binary artifacts count as valid only after a strict
+parse, and the test that guards it asserts that each xref offset points at the object it names.
+
 ## 6. Keyword registry
 
 - Path: `docs/内容建设/关键词.md` — the site's **single** keyword file (registry table, Planner data, candidate words, killed words).

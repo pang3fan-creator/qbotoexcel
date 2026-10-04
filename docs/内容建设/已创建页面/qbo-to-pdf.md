@@ -172,6 +172,8 @@ SoftwareApplication + FAQPage + Breadcrumb（全站既有模式 ✓）✓ `dateP
 - [ ] title ≤60（含品牌）且贴近 ✓ description ≤160 且贴近 ✓ —— **测试自动强制** ✓
 - [ ] 密度带词数+命中数 ✓（信号不是闸门 ✓ 出现堆词/写空才回头 ✓）
 - [ ] **PDF 产物验收** ✓：a) 真浏览器打开生成的 PDF 看排版 ✓ b) 从字节断言关键文本 ✓ c) **造一份 120 笔的 fixture → 3 页 ✓ 分页/页码/余额列正确** ✓ d) 重音字符存活 ✓ 非 Latin-1 按策略替换 ✓
+- [ ] **严格解析器验收**：`pypdf strict=True` 读取不报错 ✓ 文本抽取正常 ✓ —— **容错工具（file/浏览器）不算数** ✗ 凭它们会放过坏产物 ✗（2026-10-04 首版 xref 偏移整体错位一格 ✗ file 与浏览器都“能开” ✗ 严格解析器当场掀翻 ✗）
+  - **CI 守门 = 逐对象真值断言**（纯 TS ✓ `pnpm test` 会跑 ✓）；pypdf **不在仓库依赖** ✓ 不进 CI ✓ —— 它是人工复核工具（产物级验收时手跑 ✓）；fixture 的金额符号已随 type 配对 ✓ 产物不再出现自相矛盾的演示数据
 - [ ] 每条正文叙述都能对上 §3 的引擎事实 ✗（余额、期间、行序、字符替换 —— 一个字不许超出实现 ✓）
 
 ---
@@ -218,5 +220,9 @@ SoftwareApplication + FAQPage + Breadcrumb（全站既有模式 ✓）✓ `dateP
 
 - 2026-10-04：大纲初版。调研含三家竞品功能实测（§2.4 ✓ 源自他们页面的原话 ✓）+ 引擎逐条核对（§3 ✓）+ 站主拍板三件（纸张/抬头/字符 ✓）。
 - 2026-10-04（第二次修订）：按 OpenCode 审查改四处 —— §3.4 换为**方案 A**（`parseStatementFile` 零改动 ✓ 新
+- 2026-10-04：第 ② 步（引擎）交审被 OpenCode 破 ✗：**xref 表多一行**（`offsets[0]` 的占位 0 被当成对象 0 又写了一遍，
+  `slice(0, count)` 之外还手写了一条 free 行 ✗）每个对象偏移前移一格 ✗ pypdf strict=True 拒读 ✗ —— 已修（`slice(1, count)` ✓）
+  并补**逐对象真值断言**（每个偏移必须指向它声称的 `N 0 obj` ✓ /Size 与条数一致 ✓）；死代码 draw / void text 已清；
+  CHAR_W 注释补「近似可能溢出」说明。教训进 content-profile §5：**容错读者不是裁决者** ✓。
   `parseStatementMeta` ✓ `ConversionResult.meta?` 可选 ✓ meta 走既有 parse prop 链 ✓）；§11.4 条件渲染细化到行级判据；
   §10 计数改为按产物集合描述（14 页 + sitemap + llms = 16）；§7 引用可达性实测记录。
