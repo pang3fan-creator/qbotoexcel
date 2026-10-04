@@ -224,5 +224,8 @@ SoftwareApplication + FAQPage + Breadcrumb（全站既有模式 ✓）✓ `dateP
   `slice(0, count)` 之外还手写了一条 free 行 ✗）每个对象偏移前移一格 ✗ pypdf strict=True 拒读 ✗ —— 已修（`slice(1, count)` ✓）
   并补**逐对象真值断言**（每个偏移必须指向它声称的 `N 0 obj` ✓ /Size 与条数一致 ✓）；死代码 draw / void text 已清；
   CHAR_W 注释补「近似可能溢出」说明。教训进 content-profile §5：**容错读者不是裁决者** ✓。
+- 2026-10-04（成稿两轮复审）：①接线/文案复审通过（16 产物比对 ✓）②文案专项（AI 味/链接/锚文本/密度 4 项 ✓）全过。
+  唯一采纳的可选优化：about.body 末句与 ISO 引用的 lead 语义重复，删掉那半句（-25 词 ✓ 密度 1.59%→1.47% 仍在带内）。
+  外链 = ISO 32000-1:2008（iso.org/standard/51502 ✓ 原句摘要实测存在 ✓ 转述未照抄 ✓）。
   `parseStatementMeta` ✓ `ConversionResult.meta?` 可选 ✓ meta 走既有 parse prop 链 ✓）；§11.4 条件渲染细化到行级判据；
   §10 计数改为按产物集合描述（14 页 + sitemap + llms = 16）；§7 引用可达性实测记录。
