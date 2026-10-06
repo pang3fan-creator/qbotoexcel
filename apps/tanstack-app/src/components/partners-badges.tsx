@@ -44,6 +44,14 @@ export function PartnersBadges() {
   // the same height inside the chip, so the declared numbers only keep the aspect ratio.
   const badges: Badge[] = [
     {
+      href: 'https://toolquix.com',
+      src: 'https://toolquix.com/assets/badge-featured.svg',
+      alt: partners.badges.featuredOnToolquix,
+      rel: 'noopener noreferrer nofollow',
+      width: 240,
+      height: 54,
+    },
+    {
       href: 'https://smolstartup.com/projects/qbotoexcel?utm_source=badge',
       src: 'https://smolstartup.com/smolstartup/images/badges/featured-on-light.svg',
       alt: partners.badges.featuredOnSmolStartup,
