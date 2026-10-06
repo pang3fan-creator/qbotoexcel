@@ -44,6 +44,14 @@ export function PartnersBadges() {
   // the same height inside the chip, so the declared numbers only keep the aspect ratio.
   const badges: Badge[] = [
     {
+      href: 'https://smollist.com/projects/qbotoexcel?utm_source=badge',
+      src: 'https://smollist.com/smollist/images/badges/featured-on-light.svg',
+      alt: partners.badges.featuredOnSmolList,
+      rel: 'noopener noreferrer nofollow',
+      width: 150,
+      height: 44,
+    },
+    {
       href: 'https://shiplaun.ch/projects/qbotoexcel?utm_source=badge',
       src: 'https://shiplaun.ch/shiplaunch/images/badges/featured-on-light.svg',
       alt: partners.badges.featuredOnShipLaunch,
