@@ -1954,6 +1954,9 @@ export const en = {
       english: "English"
     },
     mobile: {
+      openMenu: "Open main menu",
+      closeMenu: "Close",
+      menu: "Menu",
       themeSettings: "Theme Settings",
       languageSelection: "Language Selection"
     }

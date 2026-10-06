@@ -127,6 +127,21 @@ export default function Header({ className }: HeaderProps) {
       // The loader releases its slot on failure, so a later intent tries again.
     });
   }, []);
+  /*
+   * The mobile drawer, fetched on demand for the same reason the menus are: a static
+   * Sheet import put Radix Dialog in the eager header — +11.5 kB of gzip on every page's
+   * first load. Every intent on the hamburger (touchstart / pointerenter / focus) fires
+   * before the click that needs it, and the header keeps `open`, so a click that beats
+   * the fetch still opens the sheet once the module lands.
+   */
+  const [drawer, setDrawer] = useState<typeof import("@/components/mobile-drawer") | null>(null);
+  const drawerLoader = useRef<ReturnType<typeof createOnceLoader<typeof import("@/components/mobile-drawer")>> | null>(null);
+  const loadDrawer = useCallback(() => {
+    drawerLoader.current ??= createOnceLoader(() => import("@/components/mobile-drawer"));
+    drawerLoader.current.start()?.then(setDrawer).catch(() => {
+      // The loader releases its slot on failure, so a later intent tries again.
+    });
+  }, []);
 
   /** Preload hooks. Every route to a menu passes through one of these before it activates. */
   const menuIntent = (name: "language" | "user" | "mobileLanguage") => ({
@@ -379,133 +394,40 @@ export default function Header({ className }: HeaderProps) {
             )}
           </div>
 
-          {/* Mobile menu button */}
+          {/* Mobile menu button + lazily fetched drawer (see loadDrawer) */}
           <div className="flex lg:hidden">
+            {drawer ? (
+              <drawer.MobileDrawer
+                open={isMenuOpen}
+                onOpenChange={setIsMenuOpen}
+                menus={menus}
+                openMenu={openMenu}
+                setOpenMenu={setOpenMenu}
+                menuIntent={menuIntent}
+              />
+            ) : null}
             <button
               onClick={() => {
+                loadDrawer();
                 loadMenus();
-                setIsMenuOpen(!isMenuOpen);
+                setIsMenuOpen(true);
               }}
+              onPointerEnter={loadDrawer}
+              onTouchStart={loadDrawer}
+              onFocus={loadDrawer}
+              aria-haspopup="dialog"
+              aria-expanded={isMenuOpen}
               className="inline-flex items-center justify-center p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted focus:outline-none transition-colors"
             >
-              <span className="sr-only">Open main menu</span>
-              {!isMenuOpen ? (
-                <svg className="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              ) : (
-                <svg className="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              )}
+              <span className="sr-only">{t.header.mobile.openMenu}</span>
+              <svg className="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile menu */}
-      {isMenuOpen && (
-        <div className="lg:hidden bg-background border-t border-border">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            {/* Primary navigation */}
-            <div className="px-3 py-2">
-              <p className="px-1 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.header.navigation.qboGroup}</p>
-              <Link to="/" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qboToExcel}</Link>
-              <Link to="/qbo-to-csv" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.csv}</Link>
-              <Link to="/qbo-to-xlsx" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.xlsx}</Link>
-              <Link to="/qbo-to-pdf" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.pdf}</Link>
-              <p className="px-1 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.header.navigation.ofxGroup}</p>
-              <Link to="/ofx-to-excel" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.ofx}</Link>
-              <Link to="/ofx-to-csv" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.ofxCsv}</Link>
-              <Link to="/ofx-to-xlsx" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.ofxXlsx}</Link>
-              <Link to="/qfx-to-excel" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qfxToExcel}</Link>
-              <Link to="/qfx-to-pdf" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qfxPdf}</Link>
-              <p className="px-1 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.header.navigation.qifGroup}</p>
-              <Link to="/qif-to-excel" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qifToExcel}</Link>
-              <Link to="/qif-to-csv" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qifToCsv}</Link>
-              <p className="px-1 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.header.navigation.csvGroup}</p>
-              <Link to="/csv-to-qif" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.csvToQif}</Link>
-              <Link to="/pricing" className="block py-2 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.pricing}</Link>
-            </div>
-            {/* Mobile Theme and Language Controls */}
-            <div className="border-t border-border pt-3 mt-3 space-y-2">
-              <div className="flex items-center justify-between px-3 py-2">
-                <span className="text-sm font-medium text-foreground">{t.header.mobile.themeSettings}</span>
-                <div className="flex items-center space-x-2">
-                  <ThemeToggle />
-                </div>
-              </div>
-              <div className="px-3 py-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium text-foreground">{t.header.mobile.languageSelection}</span>
-                  {menus ? (
-                    <menus.MobileLanguageMenu
-                      locale={currentLocale}
-                      onSelect={handleLanguageChange}
-                      label={t.header.language.english}
-                      open={openMenu === "mobileLanguage"}
-                      onOpenChange={(open) => setOpenMenu(open ? "mobileLanguage" : null)}
-                      {...menuIntent("mobileLanguage")}
-                    />
-                  ) : (
-                    <MobileLanguageTrigger
-                      label={t.header.language.english}
-                      {...placeholderIntent("mobileLanguage")}
-                    />
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="pt-4 pb-3 border-t border-border">
-            {user ? (
-              <div className="px-4 space-y-1">
-                <div className="flex items-center px-3">
-                  <div className="shrink-0">
-                    <Avatar className="h-10 w-10 border border-border">
-                      <AvatarImage src={user.image || ""} alt={user.name || user.email || "User"} />
-                      <AvatarFallback className="bg-muted text-muted-foreground text-sm">
-                        {user.name?.charAt(0) || user.email?.charAt(0) || "U"}
-                      </AvatarFallback>
-                    </Avatar>
-                  </div>
-                  <div className="ml-3">
-                    <div className="text-base font-medium text-foreground">{user.name || "User"}</div>
-                    <div className="text-sm font-medium text-muted-foreground">{user.email}</div>
-                  </div>
-                </div>
-                <a href={`/settings`} className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:text-foreground hover:bg-muted">
-                  {t.header.userMenu.personalSettings}
-                </a>
-                {user.role === 'admin' && (
-                  <a href={`/admin`} className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:text-foreground hover:bg-muted">
-                    {t.header.userMenu.adminPanel}
-                  </a>
-                )}
-                <button
-                  onClick={handleSignOut}
-                  className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-destructive hover:bg-destructive/10"
-                >
-                  {t.header.auth.signOut}
-                </button>
-              </div>
-            ) : (
-              <div className="flex items-center justify-center space-x-4 px-4 py-2">
-                <Link to="/signin"  className="w-1/2">
-                  <Button variant="outline" className="w-full text-sm font-medium">
-                    {t.header.auth.signIn}
-                  </Button>
-                </Link>
-                <Link to="/signup"  className="w-1/2">
-                  <Button variant="default" className="w-full text-sm font-medium rounded-full">
-                    {t.header.auth.getStarted}
-                  </Button>
-                </Link>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
     </header>
   );
 }

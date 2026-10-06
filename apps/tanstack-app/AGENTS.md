@@ -195,7 +195,15 @@ The public site is drawn with square corners; `/admin` keeps the rounded theme i
 
 Shapes that must stay round live in the same file as `[data-slot='…']` selectors: functional controls (switch track and thumb, radio dot, slider thumb, progress, scrollbar thumb), avatars, and the brand logo mark. **To keep one, give the element a `data-slot` and add it to that list** — the block is the only place exceptions live.
 
-### Class Splicing and the Tailwind Scanner (required)
+### Class Overrides: `cn` and the Tailwind Scanner (required)
+
+The `cn` helper is tailwind-merge: a later same-group class **removes** the earlier one from
+the list outright. Overriding a shared component's base class is done in kind — pass `gap-0`,
+and the base's `gap-4` is gone, no cascade fight. Appending the important flag to the class
+defeats that recognition — tailwind-merge no longer sees a same-group class, both rules stay,
+and the cascade fight starts, winnable only by the flag itself. (Literal examples with the
+flag appended also feed the scanner: it reads markdown too, so write "the important variant",
+not the flagged token.)
 
 Tailwind's scanner reads source text, not the DOM: a utility class that ends right against
 `${` inside a template literal — `` `... top-0 z-40${className …}` `` — is extracted as one
@@ -205,8 +213,10 @@ broken token, and the rule is never generated. The DOM still carries the class n
 (fixed 2026-10, `global-header.tsx`; the whole class list now concatenates whole string
 literals). Keep every utility class inside a regex-scannable literal; if a class list is
 built dynamically, join whole literals (`' z-40' + …`) and leave a comment saying why.
-`getComputedStyle(el).zIndex` in `pnpm preview:cf` is the check — a rendered-DOM assertion
-would have passed this bug, because the token was always there; only the rule was missing.
+
+Both of these bugs pass a rendered-DOM assertion — the token was always there; what was
+missing was the rule. The check is `getComputedStyle(el)` in `pnpm preview:cf`, never the
+class list.
 
 ### API Route
 
