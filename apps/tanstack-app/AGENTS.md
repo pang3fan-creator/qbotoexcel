@@ -195,6 +195,19 @@ The public site is drawn with square corners; `/admin` keeps the rounded theme i
 
 Shapes that must stay round live in the same file as `[data-slot='…']` selectors: functional controls (switch track and thumb, radio dot, slider thumb, progress, scrollbar thumb), avatars, and the brand logo mark. **To keep one, give the element a `data-slot` and add it to that list** — the block is the only place exceptions live.
 
+### Class Splicing and the Tailwind Scanner (required)
+
+Tailwind's scanner reads source text, not the DOM: a utility class that ends right against
+`${` inside a template literal — `` `... top-0 z-40${className …}` `` — is extracted as one
+broken token, and the rule is never generated. The DOM still carries the class name, so
+`getComputedStyle` is the only truth: the header shipped as `position: sticky` with
+`z-index: auto` and page blocks that carry a transform mid-reveal scrolled over it
+(fixed 2026-10, `global-header.tsx`; the whole class list now concatenates whole string
+literals). Keep every utility class inside a regex-scannable literal; if a class list is
+built dynamically, join whole literals (`' z-40' + …`) and leave a comment saying why.
+`getComputedStyle(el).zIndex` in `pnpm preview:cf` is the check — a rendered-DOM assertion
+would have passed this bug, because the token was always there; only the rule was missing.
+
 ### API Route
 
 ```tsx

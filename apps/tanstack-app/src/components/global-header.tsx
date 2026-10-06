@@ -225,7 +225,21 @@ export default function Header({ className }: HeaderProps) {
   };
 
   return (
-    <header className={`w-full bg-background/90 backdrop-blur-sm border-b border-border sticky top-0 z-40${className ? ` ${className}` : ''}`}>
+    /*
+     * The class list cannot splice `z-40` against `${className ...}` inside one template
+     * literal: Tailwind's source scanner reads `z-40${` as one token and never emits the
+     * `.z-40 { z-index: 40 }` rule, so the header shipped with `z-index: auto` and page
+     * blocks that carry a transform mid-reveal scrolled over it. `z-40` must survive as a
+     * whole token in a whole string literal — hence the concat below.
+     */
+    <header
+      className={
+        'w-full bg-background/90 backdrop-blur-sm border-b border-border sticky top-0' +
+        // A whole literal so Tailwind's scanner keeps the `.z-40` rule alive.
+        ' z-40' +
+        (className ? ' ' + className : '')
+      }
+    >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Logo and brand */}
