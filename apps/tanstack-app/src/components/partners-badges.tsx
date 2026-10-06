@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { partners } from '@libs/i18n/locales/partners'
+import { Badge } from '@libs/react-shared/ui/badge'
 
 interface BadgeBase {
   href: string
@@ -37,7 +38,7 @@ const BADGE_TONE = 'grayscale opacity-75 transition duration-200 hover:grayscale
  * Directory badge wall for the noindex `/partners` page. The page is unlinked
  * (orphan) and absent from the sitemap; every outbound link is nofollow.
  *
- * Renders a bare wrapping grid — the page owns padding and width.
+ * Renders the count chip and the wrapping grid — the page owns padding and width.
  */
 export function PartnersBadges() {
   // Newest badge first. Display dimensions are the artwork's own; every badge renders at
@@ -519,30 +520,35 @@ export function PartnersBadges() {
   ]
 
   return (
-    <div className="flex flex-wrap items-start justify-center gap-4">
-      {badges.map((badge) => (
-        <a
-          key={'src' in badge ? badge.src : badge.href}
-          href={badge.href}
-          title={badge.title}
-          target="_blank"
-          rel={badge.rel ?? 'noopener nofollow'}
-          className={`${BADGE_CHIP} ${BADGE_TONE}`}
-        >
-          {'src' in badge ? (
-            <img
-              src={badge.src}
-              alt={badge.alt}
-              width={badge.width}
-              height={badge.height}
-              loading="lazy"
-              className={`h-7 w-auto${badge.className ? ` ${badge.className}` : ''}`}
-            />
-          ) : (
-            badge.content
-          )}
-        </a>
-      ))}
+    <div className="flex flex-col items-center gap-6">
+      <Badge variant="secondary">
+        {badges.length} {partners.badgeCountLabel}
+      </Badge>
+      <div className="flex flex-wrap items-start justify-center gap-4">
+        {badges.map((badge) => (
+          <a
+            key={'src' in badge ? badge.src : badge.href}
+            href={badge.href}
+            title={badge.title}
+            target="_blank"
+            rel={badge.rel ?? 'noopener nofollow'}
+            className={`${BADGE_CHIP} ${BADGE_TONE}`}
+          >
+            {'src' in badge ? (
+              <img
+                src={badge.src}
+                alt={badge.alt}
+                width={badge.width}
+                height={badge.height}
+                loading="lazy"
+                className={`h-7 w-auto${badge.className ? ` ${badge.className}` : ''}`}
+              />
+            ) : (
+              badge.content
+            )}
+          </a>
+        ))}
+      </div>
     </div>
   )
 }
