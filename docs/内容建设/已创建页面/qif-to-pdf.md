@@ -126,3 +126,16 @@ SoftwareApplication + FAQPage + BreadcrumbList（全站模式 ✓）✓ datePubl
 - `QIF_EXTENSIONS = ['.qif']` ✓
 - 引用原句（Wikipedia QIF ✓）见 §6 ✓ **源精确性**：Wikipedia 这个源已被 `/qif-to-csv`(:78) 与 `/qif-to-excel`(:79) 用过两次 —— 本页用的是**新句子**（sentence 级不重复 ✓ 与 FDX 两页并用同源同例 ✓ 上表措辞已改精确 ✓）
 - **引擎已核实的五行事实（OpenCode 补充 4 ✓ 开放问题4 关闭一半 ✓）**：① 可读日期 → 归一为 YYYY-MM-DD；读不出的保持原文本 ✓ ② 可读金额 → 变数字（`99.00` 印作 `99`，千分位消失 ✗ 文案**不得**写“和文件里写的完全一样” ✓ 按 qif-to-csv.ts:49,60 已建立的精确口径写 ✓）③ split 记录不展开：一行一笔、取主行 Category、明细丢失 ✓ ④ account 列仅文件点名账户时出现；PDF 抬头只取**第一个**账户名 ✓ ⑤ `!Account` 的 `/`/`$` 引擎不读（见 §1 纪律 ✓）
+
+---
+
+## 14. 验收记录（2026-10-07 · 提交 958fb13 ✓ 推送 ✓）
+
+- [x] build ✓ tsc 0 ✓ 全量单测绿（含 metadata-length 双守门 ✓）
+- [x] title ② = 渲染 60/60 ✓（②与全页 register 词汇契合，站主点名 ✓）
+- [x] description = 158/160 ✓
+- [x] 16 兄弟 `<main>` vs `mains-vs/base-qif/` 全 SAME ✓ sitemap/llms 恰好各 +1 行 ✓
+- [x] 密度（density.mjs --json）：1307 词 / 6 次 / 1.15%（bounds 6-15 → ok ✓）em dash = 2 ✓ 可见 " - " = 0 ✓
+- [x] PDF 产物：`bank.qif` → strict PASS · 7 列 · 无 balance 列/行 ✓；`decorated.qif` → strict PASS · 恰好 6 列无 Account ✓；真浏览器截图 = 排版不空不歪 ✓（工件在 `gitignore/testfile/QIF-register-*.pdf` ✓）
+- [x] 句子级零复用（对 qbo/qfx 全量比对 ✓）· 措辞纪律（无 "the format has no balance" ✓）· " - " 家族例对齐 ✓
+- [x] 落地日口径三处一致（route ×2 + sitemap = 2026-10-07 ✓ registry 同日 ✓）
