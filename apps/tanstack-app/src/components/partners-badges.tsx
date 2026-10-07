@@ -45,6 +45,14 @@ export function PartnersBadges() {
   // the same height inside the chip, so the declared numbers only keep the aspect ratio.
   const badges: Badge[] = [
     {
+      href: 'https://saascity.io',
+      src: 'https://saascity.io/badges/featured-dark.svg',
+      alt: partners.badges.featuredOnSaasCity,
+      rel: 'noopener noreferrer nofollow',
+      width: 210,
+      height: 80,
+    },
+    {
       href: 'https://linksalad.me/projects/qbotoexcel?utm_source=badge',
       src: 'https://linksalad.me/images/badges/featured-on-light.svg',
       alt: partners.badges.featuredOnLinkSalad,

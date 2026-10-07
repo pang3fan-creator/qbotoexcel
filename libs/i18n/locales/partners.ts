@@ -9,6 +9,7 @@ export const partners = {
   description: "Directories that list QBOtoExcel. Each badge links to the directory that supplied it.",
   badgeCountLabel: "badges",
   badges: {
+    featuredOnSaasCity: "Featured on SaaSCity",
     featuredOnLinkSalad: "Featured on LinkSalad",
     featuredOnSmolSpot: "Featured on Smol Spot",
     featuredOnLaunch01: "Featured on Launch01",
