@@ -125,6 +125,7 @@ export function MobileDrawer({ open, onOpenChange, menus, openMenu, setOpenMenu,
               <p className="px-1 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.header.navigation.qifGroup}</p>
               <Link to="/qif-to-excel" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qifToExcel}</Link>
               <Link to="/qif-to-csv" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qifToCsv}</Link>
+              <Link to="/qif-to-pdf" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.qifPdf}</Link>
               <p className="px-1 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t.header.navigation.csvGroup}</p>
               <Link to="/csv-to-qif" className="block py-2 pl-3 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.csvToQif}</Link>
               <Link to="/pricing" className="block py-2 text-base font-medium text-foreground hover:text-foreground hover:bg-muted">{t.header.navigation.pricing}</Link>

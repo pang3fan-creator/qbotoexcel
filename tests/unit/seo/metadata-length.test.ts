@@ -15,6 +15,8 @@ import { qboToPdf } from '@libs/i18n/locales/format-pages/qbo-to-pdf'
 import { qboToPdfHead } from '@libs/i18n/locales/format-pages/qbo-to-pdf-head'
 import { qfxToPdf } from '@libs/i18n/locales/format-pages/qfx-to-pdf'
 import { qfxToPdfHead } from '@libs/i18n/locales/format-pages/qfx-to-pdf-head'
+import { qifToPdf } from '@libs/i18n/locales/format-pages/qif-to-pdf'
+import { qifToPdfHead } from '@libs/i18n/locales/format-pages/qif-to-pdf-head'
 import { partnersHead } from '@libs/i18n/locales/partners-head'
 
 /**
@@ -39,6 +41,7 @@ const formatPages: Array<[string, Page]> = [
   [PAGE_PATHS.qboToCsv, qboToCsvHead],
   [PAGE_PATHS.qboToPdf, qboToPdfHead],
   [PAGE_PATHS.qfxToPdf, qfxToPdfHead],
+  [PAGE_PATHS.qifToPdf, qifToPdfHead],
   [PAGE_PATHS.qboToXlsx, qboToXlsxHead],
   [PAGE_PATHS.ofxToExcel, ofxToExcelHead],
   [PAGE_PATHS.ofxToCsv, ofxToCsvHead],
@@ -112,5 +115,7 @@ describe('page metadata length', () => {
     expect(qboToPdf.converter.downloadPdf?.length).toBeGreaterThan(3)
     // The QFX twin renders the same button from the same optional field, and gets the same guard.
     expect(qfxToPdf.converter.downloadPdf?.length).toBeGreaterThan(3)
+    // And the QIF page joins them.
+    expect(qifToPdf.converter.downloadPdf?.length).toBeGreaterThan(3)
   })
 })

@@ -1,5 +1,3 @@
-import type { ConverterCopy } from '@/components/qbo/qbo-converter'
-
 export const qboToPdfHead = {
   metadata: {
     title: 'QBO to PDF Converter – Ready to Print and File',

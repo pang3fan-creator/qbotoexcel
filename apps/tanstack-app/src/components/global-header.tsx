@@ -312,6 +312,7 @@ export default function Header({ className }: HeaderProps) {
               links={[
                 { to: "/qif-to-excel", label: t.header.navigation.qifToExcel },
                 { to: "/qif-to-csv", label: t.header.navigation.qifToCsv },
+                { to: "/qif-to-pdf", label: t.header.navigation.qifPdf },
               ]}
             />
 

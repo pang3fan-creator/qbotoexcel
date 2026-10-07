@@ -96,6 +96,11 @@ export function SiteFooter() {
                   {t.home.footer.qifToCsv}
                 </Link>
               </li>
+              <li>
+                <Link to="/qif-to-pdf" className={linkClass}>
+                  {t.home.footer.qifToPdf}
+                </Link>
+              </li>
             </ul>
           </div>
 

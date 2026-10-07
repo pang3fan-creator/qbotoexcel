@@ -1,5 +1,3 @@
-import type { ConverterCopy } from '@/components/qbo/qbo-converter'
-
 export const qfxToPdfHead = {
   metadata: {
     title: 'QFX to PDF Converter – Quicken Not Required',

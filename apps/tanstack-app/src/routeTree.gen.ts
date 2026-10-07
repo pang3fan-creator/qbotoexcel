@@ -41,6 +41,7 @@ import { Route as rootQfxToExcelRouteImport } from './routes/(root)/qfx-to-excel
 import { Route as rootQfxToPdfRouteImport } from './routes/(root)/qfx-to-pdf'
 import { Route as rootQifToCsvRouteImport } from './routes/(root)/qif-to-csv'
 import { Route as rootQifToExcelRouteImport } from './routes/(root)/qif-to-excel'
+import { Route as rootQifToPdfRouteImport } from './routes/(root)/qif-to-pdf'
 import { Route as rootTermsRouteImport } from './routes/(root)/terms'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
@@ -261,6 +262,11 @@ const rootQifToCsvRoute = rootQifToCsvRouteImport.update({
 const rootQifToExcelRoute = rootQifToExcelRouteImport.update({
   id: '/qif-to-excel',
   path: '/qif-to-excel',
+  getParentRoute: () => rootRouteRoute,
+} as any)
+const rootQifToPdfRoute = rootQifToPdfRouteImport.update({
+  id: '/qif-to-pdf',
+  path: '/qif-to-pdf',
   getParentRoute: () => rootRouteRoute,
 } as any)
 const rootTermsRoute = rootTermsRouteImport.update({
@@ -616,6 +622,7 @@ export interface FileRoutesByFullPath {
   '/qfx-to-pdf': typeof rootQfxToPdfRoute
   '/qif-to-csv': typeof rootQifToCsvRoute
   '/qif-to-excel': typeof rootQifToExcelRoute
+  '/qif-to-pdf': typeof rootQifToPdfRoute
   '/terms': typeof rootTermsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/health': typeof ApiHealthRoute
@@ -709,6 +716,7 @@ export interface FileRoutesByTo {
   '/qfx-to-pdf': typeof rootQfxToPdfRoute
   '/qif-to-csv': typeof rootQifToCsvRoute
   '/qif-to-excel': typeof rootQifToExcelRoute
+  '/qif-to-pdf': typeof rootQifToPdfRoute
   '/terms': typeof rootTermsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/health': typeof ApiHealthRoute
@@ -807,6 +815,7 @@ export interface FileRoutesById {
   '/(root)/qfx-to-pdf': typeof rootQfxToPdfRoute
   '/(root)/qif-to-csv': typeof rootQifToCsvRoute
   '/(root)/qif-to-excel': typeof rootQifToExcelRoute
+  '/(root)/qif-to-pdf': typeof rootQifToPdfRoute
   '/(root)/terms': typeof rootTermsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/health': typeof ApiHealthRoute
@@ -904,6 +913,7 @@ export interface FileRouteTypes {
     | '/qfx-to-pdf'
     | '/qif-to-csv'
     | '/qif-to-excel'
+    | '/qif-to-pdf'
     | '/terms'
     | '/api/chat'
     | '/api/health'
@@ -997,6 +1007,7 @@ export interface FileRouteTypes {
     | '/qfx-to-pdf'
     | '/qif-to-csv'
     | '/qif-to-excel'
+    | '/qif-to-pdf'
     | '/terms'
     | '/api/chat'
     | '/api/health'
@@ -1094,6 +1105,7 @@ export interface FileRouteTypes {
     | '/(root)/qfx-to-pdf'
     | '/(root)/qif-to-csv'
     | '/(root)/qif-to-excel'
+    | '/(root)/qif-to-pdf'
     | '/(root)/terms'
     | '/api/chat'
     | '/api/health'
@@ -1445,6 +1457,13 @@ declare module '@tanstack/react-router' {
       path: '/qif-to-excel'
       fullPath: '/qif-to-excel'
       preLoaderRoute: typeof rootQifToExcelRouteImport
+      parentRoute: typeof rootRouteRoute
+    }
+    '/(root)/qif-to-pdf': {
+      id: '/(root)/qif-to-pdf'
+      path: '/qif-to-pdf'
+      fullPath: '/qif-to-pdf'
+      preLoaderRoute: typeof rootQifToPdfRouteImport
       parentRoute: typeof rootRouteRoute
     }
     '/(root)/terms': {
@@ -1928,6 +1947,7 @@ interface rootRouteRouteChildren {
   rootQfxToPdfRoute: typeof rootQfxToPdfRoute
   rootQifToCsvRoute: typeof rootQifToCsvRoute
   rootQifToExcelRoute: typeof rootQifToExcelRoute
+  rootQifToPdfRoute: typeof rootQifToPdfRoute
   rootTermsRoute: typeof rootTermsRoute
   rootIndexRoute: typeof rootIndexRoute
 }
@@ -1951,6 +1971,7 @@ const rootRouteRouteChildren: rootRouteRouteChildren = {
   rootQfxToPdfRoute: rootQfxToPdfRoute,
   rootQifToCsvRoute: rootQifToCsvRoute,
   rootQifToExcelRoute: rootQifToExcelRoute,
+  rootQifToPdfRoute: rootQifToPdfRoute,
   rootTermsRoute: rootTermsRoute,
   rootIndexRoute: rootIndexRoute,
 }
