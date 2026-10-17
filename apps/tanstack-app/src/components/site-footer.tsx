@@ -21,8 +21,10 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-border py-10">
       <div className="container px-4 md:px-6">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-6">
-          <div className="sm:col-span-2 lg:col-span-1">
+        {/* On a phone the five link columns flow two-up, so the list does not run one
+            long column down the screen; sm and lg keep the desktop arrangement. */}
+        <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-8 lg:grid-cols-6">
+          <div className="col-span-2 lg:col-span-1">
             <Logo size="md" />
           </div>
 
