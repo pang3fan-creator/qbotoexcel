@@ -29,25 +29,15 @@ A page that already exists (`/ofx-to-excel`) only needs the missing blocks fille
 
 ### Format/tool page — the block vocabulary
 
-A format page is `<FormatPage format="<key>" page={copy} sections={[...]} />`. The renderer has a fixed
-vocabulary of blocks; a page lists the ones it wants, once each, **in its own order**:
+A format page is `<FormatPage format="<key>" page={copy} sections={[...]} />`. The renderer has a fixed vocabulary of blocks; a page lists the ones it wants, once each, **in its own order**:
 
 `howTo` · `about` · `useCases` · `format` · `fieldGuide` · `excelWorkflow` · `troubleshooting` · `scenarios` · `faq`
 
 `hero`, the converter widget and the closing `cta` band render on every format page and are **not** part of `sections`.
 
-Shapes: `howTo` = `title` + `intro` + **3 steps (plain strings)** + `closing` · `about` = `title` + `body`
-(+ optional `citation`) · `useCases` = `title` + `intro` + `items[]` (strings) · `format` = `title` + `body` + `points[]`
-· `fieldGuide` = `title` + `intro` + `rows[]` table (+ optional `introLink`) · `excelWorkflow` = `title` + `intro` + `steps[]`
-(`{title, body?}`) · `troubleshooting` / `scenarios` = `title` + `intro` + `items[]` · `faq` = `title` + `items[]`
-(`{question, answer, answerLink?}`) · `cta` = `title` + `subtitle` + `button`. A `citation` (`{lead, text, tail, href}`)
-renders only inside `about`, `format` and `troubleshooting`.
+Shapes: `howTo` = `title` + `intro` + **3 steps (plain strings)** + `closing` · `about` = `title` + `body` (+ optional `citation`) · `useCases` = `title` + `intro` + `items[]` (strings) · `format` = `title` + `body` + `points[]` · `fieldGuide` = `title` + `intro` + `rows[]` table (+ optional `introLink`) · `excelWorkflow` = `title` + `intro` + `steps[]` (`{title, body?}`) · `troubleshooting` / `scenarios` = `title` + `intro` + `items[]` · `faq` = `title` + `items[]` (`{question, answer, answerLink?}`) · `cta` = `title` + `subtitle` + `button`. A `citation` (`{lead, text, tail, href}`) renders only inside `about`, `format` and `troubleshooting`.
 
-**There is no required structure and no required count.** The eight live pages prove it — their `sections` lists share
-no shape: `/csv-to-qif` runs `howTo, fieldGuide, about, format, troubleshooting, faq` with FAQ 5; `/qif-to-csv` runs
-`howTo, format, fieldGuide, troubleshooting, excelWorkflow, useCases, about, faq` with FAQ 7; the XLSX-family pages run
-seven blocks with FAQ 6. A block listed with no copy on the page is dropped whole, band and all. **Length and block
-count fall out of the topic** (§7) — never out of a sibling page.
+**There is no required structure and no required count.** The eight live pages prove it — their `sections` lists share no shape: `/csv-to-qif` runs `howTo, fieldGuide, about, format, troubleshooting, faq` with FAQ 5; `/qif-to-csv` runs `howTo, format, fieldGuide, troubleshooting, excelWorkflow, useCases, about, faq` with FAQ 7; the XLSX-family pages run seven blocks with FAQ 6. A block listed with no copy on the page is dropped whole, band and all. **Length and block count fall out of the topic** (§7) — never out of a sibling page.
 
 **Structured data**: JSON-LD `@graph` = `Organization` + `WebSite` + `WebPage` + `SoftwareApplication` + `FAQPage` + `BreadcrumbList`, linked by `@id`. There is **no HowTo schema** on these pages — do not add it (rationale: §8). Never add `aggregateRating`/`Review` (the site has no real reviews) or `Product` (nothing is sold).
 
@@ -70,10 +60,7 @@ Not needed for format pages. The homepage carries its own section set (`hero`, `
 | meta title incl. brand suffix | **at most 60 characters** | aim near 60; the suffix ` \| QBOtoExcel` uses 13 of them |
 | meta description | **at most 160 characters** | aim near 160 |
 
-There is no other range. An earlier version of this section listed `50–55` and `148–157`, but those were **measurements of the
-pages as they happened to stand**, labelled "conventions", read back as a contract, and then used to justify an edit the owner
-had not asked for. They are deleted, here and everywhere. `tests/unit/seo/metadata-length.test.ts` enforces the two limits
-above and nothing else; "close to the cap" stays a writing judgement.
+There is no other range. An earlier version of this section listed `50–55` and `148–157`, but those were **measurements of the pages as they happened to stand**, labelled "conventions", read back as a contract, and then used to justify an edit the owner had not asked for. They are deleted, here and everywhere. `tests/unit/seo/metadata-length.test.ts` enforces the two limits above and nothing else; "close to the cap" stays a writing judgement.
 
 The H1 field is **not** reused by navigation or cards — it can be long.
 
@@ -93,22 +80,13 @@ pnpm build       # baseline: passes (Cloudflare Workers output)
 pnpm test        # baseline: 36 files / 323 tests (recounted 2026-09-30; +3 is tests/unit/seo/metadata-length.test.ts) — run once before committing
 ```
 
-Anything that touches `metadata.title` or `metadata.description` must pass `tests/unit/seo/metadata-length.test.ts`:
-a rendered title (brand suffix included) stays within 60 characters and a description within 160, on every page.
-There is no lower bound — nearness to the cap is a judgement call, not a number — and the suite reports every offending
-page at once. One title shipped at 63 characters on 2026-09-30 before this file existed.
+Anything that touches `metadata.title` or `metadata.description` must pass `tests/unit/seo/metadata-length.test.ts`: a rendered title (brand suffix included) stays within 60 characters and a description within 160, on every page. There is no lower bound — nearness to the cap is a judgement call, not a number — and the suite reports every offending page at once. One title shipped at 63 characters on 2026-09-30 before this file existed.
 
 Verify in the **rendered artifact**, not the source diff: request the built HTML and read the text, links and JSON-LD that actually reached the page.
 
-**Test fixtures and generated artifacts live in `gitignore/testfile/`** — inside the project so the owner can find and use them
-(owner convention, restated 2026-10-04), never in `/tmp`. The directory is gitignored: fixtures go in by hand or by copy,
-generated files (the env-gated PDF artifact, for instance) write straight there. When a fixture is created for a live test,
-say which file covers which edge case, so the owner's manual pass reads without archaeology.
+**Test fixtures and generated artifacts live in `gitignore/testfile/`** — inside the project so the owner can find and use them (owner convention, restated 2026-10-04), never in `/tmp`. The directory is gitignored: fixtures go in by hand or by copy, generated files (the env-gated PDF artifact, for instance) write straight there. When a fixture is created for a live test, say which file covers which edge case, so the owner's manual pass reads without archaeology.
 
-A tolerant viewer is not a verdict. `file`, browsers and other forgiving readers scan and rebuild when a binary
-artifact is bent: the PDF writer shipped an xref table displaced by one entry and every viewer opened it happily,
-while a strict parser (pypdf strict=True) rejected it outright. Binary artifacts count as valid only after a strict
-parse, and the test that guards it asserts that each xref offset points at the object it names.
+A tolerant viewer is not a verdict. `file`, browsers and other forgiving readers scan and rebuild when a binary artifact is bent: the PDF writer shipped an xref table displaced by one entry and every viewer opened it happily, while a strict parser (pypdf strict=True) rejected it outright. Binary artifacts count as valid only after a strict parse, and the test that guards it asserts that each xref offset points at the object it names.
 
 ## 6. Keyword registry
 
@@ -119,25 +97,13 @@ parse, and the test that guards it asserts that each xref offset points at the o
 ## 7. Site policies the skill must respect
 
 - **No hardcoded user-facing strings.** Every string comes from `libs/i18n/locales/en.ts`.
-- **Do not change copy on an existing live page** beyond what the current task explicitly authorises. The reason is not tidiness: these pages are indexed and may already be earning impressions, so an edit can change what the page says, or what a search engine believes it says, and the cost lands on traffic. This is **not a ban** on ever touching them. Decide the change first, keep it small, and make it on purpose.
-  **What counts as indexed content, and the gate it needs** (owner, restated 2026-09-30): `metadata.title`,
-  `metadata.description`, `hero.title` (the H1), every prose block, and every FAQ question and answer. A change to any of
-  them needs the owner **told before the edit and asked for approval** — name the page and the field, then wait. **Code is
-  not covered by this rule**: tests, scripts, types, refactors, build config and docs can be changed without asking.
-  **The failure this rule exists to stop**: on 2026-09-30 an agent read a "148–157 description band" in this very file,
-  concluded a 160-character *live* description violated it, and trimmed it — indexed content, changed unasked, on the
-  strength of a number the agent itself had written down two rounds earlier. Nobody had asked for that edit, and the
-  "band" turned out to be a measurement of the pages as they stood, not a standard. Both were undone. **Do not reason your
-  way to an edit on an indexed field. Ask.** **Never change one as a side effect**: a shared component, a class or a translation key that a live page renders *is* a change to that page, so verify the live pages render byte-identically before and after (re-render the previous commit as the baseline — do not compare against a screenshot or a capture from an earlier round, which will lie to you). **Normalise the SSR hydration timestamp first** (the inline `u:1790675855368` changes on *every* build) or compare `<main>` only: without that, all thirteen pages report as changed and a real change hides in the noise.
-  **The self-check reads deletions, not filenames** (2026-10-04): "does `format-pages/<page>.ts` appear in the diff" false-positives the moment a feature *must add* keys to a locale file (ConverterCopy fields are enforced by tsc into all nine copy sources — pure additions, no existing string touched, invisible at rest). The check that separates a frozen-string break from a legitimate addition is whether any *existing value changed*: `git diff -U0 -- <files> | grep '^-'` — deletions on accounted-for lines (`---`, timestamps) excepted. A file appearing with only `+` lines is not a freeze break.
-  When a change *is* approved and even this stricter check fires, the fallback verification is the rendered artifact: the at-rest page's visible strings compared before and after, plus SSR-state reasoning written down (what renders at `windowDrag=false` / `boxActive=false`).
+- **Do not change copy on an existing live page** beyond what the current task explicitly authorises. The reason is not tidiness: these pages are indexed and may already be earning impressions, so an edit can change what the page says, or what a search engine believes it says, and the cost lands on traffic. This is **not a ban** on ever touching them. Decide the change first, keep it small, and make it on purpose. **What counts as indexed content, and the gate it needs** (owner, restated 2026-09-30): `metadata.title`, `metadata.description`, `hero.title` (the H1), every prose block, and every FAQ question and answer. A change to any of them needs the owner **told before the edit and asked for approval** — name the page and the field, then wait. **Code is not covered by this rule**: tests, scripts, types, refactors, build config and docs can be changed without asking. **The failure this rule exists to stop**: on 2026-09-30 an agent read a "148–157 description band" in this very file, concluded a 160-character *live* description violated it, and trimmed it — indexed content, changed unasked, on the strength of a number the agent itself had written down two rounds earlier. Nobody had asked for that edit, and the "band" turned out to be a measurement of the pages as they stood, not a standard. Both were undone. **Do not reason your way to an edit on an indexed field. Ask.** **Never change one as a side effect**: a shared component, a class or a translation key that a live page renders *is* a change to that page, so verify the live pages render byte-identically before and after (re-render the previous commit as the baseline — do not compare against a screenshot or a capture from an earlier round, which will lie to you). **Normalise the SSR hydration timestamp first** (the inline `u:1790675855368` changes on *every* build) or compare `<main>` only: without that, all thirteen pages report as changed and a real change hides in the noise. **The self-check reads deletions, not filenames** (2026-10-04): "does `format-pages/<page>.ts` appear in the diff" false-positives the moment a feature *must add* keys to a locale file (ConverterCopy fields are enforced by tsc into all nine copy sources — pure additions, no existing string touched, invisible at rest). The check that separates a frozen-string break from a legitimate addition is whether any *existing value changed*: `git diff -U0 -- <files> | grep '^-'` — deletions on accounted-for lines (`---`, timestamps) excepted. A file appearing with only `+` lines is not a freeze break. When a change *is* approved and even this stricter check fires, the fallback verification is the rendered artifact: the at-rest page's visible strings compared before and after, plus SSR-state reasoning written down (what renders at `windowDrag=false` / `boxActive=false`).
 - **Never state a number, price, limit or capability that cannot be verified against the site's own facts.**
 - `meta keywords` is never emitted anywhere (removed site-wide on purpose).
 - UI is **shadcn-first**: official `@shadcn` registry, components in `libs/react-shared/ui/`. `libs/react-shared/components/magicui/*` is frozen.
 - **Align the chrome; never align the content.** The design system is shared on purpose: the hero band, the converter card, the header, the footer, section spacing and the alternating tint. What is *not* shared is the page's own composition — how many sections it has, in what order, how long each one is, how many points or rows or cards it carries, where its links sit. Two pages that share a hero and a card and share nothing else is the goal. Two pages that share a shape are drift, and drift across a dozen pages is how a site turns into bulk output.
 - **Length is decided by the topic, not by a convention.** There is no site word band and no target to hit. The estimate comes from the outline: after the SERP evidence and the competitive gap, write out what this page needs to say, and the length falls out of that. If the topic needs 2,000 words, write 2,000; if it needs 900, write 900. What gets inspected afterwards is whether it reads like a person wrote it and whether anything is stuffed — never a word count measured against another page. **Density is a rough signal, not a gate.** Quote it with its words and hits so two rounds can be compared, and use it only to notice a page that has drifted toward nothing or toward stuffing; do not hold a page back over a percentage. The owner's position (2026-09-30): **密度是“大概要注意的指标”，不能卡得太死**。 **Do not open a sibling page's copy to see how long a section should be or how many points it should have.** (The sibling is legitimate evidence for exactly one thing: whether a keyword is already claimed.)
-- **The density denominator is what the first crawl sees.** Count the visible copy in the pre-rendered HTML: H1, hero subtitle, section headings, prose, tables, FAQ questions and answers, the CTA, and the converter card's statically rendered labels (title, description, dropzone, file hint, convert button, privacy line). Do **not** count meta fields, navigation, footer, boilerplate, or any string that appears only in a transient or conditional state — the loading label, the three error messages, the success line, and the download buttons, which render only after a conversion (`qbo-converter.tsx` gates them behind `transactions.length > 0`). The rule exists because the same page was counted two ways in one round: **1,583 from the artifact, 1,631 from the i18n file** — a 48-word spread made entirely of strings no crawler ever sees. Quote the artifact number, and say which extraction produced it. Same extraction every page, so the numbers stay comparable across pages.
-  **The extraction, in commands**, so that two people get the same denominator:
+- **The density denominator is what the first crawl sees.** Count the visible copy in the pre-rendered HTML: H1, hero subtitle, section headings, prose, tables, FAQ questions and answers, the CTA, and the converter card's statically rendered labels (title, description, dropzone, file hint, convert button, privacy line). Do **not** count meta fields, navigation, footer, boilerplate, or any string that appears only in a transient or conditional state — the loading label, the three error messages, the success line, and the download buttons, which render only after a conversion (`qbo-converter.tsx` gates them behind `transactions.length > 0`). The rule exists because the same page was counted two ways in one round: **1,583 from the artifact, 1,631 from the i18n file** — a 48-word spread made entirely of strings no crawler ever sees. Quote the artifact number, and say which extraction produced it. Same extraction every page, so the numbers stay comparable across pages. **The extraction, in commands**, so that two people get the same denominator:
 
 ```bash
 pnpm build
@@ -146,9 +112,7 @@ pnpm build
 node ~/.agents/skills/content-builder/scripts/density.mjs --keyword "<the page's keyword>" --text page=/tmp/<page>.txt
 ```
 
-  **Report words and hits beside the percentage** — `2121 words / 11 hits / 1.30%`, never a bare percentage. Three review
-  rounds have gone into reconciling density figures that could not be checked against each other: two extractions were in
-  play, and one number arrived without its inputs.
+**Report words and hits beside the percentage** — `2121 words / 11 hits / 1.30%`, never a bare percentage. Three review rounds have gone into reconciling density figures that could not be checked against each other: two extractions were in play, and one number arrived without its inputs.
 - **Links are writing decisions, not page furniture.** How many internal and external links a page carries, and where each one sits, is settled sentence by sentence while writing: an internal link goes where the prose has just raised the reader's next question, and a citation goes next to the claim it supports, because an external source is there to make *that claim* checkable. There is no per-page-type position for a link and no target count; zero in a section is a normal outcome. The constraints that are real are these: an internal link resolves to a page in the same language, the page has a crawlable entry point (the header, footer and sitemap already provide one, so the body needs no minimum), and an external source is reachable and actually says what it is cited for. **Anchor text** has two shapes that work, both already in use: (a) name the destination, in the words that page uses for itself (`the QIF to CSV converter`); (b) let the lead clause carry the topic and let the anchor carry the reason to click (`…the plain CSV version of this page, if a table without a workbook is what you are after`). What does not work: a negative (`the other direction needs no column mapping`) or any phrase that points back at the current page — the reader has to infer the destination, and a search engine gets no signal about it. The **homepage** carries three in-body prose links and does not grow that number; its footer already reaches every page. **One explicit exception** (owner, 2026-10-17): a dedicated tools-index block at the homepage's bottom — one card per converter, the whole card an anchor, each carrying its own one-line description, family order, never a bare link list — sits outside that ceiling. The ceiling keeps governing links scattered through the homepage's prose; the block is a section, not a sprinkling.
 - **Format pages are still composed per page.** Each route passes its own ordered `sections` list to `format-page.tsx`, and any paragraph may carry one internal link (`introLink` / `bodyLink`, or a FAQ `answerLink`) or none.
 - **Commits and pushes require explicit owner consent.**
@@ -189,21 +153,14 @@ node ~/.agents/skills/content-builder/scripts/density.mjs --keyword "<the page's
 
 `metadata.title` carries exactly two parts; the brand is appended by `lib/seo.ts` as ` | QBOtoExcel`.
 
-- ✓ **A property of the artifact** (it says what the reader gets): `Rows You Can Sort`, `Any Column Order`, `One Clean Sheet`,
-  `Sorted Rows, Real Numbers`, `Every Row, One Sheet`, `One Sheet, No Formulas`, `Seven Columns, No Cleanup`
-- ✗ **A property of the site** (it says how we are): `No Upload Needed`, `Free & Private`, `For Quicken Users`, `Export to Excel`.
-  These belong in the description and the FAQ, not in the title.
+- ✓ **A property of the artifact** (it says what the reader gets): `Rows You Can Sort`, `Any Column Order`, `One Clean Sheet`, `Sorted Rows, Real Numbers`, `Every Row, One Sheet`, `One Sheet, No Formulas`, `Seven Columns, No Cleanup`
+- ✗ **A property of the site** (it says how we are): `No Upload Needed`, `Free & Private`, `For Quicken Users`, `Export to Excel`. These belong in the description and the FAQ, not in the title.
 
-The standard is section 3: **a rendered title — brand suffix included — is at most 60 characters, and a description at most
-160, with both sitting near the cap where the page's message allows it.** Do not invent a lower bound or a band: this
-section previously listed `120–160` for descriptions and `50–55` for titles, both of which were made up here, both of
-which blocked edits that were fine, and the first of which waved through one that was not. `tests/unit/seo/metadata-length.test.ts`
-holds exactly the two limits. A title carries no second keyword (see 10.3), which is what keeps it short enough to use.
+The standard is section 3: **a rendered title — brand suffix included — is at most 60 characters, and a description at most 160, with both sitting near the cap where the page's message allows it.** Do not invent a lower bound or a band: this section previously listed `120–160` for descriptions and `50–55` for titles, both of which were made up here, both of which blocked edits that were fine, and the first of which waved through one that was not. `tests/unit/seo/metadata-length.test.ts` holds exactly the two limits. A title carries no second keyword (see 10.3), which is what keeps it short enough to use.
 
 ### 10.2 Why: four pages were getting rewritten (measured 2026-09-30)
 
-Reading the titles Google actually *displayed* for `site:qbotoexcel.com`, four pages came back rewritten, all in the same way:
-the tail phrase was hoisted to the front and the brand pushed into the middle.
+Reading the titles Google actually *displayed* for `site:qbotoexcel.com`, four pages came back rewritten, all in the same way: the tail phrase was hoisted to the front and the brand pushed into the middle.
 
 | Page | What we wrote | What Google displayed |
 | --- | --- | --- |
@@ -212,22 +169,19 @@ the tail phrase was hoisted to the front and the brand pushed into the middle.
 | `/qbo-to-xlsx` | `QBO to XLSX Converter – Export to Excel` | `Export to Excel \| QBOtoExcel - QBO to XLSX Converter` |
 | `/ofx-to-excel` | `OFX to Excel Converter – Free & Private` | `Free & Private \| QBOtoExcel - OFX to Excel Converter` |
 
-**This is a hypothesis, not a rule.** Three of the five titles Google left alone also end in a site property (`Free & Local`,
-`Nothing Uploaded`, `Export Transactions`), and a `site:` listing is only a sample of what Google shows *for that query* —
-some other query may get a different title. Rewriting is **not** a penalty. The rule in 10.1 is the direction that costs nothing to follow.
+**This is a hypothesis, not a rule.** Three of the five titles Google left alone also end in a site property (`Free & Local`, `Nothing Uploaded`, `Export Transactions`), and a `site:` listing is only a sample of what Google shows *for that query* — some other query may get a different title. Rewriting is **not** a penalty. The rule in 10.1 is the direction that costs nothing to follow.
 
 ### 10.3 Alias words go into the prose, never into the title
 
-A word that means the same thing as the page's main keyword (`quickbooks export to excel` on the homepage, `quicken to excel`
-on `/qif-to-excel`) is folded in through the body or a FAQ item, **not** by adding a second keyword to the title — a second
-keyword is exactly the raw material a rewrite works from. A page never needs a second page for a word it can answer.
+A word that means the same thing as the page's main keyword (`quickbooks export to excel` on the homepage, `quicken to excel` on `/qif-to-excel`) is folded in through the body or a FAQ item, **not** by adding a second keyword to the title — a second keyword is exactly the raw material a rewrite works from. A page never needs a second page for a word it can answer.
 
 An alias sentence is only allowed when it is true *as a statement about the format*:
 
 - ✓ `A .qbo file is what QuickBooks writes when you export a Web Connect file.`
 - ✗ Anything that exists only to hold the keyword, such as "many people search for QuickBooks to Excel".
 
-⚠️ **Added words dilute density, so pair them with the page's own keyword.** Both alias edits on 2026-09-30 raised the
-page's density rather than lowering it (`/qif-to-excel` 1.21% → 1.30%, homepage 1.68% → 1.76%) because each new sentence
-contains that page's main word. **`title` and `description` are not counted** — they live outside `<main>` — so retitling
-is density-neutral.
+⚠️ **Added words dilute density, so pair them with the page's own keyword.** Both alias edits on 2026-09-30 raised the page's density rather than lowering it (`/qif-to-excel` 1.21% → 1.30%, homepage 1.68% → 1.76%) because each new sentence contains that page's main word. **`title` and `description` are not counted** — they live outside `<main>` — so retitling is density-neutral.
+
+## 13. Reference sites (owner-curated)
+
+- **thegridmaker.com** (owner, 2026-10-17): the standing non-competitor example of site building worth learning from. Checked this once and it held up: its homepage carries one bottom "Explore our tools" band of card links — the whole card an anchor, title plus a one-line description inside the link, three responsive columns, prose links otherwise zero — which is the pattern the homepage tools index was built after. Use it as the reference when proposing homepage structure, internal-link design or tool-hub shape; it is not in this site's keyword space, so copying patterns from it cannot produce sibling confusion.
