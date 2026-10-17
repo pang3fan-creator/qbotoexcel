@@ -10,7 +10,7 @@ export const Route = createFileRoute('/sitemap.xml')({
         // The legal pages stay at their own date — only their chrome (a breadcrumb) has
         // moved since, and that is not worth a recrawl.
         const entries: Array<{ path: string; lastmod: string }> = [
-          { path: '/', lastmod: '2026-09-21' },
+          { path: '/', lastmod: '2026-10-17' },
           { path: '/qbo-to-csv', lastmod: '2026-09-28' },
           { path: '/qbo-to-xlsx', lastmod: '2026-09-21' },
           { path: '/ofx-to-excel', lastmod: '2026-09-21' },
@@ -24,7 +24,7 @@ export const Route = createFileRoute('/sitemap.xml')({
           { path: '/qif-to-csv', lastmod: '2026-09-29' },
           { path: '/csv-to-qif', lastmod: '2026-09-29' },
           { path: '/pricing', lastmod: '2026-09-21' },
-          { path: '/about', lastmod: '2026-09-23' },
+          { path: '/about', lastmod: '2026-10-17' },
           { path: '/privacy', lastmod: '2026-09-09' },
           { path: '/terms', lastmod: '2026-09-09' },
         ]

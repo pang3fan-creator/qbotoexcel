@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { Check, Database, EyeOff, FileSpreadsheet, Globe, Lock, Minus, Shield, Timer, FileDown } from 'lucide-react'
 import { Badge } from '@libs/react-shared/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@libs/react-shared/ui/card'
@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@libs/react-shared/ui/
 import { cn } from '@libs/ui/utils/cn'
 import { useTranslation } from '@/hooks/use-translation'
 import { getTranslations, safeBaseUrl, seoHead } from '@/lib/seo'
+import { PAGE_PATHS } from '@/lib/breadcrumbs'
 import { pageGraph } from '@/lib/json-ld'
 import { config } from '@config'
 import { QboConverter } from '@/components/qbo/qbo-converter'
@@ -19,6 +20,17 @@ import { CitedSource, FaqAccordion, IconList, NumberedCards, OutputSpecs, Sectio
 // 优势卡片图标（8 张）
 const iconMap = [Lock, FileSpreadsheet, Database, Shield, Globe, Timer, EyeOff, FileDown]
 
+/** The tools index: family order (QBO, OFX, QFX, QIF, CSV), every non-home converter page.
+ *  Paths reuse PAGE_PATHS (the site's one path table), checked by `satisfies` so a bad key
+ *  fails at compile time instead of 404ing at runtime. */
+const toolIndexOrder = [
+  'qboToCsv', 'qboToXlsx', 'qboToPdf',
+  'ofxToExcel', 'ofxToCsv', 'ofxToXlsx',
+  'qfxToExcel', 'qfxToPdf',
+  'qifToExcel', 'qifToCsv', 'qifToPdf',
+  'csvToQif',
+] as const satisfies readonly (keyof typeof PAGE_PATHS)[]
+
 function buildJsonLd(lang: string) {
   const t = getTranslations(lang).home
   return pageGraph({
@@ -26,7 +38,7 @@ function buildJsonLd(lang: string) {
     path: '',
     title: t.hero.title,
     datePublished: '2026-09-01',
-    dateModified: '2026-09-21',
+    dateModified: '2026-10-17',
     faqItems: t.faq.items,
   })
 }
@@ -266,6 +278,34 @@ function HomePage() {
         <Reveal>
           <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.faq.title}</h2>
           <FaqAccordion items={t.home.faq.items} />
+        </Reveal>
+      </Section>
+
+      {/*
+        The tools index: one card per converter, the whole card an anchor, each carrying its
+        own one-line description (content-profile's homepage-ceiling exception, 2026-10-17).
+        It sits between the FAQ and the CTA on a plain band — the CTA keeps the bottom, and
+        the chrome links in the footer and header name the pages; this block is the one that
+        recommends them.
+      */}
+      <Section>
+        <Reveal>
+          <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{t.home.toolsIndex.title}</h2>
+          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {toolIndexOrder.map((key) => {
+              const item = t.home.toolsIndex.items[key]
+              return (
+                <Item key={key} asChild variant="outline" size="sm" className="hover:border-primary/50 hover:bg-accent/30">
+                  <Link to={PAGE_PATHS[key]}>
+                    <ItemContent>
+                      <ItemTitle className="font-semibold group-hover/item:text-primary">{t.breadcrumbs[key]}</ItemTitle>
+                      <ItemDescription>{item}</ItemDescription>
+                    </ItemContent>
+                  </Link>
+                </Item>
+              )
+            })}
+          </div>
         </Reveal>
       </Section>
 

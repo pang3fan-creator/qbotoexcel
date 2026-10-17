@@ -1621,6 +1621,23 @@ export const en = {
       subtitle: "Free to use, processed locally, with no QuickBooks installation required.",
       button: "Convert QBO to Excel now"
     },
+    toolsIndex: {
+      title: "More converters on this site",
+      items: {
+        qboToCsv: "The same rows as a plain CSV table, ready for any tool.",
+        qboToXlsx: "An Excel workbook with typed columns, no formulas to break.",
+        qboToPdf: "The statement version: printable, with the file's own balances.",
+        ofxToExcel: "Where the bank's .ofx or .qfx statement becomes a working workbook.",
+        ofxToCsv: "The plainest row set of all, straight from the statement.",
+        ofxToXlsx: "The same rows in XLSX cells that sort and total from the start.",
+        qfxToExcel: "Quicken's .qfx into spreadsheet columns that sort and total.",
+        qfxToPdf: "The .qfx statement printed, header facts included.",
+        qifToExcel: "The old interchange format, into a working table.",
+        qifToCsv: "Rows out of a .qif with nothing added.",
+        qifToPdf: "A printed register: the rows, and no balances invented.",
+        csvToQif: "Back the other way: a spreadsheet into a Quicken file."
+      }
+    },
     footer: {
       copyright: "© {year} QBOtoExcel. All rights reserved.",
       description: "QBOtoExcel",
@@ -1833,7 +1850,7 @@ export const en = {
     title: "About QBOtoExcel",
     intro: "QBOtoExcel turns the transaction files your bank, card and accounting programs hand you into spreadsheets you can sort and total, and turns a spreadsheet back into a Quicken file. It is built and run by one person, and every conversion happens in your browser.",
     sections: [
-      { heading: "What this site does", body: "Four statement formats come out as a table: QBO, OFX, QFX and QIF, each as an Excel workbook or a plain CSV with one row per transaction. One converter goes the other way, turning a spreadsheet of transactions into a Quicken .qif file, matching the columns you choose. There are seven converters in all, and each is a page of its own rather than one box that has to guess what you gave it." },
+      { heading: "What this site does", body: "Four statement formats come out as a table: QBO, OFX, QFX and QIF, each reaching Excel or CSV, and QBO, QFX and QIF also reaching PDF. One converter goes the other way, turning a spreadsheet of transactions into a Quicken .qif file, matching the columns you choose. Every converter is a page of its own rather than one box that has to guess what you gave it." },
       { heading: "Why it exists", body: "A statement file is a record of what happened, written for a program to read rather than for a person to look at. Whether you want to sort a year of spending, total it by category, or check a month against the balance your bank shows, the first step is a table. That step is usually a paid download or an upload to somebody else's server. This site does that one step, in the browser, for free." },
       { heading: "How it works", body: "The conversion happens on your device. The file is read in the browser, the rows are built there, and the download is made from data that never left your machine. There is no upload step and no account, so there is no copy of your file on a server. What the site does collect is limited to what keeps it running, and the privacy page sets that out in full." },
       { heading: "What it does not do", body: "It is not accounting software, and it is not a backup of your books. It does not write entries into a ledger, reconcile an account, or connect to your bank. It also does not guess. A value it cannot read is never invented, and the two directions handle that differently: a QIF to Excel conversion carries an unreadable date or amount into the sheet as the text the file held, while a CSV to QIF conversion leaves that row out and reports how many it dropped." },
