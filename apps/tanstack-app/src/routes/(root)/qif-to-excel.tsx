@@ -30,7 +30,7 @@ function buildJsonLd() {
     path: '/qif-to-excel',
     title: page.hero.title,
     datePublished: '2026-09-28',
-    dateModified: '2026-09-28',
+    dateModified: '2026-10-20',
     faqItems: page.faq.items,
     trail: breadcrumbTrail(t, '/qif-to-excel') ?? [],
   })

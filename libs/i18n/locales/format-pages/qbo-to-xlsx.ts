@@ -28,7 +28,7 @@ export const qboToXlsx = {
   format: {
     title: "What the XLSX Contains",
     body: "The current XLSX export contains one worksheet named Transactions. Each parsed transaction is represented as a row with the date, transaction type, amount, name, memo, transaction ID, and account when available. The converter does not create formulas, multiple sheets, or a finished accounting report. It gives you a clean starting workbook, and you can add the formulas, formatting, and summaries that match your own process after downloading it.",
-    bodyLink: null,
+    bodyLink: { lead: "A workbook is for editing; when the rows are only read and filed, ", text: "QBO to PDF", tail: " draws the same transactions as a printable statement, with the balance the file itself states.", to: "/qbo-to-pdf" },
     points: [
       { title: "Excel-compatible workbook", body: "The XLSX file opens in Excel and other applications that support the modern workbook format." },
       { title: "Single Transactions sheet", body: "The current export uses one worksheet so the transaction rows remain easy to inspect and filter." },

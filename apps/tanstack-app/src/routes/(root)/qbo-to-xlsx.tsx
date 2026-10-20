@@ -14,7 +14,7 @@ function buildJsonLd() {
     path: '/qbo-to-xlsx',
     title: page.hero.title,
     datePublished: '2026-09-09',
-    dateModified: '2026-09-21',
+    dateModified: '2026-10-20',
     faqItems: page.faq.items,
     trail: breadcrumbTrail(t, '/qbo-to-xlsx') ?? [],
   })

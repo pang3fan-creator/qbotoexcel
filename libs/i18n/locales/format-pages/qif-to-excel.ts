@@ -38,6 +38,7 @@ export const qifToExcel = {
   about: {
     title: "What a QIF File Looks Like Inside",
     body: "A QIF file is older than XML and it shows. There is no schema, no header, no quoting and no delimiters. A record is a run of plain lines, and the first character of each line says what the rest of that line is. Once you know that much, a .qif stops looking like noise. Here is the shape of a single transaction: a D line carrying the date, a T line carrying the amount, a P line carrying the payee, sometimes an M line with a memo and an L line with the category, and then a caret on a line of its own, which closes the record. That caret is the only structural punctuation the format has. Everything between two carets belongs to one transaction. Files are usually organised into sections. An account block near the top names the account the records came from, and a line beginning !Type: opens each section: !Type:Bank for a current account, !Type:CCard for a card, !Type:Cash for cash. Quicken writes the same shape for all of them. A QIF to Excel conversion can only work with what a file actually holds, which is why the rest of this page is as specific as it is.",
+    bodyLink: { lead: "The same records can also go straight to paper, and ", text: "QIF to PDF", tail: " sets them out as a register, with the category each record names printed as its own column.", to: "/qif-to-pdf" },
     citation: {
       lead: "The format is old, but it is not abandoned: Quicken's own help still documents ",
       text: "exporting data to a QIF file",

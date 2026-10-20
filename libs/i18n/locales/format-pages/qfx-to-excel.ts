@@ -39,6 +39,7 @@ export const qfxToExcel = {
   about: {
     title: "What Is a QFX File?",
     body: "A .qfx file is Quicken's version of OFX: the transaction file your bank, card or brokerage produces for Quicken. It is one of three names for the same kind of file. Inside is a list of transactions, each with a posted date, an amount, a payee, a type and an id. What is not inside is a table. A .qfx is a stream of tagged records, so Excel finds no rows to read. The converter reads those tags, keeps the fields it can map, and writes them out as rows. A QFX to Excel conversion is mostly that flattening job.",
+    bodyLink: { lead: "When those rows are only meant to be read, ", text: "QFX to PDF", tail: " prints them as a statement, with the account and period taken from the file's own wrapper.", to: "/qfx-to-pdf" },
     citation: {
       lead: "QFX is Quicken's dialect of OFX, the open standard maintained by the Financial Data Exchange. See ",
       text: "the OFX Work Group",
