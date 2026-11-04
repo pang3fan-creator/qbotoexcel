@@ -66,7 +66,7 @@ docker-volumes/
 
 # 临时文件
 .tmp
-.temp 
+.temp
 
 # TanStack temporary runtime cache
 apps/tanstack-app/.tanstack/
@@ -84,7 +84,7 @@ seed-data.sql
 code_review/
 
 # Local-only agent folder, except the product context every marketing skill reads.
-gitignore/
+local/
 
 .agents/*
 !.agents/product-marketing.md
